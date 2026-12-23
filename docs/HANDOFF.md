@@ -18,11 +18,11 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 We're continuing Panic Buttons in this repo. All four games and the
 music radio are built and playable. Read docs/HANDOFF.md, docs/BUILD-LOG.md and
 section 2 (pack rules) of docs/PLAN-panic-buttons.md.
-Next: let the PC (the TV page) host too, and add shuffle to the radio. See
-"Next up: the PC can host" in the handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
+Next: let the PC (the TV page) host too, then radio shuffle, then radio DJs. See
+"Next up" 1, 2 and 3 in the handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
 ```
 
-## Next up: the PC can host
+## Next up 1: the PC can host
 The owner wants to run the room from the PC that shows the TV page too (Dec 23). It feels natural, and people will walk up and click the radio or a game. Whatever is clicked there counts as if the host did it.
 
 **Suggested, not built yet**
@@ -35,12 +35,29 @@ The owner wants to run the room from the PC that shows the TV page too (Dec 23).
 - **Secrets:** the TV page still never gets private info.
 - **Test:** the PC runs a whole game, a guest's phone still can't, and a PC can't touch another room.
 
-**Also: shuffle** (Dec 23). Today a station is one song on a loop. The owner wants to choose between shuffle and a single station. Suggested:
+## Next up 2: shuffle
+Today a station is one song on a loop. The owner wants to choose between shuffle and a single station (Dec 23).
+
+**Suggested, not built yet**
 - A Shuffle button at the top of the stations, on the phone and the PC. Off at first, remembered like on/off.
 - On: when a song ends, another station comes on at random, never the same one twice in a row. It keeps going across games instead of each game's own station.
 - Picking a station turns shuffle off and stays on that one.
 - `quietIn` still wins: Don't Move races stay silent. The lower volume during games stays too.
 - The server picks the next station, so the TV and phones show the same one. The TV tells it when a song has ended (`el.loop` off in `audio/music.js`).
+
+## Next up 3: radio DJs
+The owner wants a voice like a GTA radio host at the start of a station, in the lobby and other places where it fits (Dec 23). Start with Kokoro. If the voice isn't good enough, replace it later.
+
+**Suggested, not built yet**
+- **A DJ per station:** its own Kokoro voice and personality, matching the music. Our own characters and jokes, nothing copied from GTA.
+- **When:** as a station comes on, on the picker, in lobbies and on end screens. Never during play, where people listen for alerts and shout to each other.
+- **Not too much:** lines of about 5 to 10 seconds, several per station, no repeats until all are used. A station the host only flicks past says nothing: wait a second or two first. No line in the last seconds before a game, and cut it off when the countdown starts.
+- **Music steps back:** `duckMusic(true)` in `client/src/audio/music.js` already does this; nothing uses it yet. The song keeps playing under the voice.
+- **Radio sound:** try a light band filter and compression, so it sounds like a radio. May also help hide that the voice is synthetic.
+- **DJ on/off** in the tuner, separate from the music.
+- **Recorded beforehand, as mp3s.** No voice is made while playing: the pack has no AI in the games. Changing the voice later means replacing files only.
+- **How:** copy the earlier project/scripts/render_narrator.py` (it can render one line in several voices to compare) and learn from `client/src/audio/narratorManager.js`. Kokoro is in `~/Applications/kokoro-tts`.
+- **First step:** two or three DJs with one line each, for the owner to hear. Write the rest after that.
 
 ## The music radio (done Dec 22)
 - **The host tunes, the TV plays.** Between games the tuner is the button next to the crown. During a game it's behind the crown. Phones never load music.
@@ -58,7 +75,7 @@ The owner wants to run the room from the PC that shows the TV page too (Dec 23).
 | Don't Move | Night Shift, silent from Ready until the race is over |
 
 ## Later: a show host
-The owner wants a voice that introduces the games, with random interludes tied to what players do (Dec 22). `duckMusic(true)` in `client/src/audio/music.js` already turns the music down while somebody talks; nothing uses it yet.
+Do the radio DJs first ("Next up 3"): same voices and player, more moments. The owner wants a voice that introduces the games, with random interludes tied to what players do (Dec 22). `duckMusic(true)` in `client/src/audio/music.js` already turns the music down while somebody talks; nothing uses it yet.
 - The pack has no AI in the games, so these would be recorded lines, picked at random.
 
 ## What Sewer Slap added to the engine
@@ -70,7 +87,7 @@ The owner wants a voice that introduces the games, with random interludes tied t
 - Name Panic Buttons, port 3003, arcade emergency look.
 - Order: Sewer Slap, Don't Move, Mayday.
 - Human testing and polish come at the very end, once all the games are built (Dec 22). That includes Phase 3 of Sewer Slap and of every game after it.
-- The host runs everything from their phone. The TV only watches. **Changing (Dec 23):** the PC may host too, see "Next up".
+- The host runs everything from their phone. The TV only watches. **Changing (Dec 23):** the PC may host too, see "Next up 1".
 - The owner wants games kept simple: fix real gaps, don't add mechanics. Mayday's gaps and numbers are settled in the box at the top of its spec.
 
 ## Waiting on the owner
