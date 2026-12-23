@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { Server } from 'socket.io';
 import { createRoom, getRooms, startSweep } from './engine/Room.js';
+import { tuneRadio } from './engine/radio.js';
 import { modes } from './modes/index.js';
 
 const PORT = Number(process.env.PORT ?? 3003);
@@ -83,9 +84,11 @@ io.on('connection', (socket) => {
     const room = findRoom(roomCode);
     return room && room.tvToken === tvToken ? room : null;
   };
-  on('tv:create', ({ dev }) => {
+  // music: whether this TV had the radio on last time.
+  on('tv:create', ({ dev, music }) => {
     const room = createRoom({ io, modes });
     room.dev = dev === true;
+    room.radio.on = music !== false;
     watch(room);
     console.log(`📺 Room ${room.roomCode} opened${room.dev ? ' (dev)' : ''}`);
   });
@@ -146,6 +149,7 @@ io.on('connection', (socket) => {
   onHost('host:picker', (room) => room.toPicker());
   onHost('host:lobby', (room) => (room.phase === 'GAME_END' ? room.toLobby() : { error: { code: 'WRONG_PHASE', message: 'End this game first.' } }));
   onHost('host:settings', (room, patch) => room.applySettings(patch));
+  onHost('host:radio', (room, patch) => tuneRadio(room, patch));
   onHost('host:start', (room) => (['LOBBY', 'GAME_END'].includes(room.phase) ? room.startGame() : { error: { code: 'WRONG_PHASE', message: 'Already started.' } }));
   onHost('host:pause', (room) => room.pauseTimer());
   onHost('host:resume', (room) => room.resumeTimer());

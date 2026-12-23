@@ -7,6 +7,9 @@ import { useClock } from '../useClock.js';
 import { syncClock } from '../server-clock.js';
 import { soundOn, unlockSoundOnGesture } from '../audio/sound.js';
 import { playJoin, playLamp, playSiren, playTick } from '../audio/uiSounds.js';
+import { stationOf } from '../audio/stations.js';
+import { playRadio } from '../audio/music.js';
+import Radio from './Radio.jsx';
 import { GAMES, gameOf } from '../games.jsx';
 import { PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 
@@ -14,6 +17,7 @@ import { PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 // new room on the picker, and offers the old one if people are still in it.
 const KEY = 'pb_tv';
 const LIVE = 'pb_tv_live'; // this tab was showing a room
+const MUSIC = 'pb_music'; // was the radio on? A new room starts the same way
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const dev = new URLSearchParams(window.location.search).get('dev') === '1';
 
@@ -25,7 +29,7 @@ export default function TvApp() {
     unlockSoundOnGesture();
     const saved = read();
     const refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload' && sessionStorage.getItem(LIVE) === '1';
-    const create = () => socket.emit('tv:create', { dev });
+    const create = () => socket.emit('tv:create', { dev, music: localStorage.getItem(MUSIC) !== 'off' });
     socket.on('connect', () => {
       useGame.setState({ connected: true });
       const mine = useGame.getState().tv;
@@ -58,6 +62,7 @@ export default function TvApp() {
       {st && tv && (
         <>
           <Sounds st={st} />
+          <Music radio={st.radio} />
           {st.phase === 'PICK' && <Picker st={st} tv={tv} offer={offer} />}
           {(st.phase === 'LOBBY' || st.phase === 'COUNTDOWN') && <Lobby st={st} tv={tv} game={game} />}
           {!between && game && (
@@ -109,6 +114,15 @@ function Sounds({ st }) {
   return null;
 }
 
+// The host tunes, this plays.
+function Music({ radio: { on, tune, level } }) {
+  useEffect(() => {
+    playRadio(on ? stationOf(tune) : null, level);
+    localStorage.setItem(MUSIC, on ? 'on' : 'off');
+  }, [on, tune, level]);
+  return null;
+}
+
 // Browsers keep a page silent until someone clicks it once.
 function SoundHint() {
   const [on, setOn] = useState(true);
@@ -148,6 +162,7 @@ function Picker({ st, tv, offer }) {
         <div className="crew">{st.players.map((p) => <PlayerChip key={p.id} st={st} id={p.id} />)}</div>
         {offer && <button className="old-room" onClick={() => socket.emit('tv:resume', offer.saved)}>Go back to room {offer.roomCode} ({offer.players} {offer.players === 1 ? 'player' : 'players'})</button>}
       </section>
+      <Radio radio={st.radio} />
       <ul className="games">
         {GAMES.map((g) => (
           <li key={g.id} className={g.soon ? 'soon' : ''}>
@@ -176,7 +191,7 @@ function Lobby({ st, tv, game }) {
   else if (host && !host.connected) line = `${host.name} dropped off. Anyone can take over from their phone.`;
   return (
     <div className={`lobby ${counting ? 'counting' : ''}`}>
-      <JoinCard tv={tv} />
+      <div className="lobby-left"><JoinCard tv={tv} /><Radio radio={st.radio} small /></div>
       <section className="lobby-mid">
         <RedButton down={counting}>{counting ? <span key={secondsLeft} className="count">{Math.max(1, secondsLeft ?? 3)}</span> : <><b>{pressed}</b><small>of {here.length} pressed</small></>}</RedButton>
         <p className="lobby-line">{line}</p>
@@ -201,7 +216,7 @@ function Lobby({ st, tv, game }) {
 function TopBar({ st, tv, game }) {
   return (
     <header className="tv-top">
-      <span className="tv-pack">Panic Buttons</span>
+      <div className="tv-left">{st.phase !== 'GAME_END' && <span className="tv-pack">Panic Buttons</span>}<Radio radio={st.radio} small /></div>
       <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one from their phone.` : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
       <span className="tv-join">{joinOrigin(tv).replace(/^https?:\/\//, '')}<b>{st.roomCode}</b></span>
     </header>

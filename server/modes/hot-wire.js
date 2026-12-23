@@ -360,6 +360,7 @@ function scoreFinal(room) {
 export const hotWireMode = {
   id: 'hot-wire',
   name: 'Hot Wire',
+  music: 'cold-sweat',
   minPlayers: 3,
   maxPlayers: 10,
 

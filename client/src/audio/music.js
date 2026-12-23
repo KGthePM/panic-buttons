@@ -1,0 +1,79 @@
+// Plays the radio's loops on the TV. Phones never play music.
+//
+// Each track is an <audio> element behind its own fader, and all of them go
+// through the same limiter as the game sounds: a boom pushes the music down
+// instead of clipping on top of it.
+import { whenSound } from './sound.js';
+
+// low sits 8 dB or more under the crackle, the slaps and the alerts (measured).
+const LEVEL = { full: 0.3, low: 0.1, off: 0 };
+const TALKING = 0.25; // this much is left while somebody talks
+const FADE_S = 1.2;
+
+const tracks = new Map(); // file -> { el, gain, idle }, kept: a station picks up where it left off
+const listeners = new Set();
+let audio = null; // { ctx, out }, once the page has been clicked
+let want = { file: null, level: 'off' };
+let talking = false;
+let onAir = false;
+
+// Is music really coming out? For the ON AIR light.
+export function listenOnAir(fn) {
+  listeners.add(fn);
+  fn(onAir);
+  return () => listeners.delete(fn);
+}
+function report() {
+  const el = tracks.get(want.file)?.el;
+  const now = !!el && !el.paused && !el.error && LEVEL[want.level] > 0;
+  if (now !== onAir) { onAir = now; for (const fn of listeners) fn(now); }
+}
+
+function trackFor(file) {
+  if (!tracks.has(file)) {
+    const el = new Audio(`/audio/music/${file}`);
+    el.loop = true;
+    const gain = audio.ctx.createGain();
+    gain.gain.value = 0;
+    audio.ctx.createMediaElementSource(el).connect(gain).connect(audio.out);
+    for (const ev of ['playing', 'pause', 'error']) el.addEventListener(ev, report);
+    tracks.set(file, { el, gain, idle: null });
+  }
+  return tracks.get(file);
+}
+
+// setTargetAtTime starts from wherever the fader is now, so a new fade can
+// always cut in on an old one.
+const fade = (track, to) => track.gain.gain.setTargetAtTime(to, audio.ctx.currentTime, FADE_S / 4);
+
+function update() {
+  if (!audio) return;
+  const to = want.file ? LEVEL[want.level] * (talking ? TALKING : 1) : 0;
+  if (to > 0) {
+    const track = trackFor(want.file);
+    clearTimeout(track.idle);
+    track.idle = null;
+    // A file that won't play leaves the radio silent, never the game broken.
+    if (track.el.paused) track.el.play().catch(() => {});
+    fade(track, to);
+  }
+  for (const [file, track] of tracks) {
+    if ((to > 0 && file === want.file) || track.idle || track.el.paused) continue;
+    fade(track, 0);
+    track.idle = setTimeout(() => { track.idle = null; track.el.pause(); }, FADE_S * 1000 + 200);
+  }
+  report();
+}
+
+// station: one from stations.js, or null for none. level: full, low or off.
+export function playRadio(station, level) {
+  want = { file: station?.file ?? null, level };
+  update();
+}
+// Turn the music down while somebody talks (for the show host, later).
+export function duckMusic(on) {
+  talking = on;
+  update();
+}
+
+whenSound((ctx, out) => { audio = { ctx, out }; update(); });

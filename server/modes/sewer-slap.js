@@ -314,6 +314,7 @@ function botsPlan(room, pop) {
 export const sewerSlapMode = {
   id: 'sewer-slap',
   name: 'Sewer Slap',
+  music: 'sugar-rush',
   minPlayers: 3,
   maxPlayers: MAX_PLAYERS,
 

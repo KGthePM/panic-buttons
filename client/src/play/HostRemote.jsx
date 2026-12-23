@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { GAMES } from '../games.jsx';
 import { colorOf } from '../ui.jsx';
+import { STATIONS, stationOf } from '../audio/stations.js';
 
 const send = (type, payload) => () => socket.emit(type, payload);
 
@@ -63,9 +64,33 @@ export function EndTools() {
   );
 }
 
+const Note = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 21 1v14.5a3.5 3.5 0 1 1-3-3.46V6.6L12 7.6v10.9A3.5 3.5 0 1 1 9 15.04z" /></svg>;
+
+// The radio: it plays on the TV, this is its tuner.
+const tunedTo = ({ radio }) => (radio.on ? stationOf(radio.tune)?.name ?? 'No music' : 'Off');
+function Tuner({ st }) {
+  const { on, tune, level } = st.radio;
+  return (
+    <div className="tuner">
+      <button className="btn go" role="switch" aria-checked={on} onClick={send('host:radio', { on: !on })}>{on ? 'Turn music off' : 'Turn music on'}</button>
+      {on && level === 'off' && <p>Quiet right now, so you can listen. Music comes back after this.</p>}
+      <ul>
+        {STATIONS.map((s) => (
+          <li key={s.id}>
+            <button aria-pressed={on && tune === s.id} onClick={send('host:radio', { tune: s.id })}>
+              <i>{s.freq.toFixed(1)}</i><span><b>{s.name}</b><small>{s.kind}</small></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 // The small button in the corner, and the sheet behind it.
 export function HostRemote({ st, me, game }) {
   const [open, setOpen] = useState(false);
+  const [tuning, setTuning] = useState(false);
   const [sure, setSure] = useState(null); // the action waiting for a second tap
   const holdTimer = useRef(null);
   const paused = st.timer.paused;
@@ -93,6 +118,9 @@ export function HostRemote({ st, me, game }) {
     <>
       {paused && !open && <div className="bar"><p>Paused.</p><button className="btn go" onClick={run('host:resume')}>Resume</button></div>}
       {!paused && <button className="remote" aria-label="Host controls" {...opener}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z M3 6l5 4 4-7 4 7 5-4-2 10H5z" /></svg></button>}
+      {/* between games there's room for the radio next to the crown; in a game it's behind it */}
+      {!playing && <button className="radio-btn" onClick={() => setTuning(true)}><Note /><span>{tunedTo(st)}</span></button>}
+      {tuning && <Sheet title="Radio" onClose={() => setTuning(false)}><Tuner st={st} /></Sheet>}
       {open && (
         <Sheet title="Host controls" onClose={() => setOpen(false)}>
           {playing && (
@@ -102,6 +130,7 @@ export function HostRemote({ st, me, game }) {
               {twice('end', 'End this game', 'End it for everyone? Tap again', 'host:end')}
             </div>
           )}
+          {playing && <button className="btn" onClick={() => { setOpen(false); setTuning(true); }}>Radio: {tunedTo(st)}</button>}
           {others.length > 0 && <h3>Players</h3>}
           <ul className="p-people">
             {others.map((p) => (

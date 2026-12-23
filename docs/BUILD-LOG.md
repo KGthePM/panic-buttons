@@ -2,6 +2,25 @@
 
 Newest first.
 
+## 2026-12-22: the music radio
+
+**Done**
+- **8 stations**, with the music from the earlier project. The host tunes from their phone, the TV plays and shows what's on. Each game brings its own station.
+- **Server:** `server/engine/radio.js`, `host:radio` { tune, on }, and `radio` { on, tune, level } in `room:state`.
+- **Client:** `audio/stations.js` (the list, also read by the server), `audio/music.js` (loops, crossfades, volume), `tv/Radio.jsx`, and the tuner in `play/HostRemote.jsx`.
+
+**Decided while building**
+- **8 stations, not 9.** Track d was retired in the earlier project on Dec 22 because it sounds like c, so Trench Coat is gone too.
+- **No howler.** The music goes through the pack's own Web Audio limiter with the game sounds, so a boom pushes the music down instead of clipping.
+- **In the snapshot a station is `tune`, not `station`.** In Mayday, `"station":` gives away who is burning, and its test looks for that word.
+- On the end screen the "Panic Buttons" name leaves the top bar, to make room.
+
+**Tested in Chrome** (`test/qa-radio.mjs`), by measuring what the TV puts out: every game's music, crossfades, off and on, a refresh, and silence in a Don't Move race. During games the music averages 8 dB or more under the crackle, the slaps and the alerts. The Hot Wire and Sewer Slap runs were repeated and still pass; the Don't Move and Mayday runs were not.
+
+**Not tested:** real TV speakers and TV browsers, and nobody has listened to it.
+
+**How to test:** `PORT=3047 node server/index.js`, then `node test/qa-radio.mjs http://<LAN IP>:3047 /tmp/pb-radio` (about 2 minutes, saves screenshots).
+
 ## 2026-12-22: Mayday Phase 2, screens and sound
 
 **Done**
@@ -186,4 +205,5 @@ node test/qa-browser.mjs http://<LAN IP>:3047 /tmp/pb-shots    # about 5 minutes
 ### Adding a game
 1. Server rules in `server/modes/<game>.js`, listed in `server/modes/index.js`.
 2. Screens in `client/src/<game>/`, listed in `client/src/games.jsx` (replace the `soon` entry).
-3. A test that no secret reaches the TV or the wrong phone.
+3. Its music: `music` and `quietIn` in the server mode (see `server/engine/radio.js`).
+4. A test that no secret reaches the TV or the wrong phone.

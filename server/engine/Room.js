@@ -9,6 +9,7 @@
 // The TV only watches. The host is a player, and their phone is the remote.
 import { makeRoomCode, makeToken } from './codes.js';
 import { makeRng } from './rng.js';
+import { newRadio, radioView } from './radio.js';
 
 const CLEANUP_MS = 30 * 60 * 1000; // a room with nobody connected for this long is deleted
 const LOBBY_SEAT_MS = 3 * 60 * 1000; // between games, a phone gone for this long loses its seat
@@ -55,6 +56,8 @@ export class Room {
     this.timerHandle = null;
     this.timer = { endsAt: null, paused: false, remainingMs: null };
     this.events = new Set(); // small timers inside a phase (see after)
+
+    this.radio = newRadio();
 
     this.dev = false; // bots and fast timers allowed (TV opened with ?dev=1)
     this.devFast = false;
@@ -461,6 +464,7 @@ export class Room {
       settings: { ...this.settings },
       dev: this.dev,
       devFast: this.dev && this.devFast,
+      radio: radioView(this),
       players: this.seats().map((p) => ({
         id: p.id, name: p.name, color: p.color, connected: p.connected, score: p.score, ready: p.ready, pending: p.pending, bot: p.bot,
       })),

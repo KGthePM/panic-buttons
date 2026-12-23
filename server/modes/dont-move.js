@@ -392,6 +392,8 @@ function botsRun(room) {
 export const dontMoveMode = {
   id: 'dont-move',
   name: "Don't Move",
+  music: 'night-shift',
+  quietIn: ['READY', 'LIVE'], // footsteps and the siren are the game
   minPlayers: 3,
   maxPlayers: 10,
 

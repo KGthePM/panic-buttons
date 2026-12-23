@@ -517,6 +517,7 @@ const newRound = (stations) => ({
 export const maydayMode = {
   id: 'mayday',
   name: 'Mayday',
+  music: 'tick-tock',
   minPlayers: 3,
   maxPlayers: MAX_CREW,
 
