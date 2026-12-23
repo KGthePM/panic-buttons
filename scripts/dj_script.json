@@ -1,18 +1,16 @@
 {
-  "last-call": {
-    "dj": "Vince Velour", "voice": "am_onyx", "speed": 0.95,
-    "lines": [
-      "Ninety-four three, Last Call Lounge. I'm Vince Velour. The ice is melting, the exits are clearly marked... and somebody in this room is about to press the wrong button. Don't look at them. They know."
-    ]
-  },
   "sugar-rush": {
-    "dj": "Kiki Pop", "voice": "af_bella", "speed": 1.15,
+    "dj": "Kiki Pop",
+    "voice": "af_bella",
+    "speed": 1.15,
     "lines": [
       "Sugar Rush, ninety-seven seven! It's Kiki Pop! I've had nine sodas, I can hear colors, and my doctor has stopped returning my calls! Turn it up!"
     ]
   },
   "night-shift": {
-    "dj": "Nell", "voice": "af_nicole", "speed": 1.0,
+    "dj": "Nell",
+    "voice": "af_nicole",
+    "speed": 1.0,
     "lines": [
       "You're listening to Night Shift, one oh five point five. I'm Nell. It's just you, me... and whoever is standing behind you. Oh. They like this song."
     ]

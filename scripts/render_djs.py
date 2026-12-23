@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render the radio DJs' lines with Kokoro, with a radio sound on the voice.
 
-Lines and voices are in scripts/dj_script.json, keyed by station id.
+Lines and voices are in scripts/dj_script.json, keyed by station id. To audition
+several DJs for one station, give --script another file: any keys, plus "station".
 
   python3 scripts/render_djs.py OUT                      # OUT/<station>-<n>.mp3, voice only
   python3 scripts/render_djs.py OUT --mix                # also OUT/<station>-<n>-mix.mp3, over the song
@@ -66,13 +67,14 @@ def mix(voice, song, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out", type=Path)
+    ap.add_argument("--script", type=Path, default=REPO / "scripts/dj_script.json")
     ap.add_argument("--station")
     ap.add_argument("--voices", help="comma-separated, instead of the DJ's own")
     ap.add_argument("--mix", action="store_true")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
-    script = json.loads((REPO / "scripts/dj_script.json").read_text())
+    script = json.loads(args.script.read_text())
     songs = dict(re.findall(r"id: '([^']+)'.*file: '([^']+)'", (REPO / "client/src/audio/stations.js").read_text()))
     if args.station:
         script = {args.station: script[args.station]}
@@ -83,7 +85,7 @@ def main():
             for voice in args.voices.split(",") if args.voices else [dj["voice"]]:
                 for n, text in enumerate(dj["lines"], 1):
                     name = f"{station}-{n}" + (f"-{voice}" if args.voices else "")
-                    jobs.append({"name": name, "station": station, "text": text, "voice": voice,
+                    jobs.append({"name": name, "station": dj.get("station", station), "text": text, "voice": voice,
                                  "speed": dj["speed"], "wav": f"{tmp}/{name}.wav"})
         todo = Path(tmp) / "jobs.json"
         todo.write_text(json.dumps(jobs))
