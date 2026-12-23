@@ -12,6 +12,7 @@ import { stationOf } from '../audio/stations.js';
 import { playRadio } from '../audio/music.js';
 import Radio from './Radio.jsx';
 import PcHost, { useMouse } from './PcHost.jsx';
+import { Bots } from '../play/HostRemote.jsx';
 import { GAMES, gameOf } from '../games.jsx';
 import { DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 
@@ -198,11 +199,11 @@ function Lobby({ st, tv, game, onRadio }) {
   const host = playerIn(st, st.hostId);
   let line = 'Everybody smash the button on your phone.';
   if (counting) line = 'Here we go!';
-  else if (st.blocked) line = st.blocked;
+  else if (st.blocked) line = st.players.length < st.minPlayers ? `${st.blocked} Bots can fill in.` : st.blocked;
   else if (host && !host.connected) line = `${host.name} dropped off. Anyone can take over from their phone.`;
   return (
     <div className={`lobby ${counting ? 'counting' : ''}`}>
-      <div className="lobby-left"><JoinCard tv={tv} /><Radio radio={st.radio} onOpen={onRadio} small /></div>
+      <div className="lobby-left"><JoinCard tv={tv} /><Radio radio={st.radio} onOpen={onRadio} small /><Bots st={st} /></div>
       <section className="lobby-mid">
         <RedButton down={counting}>{counting ? <span key={secondsLeft} className="count">{Math.max(1, secondsLeft ?? 3)}</span> : <><b>{pressed}</b><small>of {here.length} pressed</small></>}</RedButton>
         <p className="lobby-line">{line}</p>
@@ -215,7 +216,7 @@ function Lobby({ st, tv, game, onRadio }) {
       <ul className="lamps" style={{ '--n': Math.max(5, Math.ceil(st.players.length / (st.players.length > 6 ? 2 : 1))) }}>
         {st.players.map((p) => (
           <li key={p.id} className={`${p.ready ? 'lit' : ''} ${p.connected ? '' : 'offline'}`} style={{ '--pc': colorOf(st, p.id) }}>
-            <i /><span>{p.name}</span>{!p.connected && <small>asleep</small>}
+            <i /><span>{p.name}</span>{!p.connected && <small>asleep</small>}{p.bot && <small>bot</small>}
           </li>
         ))}
       </ul>

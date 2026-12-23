@@ -32,13 +32,28 @@ export function PickList() {
   );
 }
 
+// Computer players, to fill up a game. People always come first.
+export function Bots({ st }) {
+  const bots = st.players.filter((p) => p.bot).length;
+  const free = st.maxPlayers - st.players.length;
+  const set = (count) => send('host:bots', { count });
+  return (
+    <div className="p-bots" role="group" aria-label="Bots">
+      <button className="btn" aria-label="One bot less" disabled={!bots} onClick={set(bots - 1)}>−</button>
+      <b aria-live="polite">{bots === 0 ? 'No bots' : bots === 1 ? '1 bot' : `${bots} bots`}</b>
+      <button className="btn" aria-label="One bot more" disabled={free <= 0} onClick={set(bots + 1)}>+</button>
+    </div>
+  );
+}
+
 export function LobbyTools({ st }) {
   const [open, setOpen] = useState(false);
   const here = st.players.filter((p) => p.connected);
   const waiting = here.filter((p) => !p.ready);
   return (
     <div className="p-tools">
-      {!st.blocked && waiting.length > 0 && waiting.length < here.length && <button className="btn" onClick={send('host:start')}>Start without waiting</button>}
+      {!st.blocked && waiting.some((p) => p.id !== st.hostId) && waiting.length < here.length && <button className="btn" onClick={send('host:start')}>Start without waiting</button>}
+      <Bots st={st} />
       {st.settingDefs.length > 0 && <button className="btn" onClick={() => setOpen(true)}>Settings</button>}
       {open && <Sheet title={`${st.modeName} settings`} onClose={() => setOpen(false)}><Settings st={st} /></Sheet>}
     </div>

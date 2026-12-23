@@ -2,6 +2,36 @@
 
 Newest first.
 
+## 2026-12-23: a back button to the game list
+
+**Feedback:** hosts on a phone didn't see a way back to the game list.
+
+**Done:** "‹ Games" at the top left of the host's lobby, instead of "Other games" at the bottom. In a game: crown, "‹ Back to all games", with a second tap to be sure. No button on the game screen itself: it would get slapped by accident. After a game and on the PC it's "‹ All games".
+
+**Tested:** `npm test`, and both ways back in Chrome on a small phone (320 px wide).
+
+## 2026-12-23: bots from the TV's lobby
+
+**Feedback:** let the TV host add bots too. The PC could already, but only behind the crown, and nobody found it.
+
+**Done:** − and + are now on the lobby screen itself, under the radio. They show while the mouse is in use, like the crown, and hide during the countdown. Same rules as on the phone.
+
+**Tested:** `npm test`, and a look in Chrome: adding and removing with the mouse, a full lobby, and the screen without a mouse.
+
+## 2026-12-23: bots in normal games
+
+**Feedback:** a blast with just one other person and the bots. Let everybody fill up a game with them.
+
+**Done**
+- The host adds and removes bots before a game, on their phone or behind the crown on the PC. No dev mode needed. All four games.
+- **People come first:** whoever joins a full game takes a bot's place, also in the middle of one. A bot with the name somebody types gets another name. A game that takes fewer players sends some bots away.
+- Adding a bot takes back the host's own press, or the third player would start the countdown while the host is still filling up.
+- Still dev mode only: pausing the bots, fast timers and opening a bot's phone.
+
+**Tested:** `npm test`; all four games full of bots on a virtual clock, with a person joining after 20 seconds; and the lobby in Chrome on two phone sizes, the PC and the TV.
+
+**Not tested:** real phones. The bots play as before: "bots that play like people" is still open.
+
 ## 2026-12-23: Don't Move, items for long runs
 
 **Feedback:** rewards for longer sprints, like shells in Mario Kart.
