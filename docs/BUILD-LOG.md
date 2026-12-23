@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 2026-12-23: bots in normal games
+
+**Feedback:** a blast with just one other person and the bots. Let everybody fill up a game with them.
+
+**Done**
+- The host adds and removes bots before a game, on their phone or behind the crown on the PC. No dev mode needed. All four games.
+- **People come first:** whoever joins a full game takes a bot's place, also in the middle of one. A bot with the name somebody types gets another name. A game that takes fewer players sends some bots away.
+- Adding a bot takes back the host's own press, or the third player would start the countdown while the host is still filling up.
+- Still dev mode only: pausing the bots, fast timers and opening a bot's phone.
+
+**Tested:** `npm test`; all four games full of bots on a virtual clock, with a person joining after 20 seconds; and the lobby in Chrome on two phone sizes, the PC and the TV.
+
+**Not tested:** real phones. The bots play as before: "bots that play like people" is still open.
+
 ## 2026-12-23: Don't Move, items for long runs
 
 **Feedback:** rewards for longer sprints, like shells in Mario Kart.

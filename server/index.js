@@ -175,11 +175,11 @@ io.on('connection', (socket) => {
   // The host's own buttons inside a game, pressed on the PC in the host's name.
   onHost('host:redoRing', (room) => room.act(room.hostId, 'player:redoRing'));
   onHost('host:reassign', (room) => room.act(room.hostId, 'player:reassign'));
+  onHost('host:bots', (room, { count }) => room.setBots(count));
   // Testing. The room itself refuses all of it outside dev mode, and only the PC
   // can turn that on.
   onHost('host:dev', (room, { on: dev }, me) => (me ? { error: FAIL.host } : room.setDev(dev === true)));
   onHost('host:botsPause', (room, { on: pause }) => room.pauseBots(pause === true));
-  onHost('host:bots', (room, { count }) => room.setBots(count));
   onHost('host:devFast', (room, { on: fast }) => (room.dev ? room.setDevFast(fast === true) : { error: FAIL.host }));
 
   socket.on('disconnect', () => {

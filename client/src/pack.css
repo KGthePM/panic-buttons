@@ -213,6 +213,10 @@ ul, ol { list-style: none; }
 .p-games button:disabled .cut path, .p-games button:disabled .hole { stroke: var(--yellow); }
 .p-games b { display: block; font: 400 28px/1.05 var(--display); }
 .p-games small { font-size: 16px; }
+.p-bots { flex: none; display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; text-align: center; background: var(--white); color: var(--black); border: 4px solid var(--black); border-radius: 18px; overflow: hidden; }
+.p-bots b { font-size: 18px; }
+.p-bots .btn { border: 0; border-radius: 0; background: var(--black); color: var(--white); font-size: 28px; padding: 0; min-height: 46px; }
+.p-bots .btn:disabled { opacity: 0.35; }
 .p-tools { display: flex; flex-direction: column; gap: 10px; padding-right: 0; }
 
 /* the host's corner button and sheet */
@@ -259,4 +263,13 @@ ul, ol { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .radio-dial em { transition: none; }
   .lobby.counting, .lobby .count, .toast, .sheet, .lamps li, .crew .chip { animation: none; }
+}
+
+/* the host's lobby has a lot to fit on a small phone */
+@media (max-height: 700px) {
+  .phone.pack:has(.p-bots) .red { --s: 26dvh; font-size: 24px; }
+  .phone.pack:has(.p-bots) .p-mid { gap: 8px; }
+  .phone.pack:has(.p-bots) .p-mid p { font-size: 16px; }
+  .phone.pack:has(.p-bots) .p-tools { gap: 8px; }
+  .phone.pack:has(.p-bots) .p-tools .btn { min-height: 44px; padding: 4px 10px; }
 }

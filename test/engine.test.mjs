@@ -253,10 +253,8 @@ test('sweep: drops long-gone lobby seats, keeps game seats, and empties dead roo
   assert.equal(room.sweep(), true);
 });
 
-test('bots need dev mode, are always ready, and never become host', () => {
+test('bots are always ready and never become host', () => {
   const { room, ids } = make(['Kai']);
-  assert.ok(room.setBots(3).error);
-  room.dev = true;
   room.pickMode('toy');
   room.setBots(3);
   assert.equal(room.seats().length, 4);
@@ -265,6 +263,46 @@ test('bots need dev mode, are always ready, and never become host', () => {
   assert.equal(room.hostId, ids[0]);
   room.setBots(0);
   assert.equal(room.phase, 'LOBBY');
+  room.destroy();
+});
+
+test('filling up with bots: the host presses again, and only then it starts', () => {
+  const { room, ids } = make(['Kai']);
+  room.pickMode('toy');
+  room.pressReady(ids[0]);
+  for (let n = 1; n <= 3; n++) room.setBots(n);
+  assert.equal(room.phase, 'LOBBY');
+  room.pressReady(ids[0]);
+  assert.equal(room.phase, 'COUNTDOWN');
+  room.startGame();
+  assert.ok(room.setBots(1).error, 'not in the middle of a game');
+  room.destroy();
+});
+
+test('people come first: a bot leaves a full room and gives up its name', () => {
+  const { room, join } = make(['Kai']);
+  room.pickMode('toy');
+  room.setBots(99);
+  assert.equal(room.seats().length, Math.min(10, room.mode.maxPlayers), 'no more than the game takes');
+  const full = room.seats().length;
+  assert.ok(!join('Ben').error);
+  assert.equal(room.seats().length, full);
+  const bens = room.seats().filter((p) => p.name === 'Ben');
+  assert.deepEqual(bens.map((p) => p.bot), [false]);
+  assert.equal(new Set(room.seats().map((p) => p.name)).size, full);
+  room.pressReady(room.hostId);
+  room.pressReady(bens[0].id);
+  room.startGame();
+  assert.ok(!join('Late').error, 'also in the middle of a game');
+  assert.equal(room.seats().length, full);
+  room.endGame();
+  room.toPicker();
+  room.setBots(99);
+  assert.equal(room.seats().length, 10);
+  room.pickMode('toy');
+  assert.equal(room.seats().length, full, 'a smaller game sends some away');
+  room.setBots(0);
+  assert.ok(room.seats().every((p) => !p.bot) && room.seats().length === 3);
   room.destroy();
 });
 

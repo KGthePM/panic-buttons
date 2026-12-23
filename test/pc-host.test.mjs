@@ -117,11 +117,30 @@ test('a PC only reaches the room it shows', async () => {
   assert.equal(other.last['room:state'].phase, 'PICK');
 });
 
+test('the host fills up a real room with bots, a guest cannot, and nobody gets their keys', async () => {
+  const pc = await tv();
+  const code = pc.last['tv:room'].roomCode;
+  const host = await phone(code, 'Alex');
+  const guest = await phone(code, 'Ana');
+  pc.emit('host:pick', { mode: 'dont-move' });
+  await phaseIs(pc, 'LOBBY');
+  assert.equal(await refused(guest, 'host:bots', { count: 3 }), 'NOT_ALLOWED');
+  const bots = () => pc.last['room:state'].players.filter((p) => p.bot).length;
+  host.emit('host:bots', { count: 3 });
+  await until(() => bots() === 3, 'from the phone');
+  pc.emit('host:bots', { count: 2 });
+  await until(() => bots() === 2, 'from the PC');
+  assert.ok(!pc.heard.includes('dev:seats'));
+  host.emit('player:ready');
+  guest.emit('player:ready');
+  await phaseIs(pc, 'COUNTDOWN');
+});
+
 test('dev mode: only the PC turns it on and gets the keys, and only the bots\'', async () => {
   const pc = await tv();
   const code = pc.last['tv:room'].roomCode;
   const host = await phone(code, 'Alex');
-  for (const [event, payload] of [['host:bots', { count: 3 }], ['host:devFast', { on: true }], ['host:botsPause', { on: true }]]) {
+  for (const [event, payload] of [['host:devFast', { on: true }], ['host:botsPause', { on: true }]]) {
     assert.equal(await refused(pc, event, payload), 'NOT_ALLOWED', `${event} in a real room`);
   }
   assert.equal(await refused(host, 'host:dev', { on: true }), 'NOT_ALLOWED');

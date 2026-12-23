@@ -60,7 +60,7 @@ export class Room {
 
     this.radio = newRadio();
 
-    this.dev = false; // a room for testing: bots, fast timers, opening a bot's phone
+    this.dev = false; // a room for testing: fast timers, pausing the bots, opening a bot's phone
     this.devFast = false;
     this.botsPaused = false;
     this.botHandle = null;
@@ -118,12 +118,14 @@ export class Room {
     let player = byToken;
     if (!player && byName) {
       // Same name on a phone that dropped: it's them, back without their token.
-      if (byName.connected) return err('NAME_TAKEN', 'Someone here already has that name.');
-      player = byName;
+      if (this.isBot(byName.id)) this.renameBot(byName); // people come first
+      else if (byName.connected) return err('NAME_TAKEN', 'Someone here already has that name.');
+      else player = byName;
     }
     const rejoin = !!player;
     if (!player) {
       if (!clean) return err('BAD_NAME', 'Type your name first.');
+      if (this.seats().length >= this.cap()) this.dropBot();
       if (this.seats().length >= MAX_SEATS) return err('ROOM_FULL', `This room is full (${MAX_SEATS} players).`);
       player = this.newSeat(clean);
     }
@@ -197,6 +199,7 @@ export class Room {
     if (!mode) return err('BAD_INPUT', "That game isn't ready yet.");
     if (this.inGame()) return err('WRONG_PHASE', 'End this game first.');
     this.mode = mode;
+    while (this.seats().length > this.cap() && this.dropBot()); // this game may take fewer
     this.settings = this.savedSettings[mode.id] ??= Object.fromEntries(mode.settings.map((s) => [s.key, s.default]));
     this.toLobby();
     return {};
@@ -390,12 +393,25 @@ export class Room {
     this.broadcast();
   }
 
-  // ---------- dev bots ----------
-  addBots(count) {
+  // ---------- bots ----------
+  // The host adds them to fill up a game. They never take a person's place.
+  cap() {
+    return Math.min(MAX_SEATS, this.mode?.maxPlayers ?? MAX_SEATS);
+  }
+  dropBot() {
+    const bot = this.seats().filter((p) => this.isBot(p.id)).at(-1);
+    return !!bot && this.removePlayer(bot.id);
+  }
+  freeBotNames() {
     const taken = new Set(this.seats().map((p) => p.name.toLowerCase()));
-    for (const name of BOT_NAMES) {
-      if (count <= 0 || this.seats().length >= MAX_SEATS) break;
-      if (taken.has(name.toLowerCase())) continue;
+    return BOT_NAMES.filter((name) => !taken.has(name.toLowerCase()));
+  }
+  renameBot(bot) {
+    bot.name = this.freeBotNames()[0] ?? `${bot.name} Bot`;
+  }
+  addBots(count) {
+    for (const name of this.freeBotNames()) {
+      if (count <= 0 || this.seats().length >= this.cap()) break;
       this.newSeat(name, { bot: true, ready: true });
       count -= 1;
     }
@@ -403,7 +419,6 @@ export class Room {
     this.broadcast();
   }
   setBots(count) {
-    if (!this.dev) return err('NOT_ALLOWED', 'Bots need dev mode.');
     if (this.inGame()) return err('WRONG_PHASE', 'Change bots between games.');
     const want = Math.min(MAX_SEATS, Math.max(0, Math.round(Number(count)) || 0));
     const bots = this.seats().filter((p) => p.bot);
@@ -412,6 +427,9 @@ export class Room {
       this.removePlayer(p.id);
       tab?.emit('player:out', { why: 'kicked' });
     }
+    // The host is still filling up: don't let the third one start the countdown.
+    const host = this.players.get(this.hostId);
+    if (host && this.phase === 'LOBBY' && want > bots.length) host.ready = false;
     this.addBots(want - bots.length);
     clearInterval(this.botHandle);
     this.botHandle = null;
@@ -431,7 +449,7 @@ export class Room {
     return {};
   }
   pauseBots(on) {
-    if (!this.dev) return err('NOT_ALLOWED', 'Bots need dev mode.');
+    if (!this.dev) return err('NOT_ALLOWED', 'Only in dev mode.');
     this.botsPaused = on;
     this.broadcast();
     return {};

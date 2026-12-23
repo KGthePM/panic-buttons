@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
-import { Controls, EndTools, Settings, Sheet, Tuner } from '../play/HostRemote.jsx';
+import { Bots, Controls, EndTools, Settings, Sheet, Tuner } from '../play/HostRemote.jsx';
 
 const IDLE_MS = 3000;
 const send = (type, payload) => () => socket.emit(type, payload);
@@ -57,6 +57,7 @@ export default function PcHost({ st, game, open, setOpen }) {
                 {!st.blocked && <button className="btn go" onClick={send('host:start')}>Start now</button>}
                 <button className="btn" onClick={send('host:picker')}>Other games</button>
               </div>
+              {!st.dev && <Bots st={st} />}
               <Settings st={st} />
             </>
           )}

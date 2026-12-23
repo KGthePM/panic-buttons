@@ -30,6 +30,9 @@ info panel), then radio shuffle and radio DJs. See "Next up" 1 to 3 in the hando
 - **The PC can remove the host.** The next phone in line takes over.
 - **Code:** `tv/PcHost.jsx`, and `onHost` in `server/index.js`. A game adds its own PC buttons with `hostExtras` in `games.jsx`.
 
+## Bots (Dec 23)
+The host adds them before any game, on the phone or the PC (`Bots` in `play/HostRemote.jsx`, "bots" in `server/engine/Room.js`). They make room for people. Dev mode keeps only the testing tools.
+
 ## Next up 1: the rest of the dev controls
 **Done Dec 23:** on the PC's game list, crown, "Dev mode" (or `/tv?dev=1` as before).
 - Any number of bots, fill to the minimum or maximum, pause the bots, fast timers.
@@ -126,7 +129,7 @@ All the games are built, so it's time to play them:
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 192 pass
+npm test                                 # 195 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.
