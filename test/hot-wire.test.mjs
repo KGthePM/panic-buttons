@@ -298,6 +298,57 @@ for (const [difficulty, want] of [[undefined, [4, 5, 6]], ['normal', [4, 5, 6]],
   assert.deepEqual([0.2, 0.5, 0.8].map(lengthAt), want);
 });
 
+test('later rounds start on longer patterns, with the fuse to match', () => {
+  const startsAt = (difficulty, round) => {
+    const room = makeRoom(4, { settings: { difficulty } });
+    room.round = round - 1; // ARM counts it up
+    start(room);
+    assert.equal(room.round, round);
+    clearTimeout(room.timerHandle);
+    return hold(room).pattern.length;
+  };
+  const rounds = [1, 2, 3, 4, 5, 6, 12];
+  assert.deepEqual(rounds.map((r) => startsAt('normal', r)), [4, 4, 5, 5, 6, 6, 6]);
+  assert.deepEqual(rounds.map((r) => startsAt('hard', r)), [5, 5, 6, 6, 6, 6, 6]);
+  assert.deepEqual(rounds.map((r) => startsAt('extra', r)), [6, 6, 6, 6, 6, 6, 6]);
+  assert.deepEqual(rounds.map((r) => startsAt('easy', r)), [0, 0, 0, 0, 0, 0, 0]);
+  const longest = (round) => Math.max(...Array.from({ length: 300 }, (_, seed) => {
+    const room = makeRoom(3, { seed });
+    room.round = round - 1;
+    start(room);
+    clearTimeout(room.timerHandle);
+    return room.roundData.fuse.total;
+  }));
+  assert.ok(longest(2) <= 50_000);
+  assert.ok(longest(3) > 50_000 && longest(3) <= 60_000);
+  assert.ok(longest(5) > 60_000 && longest(5) <= 68_000);
+});
+
+test('who starts is random every round, the last loser included', () => {
+  for (const alive of [2, 3, 5]) {
+    const counts = {};
+    const N = 600;
+    let repeats = 0;
+    const room = makeRoom(5);
+    room.setPhase('ARM');
+    const ids = room.activePlayers().map((p) => p.id);
+    let last = null;
+    for (let i = 0; i < N; i++) {
+      setLives(room, Object.fromEntries(ids.map((id, k) => [id, k < alive ? 3 : 0])));
+      until(room, 'LIVE');
+      const id = hold(room).holderId;
+      counts[id] = (counts[id] ?? 0) + 1;
+      if (id === last) repeats += 1;
+      until(room, 'BOOM'); // nobody passes, so the starter is the loser
+      last = id;
+      until(room, 'ARM');
+    }
+    clearTimeout(room.timerHandle);
+    assert.equal(Object.keys(counts).length, alive);
+    for (const n of [...Object.values(counts), repeats]) assert.ok(Math.abs(n / N - 1 / alive) < 0.08, `${alive} alive: ${n} of ${N}`);
+  }
+});
+
 test('speed-up signals: stage 1 near 60%, stage 2 near 85%', () => {
   for (const seed of [1, 2, 3, 4]) {
     const room = makeRoom(4, { seed });
@@ -431,7 +482,7 @@ test('no pass-backs with 4+ players left; allowed at 3 and 2', () => {
   assert.deepEqual(passTargets(room), [a]);
 });
 
-test('lives: auto by table size, out at 0, and the last loser never starts', () => {
+test('lives: auto by table size, and out at 0', () => {
   assert.deepEqual([3, 6, 7, 10].map(autoLives), [3, 3, 2, 2]);
   assert.ok(makeRoom(3).applySettings({ lives: 5 }).error);
   const room = makeRoom(7);
@@ -439,7 +490,6 @@ test('lives: auto by table size, out at 0, and the last loser never starts', () 
   assert.equal(room.publicSnapshot().maxLives, 2);
   for (let i = 0; i < 8 && room.phase !== 'GAME_END'; i++) {
     until(room, 'LIVE');
-    if (room.gameData.lastLoser) assert.notEqual(hold(room).holderId, room.gameData.lastLoser);
     const id = hold(room).holderId;
     const before = lives(room, id);
     until(room, 'BOOM');

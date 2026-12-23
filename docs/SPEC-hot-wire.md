@@ -29,7 +29,7 @@ Something in the network has gone wrong, and the signal is live. Whoever holds t
 
 ## 3. A round, step by step
 
-1. **Arm:** TV shows the wire sparking across the screen. A random player gets it first (never the last round's loser) **[default]**.
+1. **Arm:** TV shows the wire sparking across the screen. A random living player gets it first (see §10.15).
 2. **Hold:** the holder's phone glows electric blue and crackles. A spark traces a pattern across a 3x3 grid of dots (see §10.5).
 3. **Repeat:** the holder drags (or taps) the same line, like an Android pattern lock.
    - **Right:** the player picker appears.
@@ -136,6 +136,8 @@ These settle the open questions below and override the sections above.
 12. **Wake lock needs a real fallback** (for Phase 2). Browsers only offer it on HTTPS, and the game runs on plain HTTP over home wifi.
 13. **Difficulty replaces the Easy mode switch** (2026-12-22): Easy, Normal, Hard (+1 dot), Extra hard (+2). A Jam still snaps the line halfway, rounded up: 3 of 5 or 6 dots, 4 of 7 or 8.
 14. **The fuse grows with the pattern** (2026-12-22, after playing Hard): 24-60 s on Hard, 27-68 s on Extra hard, and 25% more with Slow patterns. Longer patterns take longer to show, draw and redo, and the difficulty should come from the pattern, not from a shorter clock. By simulation (`scripts/sim-hot-wire.mjs`, player speeds are guesses) an average player now gets 6-7 passes a round at every level with a pattern, and gets rid of a late wire 20-24% of the time.
+15. **Who starts is fully random** (2026-12-23, after playing). The last loser used to be left out, so with two players left the start simply alternated.
+16. **Later rounds start on longer patterns** (2026-12-23: always starting on 4 gets boring). One dot more from round 3 and again from round 5, up to Extra hard's 6, 7, 8. Normal starts on 4, 5, then 6; Hard on 5, then 6, so it is never easier than Normal; Extra hard and Easy don't change. The fuse grows along with the level it plays like (14). `STEP_UP_ROUNDS` in `server/modes/hot-wire.js`.
 
 ### The original questions
 

@@ -7,7 +7,7 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 | Step | Status | Spec |
 |---|---|---|
 | Phase 0: engine | Done | `PLAN-panic-buttons.md` |
-| Hot Wire | Playable, copied from the earlier project. **Not yet tried on real phones in this version** | `SPEC-hot-wire.md` (section 10 wins) |
+| Hot Wire | Playable, copied from the earlier project. The owner played it Dec 23: fun. Starts are now random and later rounds longer | `SPEC-hot-wire.md` (section 10 wins) |
 | **Sewer Slap** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
@@ -114,7 +114,7 @@ All the games are built, so it's time to play them:
 - [ ] Play Don't Move on real phones again: buttons got stuck running, fixed Dec 23 (see the build log). Does a long hold ever get interrupted (menu, magnifier, swipe back)? Is anyone caught in the first two races, are the fakes fun, is the Whistle too mean? Read the ⏱ lines in the server log afterwards.
 - [ ] Play Mayday on real phones. Is Rough too hard, is storm 1 too quiet, does anyone pump and miss everything? Can people read codes out fast enough, and do the alerts sound right? Read the ⏱ lines afterwards.
 - [x] Listen to the radio. The owner: "sounds incredible" (Dec 23). Still open: does each name and game match its music?
-- [ ] Play Hot Wire on real phones. iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
+- [ ] Play Hot Wire again: do the longer patterns from rounds 3 and 5 on Normal feel right? iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
 
 ## Loose ends
 - The server doesn't restart after a reboot (no service set up).
@@ -125,7 +125,7 @@ All the games are built, so it's time to play them:
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 175 pass
+npm test                                 # 177 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

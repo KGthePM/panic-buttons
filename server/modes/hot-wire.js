@@ -50,6 +50,16 @@ export function neighbours(a, b) {
 
 // Dots added to the 4/5/6 pattern, per difficulty. Easy has no pattern at all.
 const EXTRA_DOTS = { normal: 0, hard: 1, extra: 2 };
+// Later rounds start on longer patterns: one dot more from each of these rounds,
+// up to Extra hard. Normal goes 4, 5, 6; Hard 5, 6; Extra hard stays at 6.
+const STEP_UP_ROUNDS = [3, 5];
+// Which level's patterns and fuse this round plays with.
+function roundLevel(room) {
+  const { difficulty } = room.settings;
+  if (difficulty === 'easy') return difficulty;
+  const steps = STEP_UP_ROUNDS.filter((r) => room.round >= r).length;
+  return ['normal', 'hard', 'extra'][Math.min(2, EXTRA_DOTS[difficulty] + steps)];
+}
 const isEasy = (room) => room.settings.difficulty === 'easy';
 
 const SILENT = { silent: true };
@@ -89,9 +99,9 @@ function dealLives(room) {
 
 // ---------- fuse ----------
 function lightFuse(room) {
-  const { difficulty, slowPatterns } = room.settings;
+  const { slowPatterns } = room.settings;
   const stretch = slowPatterns && !isEasy(room) ? SLOW_FUSE : 1;
-  const total = room.scaleMs(Math.round(room.rng.int(...FUSE_MS[difficulty]) * stretch));
+  const total = room.scaleMs(Math.round(room.rng.int(...FUSE_MS[roundLevel(room)]) * stretch));
   const [a, b] = MARKS.map((m) => Math.round(total * (m + (room.rng.next() * 2 - 1) * MARK_JITTER)));
   // One engine timer runs the fuse in three stretches, so pause/resume just works.
   room.roundData.fuse = { total, stretches: [a, b - a, total - b] };
@@ -111,7 +121,7 @@ function fuseLeft(room) {
 function patternLength(room) {
   const burned = 1 - fuseLeft(room) / room.roundData.fuse.total;
   const base = burned >= 0.8 ? 6 : burned >= 0.5 ? 5 : 4;
-  return base + EXTRA_DOTS[room.settings.difficulty];
+  return base + EXTRA_DOTS[roundLevel(room)];
 }
 
 // ---------- holding the wire ----------
@@ -313,7 +323,6 @@ function blow(room) {
   const id = rd.hold.holderId;
   const left = livesOf(room, id) - 1;
   g.lives.set(id, left);
-  g.lastLoser = id;
   rd.boom = { id, livesLeft: left, out: left <= 0 };
   const jammedBy = [...rd.jamBy].filter(([, targetId]) => targetId === id).map(([sparkId]) => sparkId);
   g.booms.push({ round: room.round, id, livesLeft: left, passes: rd.passes, jammedBy }); // sent at GAME_END only
@@ -384,7 +393,6 @@ export const hotWireMode = {
     return {
       lives: new Map(), // playerId -> lives left; 0 = a Spark
       maxLives: null,
-      lastLoser: null,
       holdSeq: 0,
       booms: [], // every boom in order, for the end screen's replay strip
       jamPoints: {},
@@ -463,9 +471,10 @@ export const hotWireMode = {
       onEnter(room) {
         lightFuse(room);
         const alive = living(room);
-        const fresh = alive.filter((p) => p.id !== room.gameData.lastLoser);
-        const online = fresh.filter((p) => p.connected);
-        giveWire(room, room.rng.pick(online.length ? online : fresh).id);
+        // Fully random, the last loser included: leaving them out makes the start
+        // predictable with few players left, and strictly alternating with two.
+        const online = alive.filter((p) => p.connected);
+        giveWire(room, room.rng.pick(online.length ? online : alive).id);
         sendHold(room, 'landed');
       },
       onTimeout(room) {

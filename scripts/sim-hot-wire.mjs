@@ -45,6 +45,7 @@ function run(settings, who) {
   for (let r = 0; r < ROUNDS; r++) {
     room.gameData.lives.clear(); // five living players every round
     room.gameData.maxLives = null;
+    room.round = 0; // every round is a first round; later ones play like the next level up
     room.setPhase('ARM');
     clearTimeout(room.timerHandle);
     room.setPhase('LIVE');

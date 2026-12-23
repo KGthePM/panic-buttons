@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-23: Hot Wire, random starts and longer patterns later on
+
+**From playtesting:** fun, but who starts should be random, and always starting on 4 dots gets boring.
+
+**Done:** any living player can start, the last loser included. Normal starts on 4 dots, 5 from round 3 and 6 from round 5, with a longer fuse to match. Hard goes from 5 to 6 at round 3. See 15 and 16 in section 10 of the spec.
+
+**Tested:** `npm test`.
+
+**Not tested:** how the later rounds feel with people.
+
 ## 2026-12-23: Don't Move, buttons stuck running
 
 **From playing on real phones:** people let go and still got caught, and then couldn't run any more.
