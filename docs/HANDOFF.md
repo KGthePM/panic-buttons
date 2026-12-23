@@ -8,21 +8,20 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 |---|---|---|
 | Phase 0: engine | Done | `PLAN-panic-buttons.md` |
 | Hot Wire | Playable, copied from the earlier project. **Not yet tried on real phones in this version** | `SPEC-hot-wire.md` (section 10 wins) |
-| **Sewer Slap** | **Phase 2 done: playable.** Not yet tried on real phones. Next: Phase 3, polish | `SPEC-sewer-slap.md` (the box at the top wins) |
-| Don't Move | Not started. Reuses Sewer Slap's clock sync | Missing: the owner needs to send it |
+| **Sewer Slap** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
+| **Don't Move** | **Next.** Not started. Reuses Sewer Slap's clock sync | Missing: the owner needs to send it |
 | Mayday | Not started. Biggest, so it goes last | `SPEC-mayday.md` (the box at the top wins) |
 
 ## Prompt for the next chat
 
 ```
 We're continuing Panic Buttons in this repo.
-Sewer Slap Phase 2 is on the local branch worktree-bridge-cse_01PFCooN8zYVSarWPHPKns9W.
-If main doesn't have client/src/sewer yet, merge that branch into main first.
-Then read docs/HANDOFF.md,
+Read docs/HANDOFF.md,
 then docs/BUILD-LOG.md and section 2 (pack rules) of docs/PLAN-panic-buttons.md.
-Build Phase 3 of Sewer Slap (polish) from docs/SPEC-sewer-slap.md. The box at the top wins.
+Next game: Don't Move. The spec is below. Save it as docs/SPEC-dont-move.md,
+review it for real gaps, then build Phase 1.
 
-My notes from playing: (add any, or delete this line)
+(paste the Don't Move spec here)
 ```
 
 ## What Sewer Slap added to the engine
@@ -33,11 +32,14 @@ My notes from playing: (add any, or delete this line)
 ## Decided
 - Name Panic Buttons, port 3003, arcade emergency look.
 - Order: Sewer Slap, Don't Move, Mayday.
+- Human testing and polish come at the very end, once all the games are built (Dec 22). That includes Phase 3 of Sewer Slap and of every game after it.
 - The host runs everything from their phone. The TV only watches.
 - The owner wants games kept simple: fix real gaps, don't add mechanics. Mayday stays as written plus "the burning station's player yells for the Firefighter".
 
 ## Waiting on the owner
-- [ ] Send the Don't Move spec.
+- [ ] Send the Don't Move spec. **Needed now.**
+
+At the end, when all the games are built:
 - [ ] Play Sewer Slap on real phones. Do big slaps register, are the rumble and bonk loud enough, is 3 minutes long enough, and is the golden one too fast?
 - [ ] Play Hot Wire on real phones. iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
 - [ ] If phones can't load the page: `sudo ufw allow 3003/tcp`.

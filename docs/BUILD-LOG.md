@@ -24,7 +24,7 @@ Newest first.
 
 **How to test:** `PORT=3047 node server/index.js`, then `node test/qa-sewer.mjs http://<LAN IP>:3047 /tmp/pb-sewer` (about 5 minutes, saves screenshots).
 
-**Next:** Phase 3, polish. Best after a try on real phones.
+**Next:** Don't Move. Phase 3 (polish) waits until all the games are built and people have played them.
 
 ## 2026-12-22: Sewer Slap Phase 1, the game on the server
 
