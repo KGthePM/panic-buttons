@@ -551,7 +551,7 @@ test('bots play whole games by themselves, on every difficulty', () => {
     t.room.dev = true;
     t.room.setBots(5);
     t.room.startGame();
-    t.room.players.get(t.ids[0]).bot = true;
+    Object.assign(t.room.players.get(t.ids[0]), { bot: true, socketId: null });
     for (let i = 0; i < 4_000 && t.room.phase !== 'GAME_END'; i++) tick(TICK);
     assert.equal(t.room.phase, 'GAME_END');
     assert.ok(t.room.gameData.outcome);

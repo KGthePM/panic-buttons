@@ -4,25 +4,30 @@ import { useEffect, useState } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
 import { syncClock } from '../server-clock.js';
-import { unlockSound, vibrate } from '../audio/sound.js';
+import { unlockSound, unlockSoundOnGesture, vibrate } from '../audio/sound.js';
 import { playSmash } from '../audio/uiSounds.js';
 import { keepAwake, useKeepAwake } from '../keep-awake.js';
 import { GAMES, gameOf } from '../games.jsx';
-import { PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
+import { DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 import { HostRemote, PickList, LobbyTools, EndTools } from './HostRemote.jsx';
 
 const KEY = 'pb_me'; // { roomCode, token, name }: this phone's seat
-const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const urlRoom = (new URLSearchParams(window.location.search).get('room') ?? '').toUpperCase();
+// Opened from the PC of a dev room to play a bot's seat. The seat lives in the
+// address, so this browser's own seat (pb_me) is never read or overwritten.
+const seat = /^#seat=(.+)$/.exec(window.location.hash)?.[1] ?? null;
+const save = (me) => { if (!seat) localStorage.setItem(KEY, JSON.stringify(me)); };
+const read = () => { if (seat) return { roomCode: urlRoom, token: seat }; try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 
 export default function PhoneApp() {
   const { connected, st, priv, me, armed } = useGame();
   const [joining, setJoining] = useState(true); // still finding out if this phone has a seat
   const [out, setOut] = useState(null); // 'kicked' | 'left'
-  useKeepAwake(armed);
+  useKeepAwake(armed && !seat);
 
   useEffect(() => {
     const game = () => useGame.getState();
+    if (seat) { useGame.setState({ armed: true }); unlockSoundOnGesture(); } // no tap needed to play along
     socket.on('connect', () => {
       useGame.setState({ connected: true });
       const saved = read();
@@ -32,7 +37,7 @@ export default function PhoneApp() {
     });
     socket.on('disconnect', () => useGame.setState({ connected: false }));
     socket.on('player:joined', ({ playerId, token, name, roomCode }) => {
-      localStorage.setItem(KEY, JSON.stringify({ roomCode, token, name }));
+      save({ roomCode, token, name });
       useGame.setState({ me: { playerId, name, roomCode } });
       setJoining(false);
       setOut(null);
@@ -42,6 +47,7 @@ export default function PhoneApp() {
     socket.on('player:private', (p) => game().setPriv(p));
     socket.on('toast', ({ text, kind }) => game().toast(text, kind));
     socket.on('oops', (e) => {
+      if (seat && !game().me) { setJoining(false); return; }
       // The room is gone, or someone else took the name while we were away.
       if (['ROOM_NOT_FOUND', 'NAME_TAKEN', 'ROOM_FULL'].includes(e.code)) { const had = !!game().me || !!read()?.token; forget(); setJoining(false); if (had && e.code === 'ROOM_NOT_FOUND') return; }
       game().toast(e.message, 'warn');
@@ -52,6 +58,7 @@ export default function PhoneApp() {
     return () => { stopSync(); socket.off(); };
   }, []);
 
+  if (!me && seat && !joining) return <div className="phone pack center"><h1 className="p-title">This seat is gone</h1><p>Close this window.</p></div>;
   if (!me) return <>{joining ? <Wait text="Connecting…" /> : <Join out={out} />}<Toasts /></>;
   if (!st || !priv) return <Wait text="Connecting…" />;
 
@@ -72,6 +79,7 @@ export default function PhoneApp() {
       {armed && isHost && !holding && st.phase !== 'GAME_END' && <HostRemote st={st} me={me} game={game} />}
       {armed && !isHost && !holding && <Takeover st={st} />}
       {!connected && <div className="lost"><div className="spin" />Reconnecting…</div>}
+      {st.dev && <DevLabel />}
       <Toasts />
     </>
   );
@@ -79,7 +87,7 @@ export default function PhoneApp() {
 
 function forget() {
   const saved = read();
-  localStorage.setItem(KEY, JSON.stringify({ name: saved?.name ?? '' })); // keep the name for next time
+  save({ name: saved?.name ?? '' }); // keep the name for next time
   useGame.setState({ me: null, priv: null, st: null });
 }
 

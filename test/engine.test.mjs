@@ -267,3 +267,42 @@ test('bots need dev mode, are always ready, and never become host', () => {
   assert.equal(room.phase, 'LOBBY');
   room.destroy();
 });
+
+test('a person can play a bot\'s seat, and the bot is back when they leave', () => {
+  const { room, join, sent, ids, drop } = make(['Kai']);
+  room.dev = true;
+  room.pickMode('toy');
+  room.setBots(3);
+  const bots = room.seats().filter((p) => p.bot);
+  assert.equal(join(undefined, bots[0].token).player.id, bots[0].id);
+  assert.equal(room.isBot(bots[0].id), false);
+  room.pressReady(ids[0]);
+  assert.equal(room.phase, 'LOBBY', 'the opened seat has not pressed yet');
+  drop(bots[0].id);
+  assert.equal(room.phase, 'COUNTDOWN');
+  assert.ok(bots[0].connected && room.botPlays(bots[0].id));
+  room.setBots(4);
+  assert.deepEqual(room.seats().filter((p) => p.bot).slice(0, 3).map((p) => p.id), bots.map((p) => p.id), 'more bots leave the others alone');
+  const all = JSON.stringify(sent.filter((m) => m.event !== 'player:joined'));
+  for (const p of room.players.values()) assert.ok(!all.includes(p.token), 'phones never get a key');
+  room.destroy();
+});
+
+test('bots alone wait for the PC to start; dev mode is for the picker, and off clears it all', () => {
+  const { room } = make();
+  assert.ok(room.pauseBots(true).error, 'not in a real room');
+  room.setDev(true);
+  room.setBots(4);
+  room.pickMode('toy');
+  assert.equal(room.phase, 'LOBBY');
+  assert.ok(room.setDev(false).error);
+  assert.ok(!room.startGame().error);
+  room.pauseBots(true);
+  assert.ok(!room.botPlays(room.seats()[0].id));
+  room.endGame();
+  room.toPicker();
+  room.setDev(false);
+  assert.equal(room.seats().length, 0);
+  assert.equal(room.botsPaused, false);
+  room.destroy();
+});

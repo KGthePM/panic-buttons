@@ -23,6 +23,9 @@ export function PlayerChip({ st, id, children, className = '' }) {
   );
 }
 
+// Nobody should mistake a test room for a real one.
+export const DevLabel = () => <div className="dev-label">Dev</div>;
+
 // Each notice clears by itself after 3 seconds.
 export function Toasts() {
   const toasts = useGame((s) => s.toasts);

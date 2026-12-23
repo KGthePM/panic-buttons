@@ -3,6 +3,7 @@
 // use, so a TV without one looks like nothing changed.
 import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
+import { useGame } from '../store.js';
 import { Controls, EndTools, Settings, Sheet, Tuner } from '../play/HostRemote.jsx';
 
 const IDLE_MS = 3000;
@@ -32,6 +33,7 @@ export function useMouse() {
 
 // open: null, 'crown' or 'radio'.
 export default function PcHost({ st, game, open, setOpen }) {
+  const seats = useGame((s) => s.devSeats);
   const close = () => setOpen(null);
   useEffect(() => {
     const key = (e) => { if (e.key === 'Escape') close(); };
@@ -41,6 +43,7 @@ export default function PcHost({ st, game, open, setOpen }) {
   const lobby = st.phase === 'LOBBY';
   const ended = st.phase === 'GAME_END';
   const playing = !['PICK', 'LOBBY', 'COUNTDOWN', 'GAME_END'].includes(st.phase);
+  useEffect(close, [playing]); // a game starting is worth watching
   const extras = playing ? game?.hostExtras?.(st) ?? [] : [];
   return (
     <>
@@ -59,7 +62,8 @@ export default function PcHost({ st, game, open, setOpen }) {
           )}
           {ended && <EndTools className="row" />}
           {extras.length > 0 && <div className="row">{extras.map((x) => <button key={x.type} className="btn" onClick={() => { socket.emit(x.type); close(); }}>{x.label}</button>)}</div>}
-          <Controls st={st} me={null} game={game} playing={playing} onClose={close} onRadio={() => setOpen('radio')} />
+          <Controls st={st} me={null} game={game} playing={playing} seats={st.dev ? seats : null} onClose={close} onRadio={() => setOpen('radio')} />
+          {st.phase === 'PICK' && <button className="btn" onClick={send('host:dev', { on: !st.dev })}>{st.dev ? 'Turn dev mode off' : 'Dev mode: test with bots'}</button>}
         </Sheet>
       )}
     </>

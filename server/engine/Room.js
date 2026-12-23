@@ -60,8 +60,9 @@ export class Room {
 
     this.radio = newRadio();
 
-    this.dev = false; // bots and fast timers allowed (TV opened with ?dev=1)
+    this.dev = false; // a room for testing: bots, fast timers, opening a bot's phone
     this.devFast = false;
+    this.botsPaused = false;
     this.botHandle = null;
     this.lastSeenAt = Date.now();
   }
@@ -69,6 +70,16 @@ export class Room {
   // ---------- seats ----------
   seats() {
     return [...this.players.values()].filter((p) => !p.kicked);
+  }
+  // A bot's seat with nobody playing it. In a dev room a person may open its
+  // phone and play instead; the bot is back when they close it.
+  isBot(playerId) {
+    const p = this.players.get(playerId);
+    return !!p?.bot && !p.socketId;
+  }
+  // Is it up to the bot to move? Games ask this, never p.bot.
+  botPlays(playerId) {
+    return !this.botsPaused && this.isBot(playerId);
   }
   // Seats in the current game: not waiting for the next round.
   activePlayers() {
@@ -116,6 +127,7 @@ export class Room {
       if (this.seats().length >= MAX_SEATS) return err('ROOM_FULL', `This room is full (${MAX_SEATS} players).`);
       player = this.newSeat(clean);
     }
+    if (this.isBot(player.id) && this.phase === 'LOBBY') player.ready = false; // now a person presses the button
     player.connected = true;
     player.socketId = socket.id;
     player.goneAt = null;
@@ -131,8 +143,12 @@ export class Room {
     const p = this.seats().find((q) => q.socketId === socketId);
     if (!p) return;
     p.socketId = null;
-    p.connected = false;
-    p.goneAt = Date.now();
+    if (p.bot) { // its tab closed: the bot plays on
+      if (this.phase === 'LOBBY') p.ready = true;
+    } else {
+      p.connected = false;
+      p.goneAt = Date.now();
+    }
     this.mode?.onPlayerDisconnected?.(this, p.id);
     this.checkReady();
     this.broadcast();
@@ -187,7 +203,7 @@ export class Room {
   }
   toLobby() {
     this.resetGame();
-    for (const p of this.players.values()) p.ready = p.bot;
+    for (const p of this.players.values()) p.ready = this.isBot(p.id);
     this.setPhase('LOBBY');
   }
   toPicker() {
@@ -235,12 +251,13 @@ export class Room {
     if (n > this.mode.maxPlayers) return `${this.mode.name} takes up to ${this.mode.maxPlayers} players. You have ${n}.`;
     return null;
   }
-  // All connected phones pressed: start counting. Someone new walks in, or too
+  // All connected phones pressed: start counting. Bots alone never start by
+  // themselves, only when the PC says so. Someone new walks in, or too
   // few are left: stop counting.
   checkReady() {
     if (this.phase !== 'LOBBY' && this.phase !== 'COUNTDOWN') return;
     const here = this.seats().filter((p) => p.connected);
-    const go = here.length > 0 && here.every((p) => p.ready) && !this.whyNotStart();
+    const go = here.some((p) => !this.isBot(p.id)) && here.every((p) => p.ready) && !this.whyNotStart();
     if (go && this.phase === 'LOBBY') this.setPhase('COUNTDOWN');
     else if (!go && this.phase === 'COUNTDOWN') this.setPhase('LOBBY');
   }
@@ -388,8 +405,14 @@ export class Room {
   setBots(count) {
     if (!this.dev) return err('NOT_ALLOWED', 'Bots need dev mode.');
     if (this.inGame()) return err('WRONG_PHASE', 'Change bots between games.');
-    for (const [id, p] of this.players) if (p.bot) this.players.delete(id);
-    this.addBots(Math.min(MAX_SEATS, Math.max(0, Math.round(Number(count)) || 0)));
+    const want = Math.min(MAX_SEATS, Math.max(0, Math.round(Number(count)) || 0));
+    const bots = this.seats().filter((p) => p.bot);
+    for (const p of bots.slice(want)) {
+      const tab = this.io.sockets.sockets.get(p.socketId);
+      this.removePlayer(p.id);
+      tab?.emit('player:out', { why: 'kicked' });
+    }
+    this.addBots(want - bots.length);
     clearInterval(this.botHandle);
     this.botHandle = null;
     if (this.seats().some((p) => p.bot)) {
@@ -398,10 +421,32 @@ export class Room {
     }
     return {};
   }
+  setDev(on) {
+    if (this.phase !== 'PICK') return err('WRONG_PHASE', 'Go back to the game list first.');
+    if (!on && this.dev) this.setBots(0);
+    this.dev = on;
+    this.devFast = false;
+    this.botsPaused = false;
+    this.broadcast();
+    return {};
+  }
+  pauseBots(on) {
+    if (!this.dev) return err('NOT_ALLOWED', 'Bots need dev mode.');
+    this.botsPaused = on;
+    this.broadcast();
+    return {};
+  }
+  // The keys to the bots' phones: only for the TV page of a dev room, never for
+  // phones, and never a real player's.
+  sendDevSeats() {
+    if (!this.dev) return;
+    const seats = Object.fromEntries(this.seats().filter((p) => p.bot).map((p) => [p.id, p.token]));
+    for (const id of this.tvSockets) this.io.sockets.sockets.get(id)?.emit('dev:seats', seats);
+  }
   // Every bot does at most one thing. What it does is the game's business.
   botsAct() {
     const before = this.phase;
-    for (const bot of this.activePlayers().filter((p) => p.bot)) {
+    for (const bot of this.activePlayers().filter((p) => this.botPlays(p.id))) {
       try {
         const move = this.mode?.botAct?.(this, bot.id);
         if (move) this.act(bot.id, move.type, move.payload);
@@ -445,6 +490,7 @@ export class Room {
   broadcast() {
     this.emitRoom('room:state', this.publicSnapshot());
     for (const p of this.seats()) if (p.connected) this.privateTo(p.id, 'player:private', this.privateSnapshot(p.id));
+    this.sendDevSeats();
   }
 
   // What everyone may see. Secrets belong in the game's privateView.
@@ -465,9 +511,10 @@ export class Room {
       settings: { ...this.settings },
       dev: this.dev,
       devFast: this.dev && this.devFast,
+      botsPaused: this.dev && this.botsPaused,
       radio: radioView(this),
       players: this.seats().map((p) => ({
-        id: p.id, name: p.name, color: p.color, connected: p.connected, score: p.score, ready: p.ready, pending: p.pending, bot: p.bot,
+        id: p.id, name: p.name, color: p.color, connected: p.connected, score: p.score, ready: p.ready, pending: p.pending, bot: p.bot, driven: p.bot && !!p.socketId,
       })),
       timer: {
         endsAt: this.timer.hidden ? null : this.timer.endsAt,

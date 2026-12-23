@@ -11,6 +11,7 @@ export const useGame = create((set) => ({
   me: null, // { playerId, name, roomCode } once seated
   tv: null, // { roomCode, tvToken, lanOrigin } on the TV
   armed: false, // this page load has had the tap that turns sound on
+  devSeats: null, // the PC of a dev room: { playerId: token } of the bots
   toasts: [],
   wire: NO_WIRE, // Hot Wire: who holds the wire (see hotwire/wire-state.js)
   sewer: sewer.NO_SEWER, // Sewer Slap: every pop on its way (see sewer/sewer-state.js)

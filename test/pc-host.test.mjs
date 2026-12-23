@@ -116,3 +116,28 @@ test('a PC only reaches the room it shows', async () => {
   await phaseIs(mine, 'LOBBY');
   assert.equal(other.last['room:state'].phase, 'PICK');
 });
+
+test('dev mode: only the PC turns it on and gets the keys, and only the bots\'', async () => {
+  const pc = await tv();
+  const code = pc.last['tv:room'].roomCode;
+  const host = await phone(code, 'Alex');
+  for (const [event, payload] of [['host:bots', { count: 3 }], ['host:devFast', { on: true }], ['host:botsPause', { on: true }]]) {
+    assert.equal(await refused(pc, event, payload), 'NOT_ALLOWED', `${event} in a real room`);
+  }
+  assert.equal(await refused(host, 'host:dev', { on: true }), 'NOT_ALLOWED');
+  assert.ok(!pc.heard.includes('dev:seats'), 'no keys in a real room');
+  pc.emit('host:dev', { on: true });
+  await until(() => pc.last['room:state'].dev, 'dev mode');
+  pc.emit('host:bots', { count: 2 });
+  await until(() => Object.keys(pc.last['dev:seats']).length === 2, 'two keys');
+  const { playerId, token } = host.last['player:joined'];
+  assert.ok(!(playerId in pc.last['dev:seats']) && !Object.values(pc.last['dev:seats']).includes(token));
+  assert.ok(!host.heard.includes('dev:seats'));
+  const [id, key] = Object.entries(pc.last['dev:seats'])[0];
+  const seat = await page();
+  seat.emit('player:join', { roomCode: code, token: key });
+  await until(() => seat.last['player:private']?.playerId === id, 'the bot\'s phone');
+  await until(() => pc.last['room:state'].players.find((p) => p.id === id).driven, 'driven');
+  seat.close();
+  await until(() => !pc.last['room:state'].players.find((p) => p.id === id).driven, 'the bot is back');
+});

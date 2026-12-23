@@ -366,7 +366,7 @@ function botsRun(room) {
   room.after(BEAT / 2, () => {
     const now = Date.now();
     for (const p of room.activePlayers()) {
-      if (!p.bot || room.phase !== 'LIVE') continue;
+      if (!room.botPlays(p.id) || room.phase !== 'LIVE') continue;
       if (isSpotter(room, p.id)) { if (rng.next() < 0.02) whistle(room, p.id); continue; }
       const m = rd.guard;
       const b = rd.bots.get(p.id) ?? { n: null, letGoAt: Infinity, wait: rng.int(150, 600) };

@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 2026-12-23: the PC can host, and dev mode without a phone
+
+**Done:** see "Done Dec 23" and "Next up 1" in `HANDOFF.md`. New: `tv/PcHost.jsx`, `test/pc-host.test.mjs` (real sockets, part of `npm test`).
+
+**Decided while building**
+- **The PC proves itself by showing the room:** it opened it, or came back with its `tvToken`. It is not a player, so host handlers get `null` as the player.
+- **The keys to the bots' phones** go only to the TV page of a dev room (`dev:seats`), never to phones, and never a real player's.
+- **Bots alone never start a countdown.** The PC starts it.
+- **More or fewer bots** leaves the other bots in their seats. Before, all of them were replaced.
+- The first click on the TV page turns the sound on and also does what you clicked.
+
+**Tested:** `npm test`, and one quick look in Chrome: hosting a Sewer Slap game from the PC with three phones, playing a bot's seat in Hot Wire, and the first seconds of the other three games with bots only.
+
+**Not tested:** the long browser runs, other browsers, real phones, and playing a bot's seat in the other three games.
+
 ## 2026-12-22: the music radio
 
 **Done**
@@ -198,7 +213,7 @@ npm test
 PORT=3047 node server/index.js            # then, in another terminal:
 node test/qa-browser.mjs http://<LAN IP>:3047 /tmp/pb-shots    # about 5 minutes, saves screenshots
 ```
-**Playing alone:** open `/tv?dev=1`, join with your phone, tap the crown, add bots.
+**Playing alone:** open `/tv`, move the mouse, crown, Dev mode, add bots.
 
 **Next:** play it on real phones, then Sewer Slap.
 

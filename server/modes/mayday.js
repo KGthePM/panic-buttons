@@ -432,7 +432,7 @@ function botsWork(room, now) {
   const rd = room.roundData;
   const { rng } = room;
   const { t, miss, typo, pump } = botSkill;
-  const isBot = (id) => !!room.players.get(id)?.bot;
+  const isBot = (id) => room.botPlays(id);
   const noise = 1 + 0.12 * Math.max(0, rd.problems.length - 1);
   const after = (a, b) => now + (a + rng.next() * (b - a)) * t * noise;
   const act = (id, type, payload = {}) => { if (room.phase === 'STORM') room.act(id, `player:${type}`, payload); };
@@ -488,7 +488,7 @@ function botsWork(room, now) {
   }
 
   for (const p of room.activePlayers()) {
-    if (!p.bot) continue;
+    if (!isBot(p.id)) continue;
     const b = rd.bots.get(p.id) ?? { until: 0, pump: false };
     if (now >= b.until) Object.assign(b, { until: now + rng.int(700, 2_000), pump: rng.next() < pump });
     rd.bots.set(p.id, b);

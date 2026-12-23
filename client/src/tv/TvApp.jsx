@@ -13,7 +13,7 @@ import { playRadio } from '../audio/music.js';
 import Radio from './Radio.jsx';
 import PcHost, { useMouse } from './PcHost.jsx';
 import { GAMES, gameOf } from '../games.jsx';
-import { PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
+import { DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 
 // A refresh goes back to the same room. Opening the page fresh always starts a
 // new room on the picker, and offers the old one if people are still in it.
@@ -52,6 +52,7 @@ export default function TvApp() {
     socket.on('tv:peeked', (o) => setOld({ ...o, saved }));
     socket.on('room:state', (s) => useGame.getState().setSt(s));
     socket.on('toast', ({ text, kind }) => useGame.getState().toast(text, kind));
+    socket.on('dev:seats', (devSeats) => useGame.setState({ devSeats }));
     socket.on('oops', (e) => useGame.getState().toast(e.message, 'warn'));
     for (const g of GAMES) g.listen?.(socket);
     if (socket.connected) socket.listeners('connect').at(-1)();
@@ -78,6 +79,7 @@ export default function TvApp() {
               {st.timer.paused && <div className="tv-paused"><b>Paused</b><span>{hostName(st)} can start it again.</span><button className="btn go" onClick={() => socket.emit('host:resume')}>Resume</button></div>}
             </>
           )}
+          {st.dev && <DevLabel />}
           <PcHost st={st} game={game} open={open} setOpen={setOpen} />
         </>
       )}

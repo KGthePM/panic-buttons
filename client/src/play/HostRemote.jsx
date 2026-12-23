@@ -124,8 +124,13 @@ export function HostRemote({ st, me, game }) {
   );
 }
 
+// A bot's phone in its own window, so several fit next to each other. The key is
+// behind the #, which browsers never send anywhere.
+const openSeat = (st, id, token) => window.open(`/play?room=${st.roomCode}#seat=${token}`, `pb-${st.roomCode}-${id}`, 'popup,width=390,height=780');
+
 // What's behind the crown. me: the host's seat, or null on the PC, which isn't a player.
-export function Controls({ st, me, game, playing, onClose, onRadio }) {
+// seats: the keys to the bots' phones, only on the PC of a dev room.
+export function Controls({ st, me, game, playing, seats, onClose, onRadio }) {
   const [sure, setSure] = useState(null); // the action waiting for a second tap
   useEffect(() => setSure(null), [st.phase]);
   const paused = st.timer.paused;
@@ -135,6 +140,8 @@ export function Controls({ st, me, game, playing, onClose, onRadio }) {
     <button className={`btn ${sure === key ? 'danger' : ''}`} onClick={sure === key ? run(type, payload, close) : () => setSure(key)}>{sure === key ? ask : text}</button>
   );
   const others = st.players.filter((p) => p.id !== me?.playerId);
+  const bots = st.players.filter((p) => p.bot).length;
+  const free = st.maxPlayers - st.players.length;
   return (
     <>
       {playing && (
@@ -149,7 +156,8 @@ export function Controls({ st, me, game, playing, onClose, onRadio }) {
       <ul className="p-people">
         {others.map((p) => (
           <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
-            <span>{p.name}{p.id === st.hostId && <small>host</small>}{!p.connected && <small>asleep</small>}</span>
+            <span>{p.name}{p.id === st.hostId && <small>host</small>}{!p.connected && <small>asleep</small>}{p.bot && <small>{p.driven ? 'you' : 'bot'}</small>}</span>
+            {seats?.[p.id] && <button className="btn" onClick={() => openSeat(st, p.id, seats[p.id])}>{p.driven ? 'Phone is open' : 'Open phone'}</button>}
             {!p.bot && p.connected && p.id !== st.hostId && twice(`give${p.id}`, 'Make host', 'Sure?', 'host:give', { playerId: p.id })}
             {twice(`kick${p.id}`, 'Remove', 'Sure?', 'host:kick', { playerId: p.id }, false)}
           </li>
@@ -158,8 +166,17 @@ export function Controls({ st, me, game, playing, onClose, onRadio }) {
       {st.dev && (
         <>
           <h3>Dev mode</h3>
+          {!playing && (
+            <div className="row">
+              <button className="btn" disabled={!bots} onClick={run('host:bots', { count: bots - 1 }, false)}>1 bot less</button>
+              <button className="btn" disabled={free <= 0} onClick={run('host:bots', { count: bots + 1 }, false)}>1 bot more</button>
+              {st.minPlayers > st.players.length && <button className="btn" onClick={run('host:bots', { count: bots + st.minPlayers - st.players.length }, false)}>Fill to {st.minPlayers}</button>}
+              <button className="btn" disabled={free <= 0} onClick={run('host:bots', { count: bots + free }, false)}>Fill to {st.maxPlayers}</button>
+              <button className="btn" disabled={!bots} onClick={run('host:bots', { count: 0 }, false)}>No bots</button>
+            </div>
+          )}
           <div className="row">
-            {!playing && [0, 3, 5, 9].map((n) => <button key={n} className="btn" onClick={run('host:bots', { count: n }, false)}>{n} bots</button>)}
+            <button className="btn" aria-pressed={st.botsPaused} onClick={run('host:botsPause', { on: !st.botsPaused }, false)}>Bots: {st.botsPaused ? 'paused' : 'playing'}</button>
             <button className="btn" aria-pressed={st.devFast} onClick={run('host:devFast', { on: !st.devFast }, false)}>Fast timers: {st.devFast ? 'on' : 'off'}</button>
           </div>
         </>

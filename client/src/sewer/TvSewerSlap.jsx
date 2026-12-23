@@ -205,7 +205,7 @@ function useStreetSounds(st, sewer) {
 // ---------- ring setup ----------
 function Setup({ st, total }) {
   const { ring } = st;
-  const first = nameIn(st, st.hostId);
+  const first = st.hostId ? nameIn(st, st.hostId) : 'Anyone';
   const line = st.ringDone ? 'Is that how you’re sitting?' : ring.length ? `Now whoever sits left of ${nameIn(st, ring.at(-1))}.` : `${first} taps first, then the player to their left.`;
   const pads = Array.from({ length: total }, (_, i) => {
     const a = Math.PI / 2 + (i / total) * Math.PI * 2; // clockwise, the host nearest to us

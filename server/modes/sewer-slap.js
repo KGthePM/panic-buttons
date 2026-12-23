@@ -302,8 +302,8 @@ function endRound(room) {
 function botsPlan(room, pop) {
   const { rng } = room;
   const plan = (id, chance, handler, r) => {
-    if (!room.players.get(id)?.bot || rng.next() > chance) return;
-    room.after(pop.at + r - Date.now(), () => { if (!pop.done) handler(room, id, { n: pop.n, r }); });
+    if (!room.botPlays(id) || rng.next() > chance) return;
+    room.after(pop.at + r - Date.now(), () => { if (!pop.done && room.botPlays(id)) handler(room, id, { n: pop.n, r }); });
   };
   const cop = pop.kind === 'cop';
   plan(pop.id, cop ? 0.15 : 0.8, slap, rng.int(280, 700));
