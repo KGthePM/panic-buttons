@@ -9,7 +9,7 @@ import { playSmash } from '../audio/uiSounds.js';
 import { keepAwake, useKeepAwake } from '../keep-awake.js';
 import { GAMES, gameOf } from '../games.jsx';
 import { DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
-import { HostRemote, PickList, LobbyTools, EndTools } from './HostRemote.jsx';
+import { BackToGames, HostRemote, PickList, LobbyTools, EndTools } from './HostRemote.jsx';
 
 const KEY = 'pb_me'; // { roomCode, token, name }: this phone's seat
 const urlRoom = (new URLSearchParams(window.location.search).get('room') ?? '').toUpperCase();
@@ -138,8 +138,8 @@ function ArmGate({ urgent }) {
 }
 
 // ---------- between games ----------
-function Head({ st, me }) {
-  return <header className="p-head"><PlayerChip st={st} id={me.playerId} /><span className="p-room">{st.roomCode}</span></header>;
+function Head({ st, me, back }) {
+  return <header className="p-head">{back && <BackToGames className="small">Games</BackToGames>}<PlayerChip st={st} id={me.playerId} /><span className="p-room">{st.roomCode}</span></header>;
 }
 
 function Pick({ st, me, isHost }) {
@@ -164,7 +164,7 @@ function Lobby({ st, me, isHost }) {
   };
   return (
     <div className="phone pack" style={{ '--me': colorOf(st, me.playerId) }}>
-      <Head st={st} me={me} />
+      <Head st={st} me={me} back={isHost} />
       <div className="p-mid">
         <h1 className="p-title">{st.modeName}</h1>
         <RedButton onPress={smash} down={mine?.ready} label="Smash to say you're ready">{counting ? 'Go!' : mine?.ready ? 'Ready' : 'Smash it'}</RedButton>

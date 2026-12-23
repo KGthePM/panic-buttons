@@ -135,7 +135,7 @@ await Promise.all(robots);
 await wait(1200);
 await shot(tv, '23-tv-end'); await shot(host.page, '24-host-end');
 
-await host.page.tap('.bar >> text=Other games');
+await host.page.tap('.bar >> text=All games');
 check(await until(async () => (await tv.locator('.pick').count()) === 1), 'back on the picker');
 check((await tv.locator('.crew .chip').count()) === 5 && (await tv.textContent('.join-code')) === code, 'same room, everyone still in it');
 

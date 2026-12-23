@@ -183,7 +183,7 @@ ul, ol { list-style: none; }
 .phone .red { --s: min(78vw, 46dvh, 380px); }
 .p-title { font: 400 42px/1 var(--display); }
 .p-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.p-room { font: 400 26px/1 var(--display); letter-spacing: 0.06em; }
+.p-room { flex: none; font: 400 26px/1 var(--display); letter-spacing: 0.06em; }
 .p-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; font-size: 20px; }
 .tip { font-size: 15px; text-align: center; }
 .note { font-weight: 700; }
@@ -195,6 +195,9 @@ ul, ol { list-style: none; }
 .btn.danger { background: var(--red); color: #fff; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .row .btn { flex: 1 1 auto; }
+.btn .arrow { width: 22px; height: 22px; margin: 0 6px 0 -6px; vertical-align: -5px; fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.btn.back { white-space: nowrap; }
+.btn.back.small { flex: none; min-height: 48px; padding: 4px 16px; }
 
 .join-form { justify-content: center; gap: 20px; }
 .join-form .logo { font-size: min(23vw, 104px); margin-bottom: 10px; }

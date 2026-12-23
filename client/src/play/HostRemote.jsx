@@ -9,6 +9,12 @@ import { STATIONS, stationOf } from '../audio/stations.js';
 
 const send = (type, payload) => () => socket.emit(type, payload);
 
+// The one way back to the game list. It looks the same everywhere: arrow and all.
+const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4 6.5 12l8 8" /></svg>;
+export const BackToGames = ({ children = 'All games', className = '' }) => (
+  <button className={`btn back ${className}`} onClick={send('host:picker')}><Arrow />{children}</button>
+);
+
 export function PickList() {
   return (
     <>
@@ -33,10 +39,7 @@ export function LobbyTools({ st }) {
   return (
     <div className="p-tools">
       {!st.blocked && waiting.length > 0 && waiting.length < here.length && <button className="btn" onClick={send('host:start')}>Start without waiting</button>}
-      <div className="row">
-        {st.settingDefs.length > 0 && <button className="btn" onClick={() => setOpen(true)}>Settings</button>}
-        <button className="btn" onClick={send('host:picker')}>Other games</button>
-      </div>
+      {st.settingDefs.length > 0 && <button className="btn" onClick={() => setOpen(true)}>Settings</button>}
       {open && <Sheet title={`${st.modeName} settings`} onClose={() => setOpen(false)}><Settings st={st} /></Sheet>}
     </div>
   );
@@ -60,7 +63,7 @@ export function EndTools({ className = 'bar' }) {
   return (
     <div className={className}>
       <button className="btn go" onClick={send('host:lobby')}>Play again</button>
-      <button className="btn" onClick={send('host:picker')}>Other games</button>
+      <BackToGames />
     </div>
   );
 }
@@ -149,6 +152,7 @@ export function Controls({ st, me, game, playing, seats, onClose, onRadio }) {
           <button className="btn go" onClick={run(paused ? 'host:resume' : 'host:pause')}>{paused ? 'Resume' : 'Pause'}</button>
           {twice('skip', game?.skipLabel?.(st) ?? 'Skip ahead', `Sure? ${tap} again`, 'host:skip')}
           {twice('end', 'End this game', `End it for everyone? ${tap} again`, 'host:end')}
+          {twice('games', <><Arrow />Back to all games</>, `Stop this game? ${tap} again`, 'host:picker')}
         </div>
       )}
       {playing && <button className="btn" onClick={onRadio}>Radio: {tunedTo(st)}</button>}

@@ -163,7 +163,7 @@ for (const [name, file] of GAMES) {
   const end = await listen('music', 3000);
   check(end.avg > -45, `at full level again (${end.avg} dB)`);
   await shot(tv, `15-tv-end-${name}`);
-  await host.locator('.bar .btn', { hasText: 'Other games' }).tap();
+  await host.locator('.bar .btn', { hasText: 'All games' }).tap();
   await host.waitForSelector('.p-games');
 }
 check(asked.length === 0, 'phones never load any music');

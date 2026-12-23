@@ -306,3 +306,17 @@ test('bots alone wait for the PC to start; dev mode is for the picker, and off c
   assert.equal(room.botsPaused, false);
   room.destroy();
 });
+
+test('the host can go straight back to the game list, also in the middle of a game', () => {
+  const { room, ids } = make(['Kai', 'Ana', 'Jo']);
+  room.pickMode('toy');
+  press(room, ids);
+  tick(3_000);
+  assert.equal(room.phase, 'PLAY');
+  room.toPicker();
+  assert.equal(room.phase, 'PICK');
+  tick(60_000); // the old game's timer is gone
+  assert.equal(room.phase, 'PICK');
+  assert.equal(room.players.size, 3);
+  assert.ok(!room.pickMode('other').error);
+});
