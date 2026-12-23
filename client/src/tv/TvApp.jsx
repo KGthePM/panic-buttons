@@ -4,6 +4,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
+import { syncClock } from '../server-clock.js';
 import { soundOn, unlockSoundOnGesture } from '../audio/sound.js';
 import { playJoin, playLamp, playSiren, playTick } from '../audio/uiSounds.js';
 import { GAMES, gameOf } from '../games.jsx';
@@ -44,7 +45,8 @@ export default function TvApp() {
     socket.on('toast', ({ text, kind }) => useGame.getState().toast(text, kind));
     for (const g of GAMES) g.listen?.(socket);
     if (socket.connected) socket.listeners('connect').at(-1)();
-    return () => socket.off();
+    const stopSync = syncClock(socket);
+    return () => { stopSync(); socket.off(); };
   }, []);
 
   const game = gameOf(st);

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
-import { noteServerNow } from '../server-clock.js';
+import { syncClock } from '../server-clock.js';
 import { unlockSound, vibrate } from '../audio/sound.js';
 import { playSmash } from '../audio/uiSounds.js';
 import { keepAwake, useKeepAwake } from '../keep-awake.js';
@@ -38,7 +38,7 @@ export default function PhoneApp() {
       setOut(null);
     });
     socket.on('player:out', ({ why }) => { forget(); setOut(why); });
-    socket.on('room:state', (s) => { noteServerNow(s.timer?.serverNow); game().setSt(s); });
+    socket.on('room:state', (s) => game().setSt(s));
     socket.on('player:private', (p) => game().setPriv(p));
     socket.on('toast', ({ text, kind }) => game().toast(text, kind));
     socket.on('oops', (e) => {
@@ -48,7 +48,8 @@ export default function PhoneApp() {
     });
     for (const g of GAMES) g.listen?.(socket);
     if (socket.connected) socket.listeners('connect').at(-1)();
-    return () => socket.off();
+    const stopSync = syncClock(socket);
+    return () => { stopSync(); socket.off(); };
   }, []);
 
   if (!me) return <>{joining ? <Wait text="Connecting…" /> : <Join out={out} />}<Toasts /></>;

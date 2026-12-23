@@ -61,6 +61,9 @@ io.on('connection', (socket) => {
     }
   });
 
+  // Clock sync (client/src/server-clock.js): answer at once, nothing else.
+  socket.on('clock:ping', (ack) => { if (typeof ack === 'function') ack(Date.now()); });
+
   // ----- the TV: it only watches -----
   const watch = (room) => {
     unwatch();

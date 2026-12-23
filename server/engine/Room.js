@@ -43,6 +43,7 @@ export class Room {
     this.players = new Map(); // playerId -> player, in join order
     this.nextPlayerNum = 1;
     this.hostId = null;
+    this.ring = []; // seating order, for games that need it (see ring.js)
 
     this.savedSettings = {}; // modeId -> settings, kept when the host switches games
     this.settings = {};
@@ -53,6 +54,7 @@ export class Room {
 
     this.timerHandle = null;
     this.timer = { endsAt: null, paused: false, remainingMs: null };
+    this.events = new Set(); // small timers inside a phase (see after)
 
     this.dev = false; // bots and fast timers allowed (TV opened with ?dev=1)
     this.devFast = false;
@@ -140,6 +142,7 @@ export class Room {
     p.kicked = true;
     p.connected = false;
     p.socketId = null;
+    this.ring = this.ring.filter((id) => id !== playerId);
     if (this.inGame()) this.mode.onPlayerKicked?.(this, playerId);
     if (BETWEEN.includes(this.phase)) this.players.delete(playerId);
     this.io.sockets.sockets.get(socketId)?.leave?.(this.roomCode);
@@ -250,6 +253,7 @@ export class Room {
   // ---------- phases ----------
   setPhase(phase) {
     this.clearTimer();
+    this.clearEvents();
     this.phase = phase;
     if (phase === 'COUNTDOWN') this.startTimer(COUNTDOWN_MS, { raw: true });
     this.mode?.phases[phase]?.onEnter?.(this);
@@ -326,12 +330,33 @@ export class Room {
       this.toast('Something broke. The host can skip ahead or end the game.', 'warn');
     }
   }
+  // Runs fn in ms, inside the current phase. As many as a game needs, next to the
+  // one phase timer. Changing phase or pausing drops them all, so a game that
+  // uses these and can be paused restarts them in its phase's onResume.
+  after(ms, fn) {
+    const handle = setTimeout(() => {
+      this.events.delete(handle);
+      try {
+        fn();
+      } catch (e) {
+        console.error(`💥 event error in ${this.roomCode}/${this.phase}:`, e);
+      }
+    }, Math.max(0, ms));
+    handle.unref?.();
+    this.events.add(handle);
+  }
+  clearEvents() {
+    for (const handle of this.events) clearTimeout(handle);
+    this.events.clear();
+  }
   pauseTimer() {
     if (!this.inGame() || !this.timerHandle || this.timer.paused) return;
     clearTimeout(this.timerHandle);
     this.timerHandle = null;
     this.timer.paused = true;
     this.timer.remainingMs = Math.max(0, this.timer.endsAt - Date.now());
+    this.clearEvents();
+    this.mode.phases[this.phase]?.onPause?.(this);
     this.broadcast();
   }
   resumeTimer() {
@@ -340,6 +365,7 @@ export class Room {
     this.timer.endsAt = Date.now() + this.timer.remainingMs;
     this.armTimer(this.timer.remainingMs);
     this.timer.remainingMs = null;
+    this.mode.phases[this.phase]?.onResume?.(this);
     this.broadcast();
   }
 
@@ -395,6 +421,7 @@ export class Room {
   }
   destroy() {
     this.clearTimer();
+    this.clearEvents();
     clearInterval(this.botHandle);
   }
 
