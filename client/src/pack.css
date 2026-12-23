@@ -126,7 +126,7 @@ ul, ol { list-style: none; }
 .lobby-left { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .tv-left { display: flex; align-items: center; gap: 28px; }
 
-.lobby { position: absolute; inset: 28px 0; padding: 44px 72px; display: grid; grid-template-columns: 440px 1fr 470px; grid-template-rows: 1fr auto; gap: 30px 40px; align-items: center; }
+.lobby { position: absolute; inset: 28px 0; padding: 84px 72px 24px; display: grid; grid-template-columns: 440px 1fr 470px; grid-template-rows: 1fr auto; gap: 30px 40px; align-items: center; }
 .lobby-mid { display: flex; flex-direction: column; align-items: center; gap: 34px; }
 .lobby .red { --s: 580px; }
 .lobby .red-text b { font: inherit; font-size: 220px; line-height: 0.85; }
@@ -137,6 +137,7 @@ ul, ol { list-style: none; }
 .lobby-game { display: flex; align-items: center; gap: 22px; margin-bottom: 26px; }
 .lobby-game svg { width: 92px; height: 92px; flex: none; }
 .lobby-game h1 { font: 400 88px/0.9 var(--display); }
+.lobby-side { margin-top: -44px; }
 .lobby-side ol { display: flex; flex-direction: column; gap: 20px; font-size: 34px; line-height: 1.25; }
 .lobby-side ol b { display: block; }
 .lamps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 14px; }
@@ -169,12 +170,13 @@ ul, ol { list-style: none; }
 .lobby-left .p-bots b { font-size: 30px; }
 .lobby-left .p-bots .btn { font-size: 40px; line-height: 1; min-height: 46px; }
 .mouse .lobby:not(.counting) .p-bots { visibility: visible; }
-/* back to the game list: over the middle of the lobby, or where the pack's name is */
+/* back to the game list: the top left corner, in a game where the name of the pack is */
 .btn.tv-back { font-size: 28px; border-width: 5px; border-radius: 20px; min-height: 68px; padding: 8px 20px; visibility: hidden; }
 .btn.tv-back .arrow { width: 30px; height: 30px; vertical-align: -7px; }
 .mouse .btn.tv-back { visibility: visible; }
 .mouse .tv-back:not(.danger):hover { background: var(--yellow-2); }
-.lobby .tv-back { position: absolute; left: 552px; top: 84px; }
+.lobby .tv-back { position: absolute; left: 56px; top: 8px; }
+.lobby .join-qr svg { width: 270px; height: 270px; }
 .tv-home { flex: none; display: grid; align-items: center; justify-items: start; }
 .tv-home > * { grid-area: 1 / 1; }
 .mouse .tv-home .tv-pack { visibility: hidden; }
