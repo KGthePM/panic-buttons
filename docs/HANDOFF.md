@@ -16,12 +16,11 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 
 ```
 We're continuing Panic Buttons in this repo.
-Read docs/HANDOFF.md,
-then docs/BUILD-LOG.md and section 2 (pack rules) of docs/PLAN-panic-buttons.md.
-Mayday Phase 1 is on the local branch mayday-phase-1. If main doesn't have
-server/modes/mayday.js yet, merge that branch into main first.
-Next: Mayday Phase 2, the screens and the sound. Read docs/SPEC-mayday.md
-(the box at the top wins). What the server sends is in BUILD-LOG.md.
+First: Mayday Phase 1 is on the local branch mayday-phase-1. If main doesn't have
+server/modes/mayday.js yet, merge that branch into main. The docs on main are old until then.
+Then read docs/HANDOFF.md, docs/BUILD-LOG.md, section 2 (pack rules) of
+docs/PLAN-panic-buttons.md and docs/SPEC-mayday.md (the box at the top wins).
+Next: Mayday Phase 2, the screens and the sound. What the server sends is in BUILD-LOG.md.
 ```
 
 ## What Sewer Slap added to the engine
