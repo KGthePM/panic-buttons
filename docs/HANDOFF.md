@@ -18,8 +18,8 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 We're continuing Panic Buttons in this repo. All four games and the
 music radio are built and playable. Read docs/HANDOFF.md, docs/BUILD-LOG.md and
 section 2 (pack rules) of docs/PLAN-panic-buttons.md.
-Next: let the PC (the TV page) host too. See "Next up: the PC can host" in the
-handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
+Next: let the PC (the TV page) host too, and add shuffle to the radio. See
+"Next up: the PC can host" in the handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
 ```
 
 ## Next up: the PC can host
@@ -34,6 +34,13 @@ The owner wants to run the room from the PC that shows the TV page too (Dec 23).
 - **Stays on the host's phone:** what the host does as a player, like tapping first in Sewer Slap's ring. Redo ring and Mayday's Reassign are `player:` actions: decide while building.
 - **Secrets:** the TV page still never gets private info.
 - **Test:** the PC runs a whole game, a guest's phone still can't, and a PC can't touch another room.
+
+**Also: shuffle** (Dec 23). Today a station is one song on a loop. The owner wants to choose between shuffle and a single station. Suggested:
+- A Shuffle button at the top of the stations, on the phone and the PC. Off at first, remembered like on/off.
+- On: when a song ends, another station comes on at random, never the same one twice in a row. It keeps going across games instead of each game's own station.
+- Picking a station turns shuffle off and stays on that one.
+- `quietIn` still wins: Don't Move races stay silent. The lower volume during games stays too.
+- The server picks the next station, so the TV and phones show the same one. The TV tells it when a song has ended (`el.loop` off in `audio/music.js`).
 
 ## The music radio (done Dec 22)
 - **The host tunes, the TV plays.** Between games the tuner is the button next to the crown. During a game it's behind the crown. Phones never load music.
