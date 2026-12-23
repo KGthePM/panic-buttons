@@ -1,0 +1,17 @@
+import { createRoot } from 'react-dom/client';
+// Fonts are bundled, so the game works on a home network with no internet.
+import '@fontsource/lilita-one/400.css';
+import '@fontsource/rubik/500.css';
+import '@fontsource/rubik/700.css';
+import './pack.css';
+import './hotwire/hotwire.css';
+import TvApp from './tv/TvApp.jsx';
+import PhoneApp from './play/PhoneApp.jsx';
+
+// /tv is the TV, /play is a phone. The bare address picks for you, so typing it
+// into a phone works without the QR code.
+const path = window.location.pathname;
+const handheld = window.matchMedia('(pointer: coarse)').matches && Math.min(window.screen.width, window.screen.height) < 600;
+const isTv = path.startsWith('/tv') || (!path.startsWith('/play') && !handheld);
+
+createRoot(document.getElementById('root')).render(isTv ? <TvApp /> : <PhoneApp />);

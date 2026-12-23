@@ -1,0 +1,125 @@
+// What only the host's phone shows: pick a game, change settings, pause, skip,
+// end, and look after the players.
+import { useEffect, useState } from 'react';
+import { socket } from '../socket.js';
+import { GAMES } from '../games.jsx';
+import { colorOf } from '../ui.jsx';
+
+const send = (type, payload) => () => socket.emit(type, payload);
+
+export function PickList() {
+  return (
+    <>
+      <h1 className="p-title">Pick a game</h1>
+      <ul className="p-games">
+        {GAMES.map((g) => (
+          <li key={g.id}>
+            <button disabled={g.soon} onClick={send('host:pick', { mode: g.id })}>
+              {g.icon}<span><b>{g.name}</b><small>{g.soon ? 'Coming soon' : g.range}</small></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export function LobbyTools({ st }) {
+  const [open, setOpen] = useState(false);
+  const here = st.players.filter((p) => p.connected);
+  const waiting = here.filter((p) => !p.ready);
+  return (
+    <div className="p-tools">
+      {!st.blocked && waiting.length > 0 && waiting.length < here.length && <button className="btn" onClick={send('host:start')}>Start without waiting</button>}
+      <div className="row">
+        {st.settingDefs.length > 0 && <button className="btn" onClick={() => setOpen(true)}>Settings</button>}
+        <button className="btn" onClick={send('host:picker')}>Other games</button>
+      </div>
+      {open && <Sheet title={`${st.modeName} settings`} onClose={() => setOpen(false)}><Settings st={st} /></Sheet>}
+    </div>
+  );
+}
+
+const label = (def, v) => def.optionLabels?.[v] ?? (v === true ? 'On' : v === false ? 'Off' : v === 'auto' ? 'Auto' : String(v));
+function Settings({ st }) {
+  return st.settingDefs.map((def) => (
+    <fieldset key={def.key} className="setting">
+      <legend>{def.label}</legend>
+      <div className="seg">
+        {(def.options ?? [false, true]).map((v) => (
+          <button key={String(v)} className={st.settings[def.key] === v ? 'on' : ''} aria-pressed={st.settings[def.key] === v} onClick={send('host:settings', { [def.key]: v })}>{label(def, v)}</button>
+        ))}
+      </div>
+    </fieldset>
+  ));
+}
+
+export function EndTools() {
+  return (
+    <div className="bar">
+      <button className="btn go" onClick={send('host:lobby')}>Play again</button>
+      <button className="btn" onClick={send('host:picker')}>Other games</button>
+    </div>
+  );
+}
+
+// The small button in the corner, and the sheet behind it.
+export function HostRemote({ st, me, game }) {
+  const [open, setOpen] = useState(false);
+  const [sure, setSure] = useState(null); // the action waiting for a second tap
+  const paused = st.timer.paused;
+  const playing = !['PICK', 'LOBBY', 'COUNTDOWN'].includes(st.phase);
+  useEffect(() => setSure(null), [open, st.phase]);
+  const run = (type, payload, close = true) => () => { socket.emit(type, payload); setSure(null); if (close) setOpen(false); };
+  const twice = (key, text, ask, type, payload, close) => (
+    <button className={`btn ${sure === key ? 'danger' : ''}`} onClick={sure === key ? run(type, payload, close) : () => setSure(key)}>{sure === key ? ask : text}</button>
+  );
+  const others = st.players.filter((p) => p.id !== me.playerId);
+  return (
+    <>
+      {paused && !open && <div className="bar"><p>Paused.</p><button className="btn go" onClick={run('host:resume')}>Resume</button></div>}
+      {!paused && <button className="remote" aria-label="Host controls" onClick={() => setOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z M3 6l5 4 4-7 4 7 5-4-2 10H5z" /></svg></button>}
+      {open && (
+        <Sheet title="Host controls" onClose={() => setOpen(false)}>
+          {playing && (
+            <div className="stack">
+              <button className="btn go" onClick={run(paused ? 'host:resume' : 'host:pause')}>{paused ? 'Resume' : 'Pause'}</button>
+              {twice('skip', game?.skipLabel?.(st) ?? 'Skip ahead', 'Sure? Tap again', 'host:skip')}
+              {twice('end', 'End this game', 'End it for everyone? Tap again', 'host:end')}
+            </div>
+          )}
+          {others.length > 0 && <h3>Players</h3>}
+          <ul className="p-people">
+            {others.map((p) => (
+              <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
+                <span>{p.name}{!p.connected && <small>asleep</small>}</span>
+                {!p.bot && p.connected && twice(`give${p.id}`, 'Make host', 'Sure?', 'host:give', { playerId: p.id })}
+                {twice(`kick${p.id}`, 'Remove', 'Sure?', 'host:kick', { playerId: p.id }, false)}
+              </li>
+            ))}
+          </ul>
+          {st.dev && (
+            <>
+              <h3>Dev mode</h3>
+              <div className="row">
+                {!playing && [0, 3, 5, 9].map((n) => <button key={n} className="btn" onClick={run('host:bots', { count: n }, false)}>{n} bots</button>)}
+                <button className="btn" aria-pressed={st.devFast} onClick={run('host:devFast', { on: !st.devFast }, false)}>Fast timers: {st.devFast ? 'on' : 'off'}</button>
+              </div>
+            </>
+          )}
+        </Sheet>
+      )}
+    </>
+  );
+}
+
+function Sheet({ title, onClose, children }) {
+  return (
+    <div className="sheet-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="sheet" role="dialog" aria-label={title}>
+        <header><h2>{title}</h2><button className="btn" onClick={onClose}>Done</button></header>
+        {children}
+      </div>
+    </div>
+  );
+}

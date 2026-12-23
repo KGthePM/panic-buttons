@@ -1,0 +1,290 @@
+/* Hot Wire: a live wire on a dark grid. Electric blue glow means one thing only: you (or they)
+   are holding it. The arc itself is near-white, in the holder's colour. */
+:root { --wire: #FFC83D; --arc: #FFF1B8; --bolt: #FFE03D; }
+
+
+/* ---------- shared bits ---------- */
+.hw-lives { display: inline-flex; gap: 0.18em; align-items: center; }
+.hw-lives svg { width: 0.69em; height: 1em; overflow: visible; }
+.hw-lives path { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 2; stroke-linejoin: round; }
+.hw-lives .on path { fill: var(--bolt); stroke: var(--bolt); }
+.hw-lives .popped path { fill: var(--bolt); stroke: var(--bolt); transform-box: fill-box; transform-origin: center; animation: hw-pop 900ms ease-in 500ms both; }
+@keyframes hw-pop { 0% { transform: none; opacity: 1; } 25% { transform: scale(1.7); fill: #fff; } 100% { transform: translateY(14px) scale(0.3) rotate(40deg); opacity: 0; } }
+
+/* One flash, once. Never repeat this animation. */
+.hw-white { position: absolute; inset: 0; z-index: 9; background: #fff; pointer-events: none; opacity: 0; animation: hw-white 520ms ease-out 1 both; }
+@keyframes hw-white { 0%, 18% { opacity: 1; } 100% { opacity: 0; } }
+
+.hw-paused *, .hw-paused *::before, .hw-paused *::after { animation-play-state: paused !important; }
+
+/* =========================================================
+   Phone
+   ========================================================= */
+.phone.mode-hw { min-height: 100dvh; position: relative; }
+.mode-hw.hw-hot {
+  background:
+    radial-gradient(130% 48% at 50% 108%, rgba(58, 150, 255, 0.95), rgba(32, 84, 224, 0.62) 42%, transparent 78%),
+    radial-gradient(120% 34% at 50% -8%, rgba(50, 132, 255, 0.75), rgba(30, 62, 180, 0.4) 50%, transparent 82%),
+    linear-gradient(#0d1c4a, #081030 50%, #0e2360);
+}
+.mode-hw.hw-black { background: #000; }
+.mode-hw.hw-grey { background: #26262b; }
+
+/* waiting */
+.hw-calm, .hw-spark, .hw-end { flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 18px; }
+.hw-calm { background: radial-gradient(120vw 70vh at 50% 110%, color-mix(in srgb, var(--me) 20%, transparent), transparent 75%); }
+.hw-calm-top { display: flex; justify-content: space-between; align-items: center; }
+.hw-calm-top .chip { font-size: 19px; }
+.hw-calm-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.hw-calm-title { font: 400 34px/1.12 var(--display); overflow-wrap: anywhere; }
+.hw-calm-mid p { font-size: 19px; }
+.hw-calm-lives { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 14px; }
+.hw-calm-lives .hw-lives { font-size: 62px; animation: hw-calm 4.5s ease-in-out infinite; }
+@keyframes hw-calm { 50% { opacity: 0.6; } }
+.hw-static-note { color: var(--bolt); font-weight: 600; }
+.hw-gain { display: flex; flex-direction: column; gap: 6px; font: 600 22px/1.3 var(--body); }
+.hw-gain b { font: 400 30px/1.1 var(--display); color: var(--bolt); }
+
+/* holding: electric blue glow on navy with a gold wire round the edge; controls are ink or bright tiles */
+.hw-hold {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  color: #fff; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.hw-hold > * { position: relative; }
+/* The glow breathes at the edges only: a full-screen strobe is unsafe. */
+.hw-hold-pulse { position: absolute !important; inset: 0; box-shadow: inset 0 0 70px 14px rgba(70, 160, 255, 0.6); animation: hw-beat 1100ms ease-in-out infinite; pointer-events: none; }
+.s1 .hw-hold-pulse { animation-duration: 750ms; }
+.s2 .hw-hold-pulse { animation-duration: 480ms; }
+@keyframes hw-beat { 50% { opacity: 0.25; } }
+.hw-arcs { position: absolute !important; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hw-arcs g { fill: none; opacity: 0; animation: hw-arc3 330ms steps(1) infinite; }
+.hw-arcs g:nth-child(2) { animation-delay: -110ms; }
+.hw-arcs g:nth-child(3) { animation-delay: -220ms; }
+.s1 .hw-arcs g { animation-duration: 240ms; }
+.s2 .hw-arcs g { animation-duration: 165ms; }
+.hw-arcs path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke: #FFB72E; }
+.hw-arcs path:nth-child(1) { stroke-width: 14; opacity: 0.18; }
+.hw-arcs path:nth-child(2) { stroke-width: 6; opacity: 0.5; }
+.hw-arcs path:nth-child(3) { stroke-width: 2; stroke: var(--arc); }
+.s2 .hw-arcs path:nth-child(3) { stroke-width: 3.5; stroke: #fff; }
+@keyframes hw-arc3 { 0% { opacity: 1; } 33.4%, 100% { opacity: 0; } }
+.hw-hold-title { font: 400 29px/1.1 var(--display); min-height: 2.2em; display: flex; align-items: center; }
+.hw-hold-sub { font-size: 20px !important; max-width: 26ch; margin-bottom: auto; }
+.hw-hold-title:has(+ .hw-hold-sub) { margin-top: auto; font-size: 40px; }
+.hw-hold-lives { font-size: 30px; }
+.hw-hold-lives path { stroke: rgba(0, 0, 0, 0.5); }
+
+/* The pattern lock. Dots are HTML so they stay round; the wire between them is SVG. */
+.hw-lock { position: relative; width: min(100%, 60dvh, 460px); aspect-ratio: 1; margin: auto 0; touch-action: none; container-type: inline-size; }
+.hw-lock.draw { cursor: pointer; }
+.hw-lock.again, .hw-pass.jammed { animation: hw-shake 320ms linear 1; }
+@keyframes hw-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-12px); } 45% { transform: translateX(10px); } 70% { transform: translateX(-6px); } }
+
+.hw-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hw-lines path { fill: none; stroke: #FFB72E; stroke-linecap: round; stroke-linejoin: round; }
+.hw-stretch > g { opacity: 0; animation: hw-arc3 240ms steps(1) infinite; }
+.hw-stretch > g:nth-child(2) { animation-delay: -80ms; }
+.hw-stretch > g:nth-child(3) { animation-delay: -160ms; }
+.hw-stretch path:nth-child(1) { stroke-width: 22; opacity: 0.2; }
+.hw-stretch path:nth-child(2) { stroke-width: 10; opacity: 0.75; }
+.hw-stretch path:nth-child(3), .hw-tail { stroke-width: 3.5; stroke: var(--arc); }
+.hw-tail { filter: drop-shadow(0 0 5px #FFB72E); }
+.trace .hw-stretch path { stroke-dasharray: 1; animation: hw-run calc(var(--step) * 0.55) linear 1 both; }
+@keyframes hw-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hw-line.burnt { transform-origin: 50% 50%; animation: hw-burnt 520ms ease-in 1 both; }
+.hw-line.burnt path { stroke-dasharray: 0.09 0.08; }
+@keyframes hw-burnt { 0% { opacity: 1; } 30% { opacity: 0.35; } 45% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(26px); } }
+
+.hw-dot {
+  position: absolute; width: 33.33%; height: 33.33%; padding: 0; border: 0; background: none; cursor: inherit; touch-action: none;
+  display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
+}
+.hw-dot[data-dot='0'] { left: 0.000%; top: 0.000%; }
+.hw-dot[data-dot='1'] { left: 33.333%; top: 0.000%; }
+.hw-dot[data-dot='2'] { left: 66.666%; top: 0.000%; }
+.hw-dot[data-dot='3'] { left: 0.000%; top: 33.333%; }
+.hw-dot[data-dot='4'] { left: 33.333%; top: 33.333%; }
+.hw-dot[data-dot='5'] { left: 66.666%; top: 33.333%; }
+.hw-dot[data-dot='6'] { left: 0.000%; top: 66.666%; }
+.hw-dot[data-dot='7'] { left: 33.333%; top: 66.666%; }
+.hw-dot[data-dot='8'] { left: 66.666%; top: 66.666%; }
+.hw-dot::before, .hw-dot::after { content: ''; grid-area: 1 / 1; border-radius: 50%; }
+.hw-dot::before { width: 7cqw; height: 7cqw; background: #cfe0ff; box-shadow: 0 0 0 1.6cqw rgba(8, 16, 48, 0.55), 0 0 18px rgba(120, 180, 255, 0.7); transition: transform 120ms; }
+.hw-dot::after { width: 21cqw; height: 21cqw; border: 3px solid rgba(160, 196, 255, 0.28); }
+.hw-dot.on::before { background: #fff; transform: scale(1.35); box-shadow: 0 0 0 1cqw #FFB72E, 0 0 26px 4px rgba(255, 183, 46, 0.9); }
+.hw-dot.on::after { border-color: rgba(255, 200, 61, 0.6); }
+/* The start keeps a bright ring while the pattern shows, so the direction is clear. */
+.hw-dot.first::after { border: 5px solid #fff; }
+.hw-dot.tip::after { border-color: #FFC83D; background: rgba(255, 200, 61, 0.18); }
+.hw-dot.first.tip::after { border-color: #fff; }
+.hw-dot:focus-visible { outline: none; }
+.hw-dot:focus-visible::after { border: 4px solid #fff; }
+
+.hw-lock.jammed::after { content: ''; position: absolute; inset: 0; border-radius: 26px; pointer-events: none; animation: hw-noise-out 520ms steps(6) 1 both; background: repeating-linear-gradient(7deg, rgba(255,255,255,.75) 0 2px, transparent 2px 5px, rgba(0,0,0,.6) 5px 8px); }
+@keyframes hw-noise-out { 0% { opacity: 0.85; background-position: 0 0; } 100% { opacity: 0; background-position: 0 70px; } }
+.hw-jam-word { position: absolute; inset: 0; display: grid; place-items: center; font: 400 38px/1 var(--display); color: #fff; -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; pointer-events: none; animation: hw-word 1000ms ease-out 1 both; }
+@keyframes hw-word { 0% { opacity: 0; transform: scale(1.5) rotate(-5deg); } 15%, 65% { opacity: 1; transform: rotate(-5deg); } 100% { opacity: 0; transform: rotate(-5deg); } }
+
+.hw-pass { margin: auto 0; width: min(84vw, 58dvh); aspect-ratio: 1; border-radius: 50%; border: 10px solid var(--ink); background: var(--bolt); color: var(--ink); font: 400 58px/1 var(--display); cursor: pointer; touch-action: none; }
+.hw-pass:active { transform: scale(0.95); }
+
+.hw-tiles { flex: 1; width: 100%; max-width: 520px; display: grid; grid-template-columns: 1fr; grid-auto-rows: minmax(0, 1fr); gap: 12px; min-height: 0; }
+.hw-tiles.two { grid-template-columns: 1fr 1fr; }
+.hw-tile { background: var(--pc); color: var(--ink); border: 6px solid var(--ink); border-radius: 22px; font: 700 30px/1.05 var(--body); padding: 6px 10px; overflow-wrap: anywhere; cursor: pointer; touch-action: none; }
+.hw-tiles.two .hw-tile { font-size: 23px; }
+.hw-tile:active, .hw-tile.picked { transform: scale(0.95); background: #fff; }
+
+/* boom */
+.hw-myboom { flex: 1; display: grid; place-items: center; padding: 26px; background: #000; }
+.hw-myboom-text { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.hw-myboom h1 { font: 400 44px/1.05 var(--display); }
+.hw-myboom .hw-lives { font-size: 76px; }
+.hw-myboom p { font-size: 20px; color: var(--dim); max-width: 24ch; }
+.phone .hw-white { position: fixed; }
+
+/* Sparks: no colour but the players' own */
+.hw-spark > p { font-size: 18px; color: #d2d2da; min-height: 3.1em; }
+.hw-jamlist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.hw-jamlist li { display: flex; align-items: center; gap: 12px; background: #35353c; border-radius: 14px; padding: 9px 10px 9px 16px; box-shadow: inset 5px 0 0 var(--pc); min-height: 62px; }
+.hw-jamlist li.mine { background: #4a4a54; }
+.hw-jamname { flex: 1; font-weight: 600; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; display: flex; flex-direction: column; }
+.hw-jamname small { font: 600 13px var(--mono); color: #ffd97a; }
+.hw-jamlist .hw-lives { font-size: 22px; }
+.hw-jamlist .btn { background: #f2f2f2; color: var(--ink); min-width: 76px; touch-action: manipulation; }
+.hw-jamlist .btn:disabled { background: #57575f; color: #c4c4cc; opacity: 1; }
+.hw-jamdone { font: 700 15px var(--mono); min-width: 76px; text-align: center; color: var(--bolt); }
+
+.hw-end { justify-content: center; }
+.hw-end .hw-calm-top { position: absolute; top: 18px; left: 18px; right: 18px; }
+.hw-end.won { background: radial-gradient(130vw 80vh at 50% 110%, color-mix(in srgb, var(--me) 45%, transparent), transparent 80%); }
+
+/* =========================================================
+   TV (stage pixels, 1920x1080)
+   ========================================================= */
+.hw-tv { height: 100%; position: relative; overflow: hidden; }
+.hw-arena {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(900px 480px at 50% 50%, rgba(60, 130, 255, var(--heat, 0.05)), transparent 75%),
+    repeating-linear-gradient(0deg, rgba(110, 160, 255, 0.055) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(110, 160, 255, 0.055) 0 1px, transparent 1px 64px);
+}
+.hw-arena.s1 { --heat: 0.16; }
+.hw-arena.s2 { --heat: 0.32; }
+.hw-canvas { position: absolute; inset: 0; width: 1920px; height: 968px; }
+.hw-center { position: absolute; left: 50%; top: 50%; width: 760px; transform: translate(-50%, -50%); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.hw-c-big { font: 400 110px/1 var(--display); }
+.hw-c-name { font: 400 calc(min(118px, 700px / (var(--len) * 0.78)))/1.05 var(--display); white-space: nowrap; }
+.hw-c-sub { font: 600 42px/1.15 var(--body); }
+.hw-c-boom { font: 400 66px/1.05 var(--display); color: #fff; }
+
+.hw-seat {
+  position: absolute; width: 320px; height: 150px; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: var(--panel); border-radius: 24px; border: 4px solid color-mix(in srgb, var(--pc) 55%, var(--panel)); overflow: hidden;
+}
+.hw-seat-name { font: 700 calc(min(46px, 288px / (var(--len) * 0.56)))/1.05 var(--body); color: var(--pc); white-space: nowrap; }
+.hw-seat .hw-lives { font-size: 50px; }
+.hw-seat.holder { background: linear-gradient(#1b3fae, #2f8bff); border-color: #fff; box-shadow: 0 0 70px 10px rgba(60, 140, 255, 0.7); }
+.hw-seat.holder .hw-seat-name { color: #fff; }
+.hw-seat.holder .hw-lives path { stroke: rgba(0, 0, 0, 0.45); }
+.hw-seat.holder .hw-lives .on path { stroke: var(--bolt); }
+.hw-seat.out { background: #1b1b20; border-color: #3a3a42; }
+.hw-seat.out .hw-seat-name { color: #9a9aa6; }
+.hw-seat-tag { font: 600 32px/1 var(--mono); color: #9a9aa6; }
+.hw-seat.offline:not(.holder):not(.cracked) { opacity: 0.6; } /* the one with the wire must stay bright */
+.hw-seat-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.hw-seat-off { font: 600 30px/1 var(--mono); color: #fff; }
+.hw-seat .chip-note { position: absolute; right: 10px; top: 8px; font-size: 20px; }
+/* a jam: one loud burst of static, then a quiet band that stays for the round */
+.hw-noise { position: absolute; inset: 0; pointer-events: none; opacity: 0.3; animation: hw-static 900ms steps(9) 1 both; background: repeating-linear-gradient(4deg, rgba(255,255,255,.95) 0 3px, transparent 3px 7px, rgba(0,0,0,.8) 7px 11px, transparent 11px 16px); mix-blend-mode: screen; }
+@keyframes hw-static { 0% { opacity: 1; background-position: 0 0; } 60% { opacity: 0.85; } 100% { opacity: 0.26; background-position: 0 160px; } }
+.hw-seat.jammed .hw-seat-name { text-shadow: -4px 0 rgba(255, 255, 255, 0.6), 4px 0 rgba(0, 0, 0, 0.9); }
+
+.hw-arena.booming { animation: hw-quake 620ms linear 1; }
+@keyframes hw-quake {
+  0%, 100% { transform: none; }
+  10% { transform: translate(-26px, 14px) rotate(-0.6deg); } 25% { transform: translate(24px, -16px) rotate(0.5deg); }
+  40% { transform: translate(-18px, -10px); } 55% { transform: translate(14px, 10px); }
+  70% { transform: translate(-9px, 5px); } 85% { transform: translate(5px, -3px); }
+}
+.hw-seat.cracked { background: #0b0b0e; border-color: #fff; z-index: 3; animation: hw-crackle 700ms ease-out 1 both; }
+@keyframes hw-crackle { 0% { transform: translate(-50%, -50%) scale(1.25); } 100% { transform: translate(-50%, -50%) rotate(-3deg); } }
+.hw-crack { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hw-crack path { fill: none; stroke: #fff; stroke-width: 4; stroke-linejoin: bevel; opacity: 0.8; stroke-dasharray: 1400; animation: hw-crackdraw 500ms ease-out 1 both; }
+@keyframes hw-crackdraw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+
+/* scoreboard */
+.hw-board { height: 100%; padding: 44px 90px; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+/* five rows a side: keep clear of the radio in the corner */
+.hw-board.tall { padding-bottom: 96px; gap: 30px; }
+.hw-board.tall .hw-shout b { font-size: 130px; }
+.hw-board.tall .hw-shout.plain b { font-size: 92px; }
+.hw-shout { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.hw-shout b { font: 400 170px/0.95 var(--display); color: var(--bolt); animation: hw-slam 460ms cubic-bezier(.2, 1.5, .4, 1) 1 both; }
+.hw-shout.plain b { font-size: 92px; animation: none; }
+.hw-shout span { font: 600 42px/1.2 var(--body); }
+@keyframes hw-slam { 0% { transform: scale(2.2) rotate(-6deg); opacity: 0; } 100% { transform: rotate(-2deg); } }
+.hw-rows { display: grid; grid-template-rows: repeat(var(--rows), 98px); gap: 14px 36px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; max-width: 1180px; margin: 0 auto; }
+.hw-rows.two { max-width: none; }
+.hw-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 84px 84px; align-items: center; gap: 20px; background: var(--panel); border-radius: 18px; padding: 0 28px; box-shadow: inset 8px 0 0 var(--pc); }
+.hw-row.hit { background: #33290f; }
+.hw-row.out { opacity: 0.7; }
+.hw-row-name { font: 700 calc(min(46px, 400px / (var(--len, 9) * 0.56)))/1.1 var(--body); color: var(--pc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hw-row .hw-lives { font-size: 52px; }
+.hw-row-delta { font: 700 38px var(--mono); color: var(--bolt); text-align: right; }
+.hw-row-score { font: 700 48px var(--mono); text-align: right; }
+
+/* end */
+.hw-endscreen { padding: 34px 90px 24px; display: flex; flex-direction: column; gap: 26px; }
+.hw-winner { font: 400 calc(min(150px, 1700px / (var(--len) * 0.76)))/1.05 var(--display); text-align: center; white-space: nowrap; }
+.hw-endcols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 60px; }
+.hw-h2 { font: 400 40px/1 var(--display); margin-bottom: 18px; }
+.hw-replay { list-style: none; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; }
+.hw-replay li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: baseline; background: var(--panel); border-radius: 16px; padding: 12px 18px; box-shadow: inset 6px 0 0 var(--pc); min-height: 104px; align-content: center; animation: land 420ms ease var(--d) both; }
+.hw-replay li.out { background: #33290f; }
+.hw-rp-n { font: 700 28px var(--mono); color: var(--dim); }
+.hw-rp-name { font: 700 34px/1.1 var(--body); color: var(--pc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hw-rp-note { grid-column: 2; font: 500 30px/1.2 var(--body); }
+.hw-rp-jam { color: var(--dim); }
+.hw-final { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.hw-final li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 70px 70px; align-items: center; gap: 12px; background: var(--panel); border-radius: 12px; padding: 6px 20px; box-shadow: inset 6px 0 0 var(--pc); }
+.hw-final .place { font: 700 28px var(--mono); color: var(--dim); }
+.hw-final .hw-row-name { font-size: 38px; }
+.hw-final .hw-row-delta { font-size: 30px; }
+.hw-final .hw-row-score { font-size: 38px; }
+.hw-endscreen.dense { padding-top: 22px; gap: 16px; }
+.hw-endscreen.dense .hw-winner { font-size: calc(min(112px, 1700px / (var(--len) * 0.76))); }
+.hw-endscreen.dense .hw-replay { gap: 10px; }
+.hw-endscreen.dense .hw-replay li { padding: 7px 14px; column-gap: 10px; min-height: 92px; }
+.hw-endscreen.dense .hw-rp-name { font-size: calc(min(32px, 205px / (var(--len) * 0.56))); }
+.hw-endscreen.dense .hw-rp-note { font-size: 27px; line-height: 1.1; }
+/* 10 players forced to 3 lives: up to 29 booms */
+.hw-endscreen.packed .hw-replay { gap: 8px; }
+.hw-endscreen.packed .hw-replay li { padding: 4px 10px; column-gap: 8px; min-height: 80px; }
+.hw-endscreen.packed .hw-rp-name { font-size: calc(min(30px, 158px / (var(--len) * 0.56))); }
+.hw-endscreen.packed .hw-rp-note { font-size: 24px; }
+/* 9 or 10 score rows have to end above the host's buttons */
+.hw-endscreen.many .hw-final { gap: 6px; }
+.hw-endscreen.many .hw-final li { padding: 0 20px; min-height: 50px; }
+.hw-endscreen.many .hw-final .hw-row-name { font-size: 34px; line-height: 1; }
+.hw-endscreen.many .hw-final .hw-row-score { font-size: 36px; line-height: 1; }
+.hw-endscreen.many .hw-key { margin-top: 8px; }
+.hw-key { font-size: 28px; color: var(--dim); margin-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-calm-lives .hw-lives, .hw-hold-pulse, .hw-lock.again, .hw-pass.jammed, .hw-lock.jammed::after,
+  .hw-arena.booming, .hw-seat.cracked, .hw-crack path, .hw-noise, .hw-shout b, .hw-replay li { animation: none !important; }
+  .hw-lock.jammed::after { content: none; }
+  .hw-jam-word { display: none; } /* the title says it */
+  .hw-seat.cracked { transform: translate(-50%, -50%) rotate(-3deg); }
+  .hw-lives .popped path { animation: none; fill: none; stroke: rgba(255, 255, 255, 0.28); }
+  .hw-arcs g, .hw-stretch > g, .trace .hw-stretch path { animation: none; }
+  .hw-arcs g:first-child, .hw-stretch > g:first-child { opacity: 1; }
+  .hw-line.burnt { display: none; }
+  .hw-dot::before { transition: none; }
+  /* still one flash, but a soft one */
+  .hw-white { animation: hw-white-soft 700ms ease-out 1 both; }
+}
+@keyframes hw-white-soft { 0% { opacity: 0.35; } 100% { opacity: 0; } }

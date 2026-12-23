@@ -1,0 +1,5 @@
+// Every game in the pack that can be played. Add a game here and in
+// client/src/games.jsx.
+import { hotWireMode } from './hot-wire.js';
+
+export const modes = { [hotWireMode.id]: hotWireMode };

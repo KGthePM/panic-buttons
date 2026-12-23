@@ -1,0 +1,206 @@
+// The TV. It shows, it never controls: the host runs the room from their phone.
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
+import { socket } from '../socket.js';
+import { useGame } from '../store.js';
+import { useClock } from '../useClock.js';
+import { soundOn, unlockSoundOnGesture } from '../audio/sound.js';
+import { playJoin, playLamp, playSiren, playTick } from '../audio/uiSounds.js';
+import { GAMES, gameOf } from '../games.jsx';
+import { PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
+
+// A refresh goes back to the same room. Opening the page fresh always starts a
+// new room on the picker, and offers the old one if people are still in it.
+const KEY = 'pb_tv';
+const LIVE = 'pb_tv_live'; // this tab was showing a room
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+const dev = new URLSearchParams(window.location.search).get('dev') === '1';
+
+export default function TvApp() {
+  const { connected, st, tv } = useGame();
+  const [old, setOld] = useState(null); // { roomCode, players }
+
+  useEffect(() => {
+    unlockSoundOnGesture();
+    const saved = read();
+    const refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload' && sessionStorage.getItem(LIVE) === '1';
+    const create = () => socket.emit('tv:create', { dev });
+    socket.on('connect', () => {
+      useGame.setState({ connected: true });
+      const mine = useGame.getState().tv;
+      if (mine) socket.emit('tv:resume', mine);
+      else if (refreshed && saved) socket.emit('tv:resume', saved);
+      else { if (saved) socket.emit('tv:peek', saved); create(); }
+    });
+    socket.on('disconnect', () => useGame.setState({ connected: false }));
+    socket.on('tv:room', (room) => {
+      useGame.setState({ tv: room });
+      localStorage.setItem(KEY, JSON.stringify(room));
+      sessionStorage.setItem(LIVE, '1');
+    });
+    socket.on('tv:gone', () => { useGame.setState({ st: null }); create(); }); // the server restarted
+    socket.on('tv:peeked', (o) => setOld({ ...o, saved }));
+    socket.on('room:state', (s) => useGame.getState().setSt(s));
+    socket.on('toast', ({ text, kind }) => useGame.getState().toast(text, kind));
+    for (const g of GAMES) g.listen?.(socket);
+    if (socket.connected) socket.listeners('connect').at(-1)();
+    return () => socket.off();
+  }, []);
+
+  const game = gameOf(st);
+  const between = ['PICK', 'LOBBY', 'COUNTDOWN'].includes(st?.phase);
+  // The old room is only on offer while this new one is still empty.
+  const offer = old && st?.players.length === 0 && old.roomCode !== st.roomCode ? old : null;
+  return (
+    <Stage world={between || !game ? 'pack' : game.id}>
+      {st && tv && (
+        <>
+          <Sounds st={st} />
+          {st.phase === 'PICK' && <Picker st={st} tv={tv} offer={offer} />}
+          {(st.phase === 'LOBBY' || st.phase === 'COUNTDOWN') && <Lobby st={st} tv={tv} game={game} />}
+          {!between && game && (
+            <>
+              <TopBar st={st} tv={tv} />
+              <main className="tv-main"><game.Tv st={st} /></main>
+              {st.timer.paused && <div className="tv-paused"><b>Paused</b><span>{hostName(st)} can start it again.</span></div>}
+            </>
+          )}
+        </>
+      )}
+      <SoundHint />
+      <Toasts />
+      {!connected && <div className="tv-lost">Lost the server. Trying again…</div>}
+    </Stage>
+  );
+}
+
+const hostName = (st) => playerIn(st, st.hostId)?.name ?? 'The host';
+const joinOrigin = (tv) => (/^(localhost|127\.|\[::1\])/.test(window.location.hostname) ? tv.lanOrigin : window.location.origin);
+
+// A fixed 1920x1080 canvas, scaled to whatever screen this is.
+function Stage({ world, children }) {
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const fit = () => setScale(Math.min(window.innerWidth / 1920, window.innerHeight / 1080));
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+  return (
+    <div className={`viewport world-${world}`}>
+      <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>{children}</div>
+    </div>
+  );
+}
+
+function Sounds({ st }) {
+  const seen = useRef({ n: st.players.length, ready: 0, phase: st.phase });
+  const n = st.players.length;
+  const ready = st.players.filter((p) => p.ready && p.connected).length;
+  useEffect(() => {
+    const was = seen.current;
+    if (n > was.n) playJoin();
+    if (st.phase === 'COUNTDOWN' && was.phase !== 'COUNTDOWN') playSiren(0.8);
+    else if (ready > was.ready && st.phase === 'LOBBY') playLamp(0.8);
+    seen.current = { n, ready, phase: st.phase };
+  }, [n, ready, st.phase]);
+  return null;
+}
+
+// Browsers keep a page silent until someone clicks it once.
+function SoundHint() {
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    const check = () => setOn(soundOn());
+    const first = setTimeout(check, 600);
+    const t = setInterval(check, 1000);
+    return () => { clearTimeout(first); clearInterval(t); };
+  }, []);
+  return on ? null : <div className="tv-mute">Click anywhere on this screen to turn the sound on</div>;
+}
+
+function JoinCard({ tv }) {
+  const origin = joinOrigin(tv);
+  return (
+    <section className="join">
+      <div className="join-qr"><QRCodeSVG value={`${origin}/play?room=${tv.roomCode}`} size={300} level="M" bgColor="#ffffff" fgColor="#161310" /></div>
+      <div className="join-code" aria-label={`Room code ${tv.roomCode}`}>{tv.roomCode}</div>
+      <div className="join-how">Scan to join, or go to<b>{origin.replace(/^https?:\/\//, '')}</b></div>
+    </section>
+  );
+}
+
+// ---------- picking a game ----------
+function Picker({ st, tv, offer }) {
+  const host = playerIn(st, st.hostId);
+  return (
+    <div className="pick">
+      <JoinCard tv={tv} />
+      <section className="pick-main">
+        <h1 className="logo">Panic<br />Buttons</h1>
+        <p className="pick-line">
+          {!host ? 'First phone in runs the show.'
+            : host.connected ? <><b>{host.name}</b> is picking a game on their phone.</>
+              : <><b>{host.name}</b> dropped off. Anyone can take over from their phone.</>}
+        </p>
+        <div className="crew">{st.players.map((p) => <PlayerChip key={p.id} st={st} id={p.id} />)}</div>
+        {offer && <button className="old-room" onClick={() => socket.emit('tv:resume', offer.saved)}>Go back to room {offer.roomCode} ({offer.players} {offer.players === 1 ? 'player' : 'players'})</button>}
+      </section>
+      <ul className="games">
+        {GAMES.map((g) => (
+          <li key={g.id} className={g.soon ? 'soon' : ''}>
+            {g.icon}
+            <h2>{g.name}</h2>
+            <p>{g.tag}</p>
+            <span>{g.soon ? 'Coming soon' : g.range}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// ---------- the big red button ----------
+function Lobby({ st, tv, game }) {
+  const counting = st.phase === 'COUNTDOWN';
+  const { secondsLeft } = useClock(st.timer);
+  useEffect(() => { if (counting && secondsLeft > 0) playTick(0.8); }, [counting, secondsLeft]);
+  const here = st.players.filter((p) => p.connected);
+  const pressed = here.filter((p) => p.ready).length;
+  const host = playerIn(st, st.hostId);
+  let line = 'Everybody smash the button on your phone.';
+  if (counting) line = 'Here we go!';
+  else if (st.blocked) line = st.blocked;
+  else if (host && !host.connected) line = `${host.name} dropped off. Anyone can take over from their phone.`;
+  return (
+    <div className={`lobby ${counting ? 'counting' : ''}`}>
+      <JoinCard tv={tv} />
+      <section className="lobby-mid">
+        <RedButton down={counting}>{counting ? <span key={secondsLeft} className="count">{Math.max(1, secondsLeft ?? 3)}</span> : <><b>{pressed}</b><small>of {here.length} pressed</small></>}</RedButton>
+        <p className="lobby-line">{line}</p>
+      </section>
+      <section className="lobby-side">
+        <div className="lobby-game">{game.icon}<h1>{game.name}</h1></div>
+        <ol>{game.howTo(st).map((l) => <li key={l.b}><b>{l.b}</b> {l.t}</li>)}</ol>
+      </section>
+      <ul className="lamps" style={{ '--n': Math.max(5, Math.ceil(st.players.length / (st.players.length > 6 ? 2 : 1))) }}>
+        {st.players.map((p) => (
+          <li key={p.id} className={`${p.ready ? 'lit' : ''} ${p.connected ? '' : 'offline'}`} style={{ '--pc': colorOf(st, p.id) }}>
+            <i /><span>{p.name}</span>{!p.connected && <small>asleep</small>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// ---------- during a game ----------
+function TopBar({ st, tv }) {
+  return (
+    <header className="tv-top">
+      <span className="tv-pack">Panic Buttons</span>
+      <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one from their phone.` : `${st.modeName}, round ${st.round}`}</span>
+      <span className="tv-join">{joinOrigin(tv).replace(/^https?:\/\//, '')}<b>{st.roomCode}</b></span>
+    </header>
+  );
+}

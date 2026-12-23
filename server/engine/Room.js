@@ -1,0 +1,474 @@
+// The Panic Buttons engine: one room, its seats, its host, the lobby button,
+// timers and snapshots. A game (see modes/) plugs in phases, actions and views.
+//
+// The room outlives its games. Phones scan once and keep their seat while the
+// host switches games. Engine phases: PICK (choose a game), LOBBY (everyone
+// smashes the button), COUNTDOWN (all pressed). Everything after that belongs
+// to the game, except GAME_END, which every game must have.
+//
+// The TV only watches. The host is a player, and their phone is the remote.
+import { makeRoomCode, makeToken } from './codes.js';
+import { makeRng } from './rng.js';
+
+const CLEANUP_MS = 30 * 60 * 1000; // a room with nobody connected for this long is deleted
+const LOBBY_SEAT_MS = 3 * 60 * 1000; // between games, a phone gone for this long loses its seat
+const COUNTDOWN_MS = 3_000;
+export const MAX_SEATS = 10;
+const DEV_FAST_FACTOR = 4; // dev "fast timers"
+const DEV_FAST_MIN_MS = 3_000; // ...but never shorter than this
+const BOT_TICK_MS = 1_500;
+const BOT_NAMES = ['Ava', 'Ben', 'Cleo', 'Dez', 'Elle', 'Finn', 'Gus', 'Hana', 'Ike', 'June'];
+const BETWEEN = ['PICK', 'LOBBY', 'COUNTDOWN'];
+
+const err = (code, message) => ({ error: { code, message } });
+const rooms = new Map(); // code -> Room
+export const getRooms = () => rooms;
+
+export function createRoom({ io, modes, seed }) {
+  const room = new Room({ io, modes, seed, roomCode: makeRoomCode(rooms) });
+  rooms.set(room.roomCode, room);
+  return room;
+}
+
+export class Room {
+  constructor({ io, modes, roomCode, seed }) {
+    this.io = io;
+    this.modes = modes;
+    this.mode = null;
+    this.roomCode = roomCode;
+    this.tvToken = makeToken();
+    this.tvSockets = new Set();
+    this.rng = makeRng(seed ?? Math.floor(Math.random() * 2 ** 31));
+
+    this.players = new Map(); // playerId -> player, in join order
+    this.nextPlayerNum = 1;
+    this.hostId = null;
+
+    this.savedSettings = {}; // modeId -> settings, kept when the host switches games
+    this.settings = {};
+    this.phase = 'PICK';
+    this.round = 0;
+    this.roundData = null; // owned by the game
+    this.gameData = {}; // owned by the game
+
+    this.timerHandle = null;
+    this.timer = { endsAt: null, paused: false, remainingMs: null };
+
+    this.dev = false; // bots and fast timers allowed (TV opened with ?dev=1)
+    this.devFast = false;
+    this.botHandle = null;
+    this.lastSeenAt = Date.now();
+  }
+
+  // ---------- seats ----------
+  seats() {
+    return [...this.players.values()].filter((p) => !p.kicked);
+  }
+  // Seats in the current game: not waiting for the next round.
+  activePlayers() {
+    return this.seats().filter((p) => !p.pending);
+  }
+  inGame() {
+    return !BETWEEN.includes(this.phase) && this.phase !== 'GAME_END';
+  }
+
+  newSeat(name, extra = {}) {
+    const used = new Set(this.seats().map((p) => p.color));
+    const color = [...Array(MAX_SEATS).keys()].find((c) => !used.has(c)) ?? 0;
+    const player = {
+      id: `p${this.nextPlayerNum++}`,
+      name,
+      token: makeToken(),
+      color, // kept for as long as the seat is, whoever else leaves
+      connected: true,
+      socketId: null,
+      goneAt: null,
+      score: 0,
+      ready: false,
+      pending: this.inGame(), // joined mid-game: dealt in next round
+      kicked: false,
+      bot: false,
+      ...extra,
+    };
+    this.players.set(player.id, player);
+    return player;
+  }
+
+  joinPlayer({ socket, name, token }) {
+    const clean = typeof name === 'string' ? name.trim().slice(0, 16).trim() : '';
+    const byToken = token ? this.seats().find((p) => p.token === token) : null;
+    const byName = clean ? this.seats().find((p) => p.name.toLowerCase() === clean.toLowerCase()) : null;
+    let player = byToken;
+    if (!player && byName) {
+      // Same name on a phone that dropped: it's them, back without their token.
+      if (byName.connected) return err('NAME_TAKEN', 'Someone here already has that name.');
+      player = byName;
+    }
+    const rejoin = !!player;
+    if (!player) {
+      if (!clean) return err('BAD_NAME', 'Type your name first.');
+      if (this.seats().length >= MAX_SEATS) return err('ROOM_FULL', `This room is full (${MAX_SEATS} players).`);
+      player = this.newSeat(clean);
+    }
+    player.connected = true;
+    player.socketId = socket.id;
+    player.goneAt = null;
+    socket.join(this.roomCode);
+    socket.data.roomCode = this.roomCode;
+    socket.data.playerId = player.id;
+    this.ensureHost();
+    return { player, rejoin };
+  }
+
+  // Called when a socket goes away. The seat stays: a locked phone comes back to it.
+  markDisconnected(socketId) {
+    const p = this.seats().find((q) => q.socketId === socketId);
+    if (!p) return;
+    p.socketId = null;
+    p.connected = false;
+    p.goneAt = Date.now();
+    this.mode?.onPlayerDisconnected?.(this, p.id);
+    this.checkReady();
+    this.broadcast();
+  }
+
+  // Gone for good: kicked by the host, or they left on purpose.
+  removePlayer(playerId) {
+    const p = this.players.get(playerId);
+    if (!p || p.kicked) return false;
+    const socketId = p.socketId;
+    p.kicked = true;
+    p.connected = false;
+    p.socketId = null;
+    if (this.inGame()) this.mode.onPlayerKicked?.(this, playerId);
+    if (BETWEEN.includes(this.phase)) this.players.delete(playerId);
+    this.io.sockets.sockets.get(socketId)?.leave?.(this.roomCode);
+    this.ensureHost();
+    this.checkReady();
+    this.broadcast();
+    return true;
+  }
+
+  // ---------- the host ----------
+  ensureHost() {
+    const people = this.seats().filter((p) => !p.bot);
+    if (people.some((p) => p.id === this.hostId)) return;
+    this.hostId = (people.find((p) => p.connected) ?? people[0])?.id ?? null;
+  }
+  giveHost(playerId) {
+    const p = this.players.get(playerId);
+    if (!p || p.kicked || p.bot || !p.connected) return err('BAD_INPUT', "They can't host right now.");
+    this.hostId = playerId;
+    this.broadcast();
+    return {};
+  }
+  // Anyone may take over, but only while the host's phone is gone.
+  claimHost(playerId) {
+    if (this.players.get(this.hostId)?.connected) return err('NOT_ALLOWED', 'The host is back.');
+    return this.giveHost(playerId);
+  }
+
+  // ---------- picking a game ----------
+  pickMode(modeId) {
+    const mode = Object.hasOwn(this.modes, modeId) ? this.modes[modeId] : null;
+    if (!mode) return err('BAD_INPUT', "That game isn't ready yet.");
+    if (this.inGame()) return err('WRONG_PHASE', 'End this game first.');
+    this.mode = mode;
+    this.settings = this.savedSettings[mode.id] ??= Object.fromEntries(mode.settings.map((s) => [s.key, s.default]));
+    this.toLobby();
+    return {};
+  }
+  toLobby() {
+    this.resetGame();
+    for (const p of this.players.values()) p.ready = p.bot;
+    this.setPhase('LOBBY');
+  }
+  toPicker() {
+    this.resetGame();
+    this.mode = null;
+    this.settings = {};
+    this.setPhase('PICK');
+  }
+  resetGame() {
+    for (const [id, p] of this.players) {
+      if (p.kicked) this.players.delete(id);
+      p.score = 0;
+      p.pending = false;
+      p.ready = false;
+    }
+    this.round = 0;
+    this.roundData = null;
+    this.gameData = this.mode?.newGame?.() ?? {};
+  }
+
+  applySettings(patch) {
+    if (this.phase !== 'LOBBY') return err('WRONG_PHASE', 'Settings are locked once the game starts.');
+    for (const def of this.mode.settings) {
+      const v = patch?.[def.key];
+      if (v === undefined) continue;
+      if (!def.validate(v)) return err('BAD_INPUT', `Can't set ${def.label} to that.`);
+      this.settings[def.key] = v;
+    }
+    this.broadcast();
+    return {};
+  }
+
+  // ---------- the big red button ----------
+  pressReady(playerId) {
+    const p = this.players.get(playerId);
+    if (!p || p.ready || this.phase !== 'LOBBY') return {}; // extra smashes are just fun
+    p.ready = true;
+    this.checkReady();
+    this.broadcast();
+    return {};
+  }
+  whyNotStart() {
+    const n = this.seats().filter((p) => p.connected).length;
+    if (n < this.mode.minPlayers) return `${this.mode.name} needs ${this.mode.minPlayers} players. You have ${n}.`;
+    if (n > this.mode.maxPlayers) return `${this.mode.name} takes up to ${this.mode.maxPlayers} players. You have ${n}.`;
+    return null;
+  }
+  // All connected phones pressed: start counting. Someone new walks in, or too
+  // few are left: stop counting.
+  checkReady() {
+    if (this.phase !== 'LOBBY' && this.phase !== 'COUNTDOWN') return;
+    const here = this.seats().filter((p) => p.connected);
+    const go = here.length > 0 && here.every((p) => p.ready) && !this.whyNotStart();
+    if (go && this.phase === 'LOBBY') this.setPhase('COUNTDOWN');
+    else if (!go && this.phase === 'COUNTDOWN') this.setPhase('LOBBY');
+  }
+  startGame() {
+    const why = this.whyNotStart();
+    if (why) { if (this.phase === 'COUNTDOWN') this.setPhase('LOBBY'); return err('BAD_INPUT', why); }
+    this.resetGame();
+    // A phone that isn't here now is dealt in when it comes back.
+    for (const p of this.players.values()) p.pending = !p.connected;
+    this.setPhase(this.mode.firstPhase);
+    return {};
+  }
+
+  // ---------- phases ----------
+  setPhase(phase) {
+    this.clearTimer();
+    this.phase = phase;
+    if (phase === 'COUNTDOWN') this.startTimer(COUNTDOWN_MS, { raw: true });
+    this.mode?.phases[phase]?.onEnter?.(this);
+    this.broadcast();
+  }
+
+  // One action from a phone (or a bot). Games return { to } to change phase,
+  // { silent } when they sent their own small events, { error } to complain.
+  act(playerId, type, payload = {}) {
+    const handler = this.mode?.phases[this.phase]?.actions?.[type];
+    if (!handler) return err('WRONG_PHASE', "Can't do that right now.");
+    const res = handler(this, playerId, payload) ?? {};
+    if (res.error) return res;
+    if (res.to) this.setPhase(res.to);
+    else if (!res.silent) this.broadcast();
+    return res;
+  }
+
+  hostSkip() {
+    if (!this.inGame()) return err('WRONG_PHASE', 'Nothing to skip.');
+    const res = this.mode.phases[this.phase]?.onTimeout?.(this);
+    if (res?.to) this.setPhase(res.to);
+    else this.broadcast();
+    return {};
+  }
+  endGame() {
+    if (!this.inGame()) return err('WRONG_PHASE', 'No game is running.');
+    this.setPhase('GAME_END');
+    return {};
+  }
+
+  // ---------- timers ----------
+  scaleMs(ms) {
+    if (!(this.dev && this.devFast)) return ms;
+    return Math.max(Math.min(ms, DEV_FAST_MIN_MS), Math.round(ms / DEV_FAST_FACTOR));
+  }
+  setDevFast(on) {
+    this.devFast = !!on;
+    if (this.timerHandle && !this.timer.paused && this.phase !== 'COUNTDOWN') {
+      const left = Math.max(0, this.timer.endsAt - Date.now());
+      const scaled = on ? Math.max(Math.min(left, DEV_FAST_MIN_MS), Math.round(left / DEV_FAST_FACTOR)) : left * DEV_FAST_FACTOR;
+      this.startTimer(scaled, { raw: true, hidden: this.timer.hidden });
+    }
+    this.broadcast();
+  }
+
+  // hidden: a deadline phones and TV must not know (Hot Wire's fuse). They learn
+  // that a timer runs, never when it ends, not even while it is paused.
+  startTimer(ms, { raw = false, hidden = false } = {}) {
+    if (!raw) ms = this.scaleMs(ms);
+    this.clearTimer();
+    this.timer = { endsAt: Date.now() + ms, paused: false, remainingMs: null, hidden };
+    this.armTimer(ms);
+  }
+  armTimer(ms) {
+    this.timerHandle = setTimeout(() => this.onTimerFired(), ms);
+    this.timerHandle.unref?.(); // the HTTP server keeps the process alive, not the games
+  }
+  clearTimer() {
+    clearTimeout(this.timerHandle);
+    this.timerHandle = null;
+    this.timer = { endsAt: null, paused: false, remainingMs: null };
+  }
+  // A bug in one game's timer must not take down every room.
+  onTimerFired() {
+    this.timerHandle = null;
+    try {
+      if (this.phase === 'COUNTDOWN') { this.startGame(); return; }
+      const res = this.mode?.phases[this.phase]?.onTimeout?.(this);
+      if (res?.to) this.setPhase(res.to);
+      else this.broadcast();
+    } catch (e) {
+      console.error(`💥 timer error in ${this.roomCode}/${this.phase}:`, e);
+      this.toast('Something broke. The host can skip ahead or end the game.', 'warn');
+    }
+  }
+  pauseTimer() {
+    if (!this.inGame() || !this.timerHandle || this.timer.paused) return;
+    clearTimeout(this.timerHandle);
+    this.timerHandle = null;
+    this.timer.paused = true;
+    this.timer.remainingMs = Math.max(0, this.timer.endsAt - Date.now());
+    this.broadcast();
+  }
+  resumeTimer() {
+    if (!this.timer.paused) return;
+    this.timer.paused = false;
+    this.timer.endsAt = Date.now() + this.timer.remainingMs;
+    this.armTimer(this.timer.remainingMs);
+    this.timer.remainingMs = null;
+    this.broadcast();
+  }
+
+  // ---------- dev bots ----------
+  addBots(count) {
+    const taken = new Set(this.seats().map((p) => p.name.toLowerCase()));
+    for (const name of BOT_NAMES) {
+      if (count <= 0 || this.seats().length >= MAX_SEATS) break;
+      if (taken.has(name.toLowerCase())) continue;
+      this.newSeat(name, { bot: true, ready: true });
+      count -= 1;
+    }
+    this.checkReady();
+    this.broadcast();
+  }
+  setBots(count) {
+    if (!this.dev) return err('NOT_ALLOWED', 'Bots need dev mode.');
+    if (this.inGame()) return err('WRONG_PHASE', 'Change bots between games.');
+    for (const [id, p] of this.players) if (p.bot) this.players.delete(id);
+    this.addBots(Math.min(MAX_SEATS, Math.max(0, Math.round(Number(count)) || 0)));
+    clearInterval(this.botHandle);
+    this.botHandle = null;
+    if (this.seats().some((p) => p.bot)) {
+      this.botHandle = setInterval(() => this.botsAct(), BOT_TICK_MS);
+      this.botHandle.unref?.();
+    }
+    return {};
+  }
+  // Every bot does at most one thing. What it does is the game's business.
+  botsAct() {
+    const before = this.phase;
+    for (const bot of this.activePlayers().filter((p) => p.bot)) {
+      try {
+        const move = this.mode?.botAct?.(this, bot.id);
+        if (move) this.act(bot.id, move.type, move.payload);
+      } catch (e) {
+        console.error(`🤖 bot error in ${this.roomCode}/${this.phase}:`, e);
+      }
+      if (this.phase !== before) break;
+    }
+  }
+
+  // ---------- lifecycle ----------
+  // Run by the server every minute. Returns true when the room can go.
+  sweep(now = Date.now()) {
+    const phones = this.seats().some((p) => p.connected && !p.bot);
+    if (phones || this.tvSockets.size) this.lastSeenAt = now;
+    if (now - this.lastSeenAt > CLEANUP_MS) return true;
+    if (phones && BETWEEN.includes(this.phase)) {
+      for (const p of this.seats()) if (!p.connected && now - p.goneAt > LOBBY_SEAT_MS) this.removePlayer(p.id);
+    }
+    return false;
+  }
+  destroy() {
+    this.clearTimer();
+    clearInterval(this.botHandle);
+  }
+
+  // ---------- messages ----------
+  toast(text, kind = 'info') {
+    this.emitRoom('toast', { text, kind });
+  }
+  // A small event for the TV and every phone, for games that are too fast to
+  // send the whole room on every tap. Pair it with { silent: true }.
+  emitRoom(event, payload) {
+    this.io.to(this.roomCode).emit(event, payload);
+  }
+  privateTo(playerId, event, payload) {
+    const p = this.players.get(playerId);
+    if (p?.socketId) this.io.sockets.sockets.get(p.socketId)?.emit(event, payload);
+  }
+  broadcast() {
+    this.emitRoom('room:state', this.publicSnapshot());
+    for (const p of this.seats()) if (p.connected) this.privateTo(p.id, 'player:private', this.privateSnapshot(p.id));
+  }
+
+  // What everyone may see. Secrets belong in the game's privateView.
+  publicSnapshot() {
+    const m = this.mode;
+    const view = m && this.phase !== 'PICK' ? m.publicView(this) : {};
+    return {
+      roomCode: this.roomCode,
+      mode: m?.id ?? null,
+      modeName: m?.name ?? null,
+      minPlayers: m?.minPlayers ?? null,
+      maxPlayers: m?.maxPlayers ?? MAX_SEATS,
+      phase: this.phase,
+      round: this.round,
+      hostId: this.hostId,
+      blocked: this.phase === 'LOBBY' ? this.whyNotStart() : null,
+      settingDefs: (m?.settings ?? []).map((s) => ({ key: s.key, label: s.label, options: s.options ?? null, optionLabels: s.optionLabels ?? null })),
+      settings: { ...this.settings },
+      dev: this.dev,
+      devFast: this.dev && this.devFast,
+      players: this.seats().map((p) => ({
+        id: p.id, name: p.name, color: p.color, connected: p.connected, score: p.score, ready: p.ready, pending: p.pending, bot: p.bot,
+      })),
+      timer: {
+        endsAt: this.timer.hidden ? null : this.timer.endsAt,
+        paused: this.timer.paused,
+        remainingMs: this.timer.hidden ? null : this.timer.remainingMs,
+        hidden: !!this.timer.hidden,
+        serverNow: Date.now(),
+      },
+      ...view,
+    };
+  }
+  // What only this player may see.
+  privateSnapshot(playerId) {
+    const p = this.players.get(playerId);
+    const view = this.mode && this.phase !== 'PICK' ? this.mode.privateView(this, playerId) : {};
+    return { playerId, name: p?.name, pending: !!p?.pending, ...view };
+  }
+}
+
+export function startSweep(io) {
+  const t = setInterval(() => {
+    for (const [code, room] of rooms) {
+      try {
+        if (!room.sweep()) continue;
+        room.destroy();
+        rooms.delete(code);
+        io.in(code).socketsLeave(code);
+        console.log(`🧹 Room ${code} removed (empty for 30 min)`);
+      } catch (e) {
+        console.error(`💥 sweep error in ${code}:`, e);
+      }
+    }
+  }, 60_000);
+  t.unref?.();
+  return t;
+}
