@@ -1,4 +1,28 @@
 {
+  "cold-sweat": {
+    "dj": "Lefty",
+    "voice": "am_michael",
+    "speed": 1.0,
+    "lines": [
+      "Cold Sweat, eighty-eight one. I'm Lefty, retired bomb squad. People always ask me, red wire or blue wire? Honestly? I just close my eyes, pucker up, and hope for the best. Works on dates, too."
+    ]
+  },
+  "tick-tock": {
+    "dj": "Miles Overdue",
+    "voice": "bm_fable",
+    "speed": 1.0,
+    "lines": [
+      "Tick Tock FM, ninety-one five. I'm Miles Overdue. I'm never in a rush, and I always last the whole song. Ask anyone! Actually... don't ask anyone."
+    ]
+  },
+  "last-call": {
+    "dj": "Ruby Nightcap",
+    "voice": "bf_isabella",
+    "speed": 0.95,
+    "lines": [
+      "Last Call Lounge, ninety-four three. I'm Ruby Nightcap. The lights are low, the drinks are strong, and I've seen how you look at that big red button. Go on, darling. I won't tell."
+    ]
+  },
   "sugar-rush": {
     "dj": "Kiki Pop",
     "voice": "af_bella",
@@ -7,12 +31,36 @@
       "Sugar Rush, ninety-seven seven! It's Kiki Pop! I've had nine sodas, I can hear colors, and my doctor has stopped returning my calls! Turn it up!"
     ]
   },
+  "easy-does-it": {
+    "dj": "Sebastian Smooth",
+    "voice": "bm_george",
+    "speed": 0.95,
+    "lines": [
+      "Good evening, gorgeous. Sebastian Smooth, Easy Does It, one hundred point three. I've been told my voice should come with a warning label. I've also been told to stop calling. Mixed signals!"
+    ]
+  },
+  "heavy-boots": {
+    "dj": "Tank",
+    "voice": "am_fenrir",
+    "speed": 0.95,
+    "lines": [
+      "Heavy Boots, one oh two point nine. They call me Tank. I lift trucks, I cry at weddings, and I am always the little spoon. So get over here. And bring snacks."
+    ]
+  },
   "night-shift": {
     "dj": "Nell",
     "voice": "af_nicole",
     "speed": 1.0,
     "lines": [
       "You're listening to Night Shift, one oh five point five. I'm Nell. It's just you, me... and whoever is standing behind you. Oh. They like this song."
+    ]
+  },
+  "sunburn": {
+    "dj": "Sunny Burns",
+    "voice": "af_heart",
+    "speed": 1.1,
+    "lines": [
+      "Sunburn FM, one oh eight point one! I'm Sunny Burns! The drinks are cold, the sand is everywhere, and I need a volunteer to do my back. You! No, not you. The cute one!"
     ]
   }
 }
