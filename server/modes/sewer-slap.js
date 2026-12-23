@@ -319,7 +319,7 @@ export const sewerSlapMode = {
 
   settings: [
     // Pops stay up 30% longer and there are no cops.
-    { key: 'gentle', label: 'Gentle mode', default: false, validate: (v) => typeof v === 'boolean' },
+    { key: 'gentle', label: 'Gentle mode', default: false, optionLabels: { false: 'Off', true: 'On: slower, no cops' }, validate: (v) => typeof v === 'boolean' },
   ],
 
   newGame() {

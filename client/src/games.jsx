@@ -4,6 +4,10 @@ import PhoneHotWire from './hotwire/PhoneHotWire.jsx';
 import TvHotWire from './hotwire/TvHotWire.jsx';
 import { listenHotWire } from './hotwire/events.js';
 import { howToWire } from './hotwire/hotwire-ui.jsx';
+import PhoneSewerSlap from './sewer/PhoneSewerSlap.jsx';
+import TvSewerSlap, { SewerLobby } from './sewer/TvSewerSlap.jsx';
+import { listenSewerSlap } from './sewer/events.js';
+import { howToSlap, roundTitle } from './sewer/sewer-ui.jsx';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -23,9 +27,17 @@ export const GAMES = [
     skipLabel: (st) => (st.phase === 'LIVE' ? 'Blow it now' : 'Skip ahead'),
   },
   {
-    id: 'sewer-slap', name: 'Sewer Slap', soon: true, range: '3 to 8 players',
+    id: 'sewer-slap', name: 'Sewer Slap', range: '3 to 8 players',
     tag: 'Your phone is a manhole. Slap whatever pops up.',
     icon: icon('M32 8 A24 24 0 1 1 31.9 8 Z', <g className="cut"><path d="M20 22 H44 M16 32 H48 M20 42 H44" /></g>),
+    Phone: PhoneSewerSlap,
+    Tv: TvSewerSlap,
+    LobbyArt: SewerLobby,
+    listen: listenSewerSlap,
+    howTo: (st) => howToSlap(!!st.settings?.gentle),
+    title: (st) => `Sewer Slap, ${roundTitle(st)}`,
+    holdRemote: (st) => st.phase === 'LIVE',
+    skipLabel: (st) => (st.phase === 'RING' ? 'Start with this ring' : 'Skip ahead'),
   },
   {
     id: 'mayday', name: 'Mayday', soon: true, range: '3 to 8 players',

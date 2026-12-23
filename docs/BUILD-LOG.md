@@ -2,6 +2,30 @@
 
 Newest first.
 
+## 2026-12-22: Sewer Slap Phase 2, screens and sound
+
+**Done**
+- **Playable from the picker**, with Gentle mode in the settings. Screens and sounds are in `client/src/sewer/`.
+- **Phone:** lid, rumble, pop, Yank arrows, freeze, splats. The whole screen is the target. All tap rules are in `sewer-state.js` (`readTap`), with tests.
+- **TV:** lobby street, ring setup, tunnels, Stolen and Busted, the King, slow-motion replay, winner and stats. Dwellers are placed from the server's clock (`tv-motion.js`).
+- **Sound:** all synthesized, no files.
+
+**Decided while building**
+- **Left is left:** your left neighbor is on your left on the TV too, so the street fills from right to left.
+- **Host goes first:** other phones can't tap into the ring before the host, because people are still smashing the red button.
+- **Host controls during a round:** press and hold the crown. A quick touch counts as a slap.
+- **A few kind rules on the phone:** taps in the first 0.2 s of a rumble, or 0.2 s after your lid closes, do nothing. Tapping an arrow up to 0.5 s after it goes out is a late Yank and freezes you.
+- **The freeze says why:** "Too soon" or "Too late".
+- **The cop is blue, not red**, because red means "press me" in this pack.
+
+**Tested in Chrome:** a full game with a TV and 5 phones (pause, a dropped phone, a latecomer, the King, a winner), 8 players on fast timers, a forced tie into sudden death, and the Hot Wire run. Pops show on the TV and phones about 25 ms apart (half of them; 9 in 10 within 60 ms), all on one computer.
+
+**Not tested:** real phones, and nobody has listened to the sounds. A meter shows they play; whether they sound good needs ears.
+
+**How to test:** `PORT=3047 node server/index.js`, then `node test/qa-sewer.mjs http://<LAN IP>:3047 /tmp/pb-sewer` (about 5 minutes, saves screenshots).
+
+**Next:** Phase 3, polish. Best after a try on real phones.
+
 ## 2026-12-22: Sewer Slap Phase 1, the game on the server
 
 **Done**

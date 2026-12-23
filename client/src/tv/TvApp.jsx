@@ -62,7 +62,7 @@ export default function TvApp() {
           {(st.phase === 'LOBBY' || st.phase === 'COUNTDOWN') && <Lobby st={st} tv={tv} game={game} />}
           {!between && game && (
             <>
-              <TopBar st={st} tv={tv} />
+              <TopBar st={st} tv={tv} game={game} />
               <main className="tv-main"><game.Tv st={st} /></main>
               {st.timer.paused && <div className="tv-paused"><b>Paused</b><span>{hostName(st)} can start it again.</span></div>}
             </>
@@ -184,6 +184,7 @@ function Lobby({ st, tv, game }) {
       <section className="lobby-side">
         <div className="lobby-game">{game.icon}<h1>{game.name}</h1></div>
         <ol>{game.howTo(st).map((l) => <li key={l.b}><b>{l.b}</b> {l.t}</li>)}</ol>
+        {game.LobbyArt && <game.LobbyArt pressed={pressed} />}
       </section>
       <ul className="lamps" style={{ '--n': Math.max(5, Math.ceil(st.players.length / (st.players.length > 6 ? 2 : 1))) }}>
         {st.players.map((p) => (
@@ -197,11 +198,11 @@ function Lobby({ st, tv, game }) {
 }
 
 // ---------- during a game ----------
-function TopBar({ st, tv }) {
+function TopBar({ st, tv, game }) {
   return (
     <header className="tv-top">
       <span className="tv-pack">Panic Buttons</span>
-      <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one from their phone.` : `${st.modeName}, round ${st.round}`}</span>
+      <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one from their phone.` : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
       <span className="tv-join">{joinOrigin(tv).replace(/^https?:\/\//, '')}<b>{st.roomCode}</b></span>
     </header>
   );

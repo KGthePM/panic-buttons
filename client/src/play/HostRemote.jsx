@@ -1,6 +1,6 @@
 // What only the host's phone shows: pick a game, change settings, pause, skip,
 // end, and look after the players.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { GAMES } from '../games.jsx';
 import { colorOf } from '../ui.jsx';
@@ -67,7 +67,21 @@ export function EndTools() {
 export function HostRemote({ st, me, game }) {
   const [open, setOpen] = useState(false);
   const [sure, setSure] = useState(null); // the action waiting for a second tap
+  const holdTimer = useRef(null);
   const paused = st.timer.paused;
+  // When the whole screen is there to be slapped, a touch must not open this:
+  // the game asks for a press and hold instead.
+  const hold = !!game?.holdRemote?.(st);
+  const letGo = () => clearTimeout(holdTimer.current);
+  const opener = hold ? {
+    onPointerDown: () => { holdTimer.current = setTimeout(() => setOpen(true), 600); },
+    onPointerUp: letGo,
+    onPointerCancel: letGo,
+    onPointerLeave: letGo,
+    onContextMenu: (e) => e.preventDefault(),
+    onClick: (e) => { if (e.detail === 0) setOpen(true); }, // keyboard
+  } : { onClick: () => setOpen(true) };
+  useEffect(() => letGo, [hold]);
   const playing = !['PICK', 'LOBBY', 'COUNTDOWN'].includes(st.phase);
   useEffect(() => setSure(null), [open, st.phase]);
   const run = (type, payload, close = true) => () => { socket.emit(type, payload); setSure(null); if (close) setOpen(false); };
@@ -78,7 +92,7 @@ export function HostRemote({ st, me, game }) {
   return (
     <>
       {paused && !open && <div className="bar"><p>Paused.</p><button className="btn go" onClick={run('host:resume')}>Resume</button></div>}
-      {!paused && <button className="remote" aria-label="Host controls" onClick={() => setOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z M3 6l5 4 4-7 4 7 5-4-2 10H5z" /></svg></button>}
+      {!paused && <button className="remote" aria-label="Host controls" {...opener}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z M3 6l5 4 4-7 4 7 5-4-2 10H5z" /></svg></button>}
       {open && (
         <Sheet title="Host controls" onClose={() => setOpen(false)}>
           {playing && (

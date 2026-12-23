@@ -8,7 +8,7 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 |---|---|---|
 | Phase 0: engine | Done | `PLAN-panic-buttons.md` |
 | Hot Wire | Playable, copied from the earlier project. **Not yet tried on real phones in this version** | `SPEC-hot-wire.md` (section 10 wins) |
-| **Sewer Slap** | **Phase 1 done (server only).** Next: Phase 2, screens and sound | `SPEC-sewer-slap.md` (the box at the top wins) |
+| **Sewer Slap** | **Phase 2 done: playable.** Not yet tried on real phones. Next: Phase 3, polish | `SPEC-sewer-slap.md` (the box at the top wins) |
 | Don't Move | Not started. Reuses Sewer Slap's clock sync | Missing: the owner needs to send it |
 | Mayday | Not started. Biggest, so it goes last | `SPEC-mayday.md` (the box at the top wins) |
 
@@ -16,13 +16,13 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 
 ```
 We're continuing Panic Buttons in this repo.
-Sewer Slap Phase 1 is on the local branch worktree-bridge-cse_01PFCooQq1Pdd4HseN4g3NQk.
-If main doesn't have docs/SPEC-sewer-slap.md yet, merge that branch into main first.
+Sewer Slap Phase 2 is on the local branch worktree-bridge-cse_01PFCooN8zYVSarWPHPKns9W.
+If main doesn't have client/src/sewer yet, merge that branch into main first.
 Then read docs/HANDOFF.md,
 then docs/BUILD-LOG.md and section 2 (pack rules) of docs/PLAN-panic-buttons.md.
-Build Phase 2 of Sewer Slap (screens and sound) from docs/SPEC-sewer-slap.md. The box at the top wins.
+Build Phase 3 of Sewer Slap (polish) from docs/SPEC-sewer-slap.md. The box at the top wins.
 
-My notes from playing Hot Wire: (add any, or delete this line)
+My notes from playing: (add any, or delete this line)
 ```
 
 ## What Sewer Slap added to the engine
@@ -38,7 +38,7 @@ My notes from playing Hot Wire: (add any, or delete this line)
 
 ## Waiting on the owner
 - [ ] Send the Don't Move spec.
-- [ ] Sewer Slap, once it's playable: is 3 minutes long enough, and is the golden one too fast?
+- [ ] Play Sewer Slap on real phones. Do big slaps register, are the rumble and bonk loud enough, is 3 minutes long enough, and is the golden one too fast?
 - [ ] Play Hot Wire on real phones. iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
 - [ ] If phones can't load the page: `sudo ufw allow 3003/tcp`.
 
@@ -46,13 +46,13 @@ My notes from playing Hot Wire: (add any, or delete this line)
 - No lobby music yet. The plan wants a short loop per game.
 - The server doesn't restart after a reboot (no service set up).
 - Git is local only, nothing is pushed.
-- The `qa-browser.mjs` run has only been done in Chrome.
+- The browser runs (`qa-browser.mjs`, `qa-sewer.mjs`) have only been done in Chrome.
 
 ## Running it
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 70 pass
+npm test                                 # 82 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: add `?dev=1`, join by phone, tap the crown, add bots.
 - Test on a spare port (`PORT=3047`), not 3003.
