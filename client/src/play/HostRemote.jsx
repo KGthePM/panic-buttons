@@ -10,7 +10,7 @@ import { STATIONS, stationOf } from '../audio/stations.js';
 const send = (type, payload) => () => socket.emit(type, payload);
 
 // The one way back to the game list. It looks the same everywhere: arrow and all.
-const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4 6.5 12l8 8" /></svg>;
+export const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4 6.5 12l8 8" /></svg>;
 export const BackToGames = ({ children = 'All games', className = '' }) => (
   <button className={`btn back ${className}`} onClick={send('host:picker')}><Arrow />{children}</button>
 );

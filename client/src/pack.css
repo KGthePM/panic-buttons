@@ -169,6 +169,17 @@ ul, ol { list-style: none; }
 .lobby-left .p-bots b { font-size: 30px; }
 .lobby-left .p-bots .btn { font-size: 40px; line-height: 1; min-height: 46px; }
 .mouse .lobby:not(.counting) .p-bots { visibility: visible; }
+/* back to the game list: over the middle of the lobby, or where the pack's name is */
+.btn.tv-back { font-size: 28px; border-width: 5px; border-radius: 20px; min-height: 68px; padding: 8px 20px; visibility: hidden; }
+.btn.tv-back .arrow { width: 30px; height: 30px; vertical-align: -7px; }
+.mouse .btn.tv-back { visibility: visible; }
+.mouse .tv-back:not(.danger):hover { background: var(--yellow-2); }
+.lobby .tv-back { position: absolute; left: 552px; top: 84px; }
+.tv-home { flex: none; display: grid; align-items: center; justify-items: start; }
+.tv-home > * { grid-area: 1 / 1; }
+.mouse .tv-home .tv-pack { visibility: hidden; }
+.viewport:not(.mouse) .tv-home:not(:has(.tv-pack)) { display: none; }
+.tv-left:not(:has(.tv-pack)) { gap: 14px; }
 .tv-paused .btn { zoom: 1.8; visibility: hidden; background: var(--yellow); color: var(--black); }
 .mouse .tv-paused .btn { visibility: visible; }
 .mouse .games button:not(:disabled):hover { background: var(--yellow-2); }
