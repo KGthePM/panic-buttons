@@ -8,6 +8,92 @@ Pack: Panic Buttons. Built on the Panic Buttons engine, separate from the earlie
 
 ---
 
+> **Review, Dec 22, before building (this box wins over the text below)**
+>
+> **Decided by the owner**
+> 1. **Fires need a caller.** The player whose station is burning sees it and yells for the Firefighter.
+> 2. Fires never start at the Firefighter's own station.
+> 3. With 7 or more players, either Patcher can fix a Middle leak.
+> 4. Mayday has its own four code shapes (circle, square, triangle, star). Hot Wire no longer has any.
+> 5. **A sea monster can rise dead ahead** (the owner's idea). It gives the rudder's Center a use.
+> 6. Shooting and how pumping works were left to Claude, below.
+>
+> **Sea monster**
+> - The Lookout sees it and yells "Monster!". The Helm steers to Center, which aims the cannon on the bow. The Lookout taps a big **Fire** button.
+> - **No separate gunner.** The Lookout only talked before, so the cannon gives them something to do, and it works from 3 players. With two Lookouts, both see it and either can fire.
+> - The shot hits only if the rudder is at Center when the tap arrives. Otherwise it splashes and the cannon reloads for 1 second, so mashing doesn't help.
+> - Hit: it dives. Not hit in time: same as a missed wave, +12% water and one sailor knocked down.
+> - Notice: 10 / 5 / 4 seconds on Calm Seas / Rough / Hurricane. It takes longer than a wave because two people have to act.
+> - 1 in 3 waves is a monster instead. For how many problems run at once, and for clashing with rocks, it counts as a wave.
+> - The Fire button only shows while there's a monster.
+> - **It's a secret too:** until it's hit or lands, the TV shows the same dark shape as for a wave, and the Lookout's phone plays the same horn. The TV's countdown ring has no numbers, so the longer notice doesn't stand out.
+> - Our own monster design. "Monsters hit" goes into the crew stats, for the Lookout and the Helm.
+>
+> **Pumping**
+> - **Hold to pump** is at the bottom of every phone all the time, not only when idle.
+> - While you hold, everything else on your station is hidden, info and buttons. Let go and it's back at once. So everyone chooses between pumping and watching, including the Lookout, Radio and Navigator, who otherwise pump for free.
+> - Alerts still get through: the sound plays and the screen flashes, without saying what it is.
+> - Water never goes below 0%.
+>
+> **Balance** (a rough simulation with guessed crews: 3 and 4 players sank almost every game, average crews of 7 and 8 were always rescued)
+> - **Pumping is shared:** 2% per second when the whole crew holds, split evenly. That's still 0.5% each with 4 players.
+> - **Problems follow the crew size.** Pause = how long after a problem ends before the next one takes its place.
+>
+>   | Players | At once, storms 1 / 2 / 3 | Pauses |
+>   |---|---|---|
+>   | 3 | 1 / 2 / 2 | x1.5 |
+>   | 4 | 1 / 2 / 2 | x1 |
+>   | 5 | 1 / 2 / 3 | x1.5 |
+>   | 6 | 1 / 2 / 3 | x1 |
+>   | 7 | 2 / 3 / 3 | x1.25 |
+>   | 8 | 2 / 3 / 3 | x1 |
+>
+>   Base pauses: 3-6 s, 2-5 s and 1-3 s in storms 1, 2 and 3. These replace "leaks every 8-12 seconds". Leaks are picked twice as often as fires or rocks, waves (monsters included) 1.5 times. At most one wave, one rock, one fire, and one leak per spot. Sets of waves in storm 3 come one after the other.
+> - In the simulation this rescues an average crew 65-85% of the time on Rough, at every size. Monsters aren't in that simulation. Phase 1 adds `scripts/sim-mayday.mjs`, which runs the real rules, and tunes from there.
+> - **Difficulty:** storms are always 75 seconds.
+>
+>   | | Wave notice | Rock notice | Fire spreads after | Pauses |
+>   |---|---|---|---|---|
+>   | Calm Seas | 6 s | 10 s | 16 s | x1.5 |
+>   | Rough | 3 s | 5 s | 8 s | x1 |
+>   | Hurricane | 2.5 s | 4 s | 6 s | x0.7 |
+>
+> **Fixed gaps: rules**
+> - **Rocks:** steer away. Rock left needs Right, rock right needs Left. Center gets hit too, or the Helm could park there and ignore the Navigator.
+> - **Rock and wave clash:** in storms 1 and 2 they hit at least 1.5 seconds apart, so a good Helm can do both. In storm 3 they may truly clash.
+> - **Finding the fire:** the Firefighter's phone says "Fire!" but not where, and lists the stations. Tapping the right one shows the flames. A wrong one is just lost time. The TV shows smoke over the ship, never which station.
+> - **Smoke** hides information as well as buttons, or it wouldn't bother the Lookout or Radio. No pumping either. It stays on that one station until the fire is out.
+> - **Codes** are checked when the last color is tapped. A new code clears whatever was already tapped, also on the other Patcher's phone.
+> - **Leaks have no time limit,** so no countdown ring on the TV. Everything else has one.
+> - **End of a storm:** open problems vanish, unfinished waves, monsters and rocks do no damage, smoke clears. Nothing starts that couldn't land before the end.
+> - **Calm:** water drops by 20 points (50% becomes 30%), not by a fifth. Stars use the water at the end of storm 3, before any drain.
+> - **Knocked down:** never someone who's away. If their finger is still on the pump afterwards, they carry on pumping.
+> - **Pause** hides all station info, or the Radio could read out codes at leisure. Everything resumes with the time it had left.
+> - **"Most waves called right"** can't be measured, because the phones don't hear anyone. Count waves taken well while you were Lookout or Helm. Fastest patch names both the Radio and the Patcher.
+> - **Host ends the game early:** neither rescued nor sunk, no stars.
+>
+> **Fixed gaps: people**
+> - **Stations need an intro.** Before storm 1 too, show the swap reveal, then your station and its job in a few words for at least 5 seconds. It happens inside the 10 seconds of calm.
+> - **Swap:** everyone gets a different job from last time, and no job twice in a game where possible. A second Patcher or Lookout counts as the same job.
+> - **At each swap, stations go only to phones that are there,** using the table for that number. So nobody stays missing for more than one storm.
+> - **Reassign:** the server picks who takes over, one station at a time, keeping talking pairs apart. With 3 players a dropped Helm has to be split: the Radio can steer but not patch, the Lookout can patch but not steer. Their phone shows both stations. The owner gets it back on return.
+> - **Down to 2 players:** Lookout + Radio and Helm + Patcher still works. With 1 left at a swap, the game ends.
+> - **Latecomers,** and anyone back after a swap dealt them out, pump until the next swap. A ninth player waits for the next game.
+>
+> **For Phase 2**
+> - **Keep the secret on the TV.** A wave at one edge of the screen gives away its side, so it rises behind the ship. Sailors must not point, look or tap colors in a way that tells. After a hit the side can be shown.
+> - **Three color systems is too many.** Colors in codes mean codes, sailor colors mean players. Stations get an icon and a name, no color of their own.
+> - **Hold to pump** works like Don't Move's hold: block long-press menus, and the server stops the pump if the phone goes silent.
+> - Flames stay clear of the host's crown and the screen edges.
+> - The last 10 seconds of storm 3, and water above 80%, need their own sound.
+> - The pack's silent video replaces Wake Lock, and the Join tap turns sound on, so "Tap to arm" only shows after a reload.
+>
+> **Kept as written** until people have played it: 3 storms of 75 seconds, the station swap, rocks from 6 players, stars. A game is about 4 to 5 minutes, not 5-6.
+
+Pack: Panic Buttons. Built on the Panic Buttons engine, separate from the earlier project.
+
+---
+
 > **Decided Dec 22, before building. These win over the sections below.**
 > 1. **Fires need a caller.** The player whose station is burning sees it and yells for the Firefighter.
 > 2. Fires never start at the Firefighter's own station.
@@ -171,7 +257,7 @@ This session is Phase 1 only: Mayday on the server, plugged into the Panic Butto
 - Water level, pumping from any idle player, knockdowns, sinking at 100%.
 - 3 storms, calm breaks with drain, station swap, rescue, stars, crew stats, difficulty setting.
 - Each phone gets only its station's private data; the TV gets only public data.
-- Write full-game tests at 3, 5 and 8 players, plus a test that no private data (codes, wave sides, rock sides) ever reaches the TV or the wrong phone.
+- Write full-game tests at 3, 5 and 8 players, plus a test that no private data (codes, wave sides, rock sides, monsters, which station is burning) ever reaches the TV or the wrong phone.
 Run all modes' tests, commit, add a BUILD-LOG entry, and stop. Report to the owner.
 ```
 

@@ -10,7 +10,7 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 | Hot Wire | Playable, copied from the earlier project. **Not yet tried on real phones in this version** | `SPEC-hot-wire.md` (section 10 wins) |
 | **Sewer Slap** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
-| **Mayday** | **Next.** Not started. The biggest one | `SPEC-mayday.md` (the box at the top wins) |
+| **Mayday** | **Next.** Spec reviewed Dec 22, not started. The biggest one | `SPEC-mayday.md` (the box at the top wins) |
 
 ## Prompt for the next chat
 
@@ -33,7 +33,7 @@ Next: Mayday. Read docs/SPEC-mayday.md (the box at the top wins) and build Phase
 - Order: Sewer Slap, Don't Move, Mayday.
 - Human testing and polish come at the very end, once all the games are built (Dec 22). That includes Phase 3 of Sewer Slap and of every game after it.
 - The host runs everything from their phone. The TV only watches.
-- The owner wants games kept simple: fix real gaps, don't add mechanics. Mayday stays as written plus "the burning station's player yells for the Firefighter".
+- The owner wants games kept simple: fix real gaps, don't add mechanics. Mayday's gaps and numbers are settled in the box at the top of its spec.
 
 ## Waiting on the owner
 - Nothing right now.
