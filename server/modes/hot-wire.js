@@ -35,7 +35,6 @@ const CLUTCH_MS = 2_000;
 const MARKS = [0.6, 0.85];
 const MARK_JITTER = 0.05;
 
-const PASS_BACK_FROM = 4; // living players needed for the no-pass-back rule
 const MAX_LAG_MS = 10_000; // tap delays outside 0..this are bad clocks, not slow wifi
 
 // The pattern lock: dots 0-8, left to right, top to bottom.
@@ -172,18 +171,14 @@ function giveWire(room, toId, fromId = null) {
   dealHold(room);
 }
 
-// Who the holder may pass to.
+// Who the holder may pass to: every other living player, whoever just passed it
+// to them included. Hiding that one left so few choices that the next was easy to guess.
 export function passTargets(room) {
-  const { holderId, fromId } = room.roundData.hold;
-  const alive = living(room);
-  const others = alive.filter((p) => p.id !== holderId);
-  // With 3 left, a no-pass-back rule leaves a single choice and the wire just
-  // goes round in a circle, so the rule needs 4 or more.
-  const allowed = alive.length >= PASS_BACK_FROM ? others.filter((p) => p.id !== fromId) : others;
+  const { holderId } = room.roundData.hold;
+  const others = living(room).filter((p) => p.id !== holderId);
   // A dropped phone can't pass, so handing it the wire would freeze the round.
-  const online = (list) => list.filter((p) => p.connected);
-  const pick = [online(allowed), online(others), others].find((list) => list.length) ?? [];
-  return pick.map((p) => p.id);
+  const online = others.filter((p) => p.connected);
+  return (online.length ? online : others).map((p) => p.id);
 }
 
 function holdView(room) {

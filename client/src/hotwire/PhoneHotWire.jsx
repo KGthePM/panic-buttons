@@ -199,7 +199,7 @@ function MyBoom({ st, boom, flash }) {
       <div className="hw-myboom-text">
         <h1>{boom.out ? 'You’re out' : 'You lost a life'}</h1>
         <Lives n={boom.livesLeft} max={st.maxLives} popped={flash} />
-        <p>{boom.out ? 'You’re a Spark now. Next round, jam someone.' : `${livesLeft(boom.livesLeft)}. The wire won’t start with you.`}</p>
+        <p>{boom.out ? 'You’re a Spark now. Next round, jam someone.' : `${livesLeft(boom.livesLeft)}.`}</p>
       </div>
       {flash && <div className="hw-white" />}
     </div>

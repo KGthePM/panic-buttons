@@ -12,6 +12,14 @@ Newest first.
 
 **Not tested:** real phones, and `qa-move.mjs`.
 
+## 2026-12-23: Hot Wire, everyone can be picked
+
+**From playtesting:** the next player was guessable, mostly with bots, and not everyone was on the list.
+
+**Cause:** the no-pass-back rule. The bots pick evenly (checked over 400 rounds each with 3, 4 and 5 players), but with 4 left each had only 2 choices.
+
+**Done:** the rule is gone. Only players who are out or offline are missing from the list. The phone no longer says "The wire won't start with you", which stopped being true.
+
 ## 2026-12-23: Hot Wire, random starts and longer patterns later on
 
 **From playtesting:** fun, but who starts should be random, and always starting on 4 dots gets boring.

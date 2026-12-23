@@ -34,7 +34,7 @@ Something in the network has gone wrong, and the signal is live. Whoever holds t
 3. **Repeat:** the holder drags (or taps) the same line, like an Android pattern lock.
    - **Right:** the player picker appears.
    - **Wrong:** a short buzz, and a new pattern plays. No penalty beyond the lost time.
-4. **Pick:** big tiles with every living player's name and color, except the holder and the player who just passed to them (no instant pass-backs) **[default]**. Tap one to pass.
+4. **Pick:** big tiles with every living player's name and color except the holder (see §10.3). Tap one to pass.
 5. **Zap:** the wire jumps. The TV draws it flying from one player's color to the other's. The new holder's phone goes red at once.
 6. **Boom:** when the hidden fuse ends, the server blows the wire. The holder's phone flashes white, then black, with a boom. The TV shows who blew up and how many lives they have left.
 7. **Short break:** 4 seconds of scoreboard, then the next round arms itself. The host can pause between rounds.
@@ -62,7 +62,7 @@ A host setting with four levels. Normal is the default.
 
 - Everyone starts with **3 lives** **[default]**. Lose them all and you're out.
 - Players who are out become **Sparks**, so nobody sits on their phone bored. Once per round, a Spark can tap **Jam** on one living player. If that player gets the wire during that round, their line snaps partway once and they draw the same pattern again. The TV shows a small static burst on the jammed player's color, but not who jammed them.
-- The game ends when one player is left. With 2 players left, the no-pass-back rule turns off, since there's nobody else.
+- The game ends when one player is left.
 
 ## 5. Scoring
 
@@ -124,7 +124,7 @@ These settle the open questions below and override the sections above.
 
 1. **Lives: auto by table size**, 3 up to 6 players and 2 from 7 (host can force 1, 2 or 3). Three lives each runs about 21 minutes at 10 players; auto gives about 5 min at 3 players, 12 at 6, 9 at 7 and 14 at 10.
 2. **Fuse: 20-50 s**, as written. Longer on Hard and Extra hard, see 14.
-3. **No pass-backs needs 4+ living players**, not 3. With 3 left it leaves one choice, so the wire would just circle.
+3. **Passing straight back is allowed** (2026-12-23, after playing). The old rule hid whoever just passed to you with 4+ players left. People missed the player on the list, and with 4 left only 2 choices remained, so the next one was easy to guess.
 4. **Spark Jam stays.** One Jam per Spark per round, one snapped line per jammed player per round, halfway along a right line. A wrong line doesn't use the Jam up. On Easy there is no line to snap, so the first Pass tap fizzles.
 5. **Pattern lock, not color cards** (2026-12-22, after Phase 2: the cards with shapes looked cheesy). A 3x3 grid, **4, 5 then 6 dots**, because a 3-dot line is too easy. Lines only join neighbours, diagonals included, and never reuse a dot, so a line can't run over a dot that isn't part of it. The line sends itself at the last dot or the first wrong one. Lifting a finger early costs nothing.
 6. **Jam points land on the end screen**, not at the boom. On the scoreboard they'd show who jammed whom.

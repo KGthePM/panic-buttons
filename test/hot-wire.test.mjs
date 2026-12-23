@@ -460,26 +460,23 @@ test('400 passes raced against the boom on real timers: it always ends one of tw
   assert.ok(inTime > 20 && inTime < 380, `both endings happened (${inTime} of 400 in time)`);
 });
 
-test('no pass-backs with 4+ players left; allowed at 3 and 2', () => {
-  const room = makeRoom(4);
+test('every other living player can be picked, whoever just passed included', () => {
+  const room = makeRoom(5);
   start(room);
-  const a = hold(room).holderId;
-  solve(room);
-  assert.equal(passTargets(room).length, 3, 'nobody passed yet: everyone else is open');
-  const b = passTargets(room)[0];
-  pass(room, b);
-  solve(room);
-  assert.ok(!passTargets(room).includes(a));
-  assert.ok(!passTargets(room).includes(b));
-  pass(room, a);
-  assert.equal(hold(room).holderId, b, 'the server refuses a pass-back');
-
-  const out = room.activePlayers().map((p) => p.id).filter((id) => id !== a && id !== b);
-  setLives(room, { [out[0]]: 0 });
-  assert.ok(passTargets(room).includes(a), '3 left: pass-back open');
-  assert.ok(!passTargets(room).includes(out[0]), 'never to a Spark');
-  setLives(room, { [out[1]]: 0 });
-  assert.deepEqual(passTargets(room), [a]);
+  const ids = room.activePlayers().map((p) => p.id);
+  for (const alive of [5, 4, 3, 2]) {
+    const a = hold(room).holderId;
+    const b = ids.find((id) => id !== a && lives(room, id) > 0);
+    solve(room);
+    pass(room, b);
+    solve(room);
+    const want = ids.filter((id) => id !== b && lives(room, id) > 0);
+    assert.equal(want.length, alive - 1);
+    assert.deepEqual(room.privateSnapshot(b).hold.targets.toSorted(), want.toSorted());
+    pass(room, a);
+    assert.equal(hold(room).holderId, a, 'straight back is fine');
+    setLives(room, { [ids.findLast((id) => id !== a && lives(room, id) > 0)]: 0 });
+  }
 });
 
 test('lives: auto by table size, and out at 0', () => {
