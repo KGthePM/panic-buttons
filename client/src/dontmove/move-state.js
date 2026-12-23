@@ -15,7 +15,7 @@ export function runDistance(ms) {
 
 export const NO_MOVE = {
   key: null, // room and round
-  runners: {}, // id -> { d, from, caught, caughtIn, out, finished }
+  runners: {}, // id -> { d, from, k, caught, caughtIn, out, finished }
   guard: null, // { n, kind: turn or fake, at, face, back }
   caughts: {}, // id -> { n, d, at }: the last time each was caught, for the show
   lastCaught: null,
@@ -34,7 +34,7 @@ const patch = (s, id, change) => (s.runners[id] ? { ...s, runners: { ...s.runner
 
 export const onGuard = (s, guard) => ({ ...s, guard: { back: null, ...guard } });
 export const onBack = (s, { n, at }) => (s.guard?.n === n ? { ...s, guard: { ...s.guard, back: at } } : s);
-export const onRun = (s, { id, d, on, at }) => patch(s, id, { d, from: on ? at : null, finished: !on && d >= TRACK });
+export const onRun = (s, { id, d, on, at, k = 1 }) => patch(s, id, { d, from: on ? at : null, k, finished: !on && d >= TRACK });
 export function onCaught(s, { id, n, d, out }, now) {
   const next = patch(s, id, { d: out ? d : 0, from: null, caught: (s.runners[id]?.caught ?? 0) + 1, caughtIn: n, out });
   const hit = { id, n, d, at: now, out };
@@ -68,11 +68,23 @@ export function headTurn(g, now) {
   return now >= g.back + TURN_BACK ? 0 : 1 - ease((now - g.back) / TURN_BACK);
 }
 
+// The whistle in a race. ready: tap it. wait: it's busy, or it just faked and won't
+// fall for that twice. blown: a fake is coming that only you know about. fast: the
+// fake is over, the speed lasts until it really looks.
+// blownAt: when this phone blew it; has: the server says there's one left.
+export function whistleStage({ has, blownAt, guard, now }) {
+  if (has) return guardStage(guard, now) !== 'away' || guard?.kind === 'fake' ? 'wait' : 'ready';
+  if (!blownAt) return null;
+  if (!guard || guard.at <= blownAt) return 'blown';
+  if (guard.kind === 'turn') return now >= guard.face ? null : 'fast';
+  return now >= guard.face ? 'fast' : 'blown';
+}
+
 // ---------- the runners ----------
 export function placeAt(r, g, now) {
   if (!r.from) return r.d;
   const face = g?.kind === 'turn' && g.face > r.from ? g.face : Infinity; // nobody moves while it looks
-  return Math.min(TRACK, r.d + runDistance(Math.min(now, face) - r.from));
+  return Math.min(TRACK, r.d + (r.k ?? 1) * runDistance(Math.min(now, face) - r.from));
 }
 // Caught, and the guard is still looking.
 export const isGrey = (r, g, now) => r?.caughtIn != null && r.caughtIn === g?.n && guardStage(g, now) === 'look';

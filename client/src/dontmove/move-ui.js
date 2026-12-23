@@ -4,12 +4,11 @@ import { listNames, nameIn, seconds } from '../words.js';
 export const raceTitle = (st) => (st.roundType === 'sudden' ? 'Sudden Death' : `race ${st.round} of ${st.races}`);
 
 // The rules in three lines, same on every phone.
-export function howToRun(gentle) {
+export function howToRun(difficulty) {
   return [
     { b: 'Hold your screen to run.', t: 'Hold longer, go faster.' },
-    { b: 'Red? Let go!', t: 'Caught? Back to the start.' },
-    gentle ? { b: 'First to the Watchman wins.', t: 'Tap it out!' }
-      : { b: 'A yellow “?” is a fake.', t: 'Keep running, if you dare.' },
+    { b: 'Red? Let go!', t: 'Caught? Back to the start, but you get a whistle.' },
+    { b: 'A yellow “?” is a fake.', t: difficulty === 'gentle' ? 'Somebody whistled. Keep running!' : 'Keep running, if you dare.' },
   ];
 }
 

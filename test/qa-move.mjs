@@ -82,7 +82,7 @@ await host.page.tap('.p-games button:has-text("Don\'t Move")');
 await tv.waitForSelector('.dm-lobby');
 await host.page.tap('text=Settings');
 await wait(300);
-check(await host.page.locator('.seg button >> nth=1').isVisible(), 'Gentle mode is in the settings');
+check(await host.page.locator('.seg button >> nth=1').isVisible(), 'Difficulty is in the settings');
 await shot(host.page, '01-host-settings');
 await host.page.tap('text=Done');
 await shot(tv, '02-tv-lobby');

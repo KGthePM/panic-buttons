@@ -178,7 +178,7 @@ function Ready({ st }) {
   return (
     <div className="dm-ready">
       <h1>{title}</h1>
-      <p>{final ? 'Double points. Caught means out.' : st.round === 1 ? 'Hold to run. Let go before it looks.' : 'First to the Watchman wins.'}</p>
+      <p>{final ? 'Double points. Caught means out.' : st.round === 1 ? 'Hold to run. Let go before it looks.' : 'Caught? Whistle, and run extra fast.'}</p>
       <b key={n}>{n}</b>
     </div>
   );

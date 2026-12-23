@@ -1,6 +1,6 @@
 // Don't Move on the phone: the whole screen is one button. Its color says run or
 // stop, and so does a big word, because half the time you're watching the TV.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
@@ -10,7 +10,7 @@ import { vibrate } from '../audio/sound.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { listNames, nameIn, signed } from '../words.js';
-import { TRACK, guardStage, isGrey, livePlace, momentsOf, placeAt } from './move-state.js';
+import { TRACK, guardStage, isGrey, livePlace, momentsOf, placeAt, whistleStage } from './move-state.js';
 import { closeCall, outcome, placeOf } from './move-ui.js';
 import { useFinger } from './useFinger.js';
 import { playAlarm, playClear, playDragged, playPea, playThunk, playTwitch, playWon, useFootsteps } from './moveSounds.js';
@@ -24,7 +24,7 @@ export default function PhoneDontMove({ st, priv }) {
   else if (priv.spotter) screen = <Spotter st={st} priv={priv} />;
   else if (!st.runners[id]) screen = <Late st={st} />;
   // One screen from "get ready" to the end, so a finger that's down early counts.
-  else screen = <Race st={st} id={id} />;
+  else screen = <Race st={st} id={id} has={priv.whistle} />;
   return <div className="phone dm" style={{ '--me': colorOf(st, id) }}>{screen}</div>;
 }
 
@@ -38,7 +38,7 @@ const Late = ({ st }) => (
 // ---------- running ----------
 const WORDS = { warn: 'Let go!', look: 'Don’t move', fake: '?', caught: 'Caught', paused: 'Paused', done: 'You made it!' };
 
-function Race({ st, id }) {
+function Race({ st, id, has }) {
   const move = useGame((s) => s.move);
   const { secondsLeft } = useClock(st.timer);
   const { guard } = move;
@@ -66,7 +66,7 @@ function Race({ st, id }) {
   const final = st.roundType === 'sudden';
   let small = null;
   if (stage === 'ready') small = final ? 'Caught means out' : 'Hold to run';
-  else if (stage === 'caught') small = spent ? 'Lift your finger' : 'Back to the start';
+  else if (stage === 'caught') small = spent ? 'Lift your finger' : final ? null : 'Back to the start, with a whistle';
   else if (stage === 'go' && spent) small = 'Lift, then hold';
   const word = stage === 'ready' ? Math.min(3, Math.max(1, secondsLeft ?? 3))
     : stage === 'go' ? (running ? 'Run!' : 'Hold to run')
@@ -78,7 +78,31 @@ function Race({ st, id }) {
         <div className="dm-disc"><b key={stage === 'ready' ? word : stage} style={{ '--len': Math.max(...String(word).split(' ').map((w) => w.length)) }}>{word}</b></div>
       </div>
       <p className="dm-small">{small}</p>
+      {!final && <Peep live={live} has={has} guard={guard} now={now} />}
     </div>
+  );
+}
+
+// Caught in a race: one tap and the guard fakes while you
+// run extra fast. Not part of the big button, and
+// it stays put while you can't use it, so a late tap never makes you run.
+function Peep({ live, has, guard, now }) {
+  const [blownAt, setBlownAt] = useState(null);
+  useEffect(() => { if (!live) setBlownAt(null); }, [live]);
+  const is = live ? whistleStage({ has, blownAt, guard, now }) : null;
+  useEffect(() => { if (!is) setBlownAt(null); }, [is]);
+  if (!is) return null;
+  // No sound: the others shouldn't know.
+  const blow = () => {
+    if (is !== 'ready') return;
+    setBlownAt(serverNow());
+    vibrate(40);
+    socket.emit('player:whistle');
+  };
+  return (
+    <button type="button" className={`dm-peep ${is}`} aria-disabled={is !== 'ready'} onPointerDown={blow} onClick={(e) => { if (e.detail === 0) blow(); }}>
+      <Pea /><b>{is === 'blown' ? 'Super fast! Next one’s fake' : is === 'fast' ? 'Super fast!' : is === 'wait' ? 'Not yet' : 'Whistle'}</b>
+    </button>
   );
 }
 

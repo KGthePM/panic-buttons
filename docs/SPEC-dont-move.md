@@ -22,6 +22,12 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 > - Overall tie after "caught the fewest times": they share the win.
 > - Wake Lock needs HTTPS, so phones use the pack's silent video instead.
 >
+> **Added Dec 23, after two playtesters played it**
+> - **Difficulty** replaces the Gentle switch: Gentle, Normal, Hard. Hard: warnings 25% shorter (0.75 to 0.45 s), 1 fake in 3, and it can turn again after 1 second instead of 2. Numbers: `LEVELS` in `server/modes/dont-move.js`.
+> - **Whistle in races:** every catch earns one, at most one at a time, gone when the race ends. It makes the guard fake within 2 seconds, and whoever blew it runs 2.5 times as fast until the next real look (`BOOST`). Only their phone knows; the TV says "Whistle!" when the fake is over. It doesn't work right after a fake, or the guard would never look.
+> - **Why the speed:** with the fake alone, simulated players who got caught came back no more often than without a whistle. With it, about 1 race in 5 is won by someone who was caught in it (average players).
+> - Someone who falls for a whistled fake and is caught on the next turn gives the whistler +1, as in the final. In Sudden Death the whistle works as before, without the speed.
+>
 > **For Phase 2**
 > - Long presses: block text selection, the context menu and the magnifier, or phones will interrupt the hold. Make the whole screen the button, and keep holding if the finger slides.
 > - Two fingers: still running until the last one lifts.

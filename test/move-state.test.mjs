@@ -23,6 +23,23 @@ test('the guard: warn, look, away, and a fake is over at face', () => {
   assert.deepEqual([at(fake, 10_500), at(fake, 11_000)], ['fake', 'away']);
 });
 
+test('the whistle in a race: ready, not yet, blown, gone', () => {
+  const is = (o) => m.whistleStage({ has: true, blownAt: null, guard: null, now: 20_000, ...o });
+  const fake = { ...turn, kind: 'fake' };
+  assert.equal(is({ has: false }), null);
+  assert.equal(is({}), 'ready');
+  assert.equal(is({ guard: turn }), 'wait');
+  assert.equal(is({ guard: { ...turn, back: 14_000 } }), 'ready');
+  assert.equal(is({ guard: fake }), 'wait', 'not right after a fake');
+  assert.equal(is({ has: false, blownAt: 9_000 }), 'blown');
+  assert.equal(is({ has: false, blownAt: 9_000, guard: fake, now: 10_500 }), 'blown');
+  assert.equal(is({ has: false, blownAt: 9_000, guard: fake, now: 11_000 }), 'fast');
+  assert.equal(is({ has: false, blownAt: 9_000, guard: turn, now: 10_500 }), 'fast');
+  assert.equal(is({ has: false, blownAt: 9_000, guard: turn, now: 11_000 }), null);
+  const r = run({ from: 9_000, k: 2 });
+  assert.equal(m.placeAt(r, null, 11_000), 2 * m.runDistance(2_000), 'and twice as far on the screens too');
+});
+
 test('its head is all the way round exactly when it looks, and a fake never is', () => {
   assert.equal(m.headTurn(turn, 10_000), 0);
   assert.ok(m.headTurn(turn, 10_990) < 1);

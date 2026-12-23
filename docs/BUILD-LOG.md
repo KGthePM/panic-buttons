@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-23: Don't Move, Hard mode and a whistle for whoever gets caught
+
+**From playtesting:** great now. Wanted a hard mode, and a way to catch up after being caught.
+
+**Done:** see "Added Dec 23" in the box of the spec. The simulator shows comebacks now, and `nowhistle` turns the race whistles off.
+
+**Tested:** `npm test`, the simulator, and part of a Hard race in Chrome with three phones: caught, whistle with a second finger while running, the fake, the speed.
+
+**Not tested:** real phones, and `qa-move.mjs`.
+
 ## 2026-12-23: Hot Wire, random starts and longer patterns later on
 
 **From playtesting:** fun, but who starts should be random, and always starting on 4 dots gets boring.

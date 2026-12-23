@@ -11,7 +11,8 @@
 //
 // Two secrets: when the guard turns next, and when it will look away. Clients
 // learn each one only LEAD ms ahead (move:guard, move:back). Who blew the
-// whistle stays secret until the final is over.
+// whistle stays secret until the round is over. In a race, so does the whistle
+// itself until its fake is done: only the one who blew it knows to keep running.
 
 const RACES = 4;
 const MS = { ready: 3_000, suddenReady: 4_500, finish: 2_500, break: 5_000 };
@@ -32,11 +33,17 @@ const OLDEST = 1_500; // a message can't claim to be older than this
 // First round to final.
 const WARN = [1_000, 900, 800, 700, 600];
 const GAP_MAX = [6_000, 5_500, 5_000, 4_500, 4_000];
-const GAP_MIN = 2_000;
 const LOOK = [2_000, 4_000];
-const GENTLE = 1.5;
-// Never two in a row, so 1 in 3 after a real turn makes 1 in 4 overall.
-const FAKE_AFTER_REAL = 1 / 3;
+// warn: times WARN. fakes: the chance after a real turn. Never two in a row, so
+// 1 in 3 makes 1 in 4 overall, and 1 in 2 makes 1 in 3. gapMin: the soonest it
+// turns again; on Hard it can snap straight back round.
+const LEVELS = {
+  gentle: { warn: 1.5, fakes: 0, gapMin: 2_000 },
+  normal: { warn: 1, fakes: 1 / 3, gapMin: 2_000 },
+  hard: { warn: 0.75, fakes: 1 / 2, gapMin: 1_000 },
+};
+const level = (room) => LEVELS[room.settings.difficulty];
+export const BOOST = 2.5; // a race whistle: this much faster until the next look
 const WHISTLE_WAIT = 1_500; // with the warning's LEAD, the fake comes within 2 s
 const POINTS = [5, 4, 3, 2, 1];
 
@@ -60,7 +67,8 @@ export function runTime(d) {
 
 const newRunner = () => ({
   d: 0, // where they stand; while running, where this run began
-  hold: null, // { from, seen }: finger down since, last heard of
+  hold: null, // { from, seen, k }: finger down since, last heard of, times the speed
+  fast: null, // whistled in a race: when. See speedOf
   lastAt: 0, // nothing they send can be older than what they sent before
   caught: 0,
   caughtIn: null, // the turn that caught them: grey until it looks away
@@ -72,11 +80,17 @@ function placeAt(room, r, t) {
   if (!r.hold) return r.d;
   const face = room.roundData.look?.face ?? Infinity;
   const until = face > r.hold.from ? Math.min(t, face) : t;
-  return Math.min(TRACK, r.d + runDistance(until - r.hold.from));
+  return Math.min(TRACK, r.d + r.hold.k * runDistance(until - r.hold.from));
 }
+// The whistle's boost lasts until the guard has really looked.
+const isFast = (room, r, t) => {
+  const { look } = room.roundData;
+  return !!r.fast && !(look && look.face > r.fast && t >= look.face);
+};
+const newHold = (room, r, from) => ({ from, seen: from, k: isFast(room, r, from) ? BOOST : 1 });
 function sendRun(room, id, at) {
   const r = room.roundData.runners.get(id);
-  room.emitRoom('move:run', { id, d: r.d, on: !!r.hold, at });
+  room.emitRoom('move:run', { id, d: r.d, on: !!r.hold, k: r.hold?.k ?? 1, at });
 }
 function stop(room, id, at) {
   const r = room.roundData.runners.get(id);
@@ -114,7 +128,7 @@ function hold(room, id, payload) {
     }
     from = look.back;
   }
-  r.hold = { from, seen: from };
+  r.hold = newHold(room, r, from);
   sendRun(room, id, from);
   return SILENT;
 }
@@ -146,7 +160,7 @@ function seenHolding(room, id, r, t) {
   const facing = look && from < look.face;
   // Reaching the guard before it faces you beats being caught.
   if (placeAt(room, r, end) >= TRACK) {
-    finish(room, id, r, from + runTime(TRACK - r.d));
+    finish(room, id, r, from + runTime((TRACK - r.d) / r.hold.k));
     return false;
   }
   if (facing && end > look.face + GRACE) {
@@ -175,7 +189,7 @@ function noteLetGo(room, id, r, t) {
     if (!rd.closest || margin < rd.closest.margin) rd.closest = call;
     if (!g.closest || margin < g.closest.margin) g.closest = call;
   }
-  if (fake && from < fake.at && t >= fake.at && t <= fake.face) {
+  if (fake && fake.by !== id && from < fake.at && t >= fake.at && t <= fake.face) {
     statsOf(g, id).fakes += 1;
     fake.fell.add(id);
   }
@@ -186,17 +200,17 @@ function catchRunner(room, id, look) {
   const r = rd.runners.get(id);
   const d = placeAt(room, r, look.face);
   r.hold = null;
+  r.fast = null;
   r.caught += 1;
   r.caughtIn = look.n;
   statsOf(room.gameData, id).caught += 1;
   for (const bait of look.baits) if (bait.fell.has(id)) rd.goodWhistles.add(bait.by);
   r.d = isFinal(room) ? d : 0;
   if (isFinal(room)) r.out = { n: look.n, d };
+  else rd.whistled.delete(id); // every catch in a race earns a whistle; they don't add up
   room.emitRoom('move:caught', { id, n: look.n, d, out: !!r.out });
-  if (r.out) {
-    sendPrivate(room, id); // they're a Spotter now
-    if (look.settled) checkFinal(room); // or wait for the others in this look
-  }
+  sendPrivate(room, id); // they have a whistle now, and in the final they're a Spotter
+  if (r.out && look.settled) checkFinal(room); // or wait for the others in this look
 }
 
 function finish(room, id, r, at) {
@@ -211,7 +225,7 @@ const finishers = (room) => [...room.roundData.runners.values()].filter((r) => r
 
 // ---------- the guard ----------
 const step = (room) => Math.min(room.round, RACES + 1) - 1;
-const warnMs = (room) => Math.round(WARN[step(room)] * (room.settings.gentle ? GENTLE : 1));
+const warnMs = (room) => Math.round(WARN[step(room)] * level(room).warn);
 
 // Only the newest plan counts: a whistle replaces the one before it.
 function plan(room, ms, fn) {
@@ -221,10 +235,11 @@ function plan(room, ms, fn) {
 }
 // The guard's back is turned from `from` on. Pick the next turn, tell nobody.
 function planTurn(room, from) {
-  const at = from + room.rng.int(GAP_MIN, GAP_MAX[step(room)]);
+  const at = from + room.rng.int(level(room).gapMin, GAP_MAX[step(room)]);
   plan(room, at - LEAD - Date.now(), () => {
     const rd = room.roundData;
-    const fake = !room.settings.gentle && !rd.lastFake && room.rng.next() < FAKE_AFTER_REAL;
+    const { fakes } = level(room);
+    const fake = fakes > 0 && !rd.lastFake && room.rng.next() < fakes;
     if (fake) startFake(room, at);
     else startTurn(room, at);
   });
@@ -242,6 +257,7 @@ function startFake(room, at, by = null) {
   rd.fake = Object.assign(newMove(room, 'fake', at), { by, fell: new Set() });
   if (by) rd.baits.push(rd.fake);
   room.emitRoom('move:guard', guardView(rd.fake));
+  if (by && !isFinal(room)) room.after(rd.fake.face - Date.now(), () => room.emitRoom('move:whistle', {}));
   planTurn(room, rd.fake.face);
 }
 function startTurn(room, at) {
@@ -269,7 +285,7 @@ function settleLook(room, look) {
   checkFinal(room);
 }
 
-// ---------- Sudden Death ----------
+// ---------- Sudden Death and the whistle ----------
 const isFinal = (room) => room.roundData.type === 'sudden';
 const standing = (room) => [...room.roundData.runners].filter(([, r]) => !r.out);
 function checkFinal(room) {
@@ -285,13 +301,35 @@ function guardBusy(rd, now = Date.now()) {
   const m = rd.guard;
   return rd.whistling || (!!m && now < (m.kind === 'fake' ? m.face : m.back ?? Infinity));
 }
-// While the guard is busy a tap does nothing and the whistle isn't used up.
+// Also when they're running already: that run goes on, faster.
+function speedUp(room, id) {
+  const r = room.roundData.runners.get(id);
+  const now = Date.now();
+  r.fast = r.lastAt = now;
+  if (!r.hold) return;
+  r.d = placeAt(room, r, now);
+  r.hold = newHold(room, r, now);
+  sendRun(room, id, now);
+}
+// Spotters get one. In a race it's for whoever was caught, to catch up with.
+function hasWhistle(room, id) {
+  const rd = room.roundData;
+  if (rd.whistled.has(id)) return false;
+  if (isFinal(room)) return isSpotter(room, id);
+  const r = rd.runners.get(id);
+  return !!r && r.caught > 0 && !r.finishedAt;
+}
+// While the guard is busy a tap does nothing and the whistle isn't used up. In a
+// race that's also so right after a fake: many whistles in turn would keep it
+// from ever looking.
 function whistle(room, id) {
   const rd = room.roundData;
-  if (room.timer.paused || !isSpotter(room, id) || rd.whistled.has(id) || guardBusy(rd)) return SILENT;
+  if (room.phase !== 'LIVE' || room.timer.paused || !hasWhistle(room, id) || guardBusy(rd)) return SILENT;
+  if (!isFinal(room) && rd.guard?.kind === 'fake') return SILENT;
   rd.whistled.add(id);
   rd.whistling = id;
-  room.emitRoom('move:whistle', {}); // never says who
+  if (isFinal(room)) room.emitRoom('move:whistle', {}); // never says who
+  else speedUp(room, id);
   sendPrivate(room, id);
   const wait = room.rng.int(0, WHISTLE_WAIT);
   plan(room, wait, () => {
@@ -368,13 +406,15 @@ function botsRun(room) {
     for (const p of room.activePlayers()) {
       if (!room.botPlays(p.id) || room.phase !== 'LIVE') continue;
       if (isSpotter(room, p.id)) { if (rng.next() < 0.02) whistle(room, p.id); continue; }
+      if (hasWhistle(room, p.id) && rng.next() < 0.02) whistle(room, p.id);
       const m = rd.guard;
       const b = rd.bots.get(p.id) ?? { n: null, letGoAt: Infinity, wait: rng.int(150, 600) };
       rd.bots.set(p.id, b);
       if (m && m.n !== b.n) {
         b.n = m.n;
         const slow = rng.next() < 0.08 ? 700 : 0;
-        b.letGoAt = m.kind === 'turn' || rng.next() < 0.35 ? m.at + rng.int(300, 650) + slow : Infinity;
+        const mine = m.kind === 'fake' && rd.fake?.by === p.id;
+        b.letGoAt = !mine && (m.kind === 'turn' || rng.next() < 0.35) ? m.at + rng.int(300, 650) + slow : Infinity;
         b.wait = rng.int(200, 700);
       }
       if (rd.runners.get(p.id)?.hold) {
@@ -398,8 +438,12 @@ export const dontMoveMode = {
   maxPlayers: 10,
 
   settings: [
-    // Warnings last 50% longer and the guard never fakes. Whistles still work.
-    { key: 'gentle', label: 'Gentle mode', default: false, optionLabels: { false: 'Off', true: 'On: slower, no fakes' }, validate: (v) => typeof v === 'boolean' },
+    // See LEVELS. Whistles work on all of them, so Gentle has those fakes only.
+    {
+      key: 'difficulty', label: 'Difficulty', options: Object.keys(LEVELS), default: 'normal',
+      optionLabels: { gentle: 'Gentle (slower, fakes only by whistle)', normal: 'Normal', hard: 'Hard (faster, more fakes)' },
+      validate: (v) => Object.hasOwn(LEVELS, v),
+    },
   ],
 
   newGame() {
@@ -453,7 +497,7 @@ export const dontMoveMode = {
           fake: null, // the last fake
           lastFake: false,
           baits: [], // whistled fakes since the last real turn
-          whistled: new Set(),
+          whistled: new Set(), // who used theirs up
           whistling: null, // who, between the tap and the fake; never public
           goodWhistles: new Set(),
           closest: null,
@@ -487,7 +531,12 @@ export const dontMoveMode = {
         for (const [id, r] of rd.runners) if (r.hold) stop(room, id, r.hold.seen);
         const m = rd.guard;
         const cutOff = rd.whistling ?? (m?.kind === 'fake' && Date.now() < m.face ? m.by : null);
-        if (cutOff) rd.whistled.delete(cutOff);
+        for (const r of rd.runners.values()) if (rd.look?.face > r.fast) r.fast = null; // used up
+        if (cutOff) {
+          rd.whistled.delete(cutOff);
+          const r = rd.runners.get(cutOff);
+          if (r) r.fast = null;
+        }
         Object.assign(rd, { guard: null, look: null, fake: null, whistling: null });
       },
       onResume(room) {
@@ -539,18 +588,17 @@ export const dontMoveMode = {
     out.roundType = rd.type;
     // from: running since then, starting at d (see runDistance).
     out.runners = Object.fromEntries([...rd.runners].map(([id, r]) => [id, {
-      d: r.d, from: r.hold?.from ?? null, caught: r.caught, caughtIn: r.caughtIn, out: !!r.out, finished: !!r.finishedAt,
+      d: r.d, from: r.hold?.from ?? null, k: r.hold?.k ?? 1, caught: r.caught, caughtIn: r.caughtIn, out: !!r.out, finished: !!r.finishedAt,
     }]));
     out.guard = rd.guard && guardView(rd.guard);
-    out.whistling = !!rd.whistling;
+    out.whistling = isFinal(room) && !!rd.whistling;
     out.result = rd.result;
     return out;
   },
 
   privateView(room, id) {
     const rd = room.roundData;
-    const spotter = !!rd && isSpotter(room, id);
-    return { spotter, whistle: spotter && !rd.whistled.has(id) };
+    return { spotter: !!rd && isSpotter(room, id), whistle: !!rd && hasWhistle(room, id) };
   },
 };
 
