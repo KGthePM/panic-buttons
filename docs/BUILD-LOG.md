@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-23: Don't Move, buttons stuck running
+
+**From playing on real phones:** people let go and still got caught, and then couldn't run any more.
+
+**Cause:** the word under the finger is replaced when the warning starts, and the phone could then miss the lift. It went on reporting a finger that was gone: caught, and no new run, because that finger "had to come up first".
+
+**Fixed** in `useFingerEvents.js` (Mayday's pump uses it too): the touched element is also asked about the lift, and a new first finger clears any lost one. In Don't Move, touches now land on the button, never on the word. The rules didn't change: caught in a race is back to the start, caught in Sudden Death is out.
+
+**Tested:** `npm test`, and one race in Chrome with the window's lift signal thrown away. The old code got stuck just like in the game, the new code didn't.
+
+**Not tested:** the real phones it happened on.
+
 ## 2026-12-23: the PC can host, and dev mode without a phone
 
 **Done:** see "Done Dec 23" and "Next up 1" in `HANDOFF.md`. New: `tv/PcHost.jsx`, `test/pc-host.test.mjs` (real sockets, part of `npm test`).
