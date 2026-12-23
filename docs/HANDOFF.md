@@ -18,8 +18,8 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 We're continuing Panic Buttons in this repo. All four games and the
 music radio are built and playable. Read docs/HANDOFF.md, docs/BUILD-LOG.md and
 section 2 (pack rules) of docs/PLAN-panic-buttons.md.
-Next: let the PC (the TV page) host too, then radio shuffle, then radio DJs. See
-"Next up" 1, 2 and 3 in the handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
+Next: let the PC (the TV page) host too, then dev controls, radio shuffle and
+radio DJs. See "Next up" 1 to 4 in the handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
 ```
 
 ## Next up 1: the PC can host
@@ -35,7 +35,24 @@ The owner wants to run the room from the PC that shows the TV page too (Dec 23).
 - **Secrets:** the TV page still never gets private info.
 - **Test:** the PC runs a whole game, a guest's phone still can't, and a PC can't touch another room.
 
-## Next up 2: shuffle
+## Next up 2: dev testing controls
+The owner wants dev controls like the ones in the earlier project, but better (Dec 23). Second because they use the PC controls from step 1 and make everything after them quicker to test.
+
+**The earlier project has** (`docs/BUILD-LOG.md` over there, "Dev mode", and `client/src/host/HostApp.jsx`): a Dev mode button on the picker, add or clear bots, step the bots once or let them play by themselves, fast timers, and opening any seat's phone in a new tab. The bot stops while its tab is open.
+
+**This pack has:** dev mode only through `/tv?dev=1`, then 0, 3, 5 or 9 bots and fast timers in the host's crown. Bots always play by themselves.
+
+**Suggested, not built yet**
+- **Same as there:** turn dev mode on from the PC without typing an address, any number of bots, and pause or step the bots.
+- **Open any seat's phone** in its own tab, and play it instead of the bot. Several at once, so one person can try every role. The seat's token goes to dev TVs only, never to phones, and the tab must not overwrite `pb_me`.
+- **Better, jump to the moment:** each game lists its own test moments, like Hot Wire's explosion, Sewer Slap's King, Don't Move's Sudden Death, a Mayday fire or storm 3, and every end screen.
+- **Better, host without a phone:** in dev mode the PC can start a game with bots only.
+- **Better, bot skill:** sloppy, normal or sharp. Mayday already has `botSkill`.
+- **Better, a small info panel:** phase, time left, each phone's delay, and the ⏱ lines that now only go to the server log. The TV page then shows secrets, like Hot Wire's fuse, so only when asked for and only in dev rooms.
+- **Check fast timers:** Hot Wire's fuse and Sewer Slap's rounds use `raw: true`, so they stay at normal speed.
+- **Never in a real game:** the server refuses all of this outside a dev room, and dev rooms show a clear DEV label. Test both.
+
+## Next up 3: shuffle
 Today a station is one song on a loop. The owner wants to choose between shuffle and a single station (Dec 23).
 
 **Suggested, not built yet**
@@ -45,7 +62,7 @@ Today a station is one song on a loop. The owner wants to choose between shuffle
 - `quietIn` still wins: Don't Move races stay silent. The lower volume during games stays too.
 - The server picks the next station, so the TV and phones show the same one. The TV tells it when a song has ended (`el.loop` off in `audio/music.js`).
 
-## Next up 3: radio DJs
+## Next up 4: radio DJs
 The owner wants a voice like a GTA radio host at the start of a station, in the lobby and other places where it fits (Dec 23). Start with Kokoro. If the voice isn't good enough, replace it later.
 
 **Suggested, not built yet**
@@ -75,7 +92,7 @@ The owner wants a voice like a GTA radio host at the start of a station, in the 
 | Don't Move | Night Shift, silent from Ready until the race is over |
 
 ## Later: a show host
-Do the radio DJs first ("Next up 3"): same voices and player, more moments. The owner wants a voice that introduces the games, with random interludes tied to what players do (Dec 22). `duckMusic(true)` in `client/src/audio/music.js` already turns the music down while somebody talks; nothing uses it yet.
+Do the radio DJs first ("Next up 4"): same voices and player, more moments. The owner wants a voice that introduces the games, with random interludes tied to what players do (Dec 22). `duckMusic(true)` in `client/src/audio/music.js` already turns the music down while somebody talks; nothing uses it yet.
 - The pack has no AI in the games, so these would be recorded lines, picked at random.
 
 ## What Sewer Slap added to the engine
