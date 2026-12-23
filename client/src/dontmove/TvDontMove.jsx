@@ -10,9 +10,9 @@ import { colorOf, playerIn } from '../ui.jsx';
 import { fit, listNames, nameIn, signed } from '../words.js';
 import { TRACK, dragAt, guardStage, headTurn, momentsOf, placeAt } from './move-state.js';
 import { closeCall, outcome, placeOf, raceTitle, ranked } from './move-ui.js';
-import { EYE_Y, Runner, Watchman, beamOf, poseRunner, poseWatchman } from './figures.jsx';
+import { EYE_Y, FACING, Runner, Watchman, beamOf, poseRunner, poseWatchman } from './figures.jsx';
 import { Pea } from './PhoneDontMove.jsx';
-import { playAlarm, playDoom, playDragged, playLook, playPea, playTappedOut, playThunk, playTwitch, playWon, useFootsteps } from './moveSounds.js';
+import { playAlarm, playDoom, playDragged, playLook, playPea, playTappedOut, playThunk, playTwitch, playWon, playZap, useFootsteps } from './moveSounds.js';
 
 const W = 1920;
 const H = 968;
@@ -21,6 +21,8 @@ const START = 340;
 const FINISH = 1530;
 const GUARD = { x: 1722, y: 934, k: 1.06 };
 const EYE = { x: GUARD.x, y: GUARD.y + EYE_Y * GUARD.k, r: 72 * GUARD.k };
+// Where its eye is when it looks down the street: the laser starts there.
+const LENS = EYE.x + Math.sin((FACING * Math.PI) / 180) * EYE.r;
 const xOf = (d) => START + (d / TRACK) * (FINISH - START);
 const VOL = 0.6;
 const WHISTLE_SHOWN = 2_600;
@@ -72,6 +74,7 @@ function Street({ st }) {
       el.shadow.setAttribute('transform', `translate(${xOf(d)} ${feet(i)}) scale(${size})`);
       el.shadow.style.opacity = turn > 0.85 && !tapped ? 0.6 : 0;
       poseRunner(el.parts.current, { d, how, moving });
+      el.wind.style.display = moving && r.k > 1 ? '' : 'none';
     });
   });
 
@@ -104,9 +107,14 @@ function Street({ st }) {
         {ids.map((id) => <g key={id} ref={(el) => { partsOf(id).shadow = el; }} style={{ opacity: 0 }}><path d="M-8 -4 L-150 6 Q-172 -6 -150 -14 L10 -12 Z" fill="#161310" /></g>)}
         {ids.map((id) => (
           <g key={id} className={move.runners[id].out ? 'dm-out' : ''} ref={(el) => { partsOf(id).g = el; }}>
+            <path ref={(el) => { partsOf(id).wind = el; }} className="dm-wind" d="M-44 -78 H-92 M-40 -54 H-118 M-44 -30 H-84" style={{ display: 'none' }} />
             <Runner color={move.runners[id].out ? '#8B9296' : colorOf(st, id)} parts={partsOf(id).parts} />
           </g>
         ))}
+        {ids.map((id, i) => {
+          const hit = caughts[id];
+          return hit && now < hit.at + 2_000 ? <Laser key={`${id}${hit.n}`} x={xOf(hit.d)} y={feet(i) - 56 * size} size={size} /> : null;
+        })}
         {ids.map((id, i) => {
           const hit = caughts[id];
           if (!hit) return null;
@@ -126,6 +134,16 @@ function Street({ st }) {
   );
 }
 
+// From its eye to whoever it caught.
+const SPARKS = 'M0 -70 L14 -24 L58 -44 L28 -4 L74 20 L24 22 L18 70 L-8 28 L-50 52 L-28 10 L-76 -6 L-28 -16 L-46 -56 L-12 -28 Z';
+const Laser = ({ x, y, size }) => (
+  <g className="dm-laser">
+    <path pathLength="1" d={`M${LENS} ${EYE.y} L${x} ${y}`} stroke="#E3201B" strokeWidth="34" />
+    <path pathLength="1" d={`M${LENS} ${EYE.y} L${x} ${y}`} stroke="#FFFDF5" strokeWidth="12" />
+    <g transform={`translate(${x} ${y}) scale(${size * 0.62})`}><path className="dm-sparks" d={SPARKS} /></g>
+  </g>
+);
+
 function useStreetSounds({ st, stage, guard, lastCaught, whistleAt, tapped, live, running }) {
   useFootsteps(live && running && stage !== 'look', 0.3);
   useEffect(() => {
@@ -135,6 +153,7 @@ function useStreetSounds({ st, stage, guard, lastCaught, whistleAt, tapped, live
   }, [stage, guard?.n]);
   useEffect(() => {
     if (!lastCaught || serverNow() - lastCaught.at > 1_000) return undefined;
+    playZap(0.7);
     playThunk(0.9);
     if (lastCaught.out) return undefined;
     const t = setTimeout(() => playDragged(VOL), 750);
@@ -174,11 +193,13 @@ function Ready({ st }) {
   const final = st.roundType === 'sudden';
   useEffect(() => { if (final) playDoom(0.9); }, []);
   useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3) playTick(0.8); }, [secondsLeft]);
+  const boosted = st.boost && nameIn(st, st.boost);
   const title = final ? 'Sudden Death' : raceTitle(st).replace(/^r/, 'R');
   return (
     <div className="dm-ready">
       <h1>{title}</h1>
-      <p>{final ? 'Double points. Caught means out.' : st.round === 1 ? 'Hold to run. Let go before it looks.' : 'Caught? Whistle, and run extra fast.'}</p>
+      <p>{final ? 'Double points. Caught means out.' : st.round === 1 ? 'Hold to run. Let go before it looks.' : 'Caught? Whistle, and it turns round.'}</p>
+      {boosted && <p><b style={{ color: colorOf(st, st.boost) }}>{boosted}</b> starts extra fast!</p>}
       <b key={n}>{n}</b>
     </div>
   );
@@ -217,7 +238,7 @@ function Break({ st }) {
       <section className="dm-replay">
         <h1>{closest ? 'Closest call' : 'No close calls'}</h1>
         {closest ? <Replay st={st} call={closest} /> : <svg className="dm-slowmo" viewBox="0 0 860 560" aria-hidden="true"><g transform="translate(430 548) scale(.62)"><Watchman still={0} /></g></svg>}
-        {closest && <p><b style={{ color: colorOf(st, closest.id) }}>{nameIn(st, closest.id)}</b><br />{closeCall(closest.margin)}</p>}
+        {closest && <p><b style={{ color: colorOf(st, closest.id) }}>{nameIn(st, closest.id)}</b><br />{closeCall(closest.margin)}<br />Starts the next one extra fast!</p>}
       </section>
       <Rows st={st} order={order} />
     </div>

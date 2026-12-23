@@ -30,11 +30,10 @@ test('the whistle in a race: ready, not yet, blown, gone', () => {
   assert.equal(is({}), 'ready');
   assert.equal(is({ guard: turn }), 'wait');
   assert.equal(is({ guard: { ...turn, back: 14_000 } }), 'ready');
-  assert.equal(is({ guard: fake }), 'wait', 'not right after a fake');
+  assert.equal(is({ guard: fake, now: 10_500 }), 'wait');
+  assert.equal(is({ guard: fake }), 'ready');
   assert.equal(is({ has: false, blownAt: 9_000 }), 'blown');
-  assert.equal(is({ has: false, blownAt: 9_000, guard: fake, now: 10_500 }), 'blown');
-  assert.equal(is({ has: false, blownAt: 9_000, guard: fake, now: 11_000 }), 'fast');
-  assert.equal(is({ has: false, blownAt: 9_000, guard: turn, now: 10_500 }), 'fast');
+  assert.equal(is({ has: false, blownAt: 9_000, guard: turn, now: 10_500 }), 'blown');
   assert.equal(is({ has: false, blownAt: 9_000, guard: turn, now: 11_000 }), null);
   const r = run({ from: 9_000, k: 2 });
   assert.equal(m.placeAt(r, null, 11_000), 2 * m.runDistance(2_000), 'and twice as far on the screens too');

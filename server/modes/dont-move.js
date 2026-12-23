@@ -10,9 +10,8 @@
 // - Distance follows from those times. Phones never send a position.
 //
 // Two secrets: when the guard turns next, and when it will look away. Clients
-// learn each one only LEAD ms ahead (move:guard, move:back). Who blew the
-// whistle stays secret until the round is over. In a race, so does the whistle
-// itself until its fake is done: only the one who blew it knows to keep running.
+// learn each one only LEAD ms ahead (move:guard, move:back). A whistle stays
+// secret until the guard looks, and who blew it until the round is over.
 
 const RACES = 4;
 const MS = { ready: 3_000, suddenReady: 4_500, finish: 2_500, break: 5_000 };
@@ -30,21 +29,20 @@ export const STUCK = 15_000; // no real finger stays down this long
 const PHOTO = 250; // a quicker finisher may still be on its way
 const OLDEST = 1_500; // a message can't claim to be older than this
 
-// First round to final.
+// First round to final. Hard comes mostly from looking more often: people need
+// about 450 ms to let go, so a much shorter warning would only be unfair.
+// fakes: the chance after a real turn. Never two in a row, so 1 in 3 makes 1 in 4
+// overall. gapMin, gapMax: its back is turned this long. look: and it looks so long.
 const WARN = [1_000, 900, 800, 700, 600];
-const GAP_MAX = [6_000, 5_500, 5_000, 4_500, 4_000];
-const LOOK = [2_000, 4_000];
-// warn: times WARN. fakes: the chance after a real turn. Never two in a row, so
-// 1 in 3 makes 1 in 4 overall, and 1 in 2 makes 1 in 3. gapMin: the soonest it
-// turns again; on Hard it can snap straight back round.
+const NORMAL = { warn: WARN, fakes: 1 / 3, gapMin: 2_000, gapMax: [6_000, 5_500, 5_000, 4_500, 4_000], look: [2_000, 4_000] };
 const LEVELS = {
-  gentle: { warn: 1.5, fakes: 0, gapMin: 2_000 },
-  normal: { warn: 1, fakes: 1 / 3, gapMin: 2_000 },
-  hard: { warn: 0.75, fakes: 1 / 2, gapMin: 1_000 },
+  gentle: { ...NORMAL, warn: WARN.map((ms) => ms * 1.5), fakes: 0 },
+  normal: NORMAL,
+  hard: { warn: [600, 560, 520, 480, 450], fakes: 1 / 3, gapMin: 700, gapMax: [3_000, 2_800, 2_600, 2_400, 2_200], look: [1_200, 2_500] },
 };
 const level = (room) => LEVELS[room.settings.difficulty];
-export const BOOST = 2.5; // a race whistle: this much faster until the next look
-const WHISTLE_WAIT = 1_500; // with the warning's LEAD, the fake comes within 2 s
+export const BOOST = 2; // last round's closest call runs this much faster until the first look
+const WHISTLE_WAIT = 1_000; // with LEAD, it turns within 1.5 s
 const POINTS = [5, 4, 3, 2, 1];
 
 const SILENT = { silent: true };
@@ -68,7 +66,7 @@ export function runTime(d) {
 const newRunner = () => ({
   d: 0, // where they stand; while running, where this run began
   hold: null, // { from, seen, k }: finger down since, last heard of, times the speed
-  fast: null, // whistled in a race: when. See speedOf
+  fast: null, // has the boost since. See isFast
   lastAt: 0, // nothing they send can be older than what they sent before
   caught: 0,
   caughtIn: null, // the turn that caught them: grey until it looks away
@@ -82,12 +80,16 @@ function placeAt(room, r, t) {
   const until = face > r.hold.from ? Math.min(t, face) : t;
   return Math.min(TRACK, r.d + r.hold.k * runDistance(until - r.hold.from));
 }
-// The whistle's boost lasts until the guard has really looked.
+// The boost lasts until the guard has really looked.
 const isFast = (room, r, t) => {
   const { look } = room.roundData;
   return !!r.fast && !(look && look.face > r.fast && t >= look.face);
 };
 const newHold = (room, r, from) => ({ from, seen: from, k: isFast(room, r, from) ? BOOST : 1 });
+function dropBoost(rd, id) {
+  rd.runners.get(id).fast = null;
+  if (rd.boost === id) rd.boost = null;
+}
 function sendRun(room, id, at) {
   const r = room.roundData.runners.get(id);
   room.emitRoom('move:run', { id, d: r.d, on: !!r.hold, k: r.hold?.k ?? 1, at });
@@ -189,9 +191,8 @@ function noteLetGo(room, id, r, t) {
     if (!rd.closest || margin < rd.closest.margin) rd.closest = call;
     if (!g.closest || margin < g.closest.margin) g.closest = call;
   }
-  if (fake && fake.by !== id && from < fake.at && t >= fake.at && t <= fake.face) {
+  if (fake && from < fake.at && t >= fake.at && t <= fake.face) {
     statsOf(g, id).fakes += 1;
-    fake.fell.add(id);
   }
 }
 
@@ -204,7 +205,7 @@ function catchRunner(room, id, look) {
   r.caught += 1;
   r.caughtIn = look.n;
   statsOf(room.gameData, id).caught += 1;
-  for (const bait of look.baits) if (bait.fell.has(id)) rd.goodWhistles.add(bait.by);
+  if (look.by && look.by !== id) rd.goodWhistles.add(look.by);
   r.d = isFinal(room) ? d : 0;
   if (isFinal(room)) r.out = { n: look.n, d };
   else rd.whistled.delete(id); // every catch in a race earns a whistle; they don't add up
@@ -225,7 +226,7 @@ const finishers = (room) => [...room.roundData.runners.values()].filter((r) => r
 
 // ---------- the guard ----------
 const step = (room) => Math.min(room.round, RACES + 1) - 1;
-const warnMs = (room) => Math.round(WARN[step(room)] * level(room).warn);
+const warnMs = (room) => level(room).warn[step(room)];
 
 // Only the newest plan counts: a whistle replaces the one before it.
 function plan(room, ms, fn) {
@@ -235,7 +236,9 @@ function plan(room, ms, fn) {
 }
 // The guard's back is turned from `from` on. Pick the next turn, tell nobody.
 function planTurn(room, from) {
-  const at = from + room.rng.int(level(room).gapMin, GAP_MAX[step(room)]);
+  const { gapMin, gapMax } = level(room);
+  const at = from + room.rng.int(gapMin, gapMax[step(room)]);
+  Object.assign(room.roundData, { awayFrom: from, nextAt: at });
   plan(room, at - LEAD - Date.now(), () => {
     const rd = room.roundData;
     const { fakes } = level(room);
@@ -252,22 +255,21 @@ function newMove(room, kind, at) {
 }
 const guardView = ({ n, kind, at, face, back }) => ({ n, kind, at, face, back });
 
-function startFake(room, at, by = null) {
+function startFake(room, at) {
   const rd = room.roundData;
-  rd.fake = Object.assign(newMove(room, 'fake', at), { by, fell: new Set() });
-  if (by) rd.baits.push(rd.fake);
+  rd.fake = newMove(room, 'fake', at);
   room.emitRoom('move:guard', guardView(rd.fake));
-  if (by && !isFinal(room)) room.after(rd.fake.face - Date.now(), () => room.emitRoom('move:whistle', {}));
   planTurn(room, rd.fake.face);
 }
-function startTurn(room, at) {
+// by: whoever whistled for it.
+function startTurn(room, at, by = null) {
   const rd = room.roundData;
-  const look = Object.assign(newMove(room, 'turn', at), { baits: rd.baits, settled: false });
+  const look = Object.assign(newMove(room, 'turn', at), { by, settled: false });
   rd.look = look;
-  rd.baits = [];
   room.emitRoom('move:guard', guardView(look));
+  if (by) room.after(look.face - Date.now(), () => room.emitRoom('move:whistle', {}));
   room.after(look.face + SETTLE - Date.now(), () => settleLook(room, look));
-  const back = look.face + room.rng.int(...LOOK);
+  const back = look.face + room.rng.int(...level(room).look);
   plan(room, back - LEAD - Date.now(), () => {
     look.back = back;
     room.emitRoom('move:back', { n: look.n, at: back });
@@ -301,17 +303,7 @@ function guardBusy(rd, now = Date.now()) {
   const m = rd.guard;
   return rd.whistling || (!!m && now < (m.kind === 'fake' ? m.face : m.back ?? Infinity));
 }
-// Also when they're running already: that run goes on, faster.
-function speedUp(room, id) {
-  const r = room.roundData.runners.get(id);
-  const now = Date.now();
-  r.fast = r.lastAt = now;
-  if (!r.hold) return;
-  r.d = placeAt(room, r, now);
-  r.hold = newHold(room, r, now);
-  sendRun(room, id, now);
-}
-// Spotters get one. In a race it's for whoever was caught, to catch up with.
+// Spotters get one. In a race it's for whoever was caught, to trip up the others.
 function hasWhistle(room, id) {
   const rd = room.roundData;
   if (rd.whistled.has(id)) return false;
@@ -319,22 +311,20 @@ function hasWhistle(room, id) {
   const r = rd.runners.get(id);
   return !!r && r.caught > 0 && !r.finishedAt;
 }
-// While the guard is busy a tap does nothing and the whistle isn't used up. In a
-// race that's also so right after a fake: many whistles in turn would keep it
-// from ever looking.
+// It turns round for real, soon. While it's busy a tap does nothing and the
+// whistle isn't used up. Never sooner than it could by itself, or many whistles in
+// turn would leave no time to run, and never later than it was going to anyway.
 function whistle(room, id) {
   const rd = room.roundData;
   if (room.phase !== 'LIVE' || room.timer.paused || !hasWhistle(room, id) || guardBusy(rd)) return SILENT;
-  if (!isFinal(room) && rd.guard?.kind === 'fake') return SILENT;
   rd.whistled.add(id);
   rd.whistling = id;
-  if (isFinal(room)) room.emitRoom('move:whistle', {}); // never says who
-  else speedUp(room, id);
   sendPrivate(room, id);
-  const wait = room.rng.int(0, WHISTLE_WAIT);
-  plan(room, wait, () => {
+  const soon = Math.max(Date.now() + LEAD + room.rng.int(0, WHISTLE_WAIT), rd.awayFrom + level(room).gapMin);
+  const at = Math.min(soon, rd.nextAt);
+  plan(room, at - LEAD - Date.now(), () => {
     rd.whistling = null;
-    startFake(room, Date.now() + LEAD, id);
+    startTurn(room, at, id);
   });
   return SILENT;
 }
@@ -413,8 +403,7 @@ function botsRun(room) {
       if (m && m.n !== b.n) {
         b.n = m.n;
         const slow = rng.next() < 0.08 ? 700 : 0;
-        const mine = m.kind === 'fake' && rd.fake?.by === p.id;
-        b.letGoAt = !mine && (m.kind === 'turn' || rng.next() < 0.35) ? m.at + rng.int(300, 650) + slow : Infinity;
+        b.letGoAt = m.kind === 'turn' || rng.next() < 0.35 ? m.at + rng.int(300, 650) + slow : Infinity;
         b.wait = rng.int(200, 700);
       }
       if (rd.runners.get(p.id)?.hold) {
@@ -438,10 +427,10 @@ export const dontMoveMode = {
   maxPlayers: 10,
 
   settings: [
-    // See LEVELS. Whistles work on all of them, so Gentle has those fakes only.
+    // See LEVELS.
     {
       key: 'difficulty', label: 'Difficulty', options: Object.keys(LEVELS), default: 'normal',
-      optionLabels: { gentle: 'Gentle (slower, fakes only by whistle)', normal: 'Normal', hard: 'Hard (faster, more fakes)' },
+      optionLabels: { gentle: 'Gentle (slower, no fakes)', normal: 'Normal', hard: 'Hard (looks far more often)' },
       validate: (v) => Object.hasOwn(LEVELS, v),
     },
   ],
@@ -486,19 +475,22 @@ export const dontMoveMode = {
         const type = room.round > RACES ? 'sudden' : 'race';
         // A phone that's away can still come back into a race. In Sudden Death
         // it would outlast everybody by not being there.
+        const closest = room.roundData?.result?.closest?.id; // of the round before
         const racers = room.activePlayers().filter((p) => type === 'race' || p.connected);
         room.roundData = {
           type,
           startedAt: null,
           runners: new Map(racers.map((p) => [p.id, newRunner()])),
+          boost: racers.some((p) => p.id === closest) ? closest : null, // who starts extra fast
           planSeq: 0,
           guard: null, // the last move everyone was told about
           look: null, // the last real turn
           fake: null, // the last fake
           lastFake: false,
-          baits: [], // whistled fakes since the last real turn
+          awayFrom: null, // its back is turned since
+          nextAt: null, // when it moves next: a secret
           whistled: new Set(), // who used theirs up
-          whistling: null, // who, between the tap and the fake; never public
+          whistling: null, // who, between the tap and the turn; never public
           goodWhistles: new Set(),
           closest: null,
           timing: new Map(),
@@ -519,6 +511,8 @@ export const dontMoveMode = {
       onEnter(room) {
         room.startTimer(ROUND_MS);
         go(room);
+        const { runners, boost, startedAt } = room.roundData;
+        if (boost) runners.get(boost).fast = startedAt;
       },
       // Time's up, or the host's Skip.
       onTimeout(room) {
@@ -530,13 +524,10 @@ export const dontMoveMode = {
         const rd = room.roundData;
         for (const [id, r] of rd.runners) if (r.hold) stop(room, id, r.hold.seen);
         const m = rd.guard;
-        const cutOff = rd.whistling ?? (m?.kind === 'fake' && Date.now() < m.face ? m.by : null);
-        for (const r of rd.runners.values()) if (rd.look?.face > r.fast) r.fast = null; // used up
-        if (cutOff) {
-          rd.whistled.delete(cutOff);
-          const r = rd.runners.get(cutOff);
-          if (r) r.fast = null;
-        }
+        const cutOff = rd.whistling ?? (m?.by && Date.now() < m.face ? m.by : null);
+        if (cutOff) rd.whistled.delete(cutOff);
+        // Once it has looked, the boost doesn't come back.
+        for (const [id, r] of rd.runners) if (!isFast(room, r, Date.now())) dropBoost(rd, id);
         Object.assign(rd, { guard: null, look: null, fake: null, whistling: null });
       },
       onResume(room) {
@@ -582,7 +573,7 @@ export const dontMoveMode = {
   publicView(room) {
     const g = room.gameData;
     const rd = room.roundData;
-    const out = { races: RACES, track: TRACK, roundType: null, runners: {}, guard: null, whistling: false, result: null, end: null };
+    const out = { races: RACES, track: TRACK, roundType: null, runners: {}, guard: null, boost: null, result: null, end: null };
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], stats: g.stats, closest: g.closest, result: g.result };
     if (!rd) return out;
     out.roundType = rd.type;
@@ -591,7 +582,8 @@ export const dontMoveMode = {
       d: r.d, from: r.hold?.from ?? null, k: r.hold?.k ?? 1, caught: r.caught, caughtIn: r.caughtIn, out: !!r.out, finished: !!r.finishedAt,
     }]));
     out.guard = rd.guard && guardView(rd.guard);
-    out.whistling = isFinal(room) && !!rd.whistling;
+    const b = rd.runners.get(rd.boost);
+    out.boost = b && (room.phase === 'READY' || (room.phase === 'LIVE' && isFast(room, b, Date.now()))) ? rd.boost : null;
     out.result = rd.result;
     return out;
   },
@@ -608,6 +600,6 @@ function go(room) {
   rd.startedAt = Date.now();
   rd.bots.clear();
   for (const r of rd.runners.values()) r.lastAt = rd.startedAt;
-  planTurn(room, rd.startedAt);
+  planTurn(room, rd.startedAt + NORMAL.gapMin - level(room).gapMin); // Hard too: time for the boost
   if (room.activePlayers().some((p) => p.bot)) botsRun(room);
 }

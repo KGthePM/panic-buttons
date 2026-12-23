@@ -8,7 +8,8 @@ export function howToRun(difficulty) {
   return [
     { b: 'Hold your screen to run.', t: 'Hold longer, go faster.' },
     { b: 'Red? Let go!', t: 'Caught? Back to the start, but you get a whistle.' },
-    { b: 'A yellow “?” is a fake.', t: difficulty === 'gentle' ? 'Somebody whistled. Keep running!' : 'Keep running, if you dare.' },
+    difficulty === 'gentle' ? { b: 'First to the Watchman wins.', t: 'Tap it out!' }
+      : { b: 'A yellow “?” is a fake.', t: 'Keep running, if you dare.' },
   ];
 }
 

@@ -52,6 +52,12 @@ export const playThunk = with_((c, o, v) => {
   tone(c, o, 'square', 330, 90, 0.12, 0.3 * v);
   hiss(c, o, 'lowpass', 3200, 200, 0.16, 0.8 * v);
 });
+// The laser: a bright pew, then a sizzle.
+export const playZap = with_((c, o, v) => {
+  tone(c, o, 'sawtooth', 2600, 140, 0.3, 0.4 * v);
+  tone(c, o, 'square', 1900, 90, 0.24, 0.16 * v);
+  hiss(c, o, 'highpass', 5000, 1800, 0.55, 0.3 * v);
+});
 export const playDragged = with_((c, o, v) => {
   tone(c, o, 'sawtooth', 520, 130, 0.75, 0.13 * v);
   hiss(c, o, 'bandpass', 900, 350, 0.75, 0.4 * v, 1.5);

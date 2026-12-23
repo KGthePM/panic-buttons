@@ -111,7 +111,7 @@ Do the radio DJs first ("Next up 3"): same voices and player, more moments. The 
 - [ ] Try hosting from the PC. Is the crown easy to find, and does it go away soon enough (3 seconds)?
 All the games are built, so it's time to play them:
 - [ ] Play Sewer Slap on real phones. Do big slaps register, are the rumble and bonk loud enough, is 3 minutes long enough, and is the golden one too fast?
-- [ ] Play Don't Move on Hard, and get caught on purpose. Is Hard fair, can you reach the whistle while holding, is 2.5 times as fast too much?
+- [ ] Play Don't Move on Hard, and get caught on purpose. Is Hard hard enough now, is the whistle fun, is the boost for the closest call too much, does the laser sound right?
 - [x] Don't Move after the fix: two playtesters had a ball (Dec 23). Still open: buttons got stuck running, fixed Dec 23 (see the build log). Does a long hold ever get interrupted (menu, magnifier, swipe back)? Is anyone caught in the first two races, are the fakes fun, is the Whistle too mean? Read the ⏱ lines in the server log afterwards.
 - [ ] Play Mayday on real phones. Is Rough too hard, is storm 1 too quiet, does anyone pump and miss everything? Can people read codes out fast enough, and do the alerts sound right? Read the ⏱ lines afterwards.
 - [x] Listen to the radio. The owner: "sounds incredible" (Dec 23). Still open: does each name and game match its music?
@@ -126,7 +126,7 @@ All the games are built, so it's time to play them:
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 182 pass
+npm test                                 # 183 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

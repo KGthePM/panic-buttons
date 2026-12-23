@@ -13,7 +13,7 @@ import { listNames, nameIn, signed } from '../words.js';
 import { TRACK, guardStage, isGrey, livePlace, momentsOf, placeAt, whistleStage } from './move-state.js';
 import { closeCall, outcome, placeOf } from './move-ui.js';
 import { useFinger } from './useFinger.js';
-import { playAlarm, playClear, playDragged, playPea, playThunk, playTwitch, playWon, useFootsteps } from './moveSounds.js';
+import { playAlarm, playClear, playDragged, playThunk, playTwitch, playWon, playZap, useFootsteps } from './moveSounds.js';
 
 export default function PhoneDontMove({ st, priv }) {
   const id = priv.playerId;
@@ -43,6 +43,7 @@ function Race({ st, id, has }) {
   const { secondsLeft } = useClock(st.timer);
   const { guard } = move;
   const me = move.runners[id] ?? st.runners[id];
+  const boosted = move.boost === id;
   const { paused } = st.timer;
   const now = useServerTime(momentsOf(guard));
   const grey = isGrey(me, guard, now);
@@ -57,7 +58,7 @@ function Race({ st, id, has }) {
   useEffect(() => {
     if (stage === 'warn') { playAlarm(1, guard.face - serverNow()); vibrate([90, 50, 90]); }
     if (stage === 'fake') playTwitch(1);
-    if (stage === 'caught') { playThunk(1); playDragged(0.5); vibrate(250); }
+    if (stage === 'caught') { playZap(1); playThunk(1); playDragged(0.5); vibrate(250); }
     if (stage === 'go' && ['look', 'caught'].includes(was.current)) playClear(0.7);
     was.current = stage;
   }, [stage, guard?.n]);
@@ -65,9 +66,10 @@ function Race({ st, id, has }) {
 
   const final = st.roundType === 'sudden';
   let small = null;
-  if (stage === 'ready') small = final ? 'Caught means out' : 'Hold to run';
+  if (stage === 'ready') small = boosted ? 'You start extra fast!' : final ? 'Caught means out' : 'Hold to run';
   else if (stage === 'caught') small = spent ? 'Lift your finger' : final ? null : 'Back to the start, with a whistle';
   else if (stage === 'go' && spent) small = 'Lift, then hold';
+  else if (stage === 'go' && boosted) small = 'Extra fast until it looks!';
   const word = stage === 'ready' ? Math.min(3, Math.max(1, secondsLeft ?? 3))
     : stage === 'go' ? (running ? 'Run!' : 'Hold to run')
       : stage === 'warn' && !running ? 'Don’t move' : WORDS[stage];
@@ -83,8 +85,8 @@ function Race({ st, id, has }) {
   );
 }
 
-// Caught in a race: one tap and the guard fakes while you
-// run extra fast. Not part of the big button, and
+// Caught in a race: one tap and the guard turns round, to trip
+// up whoever is ahead. Not part of the big button, and
 // it stays put while you can't use it, so a late tap never makes you run.
 function Peep({ live, has, guard, now }) {
   const [blownAt, setBlownAt] = useState(null);
@@ -92,7 +94,7 @@ function Peep({ live, has, guard, now }) {
   const is = live ? whistleStage({ has, blownAt, guard, now }) : null;
   useEffect(() => { if (!is) setBlownAt(null); }, [is]);
   if (!is) return null;
-  // No sound: the others shouldn't know.
+  // No sound: the others shouldn't know it's coming.
   const blow = () => {
     if (is !== 'ready') return;
     setBlownAt(serverNow());
@@ -101,7 +103,7 @@ function Peep({ live, has, guard, now }) {
   };
   return (
     <button type="button" className={`dm-peep ${is}`} aria-disabled={is !== 'ready'} onPointerDown={blow} onClick={(e) => { if (e.detail === 0) blow(); }}>
-      <Pea /><b>{is === 'blown' ? 'Super fast! Next one’s fake' : is === 'fast' ? 'Super fast!' : is === 'wait' ? 'Not yet' : 'Whistle'}</b>
+      <Pea /><b>{is === 'blown' ? 'It’s about to look!' : is === 'wait' ? 'Not yet' : 'Whistle'}</b>
     </button>
   );
 }
@@ -128,15 +130,14 @@ function Progress({ id, on, title }) {
 function Spotter({ st, priv }) {
   const move = useGame((s) => s.move);
   const { guard } = move;
-  const now = useServerTime([...momentsOf(guard), (move.whistleAt ?? 0) + 2_600]);
+  const now = useServerTime(momentsOf(guard));
   const stage = guardStage(guard, now);
-  const busy = st.phase !== 'LIVE' || st.timer.paused || stage !== 'away' || (move.whistleAt && now < move.whistleAt + 2_600 && !(guard?.at > move.whistleAt));
+  const busy = st.phase !== 'LIVE' || st.timer.paused || stage !== 'away';
   const mine = move.runners[priv.playerId];
   const justOut = isGrey(mine, guard, now);
-  useEffect(() => { if (justOut) { playThunk(1); vibrate(250); } }, [justOut]);
+  useEffect(() => { if (justOut) { playZap(1); playThunk(1); vibrate(250); } }, [justOut]);
   const blow = () => {
     if (busy || !priv.whistle) return;
-    playPea(0.8);
     vibrate(40);
     socket.emit('player:whistle');
   };
@@ -146,7 +147,7 @@ function Spotter({ st, priv }) {
       <button type="button" className="dm-whistle" disabled={!priv.whistle || !!busy} onPointerDown={blow} onClick={(e) => { if (e.detail === 0) blow(); }}>
         <Pea /><b>{priv.whistle ? 'Whistle' : 'Used'}</b>
       </button>
-      <p>{!priv.whistle ? 'Did anyone fall for it?' : busy ? 'Wait until its back is turned.' : 'One tap makes it twitch. Nobody knows it was you.'}</p>
+      <p>{!priv.whistle ? 'It’s about to look. Did you get anyone?' : busy ? 'Wait until its back is turned.' : 'One tap and it turns round. Nobody knows it was you.'}</p>
       <MiniStreet st={st} stage={stage} />
     </div>
   );
@@ -192,7 +193,7 @@ function Result({ st, id }) {
       {mine && <b className="dm-gain">{signed(mine.points)}</b>}
       {mine?.coldFeet && <p className="dm-bonus">+1 Cold Feet: never caught</p>}
       {mine?.whistle && <p className="dm-bonus">+1 Your whistle got someone</p>}
-      {close && <p>Closest call: {closeCall(close.margin)}</p>}
+      {close && <p>Closest call: {closeCall(close.margin)}{st.roundType === 'race' && <><br />You start the next one extra fast!</>}</p>}
       <p>{me?.score ?? 0} points in all</p>
     </div>
   );

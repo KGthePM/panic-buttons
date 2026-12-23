@@ -55,8 +55,8 @@ function live(t, round = 1) {
 function turn(t, { warn = 1_000, look = 3_000 } = {}) {
   const { room } = t;
   const at = now() + LEAD;
-  const g = { n: ++room.gameData.moveSeq, kind: 'turn', at, face: at + warn, back: null, baits: room.roundData.baits, settled: false };
-  Object.assign(room.roundData, { guard: g, look: g, baits: [] });
+  const g = { n: ++room.gameData.moveSeq, kind: 'turn', at, face: at + warn, back: null, by: null, settled: false };
+  Object.assign(room.roundData, { guard: g, look: g });
   room.after(g.face + SETTLE - now(), () => { g.settled = true; });
   room.after(g.face + look - LEAD - now(), () => { g.back = g.face + look; });
   return g;
@@ -320,42 +320,29 @@ test('Sudden Death leaves out phones that are away; they whistle when they retur
   assert.deepEqual(t.room.privateSnapshot(t.ids[3]).whistle, true);
 });
 
-test('the Whistle: a fake within 2 seconds, once each, never saying who', () => {
+test('the Whistle in the final: it really turns, once each, and nobody hears who or that it is coming', () => {
   const t = make(4);
   t.room.startGame();
   live(t, 5);
   t.room.setPhase('LIVE');
   const { room, ids: [a, b, c, d] } = t;
   room.act(b, 'player:whistle');
-  assert.equal(t.of('move:whistle').length, 0, 'runners in the final have no whistle');
+  assert.equal(room.roundData.whistling, null, 'runners in the final have no whistle');
   runner(t, a).out = { n: 0, d: 0 };
   runner(t, d).out = { n: 0, d: 0 };
-  const before = t.of('move:guard').length;
   const at = now();
   room.act(a, 'player:whistle');
   room.act(d, 'player:whistle'); // the guard is busy: not used up
   assert.equal(room.privateSnapshot(a).whistle, false);
   assert.equal(room.privateSnapshot(d).whistle, true);
   act(t, b, 'hold');
-  act(t, c, 'hold');
-  while (t.of('move:guard').length === before) { tick(20); }
-  const fake = t.of('move:guard').at(-1);
-  assert.equal(fake.kind, 'fake');
-  assert.ok(fake.at - at <= 2_000 + 20 && fake.at > at);
-  runTo(t, b, fake.at + 300);
-  act(t, b, 'letGo'); // Ana falls for it
-  runTo(t, c, fake.face);
-  act(t, c, 'letGo');
-  assert.equal(room.gameData.stats[b].fakes, 1);
-  tick(fake.face - now() + 1);
-  room.act(a, 'player:whistle');
-  assert.equal(t.of('move:whistle').length, 1, 'once');
-  const g = nextTurn(t); // after a whistle the next one is real
-  assert.equal(g.n, fake.n + 1);
+  const g = nextTurn(t);
+  assert.ok(g.at - at <= 2_020, 'no sooner than it could by itself, and soon');
+  assert.equal(t.of('move:whistle').length, 0, 'nothing public before it looks');
   const publicSoFar = JSON.stringify(t.sent.filter((m) => m.to !== a));
-  assert.ok(!/"by"|goodWhistles|baits/.test(publicSoFar));
-  act(t, b, 'hold');
+  assert.ok(!/"by"|goodWhistles|whistling|nextAt/.test(publicSoFar));
   runTo(t, b, g.face + 200);
+  assert.deepEqual(t.of('move:whistle'), [{}]);
   assert.deepEqual(t.of('move:caught').map((m) => m.id), [b]);
   tick(SETTLE);
   assert.equal(room.phase, 'FINISH');
@@ -412,24 +399,22 @@ test('Gentle mode: longer warnings and no fakes', () => {
   assert.equal(guards[0].face - guards[0].at, 1_500);
 });
 
-test('Hard mode: shorter warnings, more fakes but never two in a row, quicker turns', () => {
-  const t = make(3, { difficulty: 'hard', seed: 3 });
-  for (let game = 0; game < 8; game++) { t.room.startGame(); until(t.room, 'GAME_END'); }
-  const guards = t.of('move:guard');
-  assert.deepEqual([...new Set(guards.map((m) => m.face - m.at))].sort((x, y) => y - x), [750, 675, 600, 525, 450]);
-  const fakes = guards.filter((m) => m.kind === 'fake').length / guards.length;
-  assert.ok(fakes > 0.26 && fakes < 0.4, `${fakes}`);
-  const gaps = [];
-  let back = null;
-  for (const { event, payload } of t.sent) {
-    if (event === 'move:back') back = payload;
-    if (event === 'move:guard' && back?.n === payload.n - 1 && payload.at > back.at) gaps.push(payload.at - back.at);
-  }
-  assert.ok(Math.min(...gaps) >= 1_000 && Math.min(...gaps) < 1_500, `${Math.min(...gaps)}`);
-  assert.equal(t.room.mode.settings[0].validate('toString'), false);
+test('Hard mode: it looks about twice as often, and still gives fair warning', () => {
+  const looks = (difficulty) => {
+    const t = make(3, { difficulty, seed: 3 });
+    for (let game = 0; game < 4; game++) { t.room.startGame(); until(t.room, 'GAME_END'); }
+    const guards = t.of('move:guard');
+    const starts = t.of('room:state').filter((m) => m.phase === 'LIVE');
+    assert.ok(starts.every((m) => m.guard || guards.every((g) => g.at < m.timer.serverNow || g.at >= m.timer.serverNow + 1_980)), 'time to run at the start');
+    if (difficulty === 'hard') assert.deepEqual([...new Set(guards.map((m) => m.face - m.at))].sort((x, y) => y - x), [600, 560, 520, 480, 450]);
+    return guards.filter((m) => m.kind === 'turn').length;
+  };
+  const ratio = looks('hard') / looks('normal');
+  assert.ok(ratio > 1.6 && ratio < 2.3, `${ratio}`);
+  assert.equal(dontMoveMode.settings[0].validate('toString'), false);
 });
 
-test('caught in a race: a whistle that only you know about, until the fake is over', () => {
+test('caught in a race: a whistle that makes the guard turn round', () => {
   const t = make(3);
   t.room.startGame();
   until(t.room, 'LIVE');
@@ -440,84 +425,93 @@ test('caught in a race: a whistle that only you know about, until the fake is ov
   let g = nextTurn(t);
   tick(g.face + 300 - now());
   act(t, a, 'hold');
-  act(t, b, 'hold');
-  assert.deepEqual([a, b, c].map(has), [true, true, false]);
+  assert.deepEqual([a, b, c].map(has), [true, false, false]);
   assert.equal(t.of('player:private', a).at(-1).whistle, true, 'their phone hears it at once');
   assert.equal(t.of('player:private', a).at(-1).spotter, false);
   room.act(a, 'player:whistle');
   assert.equal(has(a), true, 'not used up while it looks');
 
-  while (!room.roundData.look.back || now() < room.roundData.look.back) tick(20);
-  const at = now();
+  const { look } = room.roundData;
+  while (!look.back || now() < look.back) tick(20);
+  const planned = room.roundData.nextAt;
   room.act(a, 'player:whistle');
   assert.equal(has(a), false);
-  assert.equal(room.publicSnapshot().whistling, false, 'nobody is told');
   for (const id of t.ids) act(t, id, 'hold');
-  const fake = nextTurn(t, 'fake');
-  assert.ok(fake.at - at <= 2_020);
-  runTo(t, a, fake.at + 200);
-  for (const id of [a, b]) act(t, id, 'letGo');
-  assert.equal(room.gameData.stats[b].fakes, 1);
-  assert.equal(room.gameData.stats[a].fakes, 0, 'nobody falls for their own');
-  assert.equal(t.of('move:whistle').length, 0);
-  tick(fake.face - now() + 20);
-  assert.equal(t.of('move:whistle').length, 1, 'now the TV may tell');
-  assert.deepEqual(t.of('move:whistle')[0], {});
-  room.act(b, 'player:whistle');
-  assert.equal(has(b), true, 'no fake right after a fake, and not used up');
-
   g = nextTurn(t);
-  assert.equal(g.n, fake.n + 1);
-  tick(g.face + 300 - now());
-  act(t, a, 'hold');
-  act(t, b, 'hold');
-  assert.equal(has(a), true, 'caught again: a new one');
-  assert.deepEqual([...room.roundData.goodWhistles], [a], 'Ana fell for it, then got caught');
+  assert.equal(g.n, look.n + 1, 'the very next move, and a real one');
+  assert.ok(g.at >= look.back + 2_000 && g.at <= Math.min(planned, look.back + 2_020), 'there is still time to run');
+  runTo(t, b, g.face - 100);
+  assert.equal(t.of('move:whistle').length, 0);
+  act(t, a, 'letGo');
+  act(t, c, 'letGo');
+  runTo(t, b, g.face + 200);
+  assert.equal(t.of('move:whistle').length, 1);
+  assert.deepEqual([...room.roundData.goodWhistles], [a], 'the whistle got Ana');
+  assert.deepEqual([a, b, c].map(has), [false, true, false]);
   room.hostSkip();
   assert.equal(room.roundData.result.order.find((o) => o.id === a).whistle, true);
   until(room, 'LIVE');
   assert.deepEqual(t.ids.map(has), [false, false, false], 'a new race starts without');
 });
 
-test('the whistle in a race: faster until the next look, also when already running', () => {
-  const t = live(make(3));
-  const [a, b] = t.ids;
-  runner(t, a).caught = runner(t, b).caught = 1;
-  act(t, a, 'hold');
-  tick(1_000);
+test('getting caught by your own whistle earns nothing', () => {
+  const t = make(3);
+  t.room.startGame();
+  until(t.room, 'LIVE');
+  const [a] = t.ids;
+  runner(t, a).caught = 1;
   t.room.act(a, 'player:whistle');
-  tick(1_000);
-  act(t, a, 'letGo');
-  const d = runDistance(1_000) + BOOST * runDistance(1_000);
-  assert.equal(runner(t, a).d, d);
-  t.room.clearEvents();
-  const g = turn(t);
   act(t, a, 'hold');
-  assert.equal(t.of('move:run').at(-1).k, BOOST);
-  tick(g.face - 100 - now());
-  act(t, a, 'letGo');
-  assert.ok(runner(t, a).d > d);
-  tick(g.face + 3_100 - now());
-  act(t, a, 'hold');
-  assert.equal(t.of('move:run').at(-1).k, 1, 'it looked: back to normal');
-
-  runner(t, b).fast = now();
-  runner(t, b).d = TRACK - 30;
-  const from = now();
-  act(t, b, 'hold');
-  runTo(t, b, from + runTime(30 / BOOST) + 400);
-  assert.ok(Math.abs(runner(t, b).finishedAt - from - runTime(30 / BOOST)) < 1, 'arrives at the right moment');
+  runTo(t, a, nextTurn(t).face + 200);
+  assert.equal(t.of('move:caught').length, 1);
+  assert.equal(t.room.roundData.goodWhistles.size, 0);
 });
 
-test('a pause before the whistled fake gives the whistle back', () => {
+test('a pause before the guard has turned gives the whistle back', () => {
   const t = live(make(3));
   const [a] = t.ids;
   runner(t, a).caught = 1;
+  t.room.roundData.nextAt = Infinity;
   t.room.act(a, 'player:whistle');
   assert.equal(t.room.privateSnapshot(a).whistle, false);
   t.room.pauseTimer();
   assert.equal(t.room.privateSnapshot(a).whistle, true);
-  assert.equal(runner(t, a).fast, null, 'and takes the speed');
+});
+
+test('the closest call starts the next round faster, until the guard looks', () => {
+  const t = live(make(3));
+  const { room, ids: [a, b] } = t;
+  assert.equal(room.publicSnapshot().boost, null);
+  room.roundData.closest = { id: a, margin: 20, n: 1, d: 5 };
+  room.hostSkip();
+  until(room, 'READY');
+  assert.equal(room.publicSnapshot().boost, a);
+  until(room, 'LIVE');
+  room.clearEvents();
+  act(t, a, 'hold');
+  act(t, b, 'hold');
+  tick(1_000);
+  act(t, a, 'letGo');
+  act(t, b, 'letGo');
+  assert.equal(runner(t, a).d, BOOST * runner(t, b).d);
+  room.pauseTimer();
+  room.resumeTimer();
+  room.clearEvents();
+  assert.equal(room.publicSnapshot().boost, a, 'a pause keeps it');
+  runner(t, a).d = TRACK - 30;
+  const from = now();
+  runTo(t, a, from + runTime(30 / BOOST) + 200);
+  assert.ok(Math.abs(runner(t, a).finishedAt - from - runTime(30 / BOOST)) < 1, 'arrives at the right moment');
+  runner(t, a).finishedAt = null;
+  room.clearEvents();
+  const g = turn(t);
+  tick(g.face + 3_100 - now());
+  act(t, a, 'hold');
+  assert.equal(t.of('move:run').at(-1).k, 1, 'it looked: back to normal');
+  assert.equal(room.publicSnapshot().boost, null);
+  room.pauseTimer();
+  room.resumeTimer();
+  assert.equal(room.publicSnapshot().boost, null, 'and a pause does not bring it back');
 });
 
 test('pause: everyone stops unharmed, and the guard starts over with full notice', () => {

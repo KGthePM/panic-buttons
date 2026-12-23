@@ -19,7 +19,8 @@ export const NO_MOVE = {
   guard: null, // { n, kind: turn or fake, at, face, back }
   caughts: {}, // id -> { n, d, at }: the last time each was caught, for the show
   lastCaught: null,
-  whistleAt: null, // somebody blew the whistle
+  whistleAt: null, // the guard looked because somebody whistled
+  boost: null, // who runs extra fast until it first looks
   stops: 0, // times the server ended this phone's run
 };
 
@@ -28,12 +29,12 @@ export function onSnapshot(s, st) {
   if (st?.mode !== 'dont-move') return NO_MOVE;
   const key = `${st.roomCode}/${st.round}`;
   const base = s.key === key ? s : { ...NO_MOVE, key, stops: s.stops };
-  return { ...base, runners: st.runners ?? {}, guard: st.guard ?? null };
+  return { ...base, runners: st.runners ?? {}, guard: st.guard ?? null, boost: st.boost ?? null };
 }
 const patch = (s, id, change) => (s.runners[id] ? { ...s, runners: { ...s.runners, [id]: { ...s.runners[id], ...change } } } : s);
 
 export const onGuard = (s, guard) => ({ ...s, guard: { back: null, ...guard } });
-export const onBack = (s, { n, at }) => (s.guard?.n === n ? { ...s, guard: { ...s.guard, back: at } } : s);
+export const onBack = (s, { n, at }) => (s.guard?.n === n ? { ...s, boost: null, guard: { ...s.guard, back: at } } : s);
 export const onRun = (s, { id, d, on, at, k = 1 }) => patch(s, id, { d, from: on ? at : null, k, finished: !on && d >= TRACK });
 export function onCaught(s, { id, n, d, out }, now) {
   const next = patch(s, id, { d: out ? d : 0, from: null, caught: (s.runners[id]?.caught ?? 0) + 1, caughtIn: n, out });
@@ -68,16 +69,13 @@ export function headTurn(g, now) {
   return now >= g.back + TURN_BACK ? 0 : 1 - ease((now - g.back) / TURN_BACK);
 }
 
-// The whistle in a race. ready: tap it. wait: it's busy, or it just faked and won't
-// fall for that twice. blown: a fake is coming that only you know about. fast: the
-// fake is over, the speed lasts until it really looks.
-// blownAt: when this phone blew it; has: the server says there's one left.
+// The whistle in a race. ready: tap it. wait: the guard is busy. blown: it's about
+// to look, and only you know. blownAt: when this phone blew it; has: the server
+// says there's one left.
 export function whistleStage({ has, blownAt, guard, now }) {
-  if (has) return guardStage(guard, now) !== 'away' || guard?.kind === 'fake' ? 'wait' : 'ready';
+  if (has) return guardStage(guard, now) === 'away' ? 'ready' : 'wait';
   if (!blownAt) return null;
-  if (!guard || guard.at <= blownAt) return 'blown';
-  if (guard.kind === 'turn') return now >= guard.face ? null : 'fast';
-  return now >= guard.face ? 'fast' : 'blown';
+  return guard?.kind === 'turn' && guard.at > blownAt && now >= guard.face ? null : 'blown';
 }
 
 // ---------- the runners ----------

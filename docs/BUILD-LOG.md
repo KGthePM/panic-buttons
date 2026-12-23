@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-23: Don't Move, a harder Hard, a laser, and a whistle that calls the guard
+
+**From playtesting:** Hard should look more often, the whistle should get the guard's attention instead of making you faster, the speed fits better as a prize for the closest call, and a laser would be cool.
+
+**Done:** all four, see "Added Dec 23" in the box of the spec. This replaces the whistled fake and its speed from the entry below.
+
+**Simulated** with the owner's own reaction time (`sharp` in the simulator), six players: on Hard everyone is caught 0.7 to 1.9 times a race (Normal 0 to 0.3), a race takes about 87 s and 1 in 6 runs out of time. The whistle hardly makes comebacks more likely; it's there to trip up others.
+
+**Tested:** `npm test`, and two short races on Hard in Chrome with three phones.
+
+**Not tested:** real phones, how the laser sounds, and `qa-move.mjs`.
+
 ## 2026-12-23: Don't Move, Hard mode and a whistle for whoever gets caught
 
 **From playtesting:** great now. Wanted a hard mode, and a way to catch up after being caught.

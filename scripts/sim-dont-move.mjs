@@ -18,6 +18,8 @@ const GAMES = Number(process.argv[2] ?? 100);
 const PEOPLE = {
   quick: { mid: 380, spread: 60, dozy: 0.02, fooled: 0.2 },
   average: { mid: 480, spread: 90, dozy: 0.06, fooled: 0.35 },
+  // Two playtesters, measured on Dec 23.
+  sharp: { mid: 435, spread: 80, dozy: 0.04, fooled: 0.3 },
   tipsy: { mid: 620, spread: 140, dozy: 0.12, fooled: 0.5 },
 };
 const log = console.log;
@@ -63,8 +65,7 @@ function play(who, count, difficulty, seed) {
       if (m && p.n !== m.n && now >= m.at) {
         p.n = m.n;
         const react = Math.max(220, who.mid + who.spread * normal()) + (Math.random() < who.dozy ? 500 : 0);
-        const mine = m.kind === 'fake' && room.roundData.fake?.by === p.id;
-        p.letGoAt = !mine && (m.kind === 'turn' || Math.random() < who.fooled) ? m.at + react : Infinity;
+        p.letGoAt = m.kind === 'turn' || Math.random() < who.fooled ? m.at + react : Infinity;
         p.goAt = Infinity;
       }
       if (p.goAt === Infinity && !r.hold && m) {
