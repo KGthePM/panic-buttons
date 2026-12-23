@@ -1,6 +1,6 @@
 # Panic Buttons: handoff
 
-Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of every session.
+Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of every session.
 
 ## Progress
 
@@ -18,8 +18,22 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 We're continuing Panic Buttons in this repo. All four games and the
 music radio are built and playable. Read docs/HANDOFF.md, docs/BUILD-LOG.md and
 section 2 (pack rules) of docs/PLAN-panic-buttons.md.
-Next: what came out of playing them on real phones (see "Waiting on the owner").
+Next: let the PC (the TV page) host too. See "Next up: the PC can host" in the
+handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
 ```
+
+## Next up: the PC can host
+The owner wants to run the room from the PC that shows the TV page too (Dec 23). It feels natural, and people will walk up and click the radio or a game. Whatever is clicked there counts as if the host did it.
+
+**Suggested, not built yet**
+- **Both work at once:** the PC and the host's phone. The last tap wins. The first phone in is still the host.
+- **Click what you see:** a game card picks that game, and the radio opens its stations. A small crown opens the rest: settings, start, pause, skip, end, players.
+- **Made for a mouse:** the crown shows when the mouse moves and hides again. A TV without a mouse looks the same as now.
+- **Same safety as the phone:** skip, end and remove need a second click.
+- **Server:** `onHost` in `server/index.js` also accepts a socket that is watching the room (`socket.data.tvRoom`, `room.tvSockets`). `host:kick` and `host:radio` go through it too. Reuse the pieces in `HostRemote.jsx`.
+- **Stays on the host's phone:** what the host does as a player, like tapping first in Sewer Slap's ring. Redo ring and Mayday's Reassign are `player:` actions: decide while building.
+- **Secrets:** the TV page still never gets private info.
+- **Test:** the PC runs a whole game, a guest's phone still can't, and a PC can't touch another room.
 
 ## The music radio (done Dec 22)
 - **The host tunes, the TV plays.** Between games the tuner is the button next to the crown. During a game it's behind the crown. Phones never load music.
@@ -49,7 +63,7 @@ The owner wants a voice that introduces the games, with random interludes tied t
 - Name Panic Buttons, port 3003, arcade emergency look.
 - Order: Sewer Slap, Don't Move, Mayday.
 - Human testing and polish come at the very end, once all the games are built (Dec 22). That includes Phase 3 of Sewer Slap and of every game after it.
-- The host runs everything from their phone. The TV only watches.
+- The host runs everything from their phone. The TV only watches. **Changing (Dec 23):** the PC may host too, see "Next up".
 - The owner wants games kept simple: fix real gaps, don't add mechanics. Mayday's gaps and numbers are settled in the box at the top of its spec.
 
 ## Waiting on the owner
@@ -57,9 +71,8 @@ All the games are built, so it's time to play them:
 - [ ] Play Sewer Slap on real phones. Do big slaps register, are the rumble and bonk loud enough, is 3 minutes long enough, and is the golden one too fast?
 - [ ] Play Don't Move on real phones. Does a long hold ever get interrupted (menu, magnifier, swipe back)? Is anyone caught in the first two races, are the fakes fun, is the Whistle too mean? Read the ⏱ lines in the server log afterwards.
 - [ ] Play Mayday on real phones. Is Rough too hard, is storm 1 too quiet, does anyone pump and miss everything? Can people read codes out fast enough, and do the alerts sound right? Read the ⏱ lines afterwards.
-- [ ] Listen to the radio. Do the station names fit the music, does each game have the right one, and is the volume right on the real TV? Names and stations were chosen from notes, not by ear.
+- [x] Listen to the radio. The owner: "sounds incredible" (Dec 23). Still open: does each name and game match its music?
 - [ ] Play Hot Wire on real phones. iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
-- [ ] If phones can't load the page: `sudo ufw allow 3003/tcp`.
 
 ## Loose ends
 - The server doesn't restart after a reboot (no service set up).
