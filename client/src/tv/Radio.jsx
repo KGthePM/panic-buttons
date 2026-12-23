@@ -1,6 +1,7 @@
 // The radio on the TV: what's on. A click opens the stations.
 import { useEffect, useState } from 'react';
 import { listenOnAir } from '../audio/music.js';
+import { listenDj } from '../audio/djs.js';
 import { DIAL, STATIONS, dialPct, stationOf } from '../audio/stations.js';
 
 const MARKS = [];
@@ -8,7 +9,9 @@ for (let f = DIAL[0] + 2; f < DIAL[1]; f += 8) MARKS.push(f);
 
 export default function Radio({ radio, onOpen, small = false }) {
   const [onAir, setOnAir] = useState(false);
+  const [dj, setDj] = useState(null); // who's talking
   useEffect(() => listenOnAir(setOnAir), []);
+  useEffect(() => listenDj(setDj), []);
   const station = radio.on ? stationOf(radio.tune) : null;
   const name = station?.name ?? (radio.on ? 'No music' : 'Radio off');
   const cls = `radio ${small ? 'small' : ''} ${onAir ? 'on-air' : ''}`;
@@ -22,7 +25,7 @@ export default function Radio({ radio, onOpen, small = false }) {
         <em style={{ left: `${station ? dialPct(station.freq) : 1}%` }} />
       </div>
       <b className="radio-name">{name}</b>
-      <p>{station ? station.kind : 'The host has the dial.'}</p>
+      <p>{station ? dj ?? station.kind : 'The host has the dial.'}</p>
     </button>
   );
 }

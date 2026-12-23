@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Render the radio DJs' lines with Kokoro, with a radio sound on the voice.
 
-Lines and voices are in scripts/dj_script.json, keyed by station id. To audition
-several DJs for one station, give --script another file: any keys, plus "station".
+scripts/dj_script.json has each DJ's voice, and every station's lines: "Name: what
+they say", or a list of those for a conversation.
 
-  python3 scripts/render_djs.py OUT                      # OUT/<station>-<n>.mp3, voice only
-  python3 scripts/render_djs.py OUT --mix                # also OUT/<station>-<n>-mix.mp3, over the song
-  python3 scripts/render_djs.py OUT --station last-call --voices am_onyx,bm_george   # compare voices
+  python3 scripts/render_djs.py                          # everything, into the game
+  python3 scripts/render_djs.py --out DIR --station last-call --mix     # to listen: also over the song
+  python3 scripts/render_djs.py --out DIR --station last-call --voices am_onyx,bm_george   # compare voices
+
+Into the game: client/public/audio/dj/*.mp3 and the list the TV reads,
+client/src/audio/dj-clips.json. Kokoro is only needed here, never while playing.
 """
 import argparse
 import json
@@ -16,12 +19,14 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+GAME = REPO / "client/public/audio/dj"
+LIST = REPO / "client/src/audio/dj-clips.json"
 KOKORO_PY = Path.home() / "Applications/kokoro-tts/bin/python"
 # Small speaker, hard compression, and one loudness for every DJ.
 RADIO = ("highpass=f=180,lowpass=f=6500,equalizer=f=2500:t=q:w=1:g=3,"
          "acompressor=threshold=-24dB:ratio=5:attack=5:release=120:makeup=4,"
          "loudnorm=I=-16:TP=-1.5:LRA=7")
-# As in client/src/audio/music.js: LEVEL.full, TALKING, and the fade.
+# As in client/src/audio: LEVEL.full, TALKING and the fade in music.js, VOICE in djs.js.
 FULL, TALKING, FADE = 0.3, 0.25, 0.6
 VOICE_GAIN = 0.6
 LEAD = 2.0  # seconds of song before the DJ starts
@@ -32,14 +37,17 @@ import json, sys
 import numpy as np, soundfile as sf
 from kokoro import KPipeline
 pipes = {}
-for job in json.load(open(sys.argv[1])):
-    lang = job["voice"][0]
-    pipe = pipes.setdefault(lang, None) or KPipeline(repo_id="hexgrad/Kokoro-82M", lang_code=lang)
-    pipes[lang] = pipe
-    audio = np.concatenate([a for _, _, a in pipe(job["text"], voice=job["voice"], speed=job["speed"])])
+def say(turn):
+    lang = turn["voice"][0]
+    if lang not in pipes:
+        pipes[lang] = KPipeline(repo_id="hexgrad/Kokoro-82M", lang_code=lang)
+    audio = np.concatenate([a for _, _, a in pipes[lang](turn["text"], voice=turn["voice"], speed=turn["speed"])])
     loud = np.where(np.abs(audio) > 0.01 * np.abs(audio).max())[0]
     audio = audio[max(0, loud[0] - 1200):loud[-1] + 4800]
-    sf.write(job["wav"], audio, 24000)
+    # Everyone in a conversation is equally loud.
+    return audio * 0.08 / np.sqrt(np.mean(audio[np.abs(audio) > 0.01 * np.abs(audio).max()] ** 2))
+for job in json.load(open(sys.argv[1])):
+    sf.write(job["wav"], np.concatenate([say(t) for t in job["turns"]]), 24000, subtype="FLOAT")
 """
 
 
@@ -66,36 +74,47 @@ def mix(voice, song, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("out", type=Path)
-    ap.add_argument("--script", type=Path, default=REPO / "scripts/dj_script.json")
+    ap.add_argument("--out", type=Path, help="somewhere else than the game")
     ap.add_argument("--station")
-    ap.add_argument("--voices", help="comma-separated, instead of the DJ's own")
+    ap.add_argument("--voices", help="comma-separated, instead of the DJs' own")
     ap.add_argument("--mix", action="store_true")
     args = ap.parse_args()
-    args.out.mkdir(parents=True, exist_ok=True)
+    if not args.out and (args.station or args.voices or args.mix):
+        ap.error("the game always gets everything: use --out for a part, other voices or a mix")
+    out = args.out or GAME
+    out.mkdir(parents=True, exist_ok=True)
 
-    script = json.loads(args.script.read_text())
+    script = json.loads((REPO / "scripts/dj_script.json").read_text())
     songs = dict(re.findall(r"id: '([^']+)'.*file: '([^']+)'", (REPO / "client/src/audio/stations.js").read_text()))
-    if args.station:
-        script = {args.station: script[args.station]}
+    stations = {args.station: script["stations"][args.station]} if args.station else script["stations"]
 
+    clips = {}
     with tempfile.TemporaryDirectory() as tmp:
         jobs = []
-        for station, dj in script.items():
-            for voice in args.voices.split(",") if args.voices else [dj["voice"]]:
-                for n, text in enumerate(dj["lines"], 1):
-                    name = f"{station}-{n}" + (f"-{voice}" if args.voices else "")
-                    jobs.append({"name": name, "station": dj.get("station", station), "text": text, "voice": voice,
-                                 "speed": dj["speed"], "wav": f"{tmp}/{name}.wav"})
+        for station, lines in stations.items():
+            clips[station] = []
+            for n, line in enumerate(lines, 1):
+                turns = [t.split(": ", 1) for t in ([line] if isinstance(line, str) else line)]
+                clips[station].append({"file": f"{station}-{n}.mp3", "dj": " and ".join(dict.fromkeys(who for who, _ in turns))})
+                for voice in args.voices.split(",") if args.voices else [None]:
+                    name = f"{station}-{n}" + (f"-{voice}" if voice else "")
+                    jobs.append({"name": name, "station": station, "wav": f"{tmp}/{name}.wav",
+                                 "turns": [{**script["djs"][who], **({"voice": voice} if voice else {}), "text": text}
+                                           for who, text in turns]})
         todo = Path(tmp) / "jobs.json"
         todo.write_text(json.dumps(jobs))
         subprocess.run([str(KOKORO_PY), "-W", "ignore", "-c", KOKORO_SRC, str(todo)], check=True)
+        if not args.out:
+            for old in out.glob("*.mp3"):
+                old.unlink()
         for job in jobs:
-            mp3 = args.out / f"{job['name']}.mp3"
-            ffmpeg("-i", job["wav"], "-af", RADIO, "-ar", 44100, "-ac", 1, "-q:a", 4, mp3)
+            mp3 = out / f"{job['name']}.mp3"
+            ffmpeg("-i", job["wav"], "-af", RADIO, "-ar", 44100, "-ac", 1, "-q:a", 5, mp3)
             if args.mix:
-                mix(mp3, REPO / "client/public/audio/music" / songs[job["station"]], args.out / f"{job['name']}-mix.mp3")
+                mix(mp3, REPO / "client/public/audio/music" / songs[job["station"]], out / f"{job['name']}-mix.mp3")
             print(f"{job['name']}: {seconds(mp3):.1f}s")
+    if not args.out:
+        LIST.write_text(json.dumps(clips, indent=2) + "\n")
 
 
 if __name__ == "__main__":

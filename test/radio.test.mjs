@@ -1,11 +1,12 @@
 // The radio: the station list, what each game plays, and what the host may change.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { Room } from '../server/engine/Room.js';
 import { radioView, tuneRadio } from '../server/engine/radio.js';
 import { modes } from '../server/modes/index.js';
 import { DIAL, STATIONS, stationOf } from '../client/src/audio/stations.js';
+import { drawLine } from '../client/src/audio/dj-bag.js';
 
 const io = { sockets: { sockets: new Map() }, to: () => ({ emit() {} }) };
 const make = (extra = {}) => new Room({ io, modes: { ...modes, ...extra }, roomCode: 'TEST', seed: 1 });
@@ -32,7 +33,7 @@ test('each game brings its own station, and the picker has one too', () => {
   const lounge = radio(room).tune;
   assert.ok(stationOf(lounge));
   room.pickMode('hot-wire');
-  assert.deepEqual(radio(room), { on: true, tune: 'cold-sweat', level: 'full' });
+  assert.deepEqual(radio(room), { on: true, djs: true, tune: 'cold-sweat', level: 'full' });
   room.toPicker();
   assert.equal(radio(room).tune, lounge);
 });
@@ -82,4 +83,34 @@ test('a game without a music line is silent until the host picks something', () 
   assert.equal(radio(room).tune, null);
   tuneRadio(room, { tune: 'sunburn' });
   assert.equal(radio(room).tune, 'sunburn');
+});
+
+test('every station has DJ lines, and every recording is on the list', () => {
+  const clips = JSON.parse(readFileSync(new URL('../client/src/audio/dj-clips.json', import.meta.url)));
+  const script = JSON.parse(readFileSync(new URL('../scripts/dj_script.json', import.meta.url)));
+  assert.deepEqual(Object.keys(clips).sort(), STATIONS.map((s) => s.id).sort());
+  for (const s of STATIONS) assert.equal(clips[s.id].length, script.stations[s.id].length, `${s.id}: run scripts/render_djs.py`);
+  const files = readdirSync(new URL('../client/public/audio/dj/', import.meta.url)).sort();
+  assert.deepEqual(files, Object.values(clips).flat().map((c) => c.file).sort());
+});
+
+test('a DJ says everything once before repeating, and never the same line twice in a row', () => {
+  const clips = ['a', 'b', 'c', 'd'].map((file) => ({ file, dj: file < 'c' ? 'One' : 'Two' }));
+  let heard = ['other-station'];
+  const said = [];
+  for (let i = 0; i < 40; i += 1) { const r = drawLine(clips, heard); heard = r.heard; said.push(r.clip.file); }
+  for (let i = 0; i < 40; i += 4) assert.equal(new Set(said.slice(i, i + 4)).size, 4);
+  for (let i = 1; i < 40; i += 1) assert.notEqual(said[i], said[i - 1]);
+  assert.ok(heard.includes('other-station'), 'other stations keep their place');
+  assert.equal(drawLine([], heard).clip, null);
+});
+
+test('the DJs have their own switch, and the music stays as it was', () => {
+  const room = make();
+  tuneRadio(room, { djs: false });
+  assert.deepEqual([radio(room).djs, radio(room).on], [false, true]);
+  tuneRadio(room, { djs: 'yes' });
+  assert.equal(radio(room).djs, false);
+  tuneRadio(room, { tune: 'sunburn' });
+  assert.equal(radio(room).djs, false);
 });

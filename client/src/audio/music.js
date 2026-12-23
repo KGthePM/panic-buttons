@@ -23,6 +23,7 @@ export function listenOnAir(fn) {
   fn(onAir);
   return () => listeners.delete(fn);
 }
+export const musicOnAir = () => onAir;
 function report() {
   const el = tracks.get(want.file)?.el;
   const now = !!el && !el.paused && !el.error && LEVEL[want.level] > 0;
@@ -70,7 +71,7 @@ export function playRadio(station, level) {
   want = { file: station?.file ?? null, level };
   update();
 }
-// Turn the music down while somebody talks (for the show host, later).
+// Turn the music down while somebody talks (the DJs, djs.js).
 export function duckMusic(on) {
   talking = on;
   update();

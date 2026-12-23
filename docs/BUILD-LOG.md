@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-23: radio DJs
+
+**Feedback:** a GTA-style voice that introduces the songs, made with Kokoro. After three rounds of auditions: keep them all, sprinkle them in, more of it.
+
+**Done:** 11 hosts and 53 lines, on the TV between games, with their own on/off button. How it works is under "Radio DJs" in the handoff. Vince Velour was turned down (too intense), and so was Lefty's first voice (too much like an audiobook).
+
+**Tested:** `npm test`. Every recording was turned back into text and compared with its line. In Chrome: the first line after a click, a new host when the station changes, the off button, and the cut-off when a game starts. Not checked: the end screen, a phone's tuner, and `test/qa-radio.mjs`.
+
 ## 2026-12-23: a back button to the game list
 
 **Feedback:** hosts on a phone didn't see a way back to the game list.

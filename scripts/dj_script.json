@@ -1,66 +1,86 @@
 {
-  "cold-sweat": {
-    "dj": "Lefty",
-    "voice": "am_michael",
-    "speed": 1.0,
-    "lines": [
-      "Cold Sweat, eighty-eight one. I'm Lefty, retired bomb squad. People always ask me, red wire or blue wire? Honestly? I just close my eyes, pucker up, and hope for the best. Works on dates, too."
-    ]
+  "djs": {
+    "Ruby Nightcap": { "voice": "bf_isabella", "speed": 0.95 },
+    "Sebastian Smooth": { "voice": "bm_george", "speed": 0.95 },
+    "Kiki Pop": { "voice": "af_bella", "speed": 1.15 },
+    "Nell": { "voice": "af_nicole", "speed": 1.0 },
+    "Miles Overdue": { "voice": "bm_fable", "speed": 1.0 },
+    "Tank": { "voice": "am_fenrir", "speed": 0.95 },
+    "Sunny Burns": { "voice": "af_heart", "speed": 1.1 },
+    "Lefty": { "voice": "am_puck", "speed": 1.12 },
+    "The Other Lefty": { "voice": "bm_lewis", "speed": 1.08 },
+    "Roxy Fuse": { "voice": "af_kore", "speed": 1.08 },
+    "Dante Sparks": { "voice": "am_echo", "speed": 1.1 }
   },
-  "tick-tock": {
-    "dj": "Miles Overdue",
-    "voice": "bm_fable",
-    "speed": 1.0,
-    "lines": [
-      "Tick Tock FM, ninety-one five. I'm Miles Overdue. I'm never in a rush, and I always last the whole song. Ask anyone! Actually... don't ask anyone."
-    ]
-  },
-  "last-call": {
-    "dj": "Ruby Nightcap",
-    "voice": "bf_isabella",
-    "speed": 0.95,
-    "lines": [
-      "Last Call Lounge, ninety-four three. I'm Ruby Nightcap. The lights are low, the drinks are strong, and I've seen how you look at that big red button. Go on, darling. I won't tell."
-    ]
-  },
-  "sugar-rush": {
-    "dj": "Kiki Pop",
-    "voice": "af_bella",
-    "speed": 1.15,
-    "lines": [
-      "Sugar Rush, ninety-seven seven! It's Kiki Pop! I've had nine sodas, I can hear colors, and my doctor has stopped returning my calls! Turn it up!"
-    ]
-  },
-  "easy-does-it": {
-    "dj": "Sebastian Smooth",
-    "voice": "bm_george",
-    "speed": 0.95,
-    "lines": [
-      "Good evening, gorgeous. Sebastian Smooth, Easy Does It, one hundred point three. I've been told my voice should come with a warning label. I've also been told to stop calling. Mixed signals!"
-    ]
-  },
-  "heavy-boots": {
-    "dj": "Tank",
-    "voice": "am_fenrir",
-    "speed": 0.95,
-    "lines": [
-      "Heavy Boots, one oh two point nine. They call me Tank. I lift trucks, I cry at weddings, and I am always the little spoon. So get over here. And bring snacks."
-    ]
-  },
-  "night-shift": {
-    "dj": "Nell",
-    "voice": "af_nicole",
-    "speed": 1.0,
-    "lines": [
-      "You're listening to Night Shift, one oh five point five. I'm Nell. It's just you, me... and whoever is standing behind you. Oh. They like this song."
-    ]
-  },
-  "sunburn": {
-    "dj": "Sunny Burns",
-    "voice": "af_heart",
-    "speed": 1.1,
-    "lines": [
-      "Sunburn FM, one oh eight point one! I'm Sunny Burns! The drinks are cold, the sand is everywhere, and I need a volunteer to do my back. You! No, not you. The cute one!"
+  "stations": {
+    "cold-sweat": [
+      "Lefty: Cold Sweat, eighty-eight one. I'm Lefty, retired bomb squad. People always ask me, red wire or blue wire? Honestly? I just close my eyes, pucker up, and hope for the best. Works on dates, too.",
+      "The Other Lefty: Cold Sweat, eighty-eight one. I'm Lefty, retired bomb squad. The real one. Ignore the other fellow. Same name, half the fingers, none of the charm.",
+      "Roxy Fuse: Cold Sweat, eighty-eight one. Roxy Fuse here. Your heart's racing, your palms are wet, and I haven't even touched anything yet. Relax, baby. I only blow up when I'm ignored.",
+      "Dante Sparks: Cold Sweat, eighty-eight one! Dante Sparks, baby! Short fuse, long nights! If you hear ticking, that's just my heart. If it stops ticking... grab your drink, and run!",
+      "Lefty: Lefty here, on Cold Sweat. In the bomb squad, they teach you three things. Stay calm. Breathe slowly. And I forget the third one, which is why I'm on the radio now.",
+      "Roxy Fuse: It's Roxy. Somebody in this room has very steady hands. I noticed. Come find me after the show, and bring a screwdriver.",
+      "Dante Sparks: Dante Sparks, back again! My therapist says I push people's buttons. I said, doc, that's the whole game!",
+      "The Other Lefty: Lefty speaking. The handsome one. A little tip for tonight. If somebody hands you something that ticks, say thank you, and hand it straight to someone you dislike.",
+      ["Lefty: You're listening to Lefty.", "The Other Lefty: No. You're listening to Lefty.", "Lefty: I'm Lefty!", "The Other Lefty: Then why are you holding the wire cutters in your right hand?", "Lefty: ... This is Cold Sweat."],
+      ["Dante Sparks: Roxy! You, me, dinner, tonight!", "Roxy Fuse: Dante, sweetheart. Last time you set the table on fire.", "Dante Sparks: That was romance!", "Roxy Fuse: That was a restaurant."]
+    ],
+    "tick-tock": [
+      "Miles Overdue: Tick Tock FM, ninety-one five. I'm Miles Overdue. I'm never in a rush, and I always last the whole song. Ask anyone! Actually... don't ask anyone.",
+      "Miles Overdue: Miles Overdue here, with the time. It is exactly... late. You're all late. But you look fantastic, so nobody minds.",
+      "Miles Overdue: This is Tick Tock FM. Do you feel that? That slow, building tension? That's either the music, or somebody here fancies you.",
+      "Miles Overdue: Miles here. My ex said I never commit. So I set a reminder to call her back. That was in March. Tick tock.",
+      "Miles Overdue: Tick Tock FM. A quick word on safety. In an emergency, stay calm, find your captain, and check whether your captain is currently screaming.",
+      ["Sunny Burns: Miles! You said you'd be at the beach at noon!", "Miles Overdue: And I will be, darling. I never said which noon."]
+    ],
+    "last-call": [
+      "Ruby Nightcap: Last Call Lounge, ninety-four three. I'm Ruby Nightcap. The lights are low, the drinks are strong, and I've seen how you look at that big red button. Go on, darling. I won't tell.",
+      "Ruby Nightcap: Ruby here. Take your time choosing, darlings. I like to watch people struggle with a decision.",
+      "Ruby Nightcap: You're in the Last Call Lounge. House rules. No fighting, no crying, and if you must flirt with the host, get in line. I was here first.",
+      "Ruby Nightcap: Ruby Nightcap, keeping you company. I've loved, I've lost, and I once won a small boat in a card game. Never play me for anything you want to keep.",
+      "Ruby Nightcap: Last Call Lounge. Look to your left. Now look to your right. One of these people is going to betray you tonight. The other one wishes they'd thought of it first.",
+      ["Sebastian Smooth: Ruby, my dear. Your station, or mine?", "Ruby Nightcap: Sebastian, you're on the air.", "Sebastian Smooth: I know. I wanted witnesses.", "Ruby Nightcap: Last Call Lounge, everybody. He'll be here all night. I've tried locking the door."],
+      ["Tank: Hey, Ruby. Is this a bad time?", "Ruby Nightcap: Tank, sweetheart, are you crying?", "Tank: It's a really pretty song.", "Ruby Nightcap: Come here, you enormous thing."]
+    ],
+    "sugar-rush": [
+      "Kiki Pop: Sugar Rush, ninety-seven seven! It's Kiki Pop! I've had nine sodas, I can hear colors, and my doctor has stopped returning my calls! Turn it up!",
+      "Kiki Pop: Kiki Pop, coming in hot! Somebody told me to use my inside voice! This is my inside voice! You should hear the inside of my head!",
+      "Kiki Pop: It's Sugar Rush! Quick poll! Who here is single? Who here is lying? And who here just looked at somebody? I saw that!",
+      "Kiki Pop: Kiki here! I slapped a vending machine today, and it gave me two candy bars and its phone number! Best! Tuesday! Ever!",
+      "Kiki Pop: Sugar Rush! Warm up those hands, people! Shake them out! Now high-five the person next to you! Too slow! They're going to destroy you!",
+      ["Nell: Kiki. You need to sleep.", "Kiki Pop: Sleep? I tried it once! It was so boring! Nothing happened!", "Nell: That's what you think. I was there."]
+    ],
+    "easy-does-it": [
+      "Sebastian Smooth: Good evening, gorgeous. Sebastian Smooth, Easy Does It, one hundred point three. I've been told my voice should come with a warning label. I've also been told to stop calling. Mixed signals!",
+      "Sebastian Smooth: Easy Does It. This is Sebastian. Lean back. Unclench your jaw. Unclench everything. Now smile at whoever is nearest, and say absolutely nothing. You're welcome.",
+      "Sebastian Smooth: Sebastian Smooth here. A listener writes, dear Sebastian, how do I tell somebody I like them? Simple. Beat them at a party game, and then apologize far too close to their ear.",
+      "Sebastian Smooth: You're listening to Easy Does It. I'm wearing a velvet robe. You didn't ask. But now you know, and we both have to live with that.",
+      "Sebastian Smooth: Sebastian here. Some say it's not about winning. Those people have never seen me win. It's breathtaking. I cried. Everybody clapped.",
+      ["Kiki Pop: Sebastian! Sebastian! Your station is so slow! I aged!", "Sebastian Smooth: Kiki, how did you get in here?", "Kiki Pop: Through the window!", "Sebastian Smooth: We're on the ninth floor."]
+    ],
+    "heavy-boots": [
+      "Tank: Heavy Boots, one oh two point nine. They call me Tank. I lift trucks, I cry at weddings, and I am always the little spoon. So get over here. And bring snacks.",
+      "Tank: Tank here. Today I benched four hundred pounds. Then I saw a duck wearing a tiny hat, and I had to sit down for a while.",
+      "Tank: You're listening to Heavy Boots. If you lose tonight, that's okay. Come find Tank. Tank gives hugs. The hugs are not optional.",
+      "Tank: Heavy Boots. A lot of people see the muscles, and they think I'm dangerous. And they're right. I bake, and nobody stops at one cookie.",
+      "Tank: It's Tank. Somebody asked me for my number. I said two hundred and ninety pounds. I think I messed that up. Call me. Please.",
+      ["Roxy Fuse: Hey there, Tank. You're a big boy.", "Tank: Thank you, ma'am. I drink a lot of milk.", "Roxy Fuse: Oh, honey. You're adorable."]
+    ],
+    "night-shift": [
+      "Nell: You're listening to Night Shift, one oh five point five. I'm Nell. It's just you, me... and whoever is standing behind you. Oh. They like this song.",
+      "Nell: It's Nell. Don't move. Not because of the game. You just look so pretty when you're scared.",
+      "Nell: Night Shift. I've been watching this room for a while now. One of you has a secret. It's a good one. I'll keep it... for a price.",
+      "Nell: Nell here. If you feel a cold hand on your shoulder tonight, that's me. If it's warm... I don't know who that is.",
+      "Nell: One oh five point five. Come closer. Closer. That's close enough. I bite. But only if you ask nicely.",
+      ["Sebastian Smooth: Nell. I've never seen you in daylight.", "Nell: No. You haven't.", "Sebastian Smooth: I find that wildly attractive.", "Nell: Everyone does. At first."]
+    ],
+    "sunburn": [
+      "Sunny Burns: Sunburn FM, one oh eight point one! I'm Sunny Burns! The drinks are cold, the sand is everywhere, and I need a volunteer to do my back. You! No, not you. The cute one!",
+      "Sunny Burns: Sunny Burns here, with your weather! It's hot! And getting hotter! Oh, wait. That's just you. Hi!",
+      "Sunny Burns: Sunburn FM! I met a lifeguard today. I wasn't drowning, but I made it work! Two whistles, one rescue, no regrets!",
+      "Sunny Burns: It's Sunny! Remember, sunscreen first, bad decisions second! And if you forgot the sunscreen, skip straight to the bad decisions!",
+      "Sunny Burns: You're on Sunburn FM! Loser buys the drinks! Winner drinks the drinks! And I'm the judge, so you'd better start flirting now!",
+      ["Dante Sparks: Sunny! I brought fireworks to the beach!", "Sunny Burns: Dante, it's two in the afternoon!", "Dante Sparks: So we'll squint!"]
     ]
   }
 }

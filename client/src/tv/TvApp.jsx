@@ -10,6 +10,7 @@ import { soundOn, unlockSoundOnGesture } from '../audio/sound.js';
 import { playJoin, playLamp, playSiren, playTick } from '../audio/uiSounds.js';
 import { stationOf } from '../audio/stations.js';
 import { playRadio } from '../audio/music.js';
+import { setDj } from '../audio/djs.js';
 import Radio from './Radio.jsx';
 import PcHost, { useMouse } from './PcHost.jsx';
 import { Bots } from '../play/HostRemote.jsx';
@@ -21,6 +22,7 @@ import { DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../u
 const KEY = 'pb_tv';
 const LIVE = 'pb_tv_live'; // this tab was showing a room
 const MUSIC = 'pb_music'; // was the radio on? A new room starts the same way
+const DJS = 'pb_djs'; // and its DJs?
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const dev = new URLSearchParams(window.location.search).get('dev') === '1';
 
@@ -35,7 +37,7 @@ export default function TvApp() {
     unlockSoundOnGesture();
     const saved = read();
     const refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload' && sessionStorage.getItem(LIVE) === '1';
-    const create = () => socket.emit('tv:create', { dev, music: localStorage.getItem(MUSIC) !== 'off' });
+    const create = () => socket.emit('tv:create', { dev, music: localStorage.getItem(MUSIC) !== 'off', djs: localStorage.getItem(DJS) !== 'off' });
     socket.on('connect', () => {
       useGame.setState({ connected: true });
       const mine = useGame.getState().tv;
@@ -70,7 +72,7 @@ export default function TvApp() {
       {st && tv && (
         <>
           <Sounds st={st} />
-          <Music radio={st.radio} />
+          <Music radio={st.radio} phase={st.phase} />
           {st.phase === 'PICK' && <Picker st={st} tv={tv} offer={offer} onRadio={openRadio} />}
           {(st.phase === 'LOBBY' || st.phase === 'COUNTDOWN') && <Lobby st={st} tv={tv} game={game} onRadio={openRadio} />}
           {!between && game && (
@@ -124,12 +126,19 @@ function Sounds({ st }) {
   return null;
 }
 
+const WIN_MS = 9000; // the winner's moment comes before the DJ
+
 // The host tunes, this plays.
-function Music({ radio: { on, tune, level } }) {
+function Music({ radio: { on, djs, tune, level }, phase }) {
   useEffect(() => {
     playRadio(on ? stationOf(tune) : null, level);
     localStorage.setItem(MUSIC, on ? 'on' : 'off');
   }, [on, tune, level]);
+  // The DJs talk while people wait: not in a game, and not over the countdown.
+  const dj = on && djs && level === 'full' && phase !== 'COUNTDOWN' ? tune : null;
+  useEffect(() => { setDj(dj, phase === 'GAME_END' ? WIN_MS : undefined); }, [dj]);
+  useEffect(() => () => setDj(null), []);
+  useEffect(() => { localStorage.setItem(DJS, djs ? 'on' : 'off'); }, [djs]);
   return null;
 }
 

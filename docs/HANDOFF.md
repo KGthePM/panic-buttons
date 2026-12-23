@@ -20,7 +20,7 @@ music radio are built and playable. Read docs/HANDOFF.md, docs/BUILD-LOG.md and
 section 2 (pack rules) of docs/PLAN-panic-buttons.md.
 The PC can host, and dev mode can be used without a phone.
 Next: the rest of the dev controls (jump to the moment, bots that play like people,
-info panel), then radio shuffle and radio DJs. See "Next up" 1 to 3 in the handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
+info panel), then radio shuffle. See "Next up" 1 and 2 in the handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
 ```
 
 ## Done Dec 23: the PC can host
@@ -66,21 +66,25 @@ Today a station is one song on a loop. The owner wants to choose between shuffle
 - `quietIn` still wins: Don't Move races stay silent. The lower volume during games stays too.
 - The server picks the next station, so the TV and phones show the same one. The TV tells it when a song has ended (`el.loop` off in `audio/music.js`).
 
-## Next up 3: radio DJs
-The owner wants a voice like a GTA radio host at the start of a station, in the lobby and other places where it fits (Dec 23). Start with Kokoro. If the voice isn't good enough, replace it later.
+## Radio DJs (done Dec 23)
+11 hosts, 53 recorded lines, made with Kokoro. The owner on the cast: "nailing the aura, randomness and fun". Nell ("perfect") is the guide for the tone: fun and provocative.
+- **When:** 2.5 s after a station comes on, then every 45 to 110 s while people wait (game list, lobbies, 9 s into an end screen). Never during play, and the countdown cuts them off.
+- **Random:** a station repeats nothing until all its lines are used. The TV remembers across rooms. With several hosts, never the same one twice in a row if it can be helped.
+- **Cold Sweat has four hosts,** including two Leftys who both say they're the real one. On every station other DJs drop in for a short conversation.
+- **Turn DJs off** is in the tuner, on the phone and the PC. The TV remembers it. The radio on the game list shows who is talking.
+- **Add or change lines:** `scripts/dj_script.json`, then `python3 scripts/render_djs.py` (about 5 minutes), build, commit the mp3s. Its `--out`, `--mix` and `--voices` are for trying things out first.
+- **Code:** `client/src/audio/djs.js` (when they talk), `dj-bag.js` (which line), `djs` in `server/engine/radio.js`.
 
-**Suggested, not built yet**
-- **A DJ per station:** its own Kokoro voice and personality, matching the music. Our own characters and jokes, nothing copied from GTA.
-- **When:** as a station comes on, on the picker, in lobbies and on end screens. Never during play, where people listen for alerts and shout to each other.
-- **Not too much:** lines of about 5 to 10 seconds, several per station, no repeats until all are used. A station the host only flicks past says nothing: wait a second or two first. No line in the last seconds before a game, and cut it off when the countdown starts.
-- **Music steps back:** `duckMusic(true)` in `client/src/audio/music.js` already does this; nothing uses it yet. The song keeps playing under the voice.
-- **Radio sound:** try a light band filter and compression, so it sounds like a radio. May also help hide that the voice is synthetic.
-- **DJ on/off** in the tuner, separate from the music.
-- **Recorded beforehand, as mp3s.** No voice is made while playing: the pack has no AI in the games. Changing the voice later means replacing files only.
-- **How:** copy the earlier project/scripts/render_narrator.py` (it can render one line in several voices to compare) and learn from `client/src/audio/narratorManager.js`. Kokoro is in `~/Applications/kokoro-tts`.
-- **The cast (Dec 23).** The owner approved seven, one per station: Nell (Night Shift, "perfect": her fun, provocative tone is the guide), Kiki Pop (Sugar Rush), Ruby Nightcap (Last Call Lounge), Sebastian Smooth (Easy Does It), Miles Overdue (Tick Tock FM), Tank (Heavy Boots) and Sunny Burns (Sunburn FM).
-- **Still open: Cold Sweat.** Lefty's voice (`am_michael`) sounded like an audiobook, not like the music. The owner is choosing between Lefty in `am_puck` (speed 1.12) or `bm_lewis` (1.08), and two new DJs: Roxy Fuse (`af_kore`, 1.08) and Dante Sparks (`am_echo`, 1.1). Clips in `~/pb-dj-auditions/cold-sweat`. The script still has the old Lefty. Vince Velour was turned down as too intense.
-- **Recording:** one line each so far, not in the game yet. Lines and voices are in `scripts/dj_script.json`, clips in `~/pb-dj-auditions/lineup`. `python3 scripts/render_djs.py OUT --mix` makes the voice alone and over its song; `--station` with `--voices` compares voices. Next: several lines per DJ, then put them on the TV.
+| Station | Host |
+|---|---|
+| Cold Sweat | Lefty, The Other Lefty, Roxy Fuse, Dante Sparks |
+| Tick Tock FM | Miles Overdue |
+| Last Call Lounge | Ruby Nightcap |
+| Sugar Rush | Kiki Pop |
+| Easy Does It | Sebastian Smooth |
+| Heavy Boots | Tank |
+| Night Shift | Nell |
+| Sunburn FM | Sunny Burns |
 
 ## The music radio (done Dec 22)
 - **The host tunes, the TV plays.** Between games the tuner is the button next to the crown. During a game it's behind the crown. Phones never load music.
@@ -98,7 +102,7 @@ The owner wants a voice like a GTA radio host at the start of a station, in the 
 | Don't Move | Night Shift, silent from Ready until the race is over |
 
 ## Later: a show host
-Do the radio DJs first ("Next up 3"): same voices and player, more moments. The owner wants a voice that introduces the games, with random interludes tied to what players do (Dec 22). `duckMusic(true)` in `client/src/audio/music.js` already turns the music down while somebody talks; nothing uses it yet.
+The radio DJs are done: use the same voices and player for more moments. The owner wants a voice that introduces the games, with random interludes tied to what players do (Dec 22). `duckMusic(true)` in `client/src/audio/music.js` already turns the music down while somebody talks; the DJs use it.
 - The pack has no AI in the games, so these would be recorded lines, picked at random.
 
 ## What Sewer Slap added to the engine
@@ -123,8 +127,10 @@ All the games are built, so it's time to play them:
 - [ ] Play Mayday on real phones. Is Rough too hard, is storm 1 too quiet, does anyone pump and miss everything? Can people read codes out fast enough, and do the alerts sound right? Read the ⏱ lines afterwards.
 - [x] Listen to the radio. The owner: "sounds incredible" (Dec 23). Still open: does each name and game match its music?
 - [ ] Play Hot Wire again: do the longer patterns from rounds 3 and 5 on Normal feel right? iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
+- [ ] Hear the DJs on the TV with people in the room. Do they talk too often, or too loud over the music? Which lines fall flat?
 
 ## Loose ends
+- When the PC is very busy, the Hot Wire test "400 passes raced against the boom" can fail: it uses real timers. Run it alone to check.
 - The server doesn't restart after a reboot (no service set up).
 - Git is local only, nothing is pushed.
 - The browser runs (`qa-browser.mjs`, `qa-sewer.mjs`, `qa-move.mjs`, `qa-mayday.mjs`, `qa-radio.mjs`) have only been done in Chrome.
@@ -133,7 +139,7 @@ All the games are built, so it's time to play them:
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 196 pass
+npm test                                 # 199 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

@@ -1,0 +1,230 @@
+{
+  "cold-sweat": [
+    {
+      "file": "cold-sweat-1.mp3",
+      "dj": "Lefty"
+    },
+    {
+      "file": "cold-sweat-2.mp3",
+      "dj": "The Other Lefty"
+    },
+    {
+      "file": "cold-sweat-3.mp3",
+      "dj": "Roxy Fuse"
+    },
+    {
+      "file": "cold-sweat-4.mp3",
+      "dj": "Dante Sparks"
+    },
+    {
+      "file": "cold-sweat-5.mp3",
+      "dj": "Lefty"
+    },
+    {
+      "file": "cold-sweat-6.mp3",
+      "dj": "Roxy Fuse"
+    },
+    {
+      "file": "cold-sweat-7.mp3",
+      "dj": "Dante Sparks"
+    },
+    {
+      "file": "cold-sweat-8.mp3",
+      "dj": "The Other Lefty"
+    },
+    {
+      "file": "cold-sweat-9.mp3",
+      "dj": "Lefty and The Other Lefty"
+    },
+    {
+      "file": "cold-sweat-10.mp3",
+      "dj": "Dante Sparks and Roxy Fuse"
+    }
+  ],
+  "tick-tock": [
+    {
+      "file": "tick-tock-1.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-2.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-3.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-4.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-5.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-6.mp3",
+      "dj": "Sunny Burns and Miles Overdue"
+    }
+  ],
+  "last-call": [
+    {
+      "file": "last-call-1.mp3",
+      "dj": "Ruby Nightcap"
+    },
+    {
+      "file": "last-call-2.mp3",
+      "dj": "Ruby Nightcap"
+    },
+    {
+      "file": "last-call-3.mp3",
+      "dj": "Ruby Nightcap"
+    },
+    {
+      "file": "last-call-4.mp3",
+      "dj": "Ruby Nightcap"
+    },
+    {
+      "file": "last-call-5.mp3",
+      "dj": "Ruby Nightcap"
+    },
+    {
+      "file": "last-call-6.mp3",
+      "dj": "Sebastian Smooth and Ruby Nightcap"
+    },
+    {
+      "file": "last-call-7.mp3",
+      "dj": "Tank and Ruby Nightcap"
+    }
+  ],
+  "sugar-rush": [
+    {
+      "file": "sugar-rush-1.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-2.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-3.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-4.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-5.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-6.mp3",
+      "dj": "Nell and Kiki Pop"
+    }
+  ],
+  "easy-does-it": [
+    {
+      "file": "easy-does-it-1.mp3",
+      "dj": "Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-2.mp3",
+      "dj": "Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-3.mp3",
+      "dj": "Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-4.mp3",
+      "dj": "Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-5.mp3",
+      "dj": "Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-6.mp3",
+      "dj": "Kiki Pop and Sebastian Smooth"
+    }
+  ],
+  "heavy-boots": [
+    {
+      "file": "heavy-boots-1.mp3",
+      "dj": "Tank"
+    },
+    {
+      "file": "heavy-boots-2.mp3",
+      "dj": "Tank"
+    },
+    {
+      "file": "heavy-boots-3.mp3",
+      "dj": "Tank"
+    },
+    {
+      "file": "heavy-boots-4.mp3",
+      "dj": "Tank"
+    },
+    {
+      "file": "heavy-boots-5.mp3",
+      "dj": "Tank"
+    },
+    {
+      "file": "heavy-boots-6.mp3",
+      "dj": "Roxy Fuse and Tank"
+    }
+  ],
+  "night-shift": [
+    {
+      "file": "night-shift-1.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-2.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-3.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-4.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-5.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-6.mp3",
+      "dj": "Sebastian Smooth and Nell"
+    }
+  ],
+  "sunburn": [
+    {
+      "file": "sunburn-1.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-2.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-3.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-4.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-5.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-6.mp3",
+      "dj": "Dante Sparks and Sunny Burns"
+    }
+  ]
+}

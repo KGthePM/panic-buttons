@@ -85,11 +85,12 @@ io.on('connection', (socket) => {
     const room = findRoom(roomCode);
     return room && room.tvToken === tvToken ? room : null;
   };
-  // music: whether this TV had the radio on last time.
-  on('tv:create', ({ dev, music }) => {
+  // music, djs: whether this TV had the radio and its DJs on last time.
+  on('tv:create', ({ dev, music, djs }) => {
     const room = createRoom({ io, modes });
     room.dev = dev === true;
     room.radio.on = music !== false;
+    room.radio.djs = djs !== false;
     watch(room);
     console.log(`📺 Room ${room.roomCode} opened${room.dev ? ' (dev)' : ''}`);
   });
