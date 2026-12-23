@@ -8,4 +8,4 @@ npm start                              # builds, then serves port 3003
 ```
 Open `/tv` on the TV and scan the code. The first phone in is the host.
 
-Start with `docs/BUILD-LOG.md`, then `docs/PLAN-panic-buttons.md`.
+Start with `docs/HANDOFF.md`.
