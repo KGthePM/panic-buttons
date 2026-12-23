@@ -31,7 +31,7 @@ info panel), then radio shuffle and radio DJs. See "Next up" 1 to 3 in the hando
 - **Code:** `tv/PcHost.jsx`, and `onHost` in `server/index.js`. A game adds its own PC buttons with `hostExtras` in `games.jsx`.
 
 ## Bots (Dec 23)
-The host adds them before any game, on the phone or the PC (`Bots` in `play/HostRemote.jsx`, "bots" in `server/engine/Room.js`). They make room for people. Dev mode keeps only the testing tools.
+The host adds them before any game, on the phone or the PC: with the mouse in use, − and + are right on the TV's lobby, under the radio, and also behind the crown (`Bots` in `play/HostRemote.jsx`, "bots" in `server/engine/Room.js`). They make room for people. Dev mode keeps only the testing tools.
 
 **Add soon (Dec 23): bot personalities.** Now that bots play in normal games, they all play about the same. The full idea is under "bots that play like people" in Next up 1. New for Don't Move since then: a brave one lets go late, a nervous one stops at every fake, and one with a grudge saves its tire for whoever hit it (a tire hits whoever is just ahead, so it has to wait for the right moment). In the server log the bots' reaction times are mixed in with the people's: leave them out when tuning.
 

@@ -12,6 +12,7 @@ import { stationOf } from '../audio/stations.js';
 import { playRadio } from '../audio/music.js';
 import Radio from './Radio.jsx';
 import PcHost, { useMouse } from './PcHost.jsx';
+import { Bots } from '../play/HostRemote.jsx';
 import { GAMES, gameOf } from '../games.jsx';
 import { DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 
@@ -202,7 +203,7 @@ function Lobby({ st, tv, game, onRadio }) {
   else if (host && !host.connected) line = `${host.name} dropped off. Anyone can take over from their phone.`;
   return (
     <div className={`lobby ${counting ? 'counting' : ''}`}>
-      <div className="lobby-left"><JoinCard tv={tv} /><Radio radio={st.radio} onOpen={onRadio} small /></div>
+      <div className="lobby-left"><JoinCard tv={tv} /><Radio radio={st.radio} onOpen={onRadio} small /><Bots st={st} /></div>
       <section className="lobby-mid">
         <RedButton down={counting}>{counting ? <span key={secondsLeft} className="count">{Math.max(1, secondsLeft ?? 3)}</span> : <><b>{pressed}</b><small>of {here.length} pressed</small></>}</RedButton>
         <p className="lobby-line">{line}</p>

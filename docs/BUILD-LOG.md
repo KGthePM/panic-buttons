@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-23: bots from the TV's lobby
+
+**Feedback:** let the TV host add bots too. The PC could already, but only behind the crown, and nobody found it.
+
+**Done:** − and + are now on the lobby screen itself, under the radio. They show while the mouse is in use, like the crown, and hide during the countdown. Same rules as on the phone.
+
+**Tested:** `npm test`, and a look in Chrome: adding and removing with the mouse, a full lobby, and the screen without a mouse.
+
 ## 2026-12-23: bots in normal games
 
 **Feedback:** a blast with just one other person and the bots. Let everybody fill up a game with them.
