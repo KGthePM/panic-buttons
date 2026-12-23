@@ -118,7 +118,8 @@ function Play({ st, priv }) {
   const sewer = useGame((s) => s.sewer);
   const id = priv.playerId;
   const paused = st.timer.paused;
-  const seat = { id, left: priv.left, right: priv.right, plays: st.roundType !== 'sudden' || st.contenders.includes(id) };
+  // No neighbors, no arrows: stealing is switched off on the server for now.
+  const seat = { id, left: st.yanks ? priv.left : null, right: st.yanks ? priv.right : null, plays: st.roundType !== 'sudden' || st.contenders.includes(id) };
   const now = useServerTime([...momentsOf(sewer.pops), sewer.freeze?.until ?? 0]);
   const view = phoneView(sewer, seat, now);
   const { open, slapped, rumble, arrows, frozen } = view;
