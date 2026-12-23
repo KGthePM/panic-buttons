@@ -32,11 +32,30 @@ The owner wants the music select radio from the earlier project in this pack, wi
 - **Music:** the 9 files `client/public/audio/music/music-a-loop.mp3` to `music-i-loop.mp3`. Skip the ones without `-loop`, they're the originals. `docs/AUDIO-POOL.md` describes each track.
 - Its tests: `qa-music.mjs`, `qa-music-menu.mjs`, `qa-music-deepcuts.mjs`.
 
-**What's different here, to settle first**
-- **Who turns the dial?** There it's clicked on the TV. Here the TV only watches and the host runs everything from their phone, so the stations probably belong in the host's controls, with the radio on the TV showing what's on.
-- **Which track goes with which game?** The station names (THE STATIC, INVASION FM) belong to the other pack's games. Do they stay?
-- **Don't Move is silent on purpose:** you listen for footsteps and the siren. Music probably stops during a race.
-- **Game sounds come first:** the Hot Wire crackle, Sewer Slap rumble and Mayday alerts must stay easy to hear.
+**Decided (Dec 22)**
+- **Same flow as the rest of the pack:** the TV is the main screen and plays the music, the host picks the station on their phone. The TV's radio shows what's on. The owner tests it later and changes what doesn't feel right.
+- **Music is per game,** and a game may have none. One line per game says which station it starts on, or silence. Don't Move: silent during races, because you listen for footsteps and the siren.
+- **New station names** that say what kind of music it is. First ideas are below.
+- **The owner will add more styles.** A new track should only take a file and one line in the station list. How to trim a loop: `docs/AUDIO-POOL.md` over there.
+- Game sounds come first: the Hot Wire crackle, Sewer Slap rumble and Mayday alerts must stay easy to hear.
+
+**Station names, first ideas.** Based on the notes in `AUDIO-POOL.md`, not on listening, so check them by ear:
+
+| Track | Sounds like | Name |
+|---|---|---|
+| a | Tense groove, 92 BPM | COLD SWEAT |
+| b | Steady suspense, 96 BPM | TICK TOCK FM |
+| c | Dark slow lounge, lots of bass | LAST CALL LOUNGE |
+| d | Dark noir pulse | TRENCH COAT |
+| e | Bright and busy, 99 BPM | SUGAR RUSH |
+| f | Smooth and mellow | EASY DOES IT |
+| g | Slow, heavy beat, 68 BPM | HEAVY BOOTS |
+| h | Slowest, atmospheric | NIGHT SHIFT |
+| i | Beach, high energy | SUNBURN FM |
+
+## Later: a show host
+The owner wants a voice that introduces the games, with random interludes tied to what players do (Dec 22). Not part of the radio step, but build the music so it can turn down while somebody talks (`duckMusic` over there already does).
+- The pack has no AI in the games, so these would be recorded lines, picked at random.
 
 ## What Sewer Slap added to the engine
 - **Ring order:** `room.ring` and `server/engine/ring.js`.
