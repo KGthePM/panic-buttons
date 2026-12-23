@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-23: radio shuffle
+
+**Feedback:** choose between shuffle and a single station.
+
+**Done:** a Shuffle button at the top of the stations. How it works is under "Shuffle" in the handoff. On the PC, the music and DJ switches now sit side by side, so the panel still fits without scrolling.
+
+**Tested:** `npm test`. In Chrome: a song ending while two DJs talked (they finished, then the next station faded in and its host said hello), a refresh, a new room on the same TV, and picking a station from a phone. Not checked: a song changing during a real game, and `test/qa-radio.mjs`.
+
 ## 2026-12-23: radio DJs
 
 **Feedback:** a GTA-style voice that introduces the songs, made with Kokoro. After three rounds of auditions: keep them all, sprinkle them in, more of it.

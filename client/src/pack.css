@@ -190,6 +190,10 @@ ul, ol { list-style: none; }
 .stage .sheet { zoom: 1.7; width: 500px; max-height: 590px; border: 6px solid var(--black); border-radius: 28px; padding: 18px; font-size: 17px; line-height: 1.4; }
 .stage .sheet:has(.tuner) { width: 680px; }
 .stage .tuner ul { display: grid; grid-template-columns: 1fr 1fr; }
+.stage .tuner-mix { grid-column: 1 / -1; }
+.stage .tuner { flex-flow: row wrap; }
+.stage .tuner > .btn { flex: 1; }
+.stage .tuner > :not(.btn) { flex: 0 0 100%; }
 .stage .sheet button:not(:disabled):hover { box-shadow: 0 0 0 3px #1D5BFF; }
 
 /* =========================================================
@@ -253,6 +257,7 @@ ul, ol { list-style: none; }
 .tuner li button { width: 100%; min-height: 60px; display: flex; align-items: center; gap: 16px; text-align: left; background: var(--white); color: var(--black); border: 4px solid var(--black); border-radius: 18px; padding: 8px 16px; }
 .tuner li button[aria-pressed=true] { background: var(--black); color: var(--yellow); }
 .tuner i { width: 64px; flex: none; font: 400 26px/1 var(--display); }
+.tuner i svg { display: block; width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.5; }
 .tuner b { display: block; font: 400 22px/1.1 var(--display); }
 .tuner small { font-size: 16px; }
 

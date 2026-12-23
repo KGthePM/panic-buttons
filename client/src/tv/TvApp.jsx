@@ -23,6 +23,7 @@ const KEY = 'pb_tv';
 const LIVE = 'pb_tv_live'; // this tab was showing a room
 const MUSIC = 'pb_music'; // was the radio on? A new room starts the same way
 const DJS = 'pb_djs'; // and its DJs?
+const SHUFFLE = 'pb_shuffle'; // and shuffle? Off at first
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const dev = new URLSearchParams(window.location.search).get('dev') === '1';
 
@@ -37,7 +38,7 @@ export default function TvApp() {
     unlockSoundOnGesture();
     const saved = read();
     const refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload' && sessionStorage.getItem(LIVE) === '1';
-    const create = () => socket.emit('tv:create', { dev, music: localStorage.getItem(MUSIC) !== 'off', djs: localStorage.getItem(DJS) !== 'off' });
+    const create = () => socket.emit('tv:create', { dev, music: localStorage.getItem(MUSIC) !== 'off', djs: localStorage.getItem(DJS) !== 'off', shuffle: localStorage.getItem(SHUFFLE) === 'on' });
     socket.on('connect', () => {
       useGame.setState({ connected: true });
       const mine = useGame.getState().tv;
@@ -129,16 +130,17 @@ function Sounds({ st }) {
 const WIN_MS = 9000; // the winner's moment comes before the DJ
 
 // The host tunes, this plays.
-function Music({ radio: { on, djs, tune, level }, phase }) {
+function Music({ radio: { on, djs, shuffle, tune, level }, phase }) {
   useEffect(() => {
-    playRadio(on ? stationOf(tune) : null, level);
+    playRadio(on ? stationOf(tune) : null, level, shuffle ? () => socket.emit('tv:songOver', { tune }) : null);
     localStorage.setItem(MUSIC, on ? 'on' : 'off');
-  }, [on, tune, level]);
+  }, [on, shuffle, tune, level]);
   // The DJs talk while people wait: not in a game, and not over the countdown.
   const dj = on && djs && level === 'full' && phase !== 'COUNTDOWN' ? tune : null;
   useEffect(() => { setDj(dj, phase === 'GAME_END' ? WIN_MS : undefined); }, [dj]);
   useEffect(() => () => setDj(null), []);
   useEffect(() => { localStorage.setItem(DJS, djs ? 'on' : 'off'); }, [djs]);
+  useEffect(() => { localStorage.setItem(SHUFFLE, shuffle ? 'on' : 'off'); }, [shuffle]);
   return null;
 }
 

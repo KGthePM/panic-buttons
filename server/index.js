@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { Server } from 'socket.io';
 import { createRoom, getRooms, startSweep } from './engine/Room.js';
-import { tuneRadio } from './engine/radio.js';
+import { songOver, startShuffled, tuneRadio } from './engine/radio.js';
 import { modes } from './modes/index.js';
 
 const PORT = Number(process.env.PORT ?? 3003);
@@ -85,12 +85,13 @@ io.on('connection', (socket) => {
     const room = findRoom(roomCode);
     return room && room.tvToken === tvToken ? room : null;
   };
-  // music, djs: whether this TV had the radio and its DJs on last time.
-  on('tv:create', ({ dev, music, djs }) => {
+  // music, djs, shuffle: how this TV had the radio last time.
+  on('tv:create', ({ dev, music, djs, shuffle }) => {
     const room = createRoom({ io, modes });
     room.dev = dev === true;
     room.radio.on = music !== false;
     room.radio.djs = djs !== false;
+    if (shuffle === true) startShuffled(room);
     watch(room);
     console.log(`📺 Room ${room.roomCode} opened${room.dev ? ' (dev)' : ''}`);
   });
@@ -98,6 +99,10 @@ io.on('connection', (socket) => {
     const room = savedRoom(saved);
     if (room) watch(room);
     else socket.emit('tv:gone');
+  });
+  on('tv:songOver', (song) => {
+    const room = getRooms().get(socket.data.tvRoom);
+    return room ? songOver(room, song) : {};
   });
   // Is the room this TV had last time still worth going back to?
   on('tv:peek', (saved) => {

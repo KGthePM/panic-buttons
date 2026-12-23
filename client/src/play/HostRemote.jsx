@@ -85,19 +85,27 @@ export function EndTools({ className = 'bar' }) {
 
 const Note = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 21 1v14.5a3.5 3.5 0 1 1-3-3.46V6.6L12 7.6v10.9A3.5 3.5 0 1 1 9 15.04z" /></svg>;
 
+const Mix = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h4.5c5 0 6 10 11 10H21M2 17h4.5c5 0 6-10 11-10H21M18 3.5 21.5 7 18 10.5M18 13.5l3.5 3.5-3.5 3.5" /></svg>;
+
 // The radio: it plays on the TV, this is its tuner.
 export const tunedTo = ({ radio }) => (radio.on ? stationOf(radio.tune)?.name ?? 'No music' : 'Off');
 export function Tuner({ st }) {
-  const { on, djs, tune, level } = st.radio;
+  const { on, djs, shuffle, tune, level } = st.radio;
+  const mixing = on && shuffle;
   return (
     <div className="tuner">
       <button className="btn go" role="switch" aria-checked={on} onClick={send('host:radio', { on: !on })}>{on ? 'Turn music off' : 'Turn music on'}</button>
       {on && <button className="btn" role="switch" aria-checked={djs} onClick={send('host:radio', { djs: !djs })}>{djs ? 'Turn DJs off' : 'Turn DJs on'}</button>}
       {on && level === 'off' && <p>Quiet right now, so you can listen. Music comes back after this.</p>}
       <ul>
+        <li className="tuner-mix">
+          <button aria-pressed={mixing} onClick={send('host:radio', { shuffle: !mixing })}>
+            <i><Mix /></i><span><b>Shuffle</b><small>{mixing ? `Now: ${stationOf(tune)?.name}` : 'Another station after every song'}</small></span>
+          </button>
+        </li>
         {STATIONS.map((s) => (
           <li key={s.id}>
-            <button aria-pressed={on && tune === s.id} onClick={send('host:radio', { tune: s.id })}>
+            <button aria-pressed={on && !shuffle && tune === s.id} onClick={send('host:radio', { tune: s.id })}>
               <i>{s.freq.toFixed(1)}</i><span><b>{s.name}</b><small>{s.kind}</small></span>
             </button>
           </li>

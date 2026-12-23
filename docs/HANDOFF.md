@@ -20,8 +20,8 @@ music radio are built and playable. Read docs/HANDOFF.md, docs/BUILD-LOG.md and
 section 2 (pack rules) of docs/PLAN-panic-buttons.md.
 The PC can host, and dev mode can be used without a phone.
 The radio has DJs now ("Radio DJs" in the handoff).
-Next: radio shuffle ("Next up 2"), then the rest of the dev controls ("Next up 1"),
-bots with personalities first. Also fix what came out of playing on real phones ("Waiting on the owner").
+The radio can shuffle too ("Shuffle").
+Next: the rest of the dev controls ("Next up"), bots with personalities first. Also fix what came out of playing on real phones ("Waiting on the owner").
 ```
 
 ## Done Dec 23: the PC can host
@@ -34,9 +34,9 @@ bots with personalities first. Also fix what came out of playing on real phones 
 ## Bots (Dec 23)
 The host adds them before any game, on the phone or the PC: with the mouse in use, − and + are right on the TV's lobby, under the radio, and also behind the crown (`Bots` in `play/HostRemote.jsx`, "bots" in `server/engine/Room.js`). They make room for people. Dev mode keeps only the testing tools.
 
-**Add soon (Dec 23): bot personalities.** Now that bots play in normal games, they all play about the same. The full idea is under "bots that play like people" in Next up 1. New for Don't Move since then: a brave one lets go late, a nervous one stops at every fake, and one with a grudge saves its tire for whoever hit it (a tire hits whoever is just ahead, so it has to wait for the right moment). In the server log the bots' reaction times are mixed in with the people's: leave them out when tuning.
+**Add soon (Dec 23): bot personalities.** Now that bots play in normal games, they all play about the same. The full idea is under "bots that play like people" in Next up. New for Don't Move since then: a brave one lets go late, a nervous one stops at every fake, and one with a grudge saves its tire for whoever hit it (a tire hits whoever is just ahead, so it has to wait for the right moment). In the server log the bots' reaction times are mixed in with the people's: leave them out when tuning.
 
-## Next up 1: the rest of the dev controls
+## Next up: the rest of the dev controls
 **Done Dec 23:** on the PC's game list, crown, "Dev mode" (or `/tv?dev=1` as before).
 - Any number of bots, fill to the minimum or maximum, pause the bots, fast timers.
 - Play with bots only, no phone needed: "Start now".
@@ -57,16 +57,12 @@ The host adds them before any game, on the phone or the PC: with the mouse in us
 - **Better, a small info panel:** phase, time left, each phone's delay, and the ⏱ lines that now only go to the server log. The TV page then shows secrets, like Hot Wire's fuse, so only when asked for and only in dev rooms.
 - **Check fast timers:** Hot Wire's fuse and Sewer Slap's rounds use `raw: true`, so they stay at normal speed.
 
-## Next up 2: shuffle
-Today a station is one song on a loop. The owner wants to choose between shuffle and a single station (Dec 23).
-
-**Suggested, not built yet**
-- A Shuffle button at the top of the stations, on the phone and the PC. Off at first, remembered like on/off.
-- On: when a song ends, another station comes on at random, never the same one twice in a row. It keeps going across games instead of each game's own station.
-- Picking a station turns shuffle off and stays on that one.
-- `quietIn` still wins: Don't Move races stay silent. The lower volume during games stays too.
-- The server picks the next station, so the TV and phones show the same one. The TV tells it when a song has ended (`el.loop` off in `audio/music.js`).
-- The DJs need no changes for it: a new station brings its own host after 2.5 s (`setDj` in `audio/djs.js`). Check that a song ending while a DJ talks doesn't cut them off: wait for the line to finish, then change.
+## Shuffle (done Dec 23)
+Shuffle is at the top of the stations, on the phone and the PC. Off at first, and the TV remembers it.
+- **On:** the song that's playing finishes, then another station comes on. All eight get a turn before one comes back. It goes on across games instead of each game's own station. Don't Move races stay silent, and games stay at the lower volume.
+- **Off:** pick a station, or tap Shuffle again to stay on the current one.
+- **Songs still loop,** and the next one is asked for 1.5 s before the end so they overlap. While a DJ talks the song goes round again until the line is finished. If the server is away it just keeps looping.
+- **Code:** the server picks (`songOver` in `server/engine/radio.js`), the TV says when (`moveOn` in `client/src/audio/music.js`).
 
 ## Radio DJs (done Dec 23)
 11 hosts, 53 recorded lines, made with Kokoro. The owner on the cast: "nailing the aura, randomness and fun". Nell ("perfect") is the guide for the tone: fun and provocative.
@@ -130,6 +126,7 @@ All the games are built, so it's time to play them:
 - [x] Listen to the radio. The owner: "sounds incredible" (Dec 23). Still open: does each name and game match its music?
 - [ ] Play Hot Wire again: do the longer patterns from rounds 3 and 5 on Normal feel right? iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
 - [ ] Hear the DJs on the TV with people in the room. Do they talk too often, or too loud over the music? Which lines fall flat?
+- [ ] Leave Shuffle on for an evening. Does any station not fit a game, now that they can land anywhere?
 
 ## Loose ends
 - When the PC is very busy, the Hot Wire test "400 passes raced against the boom" can fail: it uses real timers. Run it alone to check.
@@ -141,7 +138,7 @@ All the games are built, so it's time to play them:
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 199 pass
+npm test                                 # 203 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.
