@@ -78,7 +78,7 @@ The owner wants a voice like a GTA radio host at the start of a station, in the 
 - **DJ on/off** in the tuner, separate from the music.
 - **Recorded beforehand, as mp3s.** No voice is made while playing: the pack has no AI in the games. Changing the voice later means replacing files only.
 - **How:** copy the earlier project/scripts/render_narrator.py` (it can render one line in several voices to compare) and learn from `client/src/audio/narratorManager.js`. Kokoro is in `~/Applications/kokoro-tts`.
-- **First step:** two or three DJs with one line each, for the owner to hear. Write the rest after that.
+- **First step, rendered Dec 23, waiting for the owner to listen:** Vince Velour (Last Call Lounge), Kiki Pop (Sugar Rush) and Nell (Night Shift), one line each. Not in the game yet. Lines and voices are in `scripts/dj_script.json`. `python3 scripts/render_djs.py OUT --mix` makes the voice alone and over its song; `--station` with `--voices` compares voices. Write the rest once the owner likes them.
 
 ## The music radio (done Dec 22)
 - **The host tunes, the TV plays.** Between games the tuner is the button next to the crown. During a game it's behind the crown. Phones never load music.
