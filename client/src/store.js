@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { NO_WIRE, onSnapshot, onPrivate } from './hotwire/wire-state.js';
 import * as sewer from './sewer/sewer-state.js';
 import * as move from './dontmove/move-state.js';
+import * as mayday from './mayday/mayday-state.js';
 
 export const useGame = create((set) => ({
   connected: false,
@@ -14,12 +15,14 @@ export const useGame = create((set) => ({
   wire: NO_WIRE, // Hot Wire: who holds the wire (see hotwire/wire-state.js)
   sewer: sewer.NO_SEWER, // Sewer Slap: every pop on its way (see sewer/sewer-state.js)
   move: move.NO_MOVE, // Don't Move: runners and guard (see dontmove/move-state.js)
+  mayday: mayday.NO_MAYDAY, // Mayday: water and what just happened (see mayday/mayday-state.js)
 
-  setSt: (st) => set((s) => ({ st, wire: onSnapshot(s.wire, st), sewer: sewer.onSnapshot(s.sewer, st), move: move.onSnapshot(s.move, st) })),
+  setSt: (st) => set((s) => ({ st, wire: onSnapshot(s.wire, st), sewer: sewer.onSnapshot(s.sewer, st), move: move.onSnapshot(s.move, st), mayday: mayday.onSnapshot(s.mayday, st) })),
   setPriv: (priv) => set((s) => ({ priv, wire: onPrivate(s.wire, priv), sewer: sewer.onPrivate(s.sewer, priv) })),
   updateWire: (fn) => set((s) => ({ wire: fn(s.wire) })),
   updateSewer: (fn) => set((s) => ({ sewer: fn(s.sewer) })),
   updateMove: (fn) => set((s) => ({ move: fn(s.move) })),
+  updateMayday: (fn) => set((s) => ({ mayday: fn(s.mayday) })),
   toast: (text, kind) => set((s) => ({ toasts: [...s.toasts.slice(-2), { id: Date.now() + Math.random(), text, kind }] })),
   dropToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 }));

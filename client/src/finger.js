@@ -1,9 +1,9 @@
 // What fingers on the screen mean. One or more down: hold. The last one up: let
-// go. No DOM in here, so the rules can be tested.
+// go. No DOM in here, so the rules can be tested. Used by Don't Move (the run) and
+// Mayday (the pump).
 //
-// able: this player may run right now. A finger that was already down when that
-// starts counts from then (Go, or the guard turning away). After a catch, a pause
-// or a stop from the server it's spent: it has to come up first.
+// able: holding does something right now. A finger that was already down when that
+// starts counts from then. After stop() it's spent: it has to come up first.
 export function makeFinger({ send, now, onChange = () => {} }) {
   const down = new Set();
   let able = false;

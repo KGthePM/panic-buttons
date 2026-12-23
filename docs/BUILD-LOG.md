@@ -2,6 +2,31 @@
 
 Newest first.
 
+## 2026-12-22: Mayday Phase 2, screens and sound
+
+**Done**
+- **Playable from the picker**, with the difficulty in the settings. Screens and sounds are in `client/src/mayday/`. All four games can now be played.
+- **Phone:** your station on top, **Hold to pump** below. Pumping hides the station; half a typed code is still there afterwards. Screens for being on fire, smoke, knocked down, Reassign (host) and latecomers.
+- **TV:** the ship cut open, with the water rising inside and everyone at their station. Countdown rings, the slot-machine swap, the rescue boat coming closer, rescue or sinking, stars and crew stats.
+- **Sound:** all synthesized, no files. Own sounds for the last 10 seconds and for water above 80%.
+- What the screens work out themselves is in `mayday-state.js`, with tests.
+
+**Decided while building**
+- **The TV's secret:** a wave and a monster are the same dark shape, rising behind the ship. A rock is a shadow dead ahead. The side is named only once it has landed.
+- **The Patcher has an Undo button.** Without it, one slip meant finishing a wrong code on purpose.
+- **The Helm's phone shows a short reminder** (wave: into it, monster: Center, rock: away), but not when the Helm also patches: no room.
+- **The pump makes room for the host's crown**, so reaching for one never hits the other.
+- **Long names are cut on name tags.** The color says who it is.
+- Don't Move's finger code (`finger.js`, `useFingerEvents.js`) moved to `client/src/`, because the pump uses it too.
+
+**Tested in Chrome** (`test/qa-mayday.mjs`): six phones that only act on what the others can see, with a pause, a dropped phone, Reassign and a latecomer, up to a rescue; three small phones that do nothing and sink; one phone with seven bots. The Don't Move run was repeated because of the moved code, and still passes.
+
+**Not tested:** real phones, real people, and nobody has listened to the sounds. Calm Seas was not played in the browser. The Hot Wire and Sewer Slap browser runs were not repeated; their code didn't change.
+
+**How to test:** `PORT=3047 node server/index.js`, then `node test/qa-mayday.mjs http://<LAN IP>:3047 /tmp/pb-mayday` (about 11 minutes, saves screenshots; add `six`, `three` or `eight` for one part).
+
+**Next:** play all four games on real phones, then polish (Phase 3 of each).
+
 ## 2026-12-22: Mayday Phase 1, the game on the server
 
 **Done**

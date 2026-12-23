@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as m from '../client/src/dontmove/move-state.js';
-import { makeFinger } from '../client/src/dontmove/finger.js';
+import { makeFinger } from '../client/src/finger.js';
 import * as server from '../server/modes/dont-move.js';
 
 const st = (runners = {}, guard = null, round = 1) => ({ mode: 'dont-move', roomCode: 'MOVE', round, runners, guard });

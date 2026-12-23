@@ -12,6 +12,10 @@ import PhoneDontMove from './dontmove/PhoneDontMove.jsx';
 import TvDontMove, { StreetLobby } from './dontmove/TvDontMove.jsx';
 import { listenDontMove } from './dontmove/events.js';
 import { howToRun, raceTitle } from './dontmove/move-ui.js';
+import PhoneMayday from './mayday/PhoneMayday.jsx';
+import TvMayday, { DockLobby } from './mayday/TvMayday.jsx';
+import { listenMayday } from './mayday/events.js';
+import { howToSail, stormTitle } from './mayday/mayday-ui.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -44,9 +48,16 @@ export const GAMES = [
     skipLabel: (st) => (st.phase === 'RING' ? 'Start with this ring' : 'Skip ahead'),
   },
   {
-    id: 'mayday', name: 'Mayday', soon: true, range: '3 to 8 players',
+    id: 'mayday', name: 'Mayday', range: '3 to 8 players',
     tag: 'One sinking ship, one loud crew. Win or sink together.',
     icon: icon('M6 38 H58 L48 56 H16 Z M30 6 H35 V34 H30 Z M38 10 L54 32 H38 Z'),
+    Phone: PhoneMayday,
+    Tv: TvMayday,
+    LobbyArt: DockLobby,
+    listen: listenMayday,
+    howTo: howToSail,
+    title: (st) => `Mayday, ${stormTitle(st)}`,
+    skipLabel: (st) => (st.phase === 'STORM' ? 'End this storm' : 'Skip ahead'),
   },
   {
     id: 'dont-move', name: "Don't Move", range: '3 to 10 players',
