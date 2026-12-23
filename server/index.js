@@ -65,7 +65,7 @@ io.on('connection', (socket) => {
   // Clock sync (client/src/server-clock.js): answer at once, nothing else.
   socket.on('clock:ping', (ack) => { if (typeof ack === 'function') ack(Date.now()); });
 
-  // ----- the TV: it only watches -----
+  // ----- the TV: it shows the room, and whoever is at its mouse may host too -----
   const watch = (room) => {
     unwatch();
     socket.data.tvRoom = room.roomCode;
@@ -143,8 +143,15 @@ io.on('connection', (socket) => {
   onPlayer('player:claimHost', (room, player) => room.claimHost(player.id));
   for (const type of ACTIONS) onPlayer(type, (room, player, payload) => room.act(player.id, type, payload));
 
-  // ----- the host's phone -----
-  const onHost = (event, fn) => onPlayer(event, (room, player, payload) => (room.hostId === player.id ? fn(room, payload, player) : { error: FAIL.host }));
+  // ----- hosting: the host's phone, or the PC that shows the room -----
+  // Both work at once and the last one wins. A PC only ever reaches the room it
+  // shows, and it got in there by opening it or with its tvToken. No player then.
+  const onHost = (event, fn) => on(event, (payload) => {
+    const s = seat();
+    if (s) return s.room.hostId === s.player.id ? fn(s.room, payload, s.player) : { error: FAIL.host };
+    const room = getRooms().get(socket.data.tvRoom);
+    return room?.tvSockets.has(socket.id) ? fn(room, payload, null) : { error: FAIL.seat };
+  });
   onHost('host:pick', (room, { mode }) => room.pickMode(String(mode)));
   onHost('host:picker', (room) => room.toPicker());
   onHost('host:lobby', (room) => (room.phase === 'GAME_END' ? room.toLobby() : { error: { code: 'WRONG_PHASE', message: 'End this game first.' } }));
@@ -157,13 +164,16 @@ io.on('connection', (socket) => {
   onHost('host:end', (room) => room.endGame());
   onHost('host:give', (room, { playerId }) => room.giveHost(playerId));
   onHost('host:kick', (room, { playerId }, me) => {
-    if (playerId === me.id) return { error: { code: 'BAD_INPUT', message: "You can't remove yourself." } };
+    if (playerId === me?.id) return { error: { code: 'BAD_INPUT', message: "You can't remove yourself." } };
     const target = room.players.get(playerId);
     const sock = io.sockets.sockets.get(target?.socketId);
     if (!room.removePlayer(playerId)) return { error: { code: 'BAD_INPUT', message: 'They already left.' } };
     if (sock) { sock.data.roomCode = sock.data.playerId = null; sock.emit('player:out', { why: 'kicked' }); }
     return {};
   });
+  // The host's own buttons inside a game, pressed on the PC in the host's name.
+  onHost('host:redoRing', (room) => room.act(room.hostId, 'player:redoRing'));
+  onHost('host:reassign', (room) => room.act(room.hostId, 'player:reassign'));
   onHost('host:bots', (room, { count }) => room.setBots(count));
   onHost('host:devFast', (room, { on: fast }) => (room.dev ? room.setDevFast(fast === true) : { error: FAIL.host }));
 

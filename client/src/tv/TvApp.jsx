@@ -1,4 +1,5 @@
-// The TV. It shows, it never controls: the host runs the room from their phone.
+// The TV. It shows the room, and on a PC you can host from it too: click a game,
+// the radio, or the crown (PcHost.jsx).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { socket } from '../socket.js';
@@ -10,6 +11,7 @@ import { playJoin, playLamp, playSiren, playTick } from '../audio/uiSounds.js';
 import { stationOf } from '../audio/stations.js';
 import { playRadio } from '../audio/music.js';
 import Radio from './Radio.jsx';
+import PcHost, { useMouse } from './PcHost.jsx';
 import { GAMES, gameOf } from '../games.jsx';
 import { PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 
@@ -24,6 +26,9 @@ const dev = new URLSearchParams(window.location.search).get('dev') === '1';
 export default function TvApp() {
   const { connected, st, tv } = useGame();
   const [old, setOld] = useState(null); // { roomCode, players }
+  const [open, setOpen] = useState(null); // the PC host's panel: 'crown' or 'radio'
+  const mouse = useMouse();
+  const openRadio = () => setOpen('radio');
 
   useEffect(() => {
     unlockSoundOnGesture();
@@ -47,6 +52,7 @@ export default function TvApp() {
     socket.on('tv:peeked', (o) => setOld({ ...o, saved }));
     socket.on('room:state', (s) => useGame.getState().setSt(s));
     socket.on('toast', ({ text, kind }) => useGame.getState().toast(text, kind));
+    socket.on('oops', (e) => useGame.getState().toast(e.message, 'warn'));
     for (const g of GAMES) g.listen?.(socket);
     if (socket.connected) socket.listeners('connect').at(-1)();
     const stopSync = syncClock(socket);
@@ -58,20 +64,21 @@ export default function TvApp() {
   // The old room is only on offer while this new one is still empty.
   const offer = old && st?.players.length === 0 && old.roomCode !== st.roomCode ? old : null;
   return (
-    <Stage world={between || !game ? 'pack' : game.id}>
+    <Stage world={between || !game ? 'pack' : game.id} mouse={mouse || !!open}>
       {st && tv && (
         <>
           <Sounds st={st} />
           <Music radio={st.radio} />
-          {st.phase === 'PICK' && <Picker st={st} tv={tv} offer={offer} />}
-          {(st.phase === 'LOBBY' || st.phase === 'COUNTDOWN') && <Lobby st={st} tv={tv} game={game} />}
+          {st.phase === 'PICK' && <Picker st={st} tv={tv} offer={offer} onRadio={openRadio} />}
+          {(st.phase === 'LOBBY' || st.phase === 'COUNTDOWN') && <Lobby st={st} tv={tv} game={game} onRadio={openRadio} />}
           {!between && game && (
             <>
-              <TopBar st={st} tv={tv} game={game} />
+              <TopBar st={st} tv={tv} game={game} onRadio={openRadio} />
               <main className="tv-main"><game.Tv st={st} /></main>
-              {st.timer.paused && <div className="tv-paused"><b>Paused</b><span>{hostName(st)} can start it again.</span></div>}
+              {st.timer.paused && <div className="tv-paused"><b>Paused</b><span>{hostName(st)} can start it again.</span><button className="btn go" onClick={() => socket.emit('host:resume')}>Resume</button></div>}
             </>
           )}
+          <PcHost st={st} game={game} open={open} setOpen={setOpen} />
         </>
       )}
       <SoundHint />
@@ -85,7 +92,7 @@ const hostName = (st) => playerIn(st, st.hostId)?.name ?? 'The host';
 const joinOrigin = (tv) => (/^(localhost|127\.|\[::1\])/.test(window.location.hostname) ? tv.lanOrigin : window.location.origin);
 
 // A fixed 1920x1080 canvas, scaled to whatever screen this is.
-function Stage({ world, children }) {
+function Stage({ world, mouse, children }) {
   const [scale, setScale] = useState(1);
   useLayoutEffect(() => {
     const fit = () => setScale(Math.min(window.innerWidth / 1920, window.innerHeight / 1080));
@@ -94,7 +101,7 @@ function Stage({ world, children }) {
     return () => window.removeEventListener('resize', fit);
   }, []);
   return (
-    <div className={`viewport world-${world}`}>
+    <div className={`viewport world-${world} ${mouse ? 'mouse' : ''}`}>
       <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>{children}</div>
     </div>
   );
@@ -147,7 +154,7 @@ function JoinCard({ tv }) {
 }
 
 // ---------- picking a game ----------
-function Picker({ st, tv, offer }) {
+function Picker({ st, tv, offer, onRadio }) {
   const host = playerIn(st, st.hostId);
   return (
     <div className="pick">
@@ -156,20 +163,22 @@ function Picker({ st, tv, offer }) {
         <h1 className="logo">Panic<br />Buttons</h1>
         <p className="pick-line">
           {!host ? 'First phone in runs the show.'
-            : host.connected ? <><b>{host.name}</b> is picking a game on their phone.</>
+            : host.connected ? <><b>{host.name}</b> is picking a game.</>
               : <><b>{host.name}</b> dropped off. Anyone can take over from their phone.</>}
         </p>
         <div className="crew">{st.players.map((p) => <PlayerChip key={p.id} st={st} id={p.id} />)}</div>
         {offer && <button className="old-room" onClick={() => socket.emit('tv:resume', offer.saved)}>Go back to room {offer.roomCode} ({offer.players} {offer.players === 1 ? 'player' : 'players'})</button>}
       </section>
-      <Radio radio={st.radio} />
+      <Radio radio={st.radio} onOpen={onRadio} />
       <ul className="games">
         {GAMES.map((g) => (
           <li key={g.id} className={g.soon ? 'soon' : ''}>
-            {g.icon}
-            <h2>{g.name}</h2>
-            <p>{g.tag}</p>
-            <span>{g.soon ? 'Coming soon' : g.range}</span>
+            <button disabled={g.soon} onClick={() => socket.emit('host:pick', { mode: g.id })}>
+              {g.icon}
+              <h2>{g.name}</h2>
+              <p>{g.tag}</p>
+              <span>{g.soon ? 'Coming soon' : g.range}</span>
+            </button>
           </li>
         ))}
       </ul>
@@ -178,7 +187,7 @@ function Picker({ st, tv, offer }) {
 }
 
 // ---------- the big red button ----------
-function Lobby({ st, tv, game }) {
+function Lobby({ st, tv, game, onRadio }) {
   const counting = st.phase === 'COUNTDOWN';
   const { secondsLeft } = useClock(st.timer);
   useEffect(() => { if (counting && secondsLeft > 0) playTick(0.8); }, [counting, secondsLeft]);
@@ -191,7 +200,7 @@ function Lobby({ st, tv, game }) {
   else if (host && !host.connected) line = `${host.name} dropped off. Anyone can take over from their phone.`;
   return (
     <div className={`lobby ${counting ? 'counting' : ''}`}>
-      <div className="lobby-left"><JoinCard tv={tv} /><Radio radio={st.radio} small /></div>
+      <div className="lobby-left"><JoinCard tv={tv} /><Radio radio={st.radio} onOpen={onRadio} small /></div>
       <section className="lobby-mid">
         <RedButton down={counting}>{counting ? <span key={secondsLeft} className="count">{Math.max(1, secondsLeft ?? 3)}</span> : <><b>{pressed}</b><small>of {here.length} pressed</small></>}</RedButton>
         <p className="lobby-line">{line}</p>
@@ -213,10 +222,10 @@ function Lobby({ st, tv, game }) {
 }
 
 // ---------- during a game ----------
-function TopBar({ st, tv, game }) {
+function TopBar({ st, tv, game, onRadio }) {
   return (
     <header className="tv-top">
-      <div className="tv-left">{st.phase !== 'GAME_END' && <span className="tv-pack">Panic Buttons</span>}<Radio radio={st.radio} small /></div>
+      <div className="tv-left">{st.phase !== 'GAME_END' && <span className="tv-pack">Panic Buttons</span>}<Radio radio={st.radio} onOpen={onRadio} small /></div>
       <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one from their phone.` : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
       <span className="tv-join">{joinOrigin(tv).replace(/^https?:\/\//, '')}<b>{st.roomCode}</b></span>
     </header>

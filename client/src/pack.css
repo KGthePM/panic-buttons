@@ -90,21 +90,22 @@ ul, ol { list-style: none; }
 .crew .chip { font-size: 32px; padding: 9px 26px; animation: land 260ms ease-out; }
 .old-room { background: none; border: 5px solid var(--black); border-radius: 20px; padding: 12px 26px; font-weight: 700; font-size: 30px; }
 .games { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.games li { background: var(--white); border: 6px solid var(--black); border-radius: 34px; padding: 20px 26px 18px; display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto 1fr auto; column-gap: 20px; align-items: center; }
+.games button { width: 100%; height: 100%; text-align: left; background: var(--white); border: 6px solid var(--black); border-radius: 34px; padding: 20px 26px 18px; display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto 1fr auto; column-gap: 20px; align-items: center; }
 .games svg { width: 76px; height: 76px; }
 .games h2 { font: 400 48px/1 var(--display); }
 .games p { grid-column: 1 / -1; margin: 10px 0 8px; font-size: 28px; line-height: 1.22; align-self: start; }
 .games span { grid-column: 1 / -1; font-weight: 700; font-size: 28px; align-self: end; }
-.games .soon { background: none; border-style: dashed; }
+.games .soon button { background: none; border-style: dashed; }
 .games svg path, .p-games svg path, .lobby-game svg path { fill: currentColor; }
 .cut path { stroke: var(--white); stroke-width: 5; stroke-linecap: round; fill: none !important; }
 .soon .cut path, .hole { stroke: var(--yellow); }
 .hole { fill: var(--yellow); }
 .games li:not(.soon) .hole, .p-games button:not(:disabled) .hole { fill: var(--white); stroke: var(--white); }
 
-/* the radio: shows the station, the host's phone tunes it */
-.radio { display: flex; background: var(--black); color: var(--white); }
+/* the radio: shows the station, a click on a PC opens the tuner */
+.radio { display: flex; background: var(--black); color: var(--white); border: 0; text-align: left; }
 .radio:not(.small) { position: absolute; right: 72px; top: 34px; width: 330px; flex-direction: column; gap: 14px; border-radius: 34px; padding: 22px 22px 20px; }
+.radio:not(.small) { align-items: stretch; }
 .radio-top { display: flex; align-items: stretch; gap: 14px; }
 .radio-grille { flex: 1; border-radius: 14px; background: radial-gradient(circle, #5c534a 0 4px, transparent 5px) 0 0 / 18px 18px #2b2520; }
 .radio-dial { position: relative; height: 62px; border-radius: 14px; background: var(--white); color: var(--black); overflow: hidden; }
@@ -153,6 +154,21 @@ ul, ol { list-style: none; }
 .tv-main { flex: 1; position: relative; min-height: 0; }
 .tv-paused { position: absolute; z-index: 30; inset: 112px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: rgba(13, 13, 18, 0.82); font-size: 42px; }
 .tv-paused b { font: 400 220px/1 var(--display); color: var(--yellow); text-transform: uppercase; }
+
+/* hosting from the PC: everything here waits for the mouse */
+.viewport:not(.mouse), .viewport:not(.mouse) button { cursor: none; }
+.pc-crown { position: absolute; z-index: 35; right: 10px; bottom: 10px; width: 76px; height: 76px; border-radius: 50%; border: 5px solid var(--black); background: var(--yellow); color: var(--black); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity 200ms; }
+.pc-crown svg { width: 40px; height: 40px; fill: currentColor; }
+.mouse .pc-crown, .pc-crown:focus-visible { opacity: 1; pointer-events: auto; }
+.tv-paused .btn { zoom: 1.8; visibility: hidden; background: var(--yellow); color: var(--black); }
+.mouse .tv-paused .btn { visibility: visible; }
+.mouse .games button:not(:disabled):hover { background: var(--yellow-2); }
+.mouse .radio:hover { box-shadow: 0 0 0 6px #1D5BFF; }
+.stage .sheet-back { align-items: center; justify-content: center; }
+.stage .sheet { zoom: 1.7; width: 500px; max-height: 590px; border: 6px solid var(--black); border-radius: 28px; padding: 18px; font-size: 17px; line-height: 1.4; }
+.stage .sheet:has(.tuner) { width: 680px; }
+.stage .tuner ul { display: grid; grid-template-columns: 1fr 1fr; }
+.stage .sheet button:not(:disabled):hover { box-shadow: 0 0 0 3px #1D5BFF; }
 
 /* =========================================================
    Phone

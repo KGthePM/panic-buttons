@@ -1,5 +1,6 @@
-// What only the host's phone shows: pick a game, change settings, pause, skip,
-// end, and look after the players.
+// Running the room: pick a game, change settings, pause, skip, end, and look
+// after the players. The host's phone shows it all; the PC that shows the TV page
+// borrows the pieces (tv/PcHost.jsx).
 import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { GAMES } from '../games.jsx';
@@ -42,7 +43,7 @@ export function LobbyTools({ st }) {
 }
 
 const label = (def, v) => def.optionLabels?.[v] ?? (v === true ? 'On' : v === false ? 'Off' : v === 'auto' ? 'Auto' : String(v));
-function Settings({ st }) {
+export function Settings({ st }) {
   return st.settingDefs.map((def) => (
     <fieldset key={def.key} className="setting">
       <legend>{def.label}</legend>
@@ -55,9 +56,9 @@ function Settings({ st }) {
   ));
 }
 
-export function EndTools() {
+export function EndTools({ className = 'bar' }) {
   return (
-    <div className="bar">
+    <div className={className}>
       <button className="btn go" onClick={send('host:lobby')}>Play again</button>
       <button className="btn" onClick={send('host:picker')}>Other games</button>
     </div>
@@ -67,8 +68,8 @@ export function EndTools() {
 const Note = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 21 1v14.5a3.5 3.5 0 1 1-3-3.46V6.6L12 7.6v10.9A3.5 3.5 0 1 1 9 15.04z" /></svg>;
 
 // The radio: it plays on the TV, this is its tuner.
-const tunedTo = ({ radio }) => (radio.on ? stationOf(radio.tune)?.name ?? 'No music' : 'Off');
-function Tuner({ st }) {
+export const tunedTo = ({ radio }) => (radio.on ? stationOf(radio.tune)?.name ?? 'No music' : 'Off');
+export function Tuner({ st }) {
   const { on, tune, level } = st.radio;
   return (
     <div className="tuner">
@@ -91,7 +92,6 @@ function Tuner({ st }) {
 export function HostRemote({ st, me, game }) {
   const [open, setOpen] = useState(false);
   const [tuning, setTuning] = useState(false);
-  const [sure, setSure] = useState(null); // the action waiting for a second tap
   const holdTimer = useRef(null);
   const paused = st.timer.paused;
   // When the whole screen is there to be slapped, a touch must not open this:
@@ -108,55 +108,67 @@ export function HostRemote({ st, me, game }) {
   } : { onClick: () => setOpen(true) };
   useEffect(() => letGo, [hold]);
   const playing = !['PICK', 'LOBBY', 'COUNTDOWN'].includes(st.phase);
-  useEffect(() => setSure(null), [open, st.phase]);
-  const run = (type, payload, close = true) => () => { socket.emit(type, payload); setSure(null); if (close) setOpen(false); };
-  const twice = (key, text, ask, type, payload, close) => (
-    <button className={`btn ${sure === key ? 'danger' : ''}`} onClick={sure === key ? run(type, payload, close) : () => setSure(key)}>{sure === key ? ask : text}</button>
-  );
-  const others = st.players.filter((p) => p.id !== me.playerId);
   return (
     <>
-      {paused && !open && <div className="bar"><p>Paused.</p><button className="btn go" onClick={run('host:resume')}>Resume</button></div>}
+      {paused && !open && <div className="bar"><p>Paused.</p><button className="btn go" onClick={send('host:resume')}>Resume</button></div>}
       {!paused && <button className="remote" aria-label="Host controls" {...opener}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z M3 6l5 4 4-7 4 7 5-4-2 10H5z" /></svg></button>}
       {/* between games there's room for the radio next to the crown; in a game it's behind it */}
       {!playing && <button className="radio-btn" onClick={() => setTuning(true)}><Note /><span>{tunedTo(st)}</span></button>}
       {tuning && <Sheet title="Radio" onClose={() => setTuning(false)}><Tuner st={st} /></Sheet>}
       {open && (
         <Sheet title="Host controls" onClose={() => setOpen(false)}>
-          {playing && (
-            <div className="stack">
-              <button className="btn go" onClick={run(paused ? 'host:resume' : 'host:pause')}>{paused ? 'Resume' : 'Pause'}</button>
-              {twice('skip', game?.skipLabel?.(st) ?? 'Skip ahead', 'Sure? Tap again', 'host:skip')}
-              {twice('end', 'End this game', 'End it for everyone? Tap again', 'host:end')}
-            </div>
-          )}
-          {playing && <button className="btn" onClick={() => { setOpen(false); setTuning(true); }}>Radio: {tunedTo(st)}</button>}
-          {others.length > 0 && <h3>Players</h3>}
-          <ul className="p-people">
-            {others.map((p) => (
-              <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
-                <span>{p.name}{!p.connected && <small>asleep</small>}</span>
-                {!p.bot && p.connected && twice(`give${p.id}`, 'Make host', 'Sure?', 'host:give', { playerId: p.id })}
-                {twice(`kick${p.id}`, 'Remove', 'Sure?', 'host:kick', { playerId: p.id }, false)}
-              </li>
-            ))}
-          </ul>
-          {st.dev && (
-            <>
-              <h3>Dev mode</h3>
-              <div className="row">
-                {!playing && [0, 3, 5, 9].map((n) => <button key={n} className="btn" onClick={run('host:bots', { count: n }, false)}>{n} bots</button>)}
-                <button className="btn" aria-pressed={st.devFast} onClick={run('host:devFast', { on: !st.devFast }, false)}>Fast timers: {st.devFast ? 'on' : 'off'}</button>
-              </div>
-            </>
-          )}
+          <Controls st={st} me={me} game={game} playing={playing} onClose={() => setOpen(false)} onRadio={() => { setOpen(false); setTuning(true); }} />
         </Sheet>
       )}
     </>
   );
 }
 
-function Sheet({ title, onClose, children }) {
+// What's behind the crown. me: the host's seat, or null on the PC, which isn't a player.
+export function Controls({ st, me, game, playing, onClose, onRadio }) {
+  const [sure, setSure] = useState(null); // the action waiting for a second tap
+  useEffect(() => setSure(null), [st.phase]);
+  const paused = st.timer.paused;
+  const tap = me ? 'Tap' : 'Click';
+  const run = (type, payload, close = true) => () => { socket.emit(type, payload); setSure(null); if (close) onClose(); };
+  const twice = (key, text, ask, type, payload, close) => (
+    <button className={`btn ${sure === key ? 'danger' : ''}`} onClick={sure === key ? run(type, payload, close) : () => setSure(key)}>{sure === key ? ask : text}</button>
+  );
+  const others = st.players.filter((p) => p.id !== me?.playerId);
+  return (
+    <>
+      {playing && (
+        <div className="stack">
+          <button className="btn go" onClick={run(paused ? 'host:resume' : 'host:pause')}>{paused ? 'Resume' : 'Pause'}</button>
+          {twice('skip', game?.skipLabel?.(st) ?? 'Skip ahead', `Sure? ${tap} again`, 'host:skip')}
+          {twice('end', 'End this game', `End it for everyone? ${tap} again`, 'host:end')}
+        </div>
+      )}
+      {playing && <button className="btn" onClick={onRadio}>Radio: {tunedTo(st)}</button>}
+      {others.length > 0 && <h3>Players</h3>}
+      <ul className="p-people">
+        {others.map((p) => (
+          <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
+            <span>{p.name}{p.id === st.hostId && <small>host</small>}{!p.connected && <small>asleep</small>}</span>
+            {!p.bot && p.connected && p.id !== st.hostId && twice(`give${p.id}`, 'Make host', 'Sure?', 'host:give', { playerId: p.id })}
+            {twice(`kick${p.id}`, 'Remove', 'Sure?', 'host:kick', { playerId: p.id }, false)}
+          </li>
+        ))}
+      </ul>
+      {st.dev && (
+        <>
+          <h3>Dev mode</h3>
+          <div className="row">
+            {!playing && [0, 3, 5, 9].map((n) => <button key={n} className="btn" onClick={run('host:bots', { count: n }, false)}>{n} bots</button>)}
+            <button className="btn" aria-pressed={st.devFast} onClick={run('host:devFast', { on: !st.devFast }, false)}>Fast timers: {st.devFast ? 'on' : 'off'}</button>
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+
+export function Sheet({ title, onClose, children }) {
   return (
     <div className="sheet-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="sheet" role="dialog" aria-label={title}>

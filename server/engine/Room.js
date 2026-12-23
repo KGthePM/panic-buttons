@@ -6,7 +6,8 @@
 // smashes the button), COUNTDOWN (all pressed). Everything after that belongs
 // to the game, except GAME_END, which every game must have.
 //
-// The TV only watches. The host is a player, and their phone is the remote.
+// The host is a player, and their phone is the remote. The PC that shows the TV
+// page can press the same buttons (onHost in index.js), but never sees secrets.
 import { makeRoomCode, makeToken } from './codes.js';
 import { makeRng } from './rng.js';
 import { newRadio, radioView } from './radio.js';

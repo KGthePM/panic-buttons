@@ -15,6 +15,7 @@ import { howToRun, raceTitle } from './dontmove/move-ui.js';
 import PhoneMayday from './mayday/PhoneMayday.jsx';
 import TvMayday, { DockLobby } from './mayday/TvMayday.jsx';
 import { listenMayday } from './mayday/events.js';
+import { unmanned } from './mayday/mayday-state.js';
 import { howToSail, stormTitle } from './mayday/mayday-ui.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
@@ -46,6 +47,8 @@ export const GAMES = [
     title: (st) => `Sewer Slap, ${roundTitle(st)}`,
     holdRemote: (st) => st.phase === 'LIVE',
     skipLabel: (st) => (st.phase === 'RING' ? 'Start with this ring' : 'Skip ahead'),
+    // The host's own buttons in this game, for the PC (server: host:redoRing).
+    hostExtras: (st) => (['RING', 'BREAK'].includes(st.phase) ? [{ type: 'host:redoRing', label: 'Redo ring' }] : []),
   },
   {
     id: 'mayday', name: 'Mayday', range: '3 to 8 players',
@@ -58,6 +61,7 @@ export const GAMES = [
     howTo: howToSail,
     title: (st) => `Mayday, ${stormTitle(st)}`,
     skipLabel: (st) => (st.phase === 'STORM' ? 'End this storm' : 'Skip ahead'),
+    hostExtras: (st) => (unmanned(st).length && !st.timer.paused ? [{ type: 'host:reassign', label: 'Reassign empty stations' }] : []),
   },
   {
     id: 'dont-move', name: "Don't Move", range: '3 to 10 players',
