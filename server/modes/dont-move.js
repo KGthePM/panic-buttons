@@ -39,6 +39,7 @@ const LEVELS = {
   gentle: { ...NORMAL, warn: WARN.map((ms) => ms * 1.5), fakes: 0 },
   normal: NORMAL,
   hard: { warn: [600, 560, 520, 480, 450], fakes: 1 / 3, gapMin: 700, gapMax: [3_000, 2_800, 2_600, 2_400, 2_200], look: [1_200, 2_500] },
+  extra: { warn: [500, 475, 450, 425, 400], fakes: 1 / 2, gapMin: 600, gapMax: [2_800, 2_600, 2_400, 2_200, 2_000], look: [1_000, 2_000] },
 };
 const level = (room) => LEVELS[room.settings.difficulty];
 export const BOOST = 2; // last round's closest call runs this much faster until the first look
@@ -469,7 +470,7 @@ export const dontMoveMode = {
     // See LEVELS.
     {
       key: 'difficulty', label: 'Difficulty', options: Object.keys(LEVELS), default: 'normal',
-      optionLabels: { gentle: 'Gentle (slower, no fakes)', normal: 'Normal', hard: 'Hard (looks far more often)' },
+      optionLabels: { gentle: 'Gentle (slower, no fakes)', normal: 'Normal', hard: 'Hard (looks far more often)', extra: 'Extra hard (good luck)' },
       validate: (v) => Object.hasOwn(LEVELS, v),
     },
     { key: 'handicap', label: 'Handicap', default: false, optionLabels: { false: 'Off', true: 'On: last place locks someone out' }, validate: (v) => typeof v === 'boolean' },

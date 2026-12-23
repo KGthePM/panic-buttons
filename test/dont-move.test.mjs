@@ -399,18 +399,21 @@ test('Gentle mode: longer warnings and no fakes', () => {
   assert.equal(guards[0].face - guards[0].at, 1_500);
 });
 
-test('Hard mode: it looks about twice as often, and still gives fair warning', () => {
+test('Hard and Extra hard: it looks far more often, and still gives fair warning', () => {
   const looks = (difficulty) => {
     const t = make(3, { difficulty, seed: 3 });
     for (let game = 0; game < 4; game++) { t.room.startGame(); until(t.room, 'GAME_END'); }
     const guards = t.of('move:guard');
     const starts = t.of('room:state').filter((m) => m.phase === 'LIVE');
     assert.ok(starts.every((m) => m.guard || guards.every((g) => g.at < m.timer.serverNow || g.at >= m.timer.serverNow + 1_980)), 'time to run at the start');
-    if (difficulty === 'hard') assert.deepEqual([...new Set(guards.map((m) => m.face - m.at))].sort((x, y) => y - x), [600, 560, 520, 480, 450]);
-    return guards.filter((m) => m.kind === 'turn').length;
+    const warnings = { hard: [600, 560, 520, 480, 450], extra: [500, 475, 450, 425, 400] }[difficulty];
+    if (warnings) assert.deepEqual([...new Set(guards.map((m) => m.face - m.at))].sort((x, y) => y - x), warnings);
+    return guards.length;
   };
-  const ratio = looks('hard') / looks('normal');
+  const hard = looks('hard');
+  const ratio = hard / looks('normal');
   assert.ok(ratio > 1.6 && ratio < 2.3, `${ratio}`);
+  assert.ok(looks('extra') > hard * 1.1, 'and more again');
   assert.equal(dontMoveMode.settings[0].validate('toString'), false);
 });
 

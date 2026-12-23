@@ -29,6 +29,10 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 > - **Speed boost:** the closest call of a round runs twice as fast in the next round (`BOOST`) until the guard first looks, also in Sudden Death. The first turn never comes within 2 seconds.
 > - **Laser:** the guard zaps whoever it catches.
 >
+> **Extra hard (Dec 23, the owner finds Hard more fun than Normal)**
+> - Warnings 0.5 to 0.4 s, 1 fake in 3, back turned for 0.6 to 2.8 s, looks of 1 to 2 s. two playtesters let go after about 0.40 s by now, plus 0.1 s of grace, so 0.4 s is the floor.
+> - Simulated at their speed, six players: caught 0.8 to 2.7 times a race (Hard 0.7 to 1.2), about 1 race in 5 runs out of time. Average players get caught 4 to 11 times a race: not for guests.
+>
 > **Handicap (Dec 23, the owner's idea)**
 > - A setting, off at first. Between rounds, whoever is last overall picks somebody on their phone, who can't run for the first 3 seconds of the next round (`LOCKOUT`), Sudden Death included.
 > - Last: the lowest score, then caught the most, then luck. While everybody is level nobody picks. 10 seconds to pick; no pick, no lock.

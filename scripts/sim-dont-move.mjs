@@ -18,8 +18,8 @@ const GAMES = Number(process.argv[2] ?? 100);
 const PEOPLE = {
   quick: { mid: 380, spread: 60, dozy: 0.02, fooled: 0.2 },
   average: { mid: 480, spread: 90, dozy: 0.06, fooled: 0.35 },
-  // Two playtesters, measured on Dec 23.
-  sharp: { mid: 435, spread: 80, dozy: 0.04, fooled: 0.3 },
+  // Two playtesters, measured on Dec 23 after a few games on Hard.
+  sharp: { mid: 400, spread: 80, dozy: 0.04, fooled: 0.3 },
   tipsy: { mid: 620, spread: 140, dozy: 0.12, fooled: 0.5 },
 };
 const log = console.log;
@@ -84,7 +84,7 @@ function play(who, count, difficulty, seed) {
 const avg = (list) => list.reduce((a, b) => a + b, 0) / list.length;
 const pad = (s) => String(s).padEnd(16);
 log(['people', 'game (min)', 'race (s)', 'final (s)', 'time ran out', 'comebacks', 'caught per player: race 1-4', ' final'].map(pad).join(''));
-for (const [name, who] of Object.entries(PEOPLE)) for (const count of [3, 6, 10]) for (const difficulty of ['gentle', 'normal', 'hard']) {
+for (const [name, who] of Object.entries(PEOPLE)) for (const count of [3, 6, 10]) for (const difficulty of ['gentle', 'normal', 'hard', 'extra']) {
   if (difficulty !== 'normal' && count !== 6) continue;
   const games = [...Array(GAMES).keys()].map((i) => play(who, count, difficulty, i + 1));
   const races = games.flatMap((g) => g.rounds.slice(0, 4));

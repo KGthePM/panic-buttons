@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-23: Don't Move, Extra hard
+
+**Feedback:** Hard is far more fun than Normal.
+
+**Done:** Extra hard, see the box of the spec. The simulator's `sharp` now has the reaction time from the games on Hard.
+
+**Tested:** `npm test`, the simulator, and the settings on a small phone in Chrome. Not played.
+
 ## 2026-12-23: Don't Move, the handicap
 
 **Feedback:** more fun than ever. Wanted last place to lock somebody out of the start, like a burnout in Mario Kart.
