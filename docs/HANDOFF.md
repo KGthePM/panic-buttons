@@ -47,7 +47,14 @@ The owner wants dev controls like the ones in the earlier project, but better (D
 - **Open any seat's phone** in its own tab, and play it instead of the bot. Several at once, so one person can try every role. The seat's token goes to dev TVs only, never to phones, and the tab must not overwrite `pb_me`.
 - **Better, jump to the moment:** each game lists its own test moments, like Hot Wire's explosion, Sewer Slap's King, Don't Move's Sudden Death, a Mayday fire or storm 3, and every end screen.
 - **Better, host without a phone:** in dev mode the PC can start a game with bots only.
-- **Better, bot skill:** sloppy, normal or sharp. Mayday already has `botSkill`.
+- **Better, bots that play like people (human mode)** (Dec 23). Each bot gets a personality for the whole game: quick, average or tipsy, which sets its speed, mistakes and habits. `scripts/sim-dont-move.mjs` already has such numbers (`PEOPLE`), and Mayday has `botSkill`.
+  - In lobbies they join one by one and smash the button after a moment. Now they are ready at once.
+  - Hot Wire: now they act on a 1.5 s beat and pick anyone. Give them their own timing, slower when it's tense, and grudges: pass it back to whoever passed it to them.
+  - Sewer Slap: some slap everything, some steal a lot, some always fall for the cop.
+  - Don't Move: some are brave and let go late, some stop at every fake.
+  - Mayday: now they hear the caller at once. Let them mishear, answer late or forget to pump.
+  - They only act on what a person in that seat could see or hear.
+  - Turn it off for plain, predictable bots when hunting a bug.
 - **Better, a small info panel:** phase, time left, each phone's delay, and the ⏱ lines that now only go to the server log. The TV page then shows secrets, like Hot Wire's fuse, so only when asked for and only in dev rooms.
 - **Check fast timers:** Hot Wire's fuse and Sewer Slap's rounds use `raw: true`, so they stay at normal speed.
 - **Never in a real game:** the server refuses all of this outside a dev room, and dev rooms show a clear DEV label. Test both.
