@@ -232,19 +232,20 @@ test('junk from a phone changes nothing', () => {
   assert.equal(t.of('sewer:freeze').length, 0);
 });
 
-test('Manhole Mayhem: double points, and knocking the King out pays everyone once', () => {
+test('Manhole Mayhem: double points, and whoever knocks the King out gets the bonus, once', () => {
   const t = make(4);
   const [a, b, c] = t.ids;
-  const king = { health: 1, max: 5 };
+  const king = { health: 1, max: 5, knockedOutBy: null };
   const hit = (kind) => { const pop = onePop(t, { type: 'mayhem', king, kind }); tick(RUMBLE + 300); slap(t, pop, 300); tick(GRACE); };
   hit('cop');
   assert.equal(score(t.room, a), -4);
   assert.equal(king.health, 1, 'a cop is no help');
   hit('dweller');
   assert.equal(king.health, 0);
-  assert.deepEqual([a, b, c].map((id) => score(t.room, id)), [1, 3, 3]);
+  assert.equal(t.of('sewer:hit').at(-1).king.knockedOutBy, a);
+  assert.deepEqual([a, b, c].map((id) => score(t.room, id)), [1, 0, 0]);
   hit('golden');
-  assert.deepEqual([a, b, c].map((id) => score(t.room, id)), [7, 3, 3]);
+  assert.deepEqual([a, b, c].map((id) => score(t.room, id)), [7, 0, 0]);
 });
 
 // Jump to the end of Manhole Mayhem with these scores and golden counts.
@@ -414,9 +415,9 @@ test('a full game with fake phones: every kind, slaps, Yanks, freezes, misses, t
   const ends = [...hits, ...t.of('sewer:gone')].map((e) => e.n);
   assert.equal(new Set(ends).size, ends.length);
   assert.equal(ends.length, t.of('sewer:pop').length);
-  const bonus = hits.some((h) => h.king?.health === 0) ? 3 : 0;
+  const ko = hits.find((h) => h.king?.knockedOutBy)?.king.knockedOutBy;
   for (const id of ids) {
-    assert.equal(score(room, id), hits.filter((h) => h.by === id).reduce((s, h) => s + h.points, bonus));
+    assert.equal(score(room, id), hits.filter((h) => h.by === id).reduce((s, h) => s + h.points, id === ko ? 3 : 0));
     assert.equal(score(room, id), scores[id]);
   }
   const { end } = room.publicSnapshot();

@@ -18,7 +18,6 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 We're continuing Panic Buttons in this repo. Read docs/HANDOFF.md first,
 then docs/BUILD-LOG.md and section 2 (pack rules) of docs/PLAN-panic-buttons.md.
 Build Phase 2 of Sewer Slap (screens and sound) from docs/SPEC-sewer-slap.md. The box at the top wins.
-My answers to section 12, questions 5 to 7: (add them, or delete this line)
 
 My notes from playing Hot Wire: (add any, or delete this line)
 ```
@@ -36,7 +35,7 @@ My notes from playing Hot Wire: (add any, or delete this line)
 
 ## Waiting on the owner
 - [ ] Send the Don't Move spec.
-- [ ] Sewer Slap: section 12, questions 5 to 7 (King bonus, game length, golden speed).
+- [ ] Sewer Slap, once it's playable: is 3 minutes long enough, and is the golden one too fast?
 - [ ] Play Hot Wire on real phones. iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
 - [ ] If phones can't load the page: `sudo ufw allow 3003/tcp`.
 

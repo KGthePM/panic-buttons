@@ -232,7 +232,7 @@ function settle(room, pop) {
     if (rd.type === 'sudden') g.sudden[win.id] = (g.sudden[win.id] ?? 0) + 1;
     s.fastest = Math.min(s.fastest ?? Infinity, win.r);
     if (!rd.best || win.r < rd.best.r) rd.best = { ...popView(pop), by: win.id, r: win.r, stolen };
-    hitKing(room);
+    hitKing(room, win.id);
   }
   room.emitRoom('sewer:hit', {
     n: pop.n, id: pop.id, kind: pop.kind, by: win.id, r: Math.round(win.r), stolen, points,
@@ -241,11 +241,14 @@ function settle(room, pop) {
   });
 }
 
-function hitKing(room) {
+// Whoever lands the last hit gets the bonus.
+function hitKing(room, id) {
   const { king } = room.roundData;
   if (!king?.health) return;
   king.health -= 1;
-  if (king.health === 0) for (const id of room.ring) award(room, id, KING_BONUS);
+  if (king.health > 0) return;
+  king.knockedOutBy = id;
+  award(room, id, KING_BONUS);
 }
 function award(room, id, n) {
   const { deltas } = room.roundData;
@@ -394,7 +397,7 @@ export const sewerSlapMode = {
           timing: new Map(),
           deltas: {},
           best: null, // quickest good slap, for the replay
-          king: type === 'mayhem' ? { health: kingHealth(n), max: kingHealth(n) } : null,
+          king: type === 'mayhem' ? { health: kingHealth(n), max: kingHealth(n), knockedOutBy: null } : null,
         };
         room.startTimer(type === 'mayhem' ? MS.mayhemReady : MS.ready);
       },

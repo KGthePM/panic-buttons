@@ -17,7 +17,7 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 > - **Same table, next game:** the ring is kept. The badges show for 3 seconds and the host can still redo it.
 > - **Pause** calls off the pops on their way. Play starts again with full notice.
 > - **Sudden death:** only the tied players' phones pop. Most golden pops wins; still level, they share it.
-> - **King:** 6 health plus 2 per player. A cop slap doesn't hurt him. Play goes on until the 20 seconds are up.
+> - **King:** whoever lands the knockout gets +3, not everyone (Dec 22). 6 health plus 2 per player. A cop slap doesn't hurt him. Play goes on until the 20 seconds are up.
 > - Wake Lock needs HTTPS, so phones use the pack's silent video instead.
 >
 > **For Phase 2**
@@ -25,7 +25,7 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 > - Both neighbors can pop at once: left half of the screen Yanks left, right half Yanks right.
 > - The arrow never says what it's pointing at. Look at the phone or the TV: it may be a cop.
 >
-> **Open, the owner's call:** see section 12, questions 5 to 7.
+> **Decided by Dec 22:** 4 rounds and the 450 ms golden both stay until real people have played it.
 
 Pack: Panic Buttons (decided).
 
@@ -98,14 +98,14 @@ Art note: draw our own sewer characters. Don't copy any meme image or anyone's a
 
 - The TV flashes **MANHOLE MAYHEM** and the Sewer King climbs out of the middle of the street.
 - 20 seconds **[default]**. Every phone pops often, and all points are doubled.
-- The King has a health bar on the TV. Every slap from anyone hits him. If the room knocks him out before time runs out, everyone gets +3. This gives the table one shared goal in the middle of the fight.
+- The King has a health bar on the TV. Every slap from anyone hits him. If the room knocks him out before time runs out, whoever lands the knockout gets +3. This gives the table one shared goal in the middle of the fight.
 - Then the final scoreboard and the winner.
 
 ## 7. Scoring summary
 
 - Dweller +1, golden +3, cop -2 (doubled in Manhole Mayhem).
 - Steals count the same as slaps.
-- King knocked out: everyone +3.
+- King knocked out: +3 for whoever lands the knockout.
 - Ties: the player with more golden slaps wins, then a 10-second sudden death with only golden pops.
 
 ## 8. Screens
@@ -160,9 +160,9 @@ Most of the engine exists after Hot Wire: mode picker, sound unlock, wake lock, 
 2. Rounds: 4 rounds of 30 seconds, then Manhole Mayhem. Too long or too short?
 3. Cops at -2: fair, or too harsh?
 4. Max 8 players: enough for your table?
-5. Should Manhole Mayhem's King bonus stay, or should the last round be pure every-player-for-themselves? **Review: +3 for everyone never changes who wins. Suggestion: +3 only for whoever lands the knockout. Built as written for now.**
-6. A game runs about 3 minutes plus ring setup, not 4-5. Fine, or 5 rounds?
-7. Golden is up for 450 ms, which is close to how fast people can react and move a hand. Try it on real phones; 550 is the easy fix.
+5. Should Manhole Mayhem's King bonus stay, or should the last round be pure every-player-for-themselves? **Decided: +3 only for whoever lands the knockout.** For everyone, it never changed who won.
+6. A game runs about 3 minutes plus ring setup, not 4-5. **Decided: keep 4 until it's been played.**
+7. Golden is up for 450 ms, which is close to how fast people can react and move a hand. **Decided: keep it until tested with people.** 550 is the easy fix.
 
 ---
 
@@ -184,7 +184,7 @@ This session is Phase 1 only: Sewer Slap on the server, plugged into the shared 
 - Clock sync between phones and server, and scheduled pops ("show at time T").
 - The round loop from section 5: pop scheduling, kinds and odds, shrinking pop window, up to 2 live pops (3 in the last 10 seconds), slaps by the owner, Yanks by neighbors, 1-second freeze on a bad Yank.
 - Reaction-time checks from section 9. Earlier reaction wins; exact ties go to the owner.
-- Manhole Mayhem from section 6 (double points, King health, +3 for all) and the scoring in section 7, with the tie-break.
+- Manhole Mayhem from section 6 (double points, King health, +3 for the knockout) and the scoring in section 7, with the tie-break.
 - Gentle mode setting.
 - Write a full-game test with fake players, including late slaps and both slap and Yank landing on the same pop.
 Run all modes' tests, commit, add a BUILD-LOG entry, and stop. Report to the owner.

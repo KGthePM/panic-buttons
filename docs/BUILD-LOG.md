@@ -21,7 +21,7 @@ Newest first.
 - `room:state`: `ring`, `ringDone`, `roundType` (normal, mayhem, sudden), `contenders`, `pops`, `king`, `result` (on the break), `end`.
 - `player:private`: `left`, `right`, `frozenUntil`.
 - `sewer:pop` { n, id, kind, at, window }, 2.2 s ahead. The rumble starts 1.2 s before `at`. `at` is server time: use `serverNow()`.
-- `sewer:hit` { n, id, kind, by, r, stolen, points, king, scores }, `sewer:gone` { n, id, why: escaped or stuck }, `sewer:freeze` { from, until } (one phone).
+- `sewer:hit` { n, id, kind, by, r, stolen, points, king, scores } (`king.knockedOutBy` gets +3, already in `scores`), `sewer:gone` { n, id, why: escaped or stuck }, `sewer:freeze` { from, until } (one phone).
 
 What phones send: `player:ringTap`, `player:redoRing` (host; ring setup or break), and `player:slap` / `player:yank` { n, r }. `r` is ms from when the phone showed the pop to the tap, below 0 for a slap during the rumble.
 
