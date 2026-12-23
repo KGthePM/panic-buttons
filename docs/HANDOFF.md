@@ -109,6 +109,7 @@ Do the radio DJs first ("Next up 4"): same voices and player, more moments. The 
 - **Small timers inside a phase:** `room.after`.
 
 ## Decided
+- **Keep testing light** (Dec 23). Per fix: `npm test` and one quick look at what changed. The long browser runs (`test/qa-*.mjs`) only when the owner asks, or for the one game whose core was rewritten. Say in one line what wasn't checked.
 - Name Panic Buttons, port 3003, arcade emergency look.
 - Order: Sewer Slap, Don't Move, Mayday.
 - Human testing and polish come at the very end, once all the games are built (Dec 22). That includes Phase 3 of Sewer Slap and of every game after it.
