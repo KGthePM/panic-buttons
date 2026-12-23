@@ -15,13 +15,28 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 ## Prompt for the next chat
 
 ```
-We're continuing Panic Buttons in this repo.
-First: Mayday (Phases 1 and 2) is on the local branch mayday-phase-2. If main doesn't have
-client/src/mayday/ yet, merge that branch into main. The docs on main are old until then.
-Then read docs/HANDOFF.md, docs/BUILD-LOG.md and section 2 (pack rules) of
-docs/PLAN-panic-buttons.md. All four games are playable.
-Next: polish, using what we noticed on real phones. Here is what we noticed: ...
+We're continuing Panic Buttons in this repo. All four games are on main and playable.
+Read docs/HANDOFF.md, docs/BUILD-LOG.md and section 2 (pack rules) of
+docs/PLAN-panic-buttons.md.
+Next: the music radio, like the one in the earlier project, with the same music.
+See "Next up: the music radio" in the handoff.
 ```
+
+## Next up: the music radio
+The owner wants the music select radio from the earlier project in this pack, with the same music (Dec 22).
+
+**How it works there** (the earlier project, read-only: copy, don't change)
+- `client/src/audio/Radio.jsx`: a small transistor radio on the TV. Click it and it opens: a dial with a needle, 9 stations, an ON AIR light and a power switch. Its look is in `client/src/index.css`, from "The table radio".
+- `client/src/audio/musicManager.js`: loops, crossfades, mute, and turning down under speech. Uses `howler`, which this pack doesn't have. `useMusic.js` starts the right track for each screen.
+- On/off is remembered (`so_music` in `store.js`). Phones never play music.
+- **Music:** the 9 files `client/public/audio/music/music-a-loop.mp3` to `music-i-loop.mp3`. Skip the ones without `-loop`, they're the originals. `docs/AUDIO-POOL.md` describes each track.
+- Its tests: `qa-music.mjs`, `qa-music-menu.mjs`, `qa-music-deepcuts.mjs`.
+
+**What's different here, to settle first**
+- **Who turns the dial?** There it's clicked on the TV. Here the TV only watches and the host runs everything from their phone, so the stations probably belong in the host's controls, with the radio on the TV showing what's on.
+- **Which track goes with which game?** The station names (THE STATIC, INVASION FM) belong to the other pack's games. Do they stay?
+- **Don't Move is silent on purpose:** you listen for footsteps and the siren. Music probably stops during a race.
+- **Game sounds come first:** the Hot Wire crackle, Sewer Slap rumble and Mayday alerts must stay easy to hear.
 
 ## What Sewer Slap added to the engine
 - **Ring order:** `room.ring` and `server/engine/ring.js`.
@@ -44,7 +59,7 @@ All the games are built, so it's time to play them:
 - [ ] If phones can't load the page: `sudo ufw allow 3003/tcp`.
 
 ## Loose ends
-- No lobby music yet. The plan wants a short loop per game.
+- No music yet: see "Next up". It replaces the plan's short loop per game.
 - The server doesn't restart after a reboot (no service set up).
 - Git is local only, nothing is pushed.
 - The browser runs (`qa-browser.mjs`, `qa-sewer.mjs`, `qa-move.mjs`, `qa-mayday.mjs`) have only been done in Chrome.
