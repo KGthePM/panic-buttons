@@ -15,7 +15,10 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 ## Prompt for the next chat
 
 ```
-We're continuing Panic Buttons in this repo. Read docs/HANDOFF.md first,
+We're continuing Panic Buttons in this repo.
+Sewer Slap Phase 1 is on the local branch worktree-bridge-cse_01PFCooQq1Pdd4HseN4g3NQk.
+If main doesn't have docs/SPEC-sewer-slap.md yet, merge that branch into main first.
+Then read docs/HANDOFF.md,
 then docs/BUILD-LOG.md and section 2 (pack rules) of docs/PLAN-panic-buttons.md.
 Build Phase 2 of Sewer Slap (screens and sound) from docs/SPEC-sewer-slap.md. The box at the top wins.
 
