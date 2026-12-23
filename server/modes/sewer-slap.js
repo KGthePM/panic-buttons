@@ -1,5 +1,6 @@
 // Sewer Slap. Phones lie face up in a ring, each one a manhole. Slap what pops
-// out of yours, or Yank it from a neighbor's first. See docs/SPEC-sewer-slap.md.
+// out of yours. See docs/SPEC-sewer-slap.md. Yanking from a neighbor is built but
+// switched off for now: see `yanks` in the mode below.
 //
 // How a pop works:
 // - The server plans it LEAD ms ahead and tells everyone (sewer:pop) which phone,
@@ -48,7 +49,8 @@ const LATE_MS = 10_000; // liveLate counts for this much of the round's end
 // More phones, more pops, or a full table would mostly sit and wait.
 const crowd = (n) => 1 - 0.08 * Math.max(0, n - 3);
 // Tuned with bots: they knock him out about 9 games in 10, with some 3 s left.
-export const kingHealth = (n) => 6 + 2 * n;
+// Without Yanks fewer pops get hit, so he has a little less.
+export const kingHealth = (n) => (sewerSlapMode.yanks ? 6 : 4) + 2 * n;
 
 const SILENT = { silent: true };
 const ignore = () => SILENT; // taps that cross a phase change are normal
@@ -86,7 +88,7 @@ function redoRing(room, playerId) {
 // ---------- planning pops ----------
 const inPlay = (room, id) => room.roundData.players.includes(id);
 // The neighbors who may Yank from this phone. In sudden death only tied players.
-const yankers = (room, id) => neighborsOf(room.ring, id).filter((q) => inPlay(room, q));
+const yankers = (room, id) => (sewerSlapMode.yanks ? neighborsOf(room.ring, id).filter((q) => inPlay(room, q)) : []);
 const endOf = (pop) => pop.at + pop.window;
 
 function pickKind(room) {
@@ -112,8 +114,9 @@ function planPop(room, at) {
   const window = windowFor(room, kind, t);
   if (at + window + GRACE > endsAt) return; // no pop is ever cut off by the bell
 
-  // One phone always stays free to Yank.
-  const cap = Math.min(endsAt - at <= LATE_MS ? type.liveLate : type.live, Math.max(1, rd.players.length - 1));
+  // With Yanks, one phone always stays free to do it.
+  const most = sewerSlapMode.yanks ? Math.max(1, rd.players.length - 1) : rd.players.length;
+  const cap = Math.min(endsAt - at <= LATE_MS ? type.liveLate : type.live, most);
   const pops = [...rd.pops.values()];
   const live = pops.filter((p) => !p.done && endOf(p) > at).length;
   // A lid finishes one pop before it starts to rumble for the next.
@@ -171,7 +174,7 @@ function slap(room, playerId, payload) {
   if (!tap || tap.pop.id !== playerId || tap.pop.done) return SILENT;
   const { pop, r, tapAt } = tap;
   // Slapping a lid that's still rumbling freezes you. Without this, mashing
-  // through the rumble would beat every neighbor every time.
+  // through the rumble would hit everything the moment it opens.
   if (r < 0) {
     if (r >= -RUMBLE) freeze(room, playerId, tapAt);
     return SILENT;
@@ -317,6 +320,9 @@ export const sewerSlapMode = {
   music: 'sugar-rush',
   minPlayers: 3,
   maxPlayers: MAX_PLAYERS,
+  // Stealing from the phones beside you. Off since Dec 23: too much to watch at
+  // once. To bring it back, also put it in the rules (sewer-ui.jsx, TvSewerSlap.jsx).
+  yanks: false,
 
   settings: [
     // Pops stay up 30% longer and there are no cops.
@@ -452,7 +458,7 @@ export const sewerSlapMode = {
   publicView(room) {
     const g = room.gameData;
     const rd = room.roundData;
-    const out = { ring: room.ring, ringDone: false, rounds: ROUNDS, roundType: null, contenders: g.contenders, pops: [], king: null, result: null, end: null };
+    const out = { ring: room.ring, yanks: sewerSlapMode.yanks, ringDone: false, rounds: ROUNDS, roundType: null, contenders: g.contenders, pops: [], king: null, result: null, end: null };
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], stats: g.stats };
     if (!rd) return out;
     if (room.phase === 'RING') { out.ringDone = rd.ringDone; return out; }

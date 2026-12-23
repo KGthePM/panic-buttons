@@ -14,6 +14,18 @@ Newest first.
 
 **Seen on the way:** the Hot Wire test "400 passes raced against the boom" fails now and then when the PC is busy, also without these changes.
 
+## 2026-12-23: Sewer Slap, no Yanks for now
+
+**From playtesting:** hard to play as a human. Do without stealing from the neighbors for now.
+
+**Done:** Yanks are switched off, see the top of the box in the spec. Pop speeds are unchanged.
+
+**Simulated** with bots, 60 games per table size: how often the King falls, which is why he has less health now.
+
+**Tested:** `npm test`, and one quick look in Chrome.
+
+**Not tested:** real phones, and `qa-sewer.mjs` (its Yank pictures just won't be taken while Yanks are off).
+
 ## 2026-12-23: Don't Move, Extra hard
 
 **Feedback:** Hard is far more fun than Normal.

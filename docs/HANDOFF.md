@@ -8,7 +8,7 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 |---|---|---|
 | Phase 0: engine | Done | `PLAN-panic-buttons.md` |
 | Hot Wire | Playable, copied from the earlier project. The owner played it Dec 23: fun. Starts are now random and later rounds longer | `SPEC-hot-wire.md` (section 10 wins) |
-| **Sewer Slap** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
+| **Sewer Slap** | **Phase 2 done: playable.** The owner played it Dec 23: hard for a human, so Yanks are off for now. Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 
@@ -43,7 +43,7 @@ info panel), then radio shuffle and radio DJs. See "Next up" 1 to 3 in the hando
 - **Better, bots that play like people (human mode)** (Dec 23). Each bot gets a personality for the whole game: quick, average or tipsy, which sets its speed, mistakes and habits. `scripts/sim-dont-move.mjs` already has such numbers (`PEOPLE`), and Mayday has `botSkill`.
   - In lobbies they join one by one and smash the button after a moment. Now they are ready at once.
   - Hot Wire: now they act on a 1.5 s beat and pick anyone. Give them their own timing, slower when it's tense, and grudges: pass it back to whoever passed it to them.
-  - Sewer Slap: some slap everything, some steal a lot, some always fall for the cop.
+  - Sewer Slap: some slap everything, some always fall for the cop.
   - Don't Move: some are brave and let go late, some stop at every fake.
   - Mayday: now they hear the caller at once. Let them mishear, answer late or forget to pump.
   - They only act on what a person in that seat could see or hear.
@@ -110,7 +110,7 @@ Do the radio DJs first ("Next up 3"): same voices and player, more moments. The 
 ## Waiting on the owner
 - [ ] Try hosting from the PC. Is the crown easy to find, and does it go away soon enough (3 seconds)?
 All the games are built, so it's time to play them:
-- [ ] Play Sewer Slap on real phones. Do big slaps register, are the rumble and bonk loud enough, is 3 minutes long enough, and is the golden one too fast?
+- [ ] Play Sewer Slap again without Yanks. Is it easier now, or are the pops still too quick? Is there enough to do with only your own phone? Do big slaps register, are the rumble and bonk loud enough, is 3 minutes long enough, and is the golden one too fast?
 - [ ] Play Don't Move on Hard, and get caught on purpose. Is Hard hard enough now, is the whistle fun, is the boost for the closest call too much, does the laser sound right? Is Extra hard fun or too much? Items: which one is best, do they come too often, can you tap one while holding? Try the Handicap: is 3 seconds long enough, and 10 to pick?
 - [x] Don't Move after the fix: two playtesters had a ball (Dec 23). Still open: buttons got stuck running, fixed Dec 23 (see the build log). Does a long hold ever get interrupted (menu, magnifier, swipe back)? Is anyone caught in the first two races, are the fakes fun, is the Whistle too mean? Read the ⏱ lines in the server log afterwards.
 - [ ] Play Mayday on real phones. Is Rough too hard, is storm 1 too quiet, does anyone pump and miss everything? Can people read codes out fast enough, and do the alerts sound right? Read the ⏱ lines afterwards.
@@ -126,7 +126,7 @@ All the games are built, so it's time to play them:
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 191 pass
+npm test                                 # 192 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

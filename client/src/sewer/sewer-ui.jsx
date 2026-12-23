@@ -11,7 +11,7 @@ export function howToSlap(gentle) {
   return [
     { b: 'Your phone is a manhole.', t: 'Lay it face up. Everyone in a ring.' },
     { b: 'Slap what pops out.', t: gentle ? 'Wait for it. Not while the lid rattles.' : 'Never the cop, and not while the lid rattles.' },
-    { b: 'An arrow lights up? Yank!', t: 'Be quicker than your neighbor and it’s yours.' },
+    { b: 'Gold is worth 3.', t: 'But it ducks back down fast.' },
   ];
 }
 

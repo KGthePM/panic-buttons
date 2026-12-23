@@ -238,7 +238,7 @@ function Ready({ st }) {
   useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3) playTick(0.8); }, [secondsLeft]);
   const title = mayhem ? 'Manhole Mayhem' : st.roundType === 'sudden' ? 'Sudden death' : `Round ${st.round} of ${st.rounds}`;
   const sub = {
-    normal: st.round === 1 ? 'Slap your own. Yank your neighbors’.' : 'Hands ready.',
+    normal: st.round === 1 ? 'Slap what pops out of your phone.' : 'Hands ready.',
     mayhem: 'Double points. Land the last hit on the King for +3.',
     sudden: `${listNames(st.contenders?.map((id) => nameIn(st, id)) ?? [])}. Most gold wins.`,
   }[st.roundType];

@@ -12,7 +12,7 @@ beforeEach(() => {
   mock.method(console, 'log', (...a) => logs.push(a.join(' ')));
   mock.method(console, 'error', (...a) => { throw new Error(a.join(' ')); });
 });
-afterEach(() => { mock.timers.reset(); mock.restoreAll(); });
+afterEach(() => { sewerSlapMode.yanks = false; mock.timers.reset(); mock.restoreAll(); });
 const tick = (ms) => mock.timers.tick(ms);
 const NAMES = ['Kai', 'Ana', 'Jo', 'Lee', 'Max', 'Zed', 'Ty', 'Bo', 'Sam', 'Ivy'];
 
@@ -143,6 +143,7 @@ test('slap: points by kind, only the owner, only inside the window', () => {
 });
 
 test('the quicker tap wins even when it arrives second; an exact tie goes to the owner', () => {
+  sewerSlapMode.yanks = true;
   const t = make(4);
   const [a, b] = t.ids;
   let pop = onePop(t);
@@ -173,6 +174,7 @@ test('the quicker tap wins even when it arrives second; an exact tie goes to the
 });
 
 test('a late Yank freezes for 1 second, and a frozen phone does nothing', () => {
+  sewerSlapMode.yanks = true;
   const t = make(4);
   const [, b] = t.ids;
   const pop = onePop(t);
@@ -194,6 +196,7 @@ test('a late Yank freezes for 1 second, and a frozen phone does nothing', () => 
 });
 
 test('a good Yank that slow wifi delivered too late is not punished', () => {
+  sewerSlapMode.yanks = true;
   const t = make(4);
   const pop = onePop(t);
   tick(RUMBLE + 400);
@@ -202,6 +205,21 @@ test('a good Yank that slow wifi delivered too late is not punished', () => {
   yank(t, pop, 350, t.ids[1]);
   assert.equal(t.of('sewer:freeze').length, 0);
   assert.equal(score(t.room, t.ids[1]), 0);
+});
+
+test('Yanks are off for now: a neighbor can neither take a pop nor freeze', () => {
+  const t = make(4);
+  const [a, b] = t.ids;
+  const pop = onePop(t);
+  assert.equal(t.room.publicSnapshot().yanks, false);
+  tick(RUMBLE + 300);
+  yank(t, pop, 200, b);
+  slap(t, pop, 300);
+  assert.equal(score(t.room, a), 1, 'nobody to wait for: the points come at once');
+  yank(t, pop, 300, b);
+  tick(GRACE);
+  assert.equal(score(t.room, b), 0);
+  assert.equal(t.of('sewer:freeze').length, 0);
 });
 
 test('mashing through the rumble freezes the owner', () => {
@@ -217,6 +235,7 @@ test('mashing through the rumble freezes the owner', () => {
 });
 
 test('junk from a phone changes nothing', () => {
+  sewerSlapMode.yanks = true;
   const t = make(4);
   const [a, b, c] = t.ids;
   const pop = onePop(t);
@@ -303,7 +322,7 @@ test('the pop plan: enough notice, never too many, no lid too soon, shared out e
         kinds[p.kind] = (kinds[p.kind] ?? 0) + 1;
         assert.ok(p.at + p.window + GRACE <= endsAt);
         const live = pops.filter((q) => q.at <= p.at && q.at + q.window > p.at).length;
-        assert.ok(live <= Math.min(n - 1, mayhem || endsAt - p.at <= 10_000 ? 3 : 2));
+        assert.ok(live <= Math.min(n, mayhem || endsAt - p.at <= 10_000 ? 3 : 2));
         const next = pops.find((q) => q.id === p.id && q.at > p.at);
         assert.ok(!next || next.at - RUMBLE >= p.at + p.window);
         if (p.kind === 'golden') assert.equal(p.window, gentle ? 585 : 450);
@@ -376,6 +395,7 @@ test('bots play a whole game by themselves', () => {
 // Phones like real ones: each with its own reactions, wrong clock and slow wifi,
 // knowing only what was sent to them.
 test('a full game with fake phones: every kind, slaps, Yanks, freezes, misses, the King, a winner', () => {
+  sewerSlapMode.yanks = true;
   const t = make(5, { seed: 21 });
   const { room, ids } = t;
   let x = 99;

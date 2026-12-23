@@ -6,6 +6,13 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 
 > **Review, Dec 22 (this box wins over the text below)**
 >
+> **Changed Dec 23, after the owner played it: no Yanks for now**
+> - It was hard to play as a human. You only watch and slap your own phone; no arrows, no stealing. This wins over every mention of Yanks below.
+> - The code is still there: `yanks` in `server/modes/sewer-slap.js`. Turning it back on also needs the rule put back on the phone (`sewer-ui.jsx`) and the TV (`TvSewerSlap.jsx`).
+> - Slapping while the lid rumbles still freezes you.
+> - All phones may have a pop at once with 3 players, since none has to stay free to Yank.
+> - The King has 4 health plus 2 per player (was 6 plus 2), because fewer pops get hit.
+>
 > **Fixed gaps, built in Phase 1**
 > - **Mashing:** the rumble tells you when to tap, so mashing your own phone would beat every neighbor. Slapping a lid while it rumbles freezes you for 1 second, same as a bad Yank.
 > - **Slow wifi:** the first tap to arrive isn't always the first tap made. The server waits up to 250 ms for a quicker one. Phones play the bonk at once; the points follow.
