@@ -43,7 +43,8 @@ The owner wants dev controls like the ones in the earlier project, but better (D
 **This pack has:** dev mode only through `/tv?dev=1`, then 0, 3, 5 or 9 bots and fast timers in the host's crown. Bots always play by themselves.
 
 **Suggested, not built yet**
-- **Same as there:** turn dev mode on from the PC without typing an address, any number of bots, and pause or step the bots.
+- **Bots always just play** (Dec 23). Adding one is enough: no "Bots act" button and no auto-drive to switch on, like in the earlier project. Keep it as it is here now.
+- **Same as there:** turn dev mode on from the PC without typing an address, and any number of bots. Pausing the bots is an extra for hunting bugs, never needed to play.
 - **Open any seat's phone** in its own tab, and play it instead of the bot. Several at once, so one person can try every role. The seat's token goes to dev TVs only, never to phones, and the tab must not overwrite `pb_me`.
 - **Better, jump to the moment:** each game lists its own test moments, like Hot Wire's explosion, Sewer Slap's King, Don't Move's Sudden Death, a Mayday fire or storm 3, and every end screen.
 - **Better, host without a phone:** in dev mode the PC can start a game with bots only.
