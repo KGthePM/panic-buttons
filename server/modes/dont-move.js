@@ -14,7 +14,7 @@
 // secret until the guard looks, and who blew it until the round is over.
 
 const RACES = 4;
-const MS = { ready: 3_000, suddenReady: 4_500, finish: 2_500, break: 5_000 };
+const MS = { ready: 3_000, suddenReady: 4_500, finish: 2_500, break: 5_000, choose: 10_000, chosen: 3_000 };
 const ROUND_MS = 100_000; // then whoever got farthest takes it
 export const TRACK = 100;
 const WALK = 1; // track units a second
@@ -43,6 +43,7 @@ const LEVELS = {
 const level = (room) => LEVELS[room.settings.difficulty];
 export const BOOST = 2; // last round's closest call runs this much faster until the first look
 const WHISTLE_WAIT = 1_000; // with LEAD, it turns within 1.5 s
+export const LOCKOUT = 3_000; // Handicap: whoever last place picked can't run this long
 const POINTS = [5, 4, 3, 2, 1];
 
 const SILENT = { silent: true };
@@ -120,6 +121,7 @@ function hold(room, id, payload) {
   const r = runnerFor(room, id);
   if (!r) return SILENT;
   let from = touchTime(r, payload);
+  if (isLocked(room.roundData, id, from + GRACE)) return SILENT;
   if (r.hold) stop(room, id, r.hold.seen); // its letGo got lost
   const { look } = room.roundData;
   if (look && from >= look.face && !(look.back && from >= look.back)) {
@@ -330,6 +332,43 @@ function whistle(room, id) {
 }
 const sendPrivate = (room, id) => room.privateTo(id, 'player:private', room.privateSnapshot(id));
 
+// ---------- the handicap ----------
+// Locked out of the start. If the guard is turning or looking when the time is
+// up, it lasts until it looks away, or a finger that's down would be caught.
+export function isLocked({ lock, look }, id, t) {
+  if (lock?.id !== id) return false;
+  return t < lock.until || (!!look && look.at < lock.until && !(look.back && t >= look.back));
+}
+// Lowest score, then caught the most, then luck. Nobody while all are level.
+function lastPlace(room) {
+  const list = room.activePlayers().filter((p) => p.connected || p.bot);
+  const low = Math.min(...list.map((p) => p.score));
+  if (list.every((p) => p.score === low)) return null;
+  const caught = (p) => statsOf(room.gameData, p.id).caught;
+  const last = list.filter((p) => p.score === low);
+  const most = Math.max(...last.map(caught));
+  return room.rng.pick(last.filter((p) => caught(p) === most)).id;
+}
+function lockOut(room, id, payload) {
+  const h = room.roundData.handicap;
+  const target = room.activePlayers().find((p) => p.id === payload?.id);
+  if (room.timer.paused || h?.by !== id || h.target || !target || target.id === id) return SILENT;
+  h.target = target.id;
+  // Time to see who it is, no longer.
+  if (room.timer.endsAt - Date.now() > room.scaleMs(MS.chosen)) room.startTimer(MS.chosen);
+  return {};
+}
+// A bot picks whoever leads.
+function botLocksOut(room) {
+  const by = room.roundData.handicap?.by;
+  if (!by) return;
+  room.after(room.scaleMs(2_000), () => {
+    if (!room.botPlays(by)) return;
+    const [first] = room.activePlayers().filter((p) => p.id !== by).sort((a, b) => b.score - a.score);
+    if (first) room.act(by, 'player:lockOut', { id: first.id });
+  });
+}
+
 // ---------- scoring ----------
 const statsOf = (g, id) => (g.stats[id] ??= { caught: 0, fakes: 0 });
 
@@ -433,6 +472,7 @@ export const dontMoveMode = {
       optionLabels: { gentle: 'Gentle (slower, no fakes)', normal: 'Normal', hard: 'Hard (looks far more often)' },
       validate: (v) => Object.hasOwn(LEVELS, v),
     },
+    { key: 'handicap', label: 'Handicap', default: false, optionLabels: { false: 'Off', true: 'On: last place locks someone out' }, validate: (v) => typeof v === 'boolean' },
   ],
 
   newGame() {
@@ -458,6 +498,9 @@ export const dontMoveMode = {
     rd.runners.delete(id);
     rd.goodWhistles.delete(id);
     if (rd.closest?.id === id) rd.closest = null;
+    if (rd.lock?.id === id) rd.lock = null;
+    if (rd.handicap?.by === id) rd.handicap = null;
+    else if (rd.handicap?.target === id) rd.handicap.target = null;
     if (rd.result) {
       rd.result.order = rd.result.order.filter((o) => o.id !== id);
       if (rd.result.closest?.id === id) rd.result.closest = null;
@@ -476,12 +519,16 @@ export const dontMoveMode = {
         // A phone that's away can still come back into a race. In Sudden Death
         // it would outlast everybody by not being there.
         const closest = room.roundData?.result?.closest?.id; // of the round before
+        const { by, target } = room.roundData?.handicap ?? {};
         const racers = room.activePlayers().filter((p) => type === 'race' || p.connected);
         room.roundData = {
           type,
           startedAt: null,
           runners: new Map(racers.map((p) => [p.id, newRunner()])),
           boost: racers.some((p) => p.id === closest) ? closest : null, // who starts extra fast
+          // Picked by last place after the round before: { id, by, until }
+          lock: racers.some((p) => p.id === target) ? { id: target, by, until: null } : null,
+          handicap: null, // after this round: { by, target }
           planSeq: 0,
           guard: null, // the last move everyone was told about
           look: null, // the last real turn
@@ -511,7 +558,8 @@ export const dontMoveMode = {
       onEnter(room) {
         room.startTimer(ROUND_MS);
         go(room);
-        const { runners, boost, startedAt } = room.roundData;
+        const { runners, boost, lock, startedAt } = room.roundData;
+        if (lock) lock.until = startedAt + LOCKOUT;
         if (boost) runners.get(boost).fast = startedAt;
       },
       // Time's up, or the host's Skip.
@@ -528,10 +576,13 @@ export const dontMoveMode = {
         if (cutOff) rd.whistled.delete(cutOff);
         // Once it has looked, the boost doesn't come back.
         for (const [id, r] of rd.runners) if (!isFast(room, r, Date.now())) dropBoost(rd, id);
+        if (rd.lock) rd.lock.left = Math.max(0, rd.lock.until - Date.now());
         Object.assign(rd, { guard: null, look: null, fake: null, whistling: null });
       },
       onResume(room) {
         if (finishers(room).length) { endRound(room, 'finish'); return; }
+        const { lock } = room.roundData;
+        if (lock) lock.until = Date.now() + lock.left;
         go(room);
         checkFinal(room);
       },
@@ -552,12 +603,16 @@ export const dontMoveMode = {
     // Standings and the closest call again.
     BREAK: {
       onEnter(room) {
-        room.startTimer(MS.break);
+        const by = room.settings.handicap ? lastPlace(room) : null;
+        room.roundData.handicap = by && { by, target: null };
+        room.startTimer(by ? MS.choose : MS.break);
+        botLocksOut(room);
       },
+      onResume: botLocksOut,
       onTimeout() {
         return { to: 'READY' };
       },
-      actions: IGNORE_TOUCH,
+      actions: { ...IGNORE_TOUCH, 'player:lockOut': lockOut },
     },
 
     GAME_END: {
@@ -573,7 +628,7 @@ export const dontMoveMode = {
   publicView(room) {
     const g = room.gameData;
     const rd = room.roundData;
-    const out = { races: RACES, track: TRACK, roundType: null, runners: {}, guard: null, boost: null, result: null, end: null };
+    const out = { races: RACES, track: TRACK, roundType: null, runners: {}, guard: null, boost: null, lock: null, handicap: null, result: null, end: null };
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], stats: g.stats, closest: g.closest, result: g.result };
     if (!rd) return out;
     out.roundType = rd.type;
@@ -584,6 +639,8 @@ export const dontMoveMode = {
     out.guard = rd.guard && guardView(rd.guard);
     const b = rd.runners.get(rd.boost);
     out.boost = b && (room.phase === 'READY' || (room.phase === 'LIVE' && isFast(room, b, Date.now()))) ? rd.boost : null;
+    out.lock = rd.lock && { id: rd.lock.id, by: rd.lock.by, until: rd.lock.until };
+    out.handicap = rd.handicap;
     out.result = rd.result;
     return out;
   },

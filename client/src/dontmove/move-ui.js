@@ -26,6 +26,12 @@ export function outcome(st) {
   return { title: `${names} ${many ? 'survive' : 'survives'}!`, sub: 'Everybody else got caught.' };
 }
 
+// Between rounds: last place picks who is locked out at the next start.
+export function lockLine(st) {
+  const { by, target } = st.handicap;
+  return target ? `${nameIn(st, by)} locked out ${nameIn(st, target)}!` : `${nameIn(st, by)} is last and picks who gets locked out…`;
+}
+
 // margin: ms between letting go and the look. Below 0 the grace saved them.
 export const closeCall = (margin) => (margin >= 0 ? `${seconds(margin)} to spare` : `${seconds(-margin)} late, and got away with it`);
 

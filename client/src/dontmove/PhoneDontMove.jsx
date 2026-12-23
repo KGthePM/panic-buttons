@@ -10,8 +10,8 @@ import { vibrate } from '../audio/sound.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { listNames, nameIn, signed } from '../words.js';
-import { TRACK, guardStage, isGrey, livePlace, momentsOf, placeAt, whistleStage } from './move-state.js';
-import { closeCall, outcome, placeOf } from './move-ui.js';
+import { TRACK, guardStage, isGrey, isLocked, livePlace, momentsOf, placeAt, whistleStage } from './move-state.js';
+import { closeCall, lockLine, outcome, placeOf } from './move-ui.js';
 import { useFinger } from './useFinger.js';
 import { playAlarm, playClear, playDragged, playThunk, playTwitch, playWon, playZap, useFootsteps } from './moveSounds.js';
 
@@ -36,7 +36,7 @@ const Late = ({ st }) => (
 );
 
 // ---------- running ----------
-const WORDS = { warn: 'Let go!', look: 'Don’t move', fake: '?', caught: 'Caught', paused: 'Paused', done: 'You made it!' };
+const WORDS = { warn: 'Let go!', look: 'Don’t move', fake: '?', caught: 'Caught', paused: 'Paused', locked: 'Locked out!', done: 'You made it!' };
 
 function Race({ st, id, has }) {
   const move = useGame((s) => s.move);
@@ -45,13 +45,14 @@ function Race({ st, id, has }) {
   const me = move.runners[id] ?? st.runners[id];
   const boosted = move.boost === id;
   const { paused } = st.timer;
-  const now = useServerTime(momentsOf(guard));
+  const now = useServerTime([...momentsOf(guard), st.lock?.until ?? 0]);
+  const locked = st.phase === 'LIVE' && isLocked(st.lock, id, guard, now);
   const grey = isGrey(me, guard, now);
   const live = st.phase === 'LIVE' && !paused;
-  const { running, spent } = useFinger({ able: live && !grey && !me.out && !me.finished, paused, caughtIn: me.caughtIn, guard });
+  const { running, spent } = useFinger({ able: live && !grey && !locked && !me.out && !me.finished, paused, caughtIn: me.caughtIn, guard });
 
   const guardIs = guardStage(guard, now);
-  const stage = st.phase === 'READY' ? 'ready' : paused ? 'paused' : me.finished ? 'done' : grey ? 'caught' : guardIs === 'away' ? 'go' : guardIs;
+  const stage = st.phase === 'READY' ? 'ready' : paused ? 'paused' : me.finished ? 'done' : grey ? 'caught' : locked ? 'locked' : guardIs === 'away' ? 'go' : guardIs;
 
   useFootsteps(running && stage !== 'look', 0.8);
   const was = useRef(stage);
@@ -59,15 +60,17 @@ function Race({ st, id, has }) {
     if (stage === 'warn') { playAlarm(1, guard.face - serverNow()); vibrate([90, 50, 90]); }
     if (stage === 'fake') playTwitch(1);
     if (stage === 'caught') { playZap(1); playThunk(1); playDragged(0.5); vibrate(250); }
-    if (stage === 'go' && ['look', 'caught'].includes(was.current)) playClear(0.7);
+    if (stage === 'locked') { playDragged(1); vibrate(200); }
+    if (stage === 'go' && ['look', 'caught', 'locked'].includes(was.current)) playClear(0.7);
     was.current = stage;
   }, [stage, guard?.n]);
   useEffect(() => { if (st.phase === 'READY' && secondsLeft > 0 && secondsLeft <= 3) playTick(0.5); }, [secondsLeft, st.phase]);
 
   const final = st.roundType === 'sudden';
   let small = null;
-  if (stage === 'ready') small = boosted ? 'You start extra fast!' : final ? 'Caught means out' : 'Hold to run';
+  if (stage === 'ready') small = st.lock?.id === id ? 'You’re locked out at the start' : boosted ? 'You start extra fast!' : final ? 'Caught means out' : 'Hold to run';
   else if (stage === 'caught') small = spent ? 'Lift your finger' : final ? null : 'Back to the start, with a whistle';
+  else if (stage === 'locked') small = now < st.lock.until ? `Thank ${nameIn(st, st.lock.by)}` : 'Wait until it looks away';
   else if (stage === 'go' && spent) small = 'Lift, then hold';
   else if (stage === 'go' && boosted) small = 'Extra fast until it looks!';
   const word = stage === 'ready' ? Math.min(3, Math.max(1, secondsLeft ?? 3))
@@ -179,7 +182,24 @@ function MiniStreet({ st, stage }) {
 }
 
 // ---------- after a race ----------
+// Handicap: last place picks who can't run at the start of the next round.
+function LockOut({ st, id }) {
+  const others = st.players.filter((p) => p.id !== id && !p.pending);
+  return (
+    <div className="dm-still dm-pick">
+      <h1>Who gets locked out?</h1>
+      <p>You’re last, so you pick. They can’t run for 3 seconds.</p>
+      <div>
+        {others.map((p) => <button key={p.id} type="button" style={{ background: colorOf(st, p.id) }} onClick={() => socket.emit('player:lockOut', { id: p.id })}>{p.name}</button>)}
+      </div>
+    </div>
+  );
+}
+
 function Result({ st, id }) {
+  const { by, target } = st.handicap ?? {};
+  const hit = target === id;
+  useEffect(() => { if (hit) { playThunk(1); vibrate(250); } }, [hit]);
   const mine = st.result?.order.find((o) => o.id === id);
   const me = playerIn(st, id);
   const close = st.result?.closest?.id === id ? st.result.closest : null;
@@ -187,6 +207,7 @@ function Result({ st, id }) {
   const won = mine?.place === 1 && mine.points > 0;
   useEffect(() => { if (won) playWon(0.8); }, []);
   const heading = !mine ? title : st.runners[id]?.finished ? 'You made it!' : mine.place ? `Place ${mine.place} of ${st.result.order.filter((o) => o.place).length}` : title;
+  if (by === id && !target) return <LockOut st={st} id={id} />;
   return (
     <div className={`dm-still ${won ? 'won' : ''}`}>
       <h1>{heading}</h1>
@@ -195,6 +216,7 @@ function Result({ st, id }) {
       {mine?.whistle && <p className="dm-bonus">+1 Your whistle got someone</p>}
       {close && <p>Closest call: {closeCall(close.margin)}{st.roundType === 'race' && <><br />You start the next one extra fast!</>}</p>}
       <p>{me?.score ?? 0} points in all</p>
+      {by && <p className="dm-bonus">{lockLine(st)}</p>}
     </div>
   );
 }

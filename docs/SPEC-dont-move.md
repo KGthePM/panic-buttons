@@ -29,6 +29,11 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 > - **Speed boost:** the closest call of a round runs twice as fast in the next round (`BOOST`) until the guard first looks, also in Sudden Death. The first turn never comes within 2 seconds.
 > - **Laser:** the guard zaps whoever it catches.
 >
+> **Handicap (Dec 23, the owner's idea)**
+> - A setting, off at first. Between rounds, whoever is last overall picks somebody on their phone, who can't run for the first 3 seconds of the next round (`LOCKOUT`), Sudden Death included.
+> - Last: the lowest score, then caught the most, then luck. While everybody is level nobody picks. 10 seconds to pick; no pick, no lock.
+> - A finger that's already down runs as soon as the lock ends. If the guard is turning or looking right then, the lock lasts until it looks away, so nobody gets caught by it.
+>
 > **For Phase 2**
 > - Long presses: block text selection, the context menu and the magnifier, or phones will interrupt the hold. Make the whole screen the button, and keep holding if the finger slides.
 > - Two fingers: still running until the last one lifts.

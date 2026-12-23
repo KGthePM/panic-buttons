@@ -8,8 +8,8 @@ import { useFrame, useServerTime } from '../useServerTime.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { fit, listNames, nameIn, signed } from '../words.js';
-import { TRACK, dragAt, guardStage, headTurn, momentsOf, placeAt } from './move-state.js';
-import { closeCall, outcome, placeOf, raceTitle, ranked } from './move-ui.js';
+import { TRACK, dragAt, guardStage, headTurn, isLocked, momentsOf, placeAt } from './move-state.js';
+import { closeCall, lockLine, outcome, placeOf, raceTitle, ranked } from './move-ui.js';
 import { EYE_Y, FACING, Runner, Watchman, beamOf, poseRunner, poseWatchman } from './figures.jsx';
 import { Pea } from './PhoneDontMove.jsx';
 import { playAlarm, playDoom, playDragged, playLook, playPea, playTappedOut, playThunk, playTwitch, playWon, playZap, useFootsteps } from './moveSounds.js';
@@ -74,6 +74,7 @@ function Street({ st }) {
       el.shadow.setAttribute('transform', `translate(${xOf(d)} ${feet(i)}) scale(${size})`);
       el.shadow.style.opacity = turn > 0.85 && !tapped ? 0.6 : 0;
       poseRunner(el.parts.current, { d, how, moving });
+      el.lock.style.display = live && isLocked(st.lock, id, m.guard, t) ? '' : 'none';
       el.wind.style.display = moving && r.k > 1 ? '' : 'none';
     });
   });
@@ -108,6 +109,7 @@ function Street({ st }) {
         {ids.map((id) => (
           <g key={id} className={move.runners[id].out ? 'dm-out' : ''} ref={(el) => { partsOf(id).g = el; }}>
             <path ref={(el) => { partsOf(id).wind = el; }} className="dm-wind" d="M-44 -78 H-92 M-40 -54 H-118 M-44 -30 H-84" style={{ display: 'none' }} />
+            <g ref={(el) => { partsOf(id).lock = el; }} className="dm-padlock" style={{ display: 'none' }}><path d="M46 -62 V-78 A15 15 0 0 1 76 -78 V-62" fill="none" /><rect x="38" y="-62" width="46" height="38" rx="7" fill="#FFC61A" /><path d="M61 -48 V-38" /></g>
             <Runner color={move.runners[id].out ? '#8B9296' : colorOf(st, id)} parts={partsOf(id).parts} />
           </g>
         ))}
@@ -198,8 +200,9 @@ function Ready({ st }) {
   return (
     <div className="dm-ready">
       <h1>{title}</h1>
-      <p>{final ? 'Double points. Caught means out.' : st.round === 1 ? 'Hold to run. Let go before it looks.' : 'Caught? Whistle, and it turns round.'}</p>
+      {!(boosted && st.lock) && <p>{final ? 'Double points. Caught means out.' : st.round === 1 ? 'Hold to run. Let go before it looks.' : 'Caught? Whistle, and it turns round.'}</p>}
       {boosted && <p><b style={{ color: colorOf(st, st.boost) }}>{boosted}</b> starts extra fast!</p>}
+      {st.lock && <p><b style={{ color: colorOf(st, st.lock.id) }}>{nameIn(st, st.lock.id)}</b> is locked out for 3 seconds!</p>}
       <b key={n}>{n}</b>
     </div>
   );
@@ -233,6 +236,8 @@ function Rows({ st, order = [] }) {
 
 function Break({ st }) {
   const { closest, order } = st.result ?? {};
+  const target = st.handicap?.target;
+  useEffect(() => { if (target) playThunk(0.9); }, [target]);
   return (
     <div className="dm-tv dm-break">
       <section className="dm-replay">
@@ -241,6 +246,7 @@ function Break({ st }) {
         {closest && <p><b style={{ color: colorOf(st, closest.id) }}>{nameIn(st, closest.id)}</b><br />{closeCall(closest.margin)}<br />Starts the next one extra fast!</p>}
       </section>
       <Rows st={st} order={order} />
+      {st.handicap && <div className={`dm-lockline ${target ? 'done' : ''}`}>{lockLine(st)}</div>}
     </div>
   );
 }

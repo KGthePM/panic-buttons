@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-23: Don't Move, the handicap
+
+**Feedback:** more fun than ever. Wanted last place to lock somebody out of the start, like a burnout in Mario Kart.
+
+**Done:** a Handicap setting, see the box of the spec.
+
+**Tested:** `npm test`, and one pick and one locked start in Chrome with three phones.
+
+**Not tested:** real phones, and `qa-move.mjs`.
+
 ## 2026-12-23: Don't Move, a harder Hard, a laser, and a whistle that calls the guard
 
 **From playtesting:** Hard should look more often, the whistle should get the guard's attention instead of making you faster, the speed fits better as a prize for the closest call, and a laser would be cool.

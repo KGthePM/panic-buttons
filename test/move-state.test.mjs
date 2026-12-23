@@ -39,6 +39,17 @@ test('the whistle in a race: ready, not yet, blown, gone', () => {
   assert.equal(m.placeAt(r, null, 11_000), 2 * m.runDistance(2_000), 'and twice as far on the screens too');
 });
 
+test('locked out: until the time is up, or the guard has looked away', () => {
+  const lock = { id: 'a', by: 'b', until: 10_500 };
+  const is = (g, t, id = 'a') => m.isLocked(lock, id, g, t);
+  assert.deepEqual([is(null, 10_400), is(null, 10_500), is(null, 10_400, 'b')], [true, false, false]);
+  const back = { ...turn, back: 14_000 };
+  for (const [g, t] of [[turn, 12_000], [back, 13_999], [back, 14_000], [{ ...turn, at: 10_600 }, 12_000]]) {
+    assert.equal(is(g, t), server.isLocked({ lock, look: g }, 'a', t), 'same as the server');
+  }
+  assert.deepEqual([is(back, 13_999), is(back, 14_000), is({ ...turn, at: 10_600 }, 12_000)], [true, false, false]);
+});
+
 test('its head is all the way round exactly when it looks, and a fake never is', () => {
   assert.equal(m.headTurn(turn, 10_000), 0);
   assert.ok(m.headTurn(turn, 10_990) < 1);

@@ -84,6 +84,12 @@ export function placeAt(r, g, now) {
   const face = g?.kind === 'turn' && g.face > r.from ? g.face : Infinity; // nobody moves while it looks
   return Math.min(TRACK, r.d + (r.k ?? 1) * runDistance(Math.min(now, face) - r.from));
 }
+// Locked out of the start by last place. Same rule as the server: if the guard is
+// busy when the time is up, it lasts until it looks away.
+export function isLocked(lock, id, g, now) {
+  if (lock?.id !== id) return false;
+  return now < lock.until || (g?.kind === 'turn' && g.at < lock.until && !(g.back && now >= g.back));
+}
 // Caught, and the guard is still looking.
 export const isGrey = (r, g, now) => r?.caughtIn != null && r.caughtIn === g?.n && guardStage(g, now) === 'look';
 // Level runners share a place. People who are out don't count.

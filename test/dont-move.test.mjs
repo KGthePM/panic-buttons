@@ -2,7 +2,7 @@
 import { test, mock, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { Room } from '../server/engine/Room.js';
-import { dontMoveMode, runDistance, runTime, TRACK, LEAD, BEAT, GRACE, SETTLE, STUCK, BOOST } from '../server/modes/dont-move.js';
+import { dontMoveMode, runDistance, runTime, TRACK, LEAD, BEAT, GRACE, SETTLE, STUCK, BOOST, LOCKOUT } from '../server/modes/dont-move.js';
 
 let logs;
 beforeEach(() => {
@@ -16,7 +16,7 @@ const tick = (ms) => { if (ms > 0) mock.timers.tick(ms); };
 const now = () => Date.now();
 const NAMES = ['Kai', 'Ana', 'Jo', 'Lee', 'Max', 'Zed', 'Ty', 'Bo', 'Sam', 'Ivy'];
 
-function make(n = 4, { difficulty = 'normal', seed = 7 } = {}) {
+function make(n = 4, { difficulty = 'normal', handicap = false, seed = 7 } = {}) {
   const sent = [];
   const sockets = new Map();
   const send = (to, event, payload) => sent.push({ to, event, payload: structuredClone(payload), at: now() });
@@ -32,7 +32,7 @@ function make(n = 4, { difficulty = 'normal', seed = 7 } = {}) {
   };
   const ids = NAMES.slice(0, n).map(join);
   room.pickMode('dont-move');
-  room.applySettings({ difficulty });
+  room.applySettings({ difficulty, handicap });
   const all = (event, to) => sent.filter((m) => m.event === event && (!to || m.to === to));
   return { room, ids, join, sent, all, of: (e, to) => all(e, to).map((m) => m.payload), drop: (id) => room.markDisconnected(room.players.get(id).socketId) };
 }
@@ -548,6 +548,69 @@ test('a pause right after the finish still ends the round', () => {
   assert.equal(t.room.phase, 'FINISH');
 });
 
+test('handicap: last place locks somebody out of the next start', () => {
+  const t = live(make(4, { handicap: true }));
+  const { room, ids: [a, b, c, d] } = t;
+  const pick = (by, id) => room.act(by, 'player:lockOut', { id });
+  [a, b, c].forEach((id, i) => { runner(t, id).d = 80 - 10 * i; });
+  runner(t, d).d = 10;
+  room.hostSkip();
+  until(room, 'BREAK');
+  assert.deepEqual(room.publicSnapshot().handicap, { by: d, target: null });
+  pick(a, b); pick(d, d); pick(d, 'nobody'); room.act(d, 'player:lockOut', null);
+  assert.equal(room.publicSnapshot().handicap.target, null, 'only last place, and only somebody else');
+  pick(d, a);
+  pick(d, b);
+  assert.equal(room.publicSnapshot().handicap.target, a, 'once');
+  assert.ok(room.timer.endsAt - now() <= 3_000);
+  until(room, 'LIVE');
+  room.clearEvents();
+  const start = now();
+  assert.equal(room.publicSnapshot().lock.until - start, LOCKOUT);
+  for (const id of [a, b]) act(t, id, 'hold');
+  assert.deepEqual([a, b].map((id) => !!runner(t, id).hold), [false, true]);
+  tick(1_000);
+  room.pauseTimer();
+  tick(9_000);
+  room.resumeTimer();
+  room.clearEvents();
+  assert.equal(room.publicSnapshot().lock.until - now(), LOCKOUT - 1_000, 'a pause doesn’t shorten it');
+  // The guard turns just before it ends: locked until it looks away, and safe.
+  const g = turn(t);
+  tick(g.face + 1_500 - now());
+  act(t, a, 'hold');
+  assert.equal(t.of('move:caught').length, 0);
+  assert.equal(runner(t, a).hold, null);
+  tick(1_600);
+  act(t, a, 'hold');
+  assert.ok(runner(t, a).hold);
+  room.hostSkip();
+  until(room, 'READY');
+  assert.equal(room.publicSnapshot().lock, null, 'only that one start');
+});
+
+test('handicap: nobody picks when it is off or all are level; no pick, no lock; kicks', () => {
+  const next = (o, score) => {
+    const t = live(make(4, o));
+    if (score) runner(t, t.ids[0]).d = 50;
+    t.room.hostSkip();
+    until(t.room, 'BREAK');
+    return t;
+  };
+  assert.equal(next({}, true).room.publicSnapshot().handicap, null);
+  assert.equal(next({ handicap: true }, false).room.publicSnapshot().handicap, null);
+  const t = next({ handicap: true }, true);
+  const { by } = t.room.publicSnapshot().handicap;
+  const target = t.ids.find((id) => id !== by);
+  t.room.act(by, 'player:lockOut', { id: target });
+  t.room.removePlayer(target);
+  assert.equal(t.room.publicSnapshot().handicap.target, null);
+  t.room.removePlayer(by);
+  assert.equal(t.room.publicSnapshot().handicap, null);
+  until(t.room, 'LIVE');
+  assert.equal(t.room.publicSnapshot().lock, null);
+});
+
 test('kicks: the round goes on, and the final notices who is left', () => {
   const t = make(4);
   live(t, 5);
@@ -626,8 +689,11 @@ test('bots play a whole game by themselves', () => {
   const t = make(1);
   t.room.dev = true;
   t.room.setBots(5);
+  t.room.applySettings({ handicap: true });
   t.room.startGame();
+  t.room.players.get(t.ids[0]).score = 90; // the one person here isn't last
   until(t.room, 'GAME_END');
+  assert.ok(t.of('room:state').some((m) => m.lock?.until), 'a bot in last place picks too');
   assert.ok(t.of('move:run').length > 100);
   assert.ok(t.room.gameData.winners.length >= 1);
   t.room.destroy();
