@@ -2,6 +2,33 @@
 
 Newest first.
 
+## 2026-12-22: Mayday Phase 1, the game on the server
+
+**Done**
+- **Rules** (`server/modes/mayday.js`): stations for 2 to 8 people, waves, sea monsters and the cannon, leaks, fires and smoke, rocks, pumping, knockdowns, 3 storms, station swap, Reassign, rescue, sinking, stars, crew stats, 3 difficulties, bots.
+- **Simulator** (`scripts/sim-mayday.mjs`): the bots play the real rules as a sharp, average or rowdy crew.
+- No engine changes were needed.
+
+**Changes from the spec:** the box at the top of `SPEC-mayday.md`. Added while building: a rudder tap up to 150 ms late still counts (slow wifi), and searching the wrong station for a fire costs 1.5 s.
+
+**Tested:** 150 tests, including full games with 3, 5 and 8 fake players that only know what their phones are sent, and a check of every message for secrets. Planting a leak on purpose makes that check fail. One full game over real sockets: 5 fake phones, up to 150 ms of delay, one drop, Reassign and rejoin. 4.4 minutes, no errors.
+
+**Balance** (made-up crews): an average crew is rescued 67-88% of the time on Rough, 95-100% on Calm Seas, 23-40% on Hurricane. A rowdy crew nearly always sinks on Rough and is rescued 18-48% of the time on Calm Seas. Storm 1 hardly raises the water for anyone but rowdy crews of 7 or 8.
+
+**Not tested:** real phones and real people. After every storm the server logs the water, the patches and how long they took, and the hits (⏱ lines). Put those into the simulator's crews after a playtest.
+
+**How to test:** `npm test`, or `node scripts/sim-mayday.mjs`. There is nothing to see yet: the picker still says "coming soon".
+
+**Next, Phase 2 (screens and sound).** What the server sends:
+- Phases: CALM (10 s, swap and station intro, also before storm 1), STORM (75 s), FINALE (6 s, `outcome` and `stars`), GAME_END (`end`).
+- `room:state`: `storms`, `water`, `stations` [{ key, owner, by }] (`by: null` = nobody there, offer the host Reassign), `rudder`, `problems`, `pumping`, `down` { id: until }, `drained` { from }, `outcome` (rescued, sunk, or null if the host ended it), `stars`, `end`.
+- `problems`: { n, type: sea, rock, leak or fire, at, end }, plus `spot` for leaks and `smoke` for fires. A monster is just "sea", and shows up later than the Lookout sees it, so its ring looks like a wave's.
+- `player:private`: `stations`, `aboard` (false: a ninth player, waiting), `downUntil`, `smoke`, and per station: `seas` [{ n, kind, side, end }] and `reloadAt` (Lookout), `rocks` (Navigator), `codes` [{ n, spot, code, v }] (Radio), `spots` and `leaks` [{ n, spot, v, length }] (Patcher), `fire` { n, found, searchAt, flames } (Firefighter), `burning` { n, station, end } (whoever is on fire). All of it is missing while paused, knocked down or in smoke. One phone can have two stations.
+- `mayday:water` { water, pumping }, 4 times a second.
+- `mayday:landed` { n, kind, side, ok, down, water }, `mayday:cannon` { by, hit }, `mayday:patched` { n, spot, by, ms }, `mayday:wrong` { n, spot, by }, `mayday:doused` { n, station, by }, `mayday:nothing` { station } (one phone: no fire there).
+
+What phones send: `player:hold`, `player:still` (every 200 ms while held) and `player:letGo` for the pump, `player:rudder` { to: left, center, right }, `player:cannon`, `player:patch` { n, v, code } (once the last color is tapped; clear the taps when `v` changes), `player:search` { station }, `player:douse` { n, flame }, `player:reassign` (host). Colors in a code are 0 to 3. Hiding the station while pumping is up to the phone.
+
 ## 2026-12-22: Don't Move Phase 2, screens and sound
 
 **Done**

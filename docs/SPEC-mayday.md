@@ -49,7 +49,7 @@ Pack: Panic Buttons. Built on the Panic Buttons engine, separate from the earlie
 >   | 8 | 2 / 3 / 3 | x1 |
 >
 >   Base pauses: 3-6 s, 2-5 s and 1-3 s in storms 1, 2 and 3. These replace "leaks every 8-12 seconds". Leaks are picked twice as often as fires or rocks, waves (monsters included) 1.5 times. At most one wave, one rock, one fire, and one leak per spot. Sets of waves in storm 3 come one after the other.
-> - In the simulation this rescues an average crew 65-85% of the time on Rough, at every size. Monsters aren't in that simulation. Phase 1 adds `scripts/sim-mayday.mjs`, which runs the real rules, and tunes from there.
+> - In the simulation this rescues an average crew 65-85% of the time on Rough, at every size. `scripts/sim-mayday.mjs` runs the real rules, monsters included, and gives about the same: 67-88%. Calm Seas is 95-100%, Hurricane 23-40%.
 > - **Difficulty:** storms are always 75 seconds.
 >
 >   | | Wave notice | Rock notice | Fire spreads after | Pauses |
@@ -61,7 +61,7 @@ Pack: Panic Buttons. Built on the Panic Buttons engine, separate from the earlie
 > **Fixed gaps: rules**
 > - **Rocks:** steer away. Rock left needs Right, rock right needs Left. Center gets hit too, or the Helm could park there and ignore the Navigator.
 > - **Rock and wave clash:** in storms 1 and 2 they hit at least 1.5 seconds apart, so a good Helm can do both. In storm 3 they may truly clash.
-> - **Finding the fire:** the Firefighter's phone says "Fire!" but not where, and lists the stations. Tapping the right one shows the flames. A wrong one is just lost time. The TV shows smoke over the ship, never which station.
+> - **Finding the fire:** the Firefighter's phone says "Fire!" but not where, and lists the stations. Tapping the right one shows the flames. A wrong one costs 1.5 seconds, or tapping through the list would beat listening. The TV shows smoke over the ship, never which station.
 > - **Smoke** hides information as well as buttons, or it wouldn't bother the Lookout or Radio. No pumping either. It stays on that one station until the fire is out.
 > - **Codes** are checked when the last color is tapped. A new code clears whatever was already tapped, also on the other Patcher's phone.
 > - **Leaks have no time limit,** so no countdown ring on the TV. Everything else has one.
