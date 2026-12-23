@@ -10,6 +10,14 @@ Newest first.
 
 **Tested:** `npm test`. Every recording was turned back into text and compared with its line. In Chrome: the first line after a click, a new host when the station changes, the off button, and the cut-off when a game starts. Not checked: the end screen, a phone's tuner, and `test/qa-radio.mjs`.
 
+## 2026-12-23: the back button on the TV too
+
+**Feedback:** the back button is good, put it on the TV as well.
+
+**Done:** "‹ Games", like on the phone, on the TV's lobby and in the top bar during and after a game. It shows while the mouse is in use, like the crown. In a game it takes the place of "Panic Buttons" and needs a second click.
+
+**Tested:** `npm test`, and both in Chrome with a mouse, plus the screens without one.
+
 ## 2026-12-23: a back button to the game list
 
 **Feedback:** hosts on a phone didn't see a way back to the game list.

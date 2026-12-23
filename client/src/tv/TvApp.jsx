@@ -13,7 +13,7 @@ import { playRadio } from '../audio/music.js';
 import { setDj } from '../audio/djs.js';
 import Radio from './Radio.jsx';
 import PcHost, { useMouse } from './PcHost.jsx';
-import { Bots } from '../play/HostRemote.jsx';
+import { Arrow, BackToGames, Bots } from '../play/HostRemote.jsx';
 import { GAMES, gameOf } from '../games.jsx';
 import { DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 
@@ -213,6 +213,7 @@ function Lobby({ st, tv, game, onRadio }) {
   return (
     <div className={`lobby ${counting ? 'counting' : ''}`}>
       <div className="lobby-left"><JoinCard tv={tv} /><Radio radio={st.radio} onOpen={onRadio} small /><Bots st={st} /></div>
+      <BackToGames className="tv-back">Games</BackToGames>
       <section className="lobby-mid">
         <RedButton down={counting}>{counting ? <span key={secondsLeft} className="count">{Math.max(1, secondsLeft ?? 3)}</span> : <><b>{pressed}</b><small>of {here.length} pressed</small></>}</RedButton>
         <p className="lobby-line">{line}</p>
@@ -234,11 +235,24 @@ function Lobby({ st, tv, game, onRadio }) {
 }
 
 // ---------- during a game ----------
+// While the mouse is in use this sits where the name of the pack is. Stopping a
+// game takes a second click; once it's over there is nothing left to stop.
+function StopToGames({ over }) {
+  const [sure, setSure] = useState(false);
+  useEffect(() => {
+    if (!sure) return undefined;
+    const t = setTimeout(() => setSure(false), 3000);
+    return () => clearTimeout(t);
+  }, [sure]);
+  if (over) return <BackToGames className="tv-back">Games</BackToGames>;
+  return <button className={`btn back tv-back ${sure ? 'danger' : ''}`} onClick={() => (sure ? socket.emit('host:picker') : setSure(true))}>{sure ? 'Stop? Click again' : <><Arrow />Games</>}</button>;
+}
+
 function TopBar({ st, tv, game, onRadio }) {
   return (
     <header className="tv-top">
-      <div className="tv-left">{st.phase !== 'GAME_END' && <span className="tv-pack">Panic Buttons</span>}<Radio radio={st.radio} onOpen={onRadio} small /></div>
-      <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one from their phone.` : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
+      <div className="tv-left"><div className="tv-home">{st.phase !== 'GAME_END' && <span className="tv-pack">Panic Buttons</span>}<StopToGames over={st.phase === 'GAME_END'} /></div><Radio radio={st.radio} onOpen={onRadio} small /></div>
+      <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one.` : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
       <span className="tv-join">{joinOrigin(tv).replace(/^https?:\/\//, '')}<b>{st.roomCode}</b></span>
     </header>
   );
