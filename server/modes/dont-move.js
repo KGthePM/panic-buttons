@@ -1,0 +1,563 @@
+// Don't Move. Hold your phone to run at the Night Watchman, let go before it
+// turns around. See docs/SPEC-dont-move.md (the box at the top wins).
+//
+// How a run is judged:
+// - The phone sends player:hold, then player:still every BEAT ms while the finger
+//   is down, then player:letGo. Each carries `at`, the server time it happened.
+// - Nobody is caught on a guess. A runner is caught when their own phone says the
+//   finger was still down after the guard faced them, plus GRACE. So slow wifi
+//   can't get you caught, and a phone that went silent just stops.
+// - Distance follows from those times. Phones never send a position.
+//
+// Two secrets: when the guard turns next, and when it will look away. Clients
+// learn each one only LEAD ms ahead (move:guard, move:back). Who blew the
+// whistle stays secret until the final is over.
+
+const RACES = 4;
+const MS = { ready: 3_000, suddenReady: 4_500, finish: 2_500, break: 5_000 };
+const ROUND_MS = 100_000; // then whoever got farthest takes it
+export const TRACK = 100;
+const WALK = 1; // track units a second
+const SPRINT = 3;
+const SPEED_UP = 1.5; // seconds from walk to sprint
+
+export const LEAD = 500; // guard moves are announced this long ahead
+export const BEAT = 200;
+export const GRACE = 100; // letting go this late still counts
+export const SETTLE = 1_000; // no word from a phone this long after the look began: it's gone
+export const STUCK = 15_000; // no real finger stays down this long
+const PHOTO = 250; // a quicker finisher may still be on its way
+const OLDEST = 1_500; // a message can't claim to be older than this
+
+// First round to final.
+const WARN = [1_000, 900, 800, 700, 600];
+const GAP_MAX = [6_000, 5_500, 5_000, 4_500, 4_000];
+const GAP_MIN = 2_000;
+const LOOK = [2_000, 4_000];
+const GENTLE = 1.5;
+// Never two in a row, so 1 in 3 after a real turn makes 1 in 4 overall.
+const FAKE_AFTER_REAL = 1 / 3;
+const WHISTLE_WAIT = 1_500; // with the warning's LEAD, the fake comes within 2 s
+const POINTS = [5, 4, 3, 2, 1];
+
+const SILENT = { silent: true };
+const ignore = () => SILENT; // touches that cross a phase change are normal
+const IGNORE_TOUCH = { 'player:hold': ignore, 'player:still': ignore, 'player:letGo': ignore, 'player:whistle': ignore };
+
+// ---------- running ----------
+const RAMP = ((WALK + SPRINT) / 2) * SPEED_UP; // covered by the time you sprint
+export function runDistance(ms) {
+  const t = Math.max(0, ms) / 1000;
+  if (t >= SPEED_UP) return RAMP + SPRINT * (t - SPEED_UP);
+  return WALK * t + ((SPRINT - WALK) * t * t) / (2 * SPEED_UP);
+}
+// The other way round: ms of holding to cover d.
+export function runTime(d) {
+  if (d >= RAMP) return (SPEED_UP + (d - RAMP) / SPRINT) * 1000;
+  const a = (SPRINT - WALK) / (2 * SPEED_UP);
+  return ((-WALK + Math.sqrt(WALK * WALK + 4 * a * Math.max(0, d))) / (2 * a)) * 1000;
+}
+
+const newRunner = () => ({
+  d: 0, // where they stand; while running, where this run began
+  hold: null, // { from, seen }: finger down since, last heard of
+  lastAt: 0, // nothing they send can be older than what they sent before
+  caught: 0,
+  caughtIn: null, // the turn that caught them: grey until it looks away
+  out: null, // Sudden Death: { n, d }
+  finishedAt: null,
+});
+// Nobody moves while the guard looks, not even in the grace time.
+function placeAt(room, r, t) {
+  if (!r.hold) return r.d;
+  const face = room.roundData.look?.face ?? Infinity;
+  const until = face > r.hold.from ? Math.min(t, face) : t;
+  return Math.min(TRACK, r.d + runDistance(until - r.hold.from));
+}
+function sendRun(room, id, at) {
+  const r = room.roundData.runners.get(id);
+  room.emitRoom('move:run', { id, d: r.d, on: !!r.hold, at });
+}
+function stop(room, id, at) {
+  const r = room.roundData.runners.get(id);
+  if (!r.hold) return;
+  r.d = placeAt(room, r, at);
+  r.hold = null;
+  sendRun(room, id, at);
+}
+// The server ended a run the phone may think is still going: press again.
+const tellStopped = (room, id) => room.privateTo(id, 'move:stop', {});
+
+// When this touch happened, on the server's clock.
+function touchTime(r, payload) {
+  const now = Date.now();
+  const at = Number.isFinite(payload?.at) ? payload.at : now;
+  r.lastAt = Math.min(now, Math.max(at, r.lastAt, now - OLDEST));
+  return r.lastAt;
+}
+const runnerFor = (room, id) => {
+  const r = room.roundData.runners.get(id);
+  return r && !r.out && !r.finishedAt && !room.timer.paused ? r : null;
+};
+
+function hold(room, id, payload) {
+  const r = runnerFor(room, id);
+  if (!r) return SILENT;
+  let from = touchTime(r, payload);
+  if (r.hold) stop(room, id, r.hold.seen); // its letGo got lost
+  const { look } = room.roundData;
+  if (look && from >= look.face && !(look.back && from >= look.back)) {
+    const early = look.back && from >= look.back - GRACE;
+    if (!early) {
+      if (r.caughtIn !== look.n) catchRunner(room, id, look);
+      return SILENT;
+    }
+    from = look.back;
+  }
+  r.hold = { from, seen: from };
+  sendRun(room, id, from);
+  return SILENT;
+}
+
+function still(room, id, payload) {
+  const r = runnerFor(room, id);
+  if (!r) return SILENT;
+  const t = touchTime(r, payload);
+  if (!r.hold) tellStopped(room, id);
+  else seenHolding(room, id, r, t);
+  return SILENT;
+}
+
+function letGo(room, id, payload) {
+  const r = runnerFor(room, id);
+  if (!r) return SILENT;
+  const t = touchTime(r, payload);
+  if (!r.hold || !seenHolding(room, id, r, t)) return SILENT;
+  noteLetGo(room, id, r, t);
+  stop(room, id, t);
+  return SILENT;
+}
+
+// Their phone says the finger was down until t. False if that ended the run.
+function seenHolding(room, id, r, t) {
+  const { look } = room.roundData;
+  const { from } = r.hold;
+  const end = Math.min(t, from + STUCK);
+  const facing = look && from < look.face;
+  // Reaching the guard before it faces you beats being caught.
+  if (placeAt(room, r, end) >= TRACK) {
+    finish(room, id, r, from + runTime(TRACK - r.d));
+    return false;
+  }
+  if (facing && end > look.face + GRACE) {
+    catchRunner(room, id, look);
+    return false;
+  }
+  r.hold.seen = Math.max(r.hold.seen, end);
+  if (end < t) {
+    stop(room, id, end);
+    tellStopped(room, id);
+    return false;
+  }
+  return true;
+}
+
+function noteLetGo(room, id, r, t) {
+  const rd = room.roundData;
+  const g = room.gameData;
+  const { from } = r.hold;
+  const { look, fake } = rd;
+  if (look && from < look.face && t >= look.at) {
+    const margin = Math.round(look.face - t); // below 0: saved by the grace
+    const l = rd.timing.get(id) ?? { n: 0, sum: 0, grace: 0 };
+    rd.timing.set(id, { n: l.n + 1, sum: l.sum + margin, grace: l.grace + (margin < 0 ? 1 : 0) });
+    const call = { id, margin, n: look.n, d: placeAt(room, r, t) };
+    if (!rd.closest || margin < rd.closest.margin) rd.closest = call;
+    if (!g.closest || margin < g.closest.margin) g.closest = call;
+  }
+  if (fake && from < fake.at && t >= fake.at && t <= fake.face) {
+    statsOf(g, id).fakes += 1;
+    fake.fell.add(id);
+  }
+}
+
+function catchRunner(room, id, look) {
+  const rd = room.roundData;
+  const r = rd.runners.get(id);
+  const d = placeAt(room, r, look.face);
+  r.hold = null;
+  r.caught += 1;
+  r.caughtIn = look.n;
+  statsOf(room.gameData, id).caught += 1;
+  for (const bait of look.baits) if (bait.fell.has(id)) rd.goodWhistles.add(bait.by);
+  r.d = isFinal(room) ? d : 0;
+  if (isFinal(room)) r.out = { n: look.n, d };
+  room.emitRoom('move:caught', { id, n: look.n, d, out: !!r.out });
+  if (r.out) {
+    sendPrivate(room, id); // they're a Spotter now
+    if (look.settled) checkFinal(room); // or wait for the others in this look
+  }
+}
+
+function finish(room, id, r, at) {
+  const first = !finishers(room).length;
+  r.finishedAt = at;
+  r.d = TRACK;
+  r.hold = null;
+  sendRun(room, id, at);
+  if (first) room.after(PHOTO, () => endRound(room, 'finish'));
+}
+const finishers = (room) => [...room.roundData.runners.values()].filter((r) => r.finishedAt);
+
+// ---------- the guard ----------
+const step = (room) => Math.min(room.round, RACES + 1) - 1;
+const warnMs = (room) => Math.round(WARN[step(room)] * (room.settings.gentle ? GENTLE : 1));
+
+// Only the newest plan counts: a whistle replaces the one before it.
+function plan(room, ms, fn) {
+  const rd = room.roundData;
+  const n = ++rd.planSeq;
+  room.after(ms, () => { if (n === rd.planSeq) fn(); });
+}
+// The guard's back is turned from `from` on. Pick the next turn, tell nobody.
+function planTurn(room, from) {
+  const at = from + room.rng.int(GAP_MIN, GAP_MAX[step(room)]);
+  plan(room, at - LEAD - Date.now(), () => {
+    const rd = room.roundData;
+    const fake = !room.settings.gentle && !rd.lastFake && room.rng.next() < FAKE_AFTER_REAL;
+    if (fake) startFake(room, at);
+    else startTurn(room, at);
+  });
+}
+function newMove(room, kind, at) {
+  const move = { n: ++room.gameData.moveSeq, kind, at, face: at + warnMs(room), back: null };
+  room.roundData.guard = move;
+  room.roundData.lastFake = kind === 'fake';
+  return move;
+}
+const guardView = ({ n, kind, at, face, back }) => ({ n, kind, at, face, back });
+
+function startFake(room, at, by = null) {
+  const rd = room.roundData;
+  rd.fake = Object.assign(newMove(room, 'fake', at), { by, fell: new Set() });
+  if (by) rd.baits.push(rd.fake);
+  room.emitRoom('move:guard', guardView(rd.fake));
+  planTurn(room, rd.fake.face);
+}
+function startTurn(room, at) {
+  const rd = room.roundData;
+  const look = Object.assign(newMove(room, 'turn', at), { baits: rd.baits, settled: false });
+  rd.look = look;
+  rd.baits = [];
+  room.emitRoom('move:guard', guardView(look));
+  room.after(look.face + SETTLE - Date.now(), () => settleLook(room, look));
+  const back = look.face + room.rng.int(...LOOK);
+  plan(room, back - LEAD - Date.now(), () => {
+    look.back = back;
+    room.emitRoom('move:back', { n: look.n, at: back });
+    planTurn(room, back);
+  });
+}
+// By now every phone we can still hear has told us. The silent ones just stop.
+function settleLook(room, look) {
+  look.settled = true;
+  for (const [id, r] of room.roundData.runners) {
+    if (!r.hold || r.hold.from >= look.face) continue;
+    stop(room, id, r.hold.seen);
+    tellStopped(room, id);
+  }
+  checkFinal(room);
+}
+
+// ---------- Sudden Death ----------
+const isFinal = (room) => room.roundData.type === 'sudden';
+const standing = (room) => [...room.roundData.runners].filter(([, r]) => !r.out);
+function checkFinal(room) {
+  if (room.phase === 'LIVE' && isFinal(room) && !finishers(room).length && standing(room).length <= 1) endRound(room, 'last');
+}
+// Out, or walked in during the final.
+function isSpotter(room, id) {
+  if (!isFinal(room)) return false;
+  const r = room.roundData.runners.get(id);
+  return !r || !!r.out;
+}
+function guardBusy(rd, now = Date.now()) {
+  const m = rd.guard;
+  return rd.whistling || (!!m && now < (m.kind === 'fake' ? m.face : m.back ?? Infinity));
+}
+// While the guard is busy a tap does nothing and the whistle isn't used up.
+function whistle(room, id) {
+  const rd = room.roundData;
+  if (room.timer.paused || !isSpotter(room, id) || rd.whistled.has(id) || guardBusy(rd)) return SILENT;
+  rd.whistled.add(id);
+  rd.whistling = id;
+  room.emitRoom('move:whistle', {}); // never says who
+  sendPrivate(room, id);
+  const wait = room.rng.int(0, WHISTLE_WAIT);
+  plan(room, wait, () => {
+    rd.whistling = null;
+    startFake(room, Date.now() + LEAD, id);
+  });
+  return SILENT;
+}
+const sendPrivate = (room, id) => room.privateTo(id, 'player:private', room.privateSnapshot(id));
+
+// ---------- scoring ----------
+const statsOf = (g, id) => (g.stats[id] ??= { caught: 0, fakes: 0 });
+
+// Best first. Finishers, then whoever is still in by distance, then the last out.
+function compare([, a], [, b]) {
+  if (a.finishedAt || b.finishedAt) return (a.finishedAt ?? Infinity) - (b.finishedAt ?? Infinity);
+  if (!a.out !== !b.out) return a.out ? 1 : -1;
+  if (a.out && a.out.n !== b.out.n) return b.out.n - a.out.n;
+  return b.d - a.d;
+}
+function scoreRound(room, why) {
+  const rd = room.roundData;
+  const final = isFinal(room);
+  for (const [id, r] of rd.runners) if (r.hold) stop(room, id, r.hold.seen);
+  const list = [...rd.runners].sort(compare);
+  let place = 0;
+  const order = list.map(([id, r], i) => {
+    if (i === 0 || compare(list[i - 1], list[i]) !== 0) place = i + 1; // level: same place, same points
+    // Standing still at the start line all round earns nothing. Outlasting
+    // everybody in Sudden Death does.
+    const earned = r.d > 0 || (final && (r.out || why === 'last'));
+    const points = earned ? (POINTS[place - 1] ?? 1) * (final ? 2 : 1) : 0;
+    const coldFeet = !final && !r.caught && r.d >= TRACK / 2;
+    return { id, place, d: r.d, points, coldFeet, whistle: false };
+  });
+  // Nobody hears who whistled before this.
+  for (const id of rd.goodWhistles) {
+    const row = order.find((o) => o.id === id);
+    if (row) row.whistle = true;
+    else if (room.players.get(id)?.kicked === false) order.push({ id, place: null, d: 0, points: 0, coldFeet: false, whistle: true });
+  }
+  for (const o of order) room.players.get(o.id).score += o.points + (o.coldFeet ? 1 : 0) + (o.whistle ? 1 : 0);
+  rd.result = { why, order, closest: rd.closest };
+  logTiming(room);
+}
+function endRound(room, why) {
+  if (room.phase !== 'LIVE') return;
+  scoreRound(room, why);
+  room.setPhase('FINISH');
+}
+function logTiming(room) {
+  const parts = [...room.roundData.timing].map(([id, l]) =>
+    `${room.players.get(id)?.name ?? id} let go ${Math.round(l.sum / l.n)}ms early, grace used ${l.grace} of ${l.n}`);
+  if (parts.length) console.log(`⏱ Don't Move ${room.roomCode} r${room.round}: ${parts.join('; ')}`);
+}
+// Top score, then caught the fewest times. Still level: they share it.
+function leaders(room) {
+  const ids = room.activePlayers().map((p) => p.id);
+  const score = (id) => room.players.get(id).score;
+  const caught = (id) => room.gameData.stats[id]?.caught ?? 0;
+  const most = Math.max(0, ...ids.map(score));
+  const top = ids.filter((id) => most > 0 && score(id) === most);
+  const fewest = Math.min(...top.map(caught));
+  return top.filter((id) => caught(id) === fewest);
+}
+
+// ---------- dev bots ----------
+// The engine's bot tick is too slow for this, so bots think along with BEAT.
+function botsRun(room) {
+  const rd = room.roundData;
+  const { rng } = room;
+  room.after(BEAT / 2, () => {
+    const now = Date.now();
+    for (const p of room.activePlayers()) {
+      if (!p.bot || room.phase !== 'LIVE') continue;
+      if (isSpotter(room, p.id)) { if (rng.next() < 0.02) whistle(room, p.id); continue; }
+      const m = rd.guard;
+      const b = rd.bots.get(p.id) ?? { n: null, letGoAt: Infinity, wait: rng.int(150, 600) };
+      rd.bots.set(p.id, b);
+      if (m && m.n !== b.n) {
+        b.n = m.n;
+        const slow = rng.next() < 0.08 ? 700 : 0;
+        b.letGoAt = m.kind === 'turn' || rng.next() < 0.35 ? m.at + rng.int(300, 650) + slow : Infinity;
+        b.wait = rng.int(200, 700);
+      }
+      if (rd.runners.get(p.id)?.hold) {
+        (now >= b.letGoAt ? letGo : still)(room, p.id, { at: now });
+      } else {
+        const free = !m ? rd.startedAt : m.kind === 'fake' ? m.face : m.back;
+        if (free && now >= free + b.wait) hold(room, p.id, { at: now });
+      }
+    }
+    if (room.phase === 'LIVE') botsRun(room);
+  });
+}
+
+// ---------- the mode ----------
+export const dontMoveMode = {
+  id: 'dont-move',
+  name: "Don't Move",
+  minPlayers: 3,
+  maxPlayers: 10,
+
+  settings: [
+    // Warnings last 50% longer and the guard never fakes. Whistles still work.
+    { key: 'gentle', label: 'Gentle mode', default: false, optionLabels: { false: 'Off', true: 'On: slower, no fakes' }, validate: (v) => typeof v === 'boolean' },
+  ],
+
+  newGame() {
+    return {
+      moveSeq: 0,
+      stats: {}, // playerId -> { caught, fakes }
+      closest: null, // the latest anybody let go and got away with it
+      winners: null,
+    };
+  },
+
+  firstPhase: 'READY',
+
+  onPlayerDisconnected(room, id) {
+    const r = room.phase === 'LIVE' ? room.roundData.runners.get(id) : null;
+    if (r?.hold) stop(room, id, r.hold.seen);
+  },
+  onPlayerKicked(room, id) {
+    const g = room.gameData;
+    const rd = room.roundData;
+    delete g.stats[id];
+    if (g.closest?.id === id) g.closest = null;
+    rd.runners.delete(id);
+    rd.goodWhistles.delete(id);
+    if (rd.closest?.id === id) rd.closest = null;
+    if (rd.result) {
+      rd.result.order = rd.result.order.filter((o) => o.id !== id);
+      if (rd.result.closest?.id === id) rd.result.closest = null;
+    }
+    if (room.activePlayers().length < 2) room.setPhase('GAME_END');
+    else checkFinal(room);
+  },
+
+  phases: {
+    // On the start line, guard's back turned.
+    READY: {
+      onEnter(room) {
+        room.round += 1;
+        for (const p of room.seats()) if (p.connected) p.pending = false;
+        const type = room.round > RACES ? 'sudden' : 'race';
+        // A phone that's away can still come back into a race. In Sudden Death
+        // it would outlast everybody by not being there.
+        const racers = room.activePlayers().filter((p) => type === 'race' || p.connected);
+        room.roundData = {
+          type,
+          startedAt: null,
+          runners: new Map(racers.map((p) => [p.id, newRunner()])),
+          planSeq: 0,
+          guard: null, // the last move everyone was told about
+          look: null, // the last real turn
+          fake: null, // the last fake
+          lastFake: false,
+          baits: [], // whistled fakes since the last real turn
+          whistled: new Set(),
+          whistling: null, // who, between the tap and the fake; never public
+          goodWhistles: new Set(),
+          closest: null,
+          timing: new Map(),
+          bots: new Map(),
+          result: null,
+        };
+        room.startTimer(type === 'sudden' ? MS.suddenReady : MS.ready);
+      },
+      onTimeout(room) {
+        const { runners } = room.roundData;
+        for (const p of room.activePlayers()) if (p.connected && !runners.has(p.id)) runners.set(p.id, newRunner());
+        return { to: runners.size > 1 ? 'LIVE' : 'GAME_END' };
+      },
+      actions: IGNORE_TOUCH,
+    },
+
+    LIVE: {
+      onEnter(room) {
+        room.startTimer(ROUND_MS);
+        go(room);
+      },
+      // Time's up, or the host's Skip.
+      onTimeout(room) {
+        scoreRound(room, finishers(room).length ? 'finish' : 'time');
+        return { to: 'FINISH' };
+      },
+      // Everyone stops, unharmed, and the guard forgets what it was up to.
+      onPause(room) {
+        const rd = room.roundData;
+        for (const [id, r] of rd.runners) if (r.hold) stop(room, id, r.hold.seen);
+        const m = rd.guard;
+        const cutOff = rd.whistling ?? (m?.kind === 'fake' && Date.now() < m.face ? m.by : null);
+        if (cutOff) rd.whistled.delete(cutOff);
+        Object.assign(rd, { guard: null, look: null, fake: null, whistling: null });
+      },
+      onResume(room) {
+        if (finishers(room).length) { endRound(room, 'finish'); return; }
+        go(room);
+        checkFinal(room);
+      },
+      actions: { 'player:hold': hold, 'player:still': still, 'player:letGo': letGo, 'player:whistle': whistle },
+    },
+
+    // The moment itself: who tapped the guard out, or who was left.
+    FINISH: {
+      onEnter(room) {
+        room.startTimer(MS.finish);
+      },
+      onTimeout(room) {
+        return { to: isFinal(room) ? 'GAME_END' : 'BREAK' };
+      },
+      actions: IGNORE_TOUCH,
+    },
+
+    // Standings and the closest call again.
+    BREAK: {
+      onEnter(room) {
+        room.startTimer(MS.break);
+      },
+      onTimeout() {
+        return { to: 'READY' };
+      },
+      actions: IGNORE_TOUCH,
+    },
+
+    GAME_END: {
+      onEnter(room) {
+        room.gameData.winners = leaders(room);
+        room.gameData.result = room.roundData?.result ?? null;
+        room.roundData = null;
+      },
+      actions: IGNORE_TOUCH,
+    },
+  },
+
+  publicView(room) {
+    const g = room.gameData;
+    const rd = room.roundData;
+    const out = { races: RACES, track: TRACK, roundType: null, runners: {}, guard: null, whistling: false, result: null, end: null };
+    if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], stats: g.stats, closest: g.closest, result: g.result };
+    if (!rd) return out;
+    out.roundType = rd.type;
+    // from: running since then, starting at d (see runDistance).
+    out.runners = Object.fromEntries([...rd.runners].map(([id, r]) => [id, {
+      d: r.d, from: r.hold?.from ?? null, caught: r.caught, caughtIn: r.caughtIn, out: !!r.out, finished: !!r.finishedAt,
+    }]));
+    out.guard = rd.guard && guardView(rd.guard);
+    out.whistling = !!rd.whistling;
+    out.result = rd.result;
+    return out;
+  },
+
+  privateView(room, id) {
+    const rd = room.roundData;
+    const spotter = !!rd && isSpotter(room, id);
+    return { spotter, whistle: spotter && !rd.whistled.has(id) };
+  },
+};
+
+// Backs turned, everybody may run from now on.
+function go(room) {
+  const rd = room.roundData;
+  rd.startedAt = Date.now();
+  rd.bots.clear();
+  for (const r of rd.runners.values()) r.lastAt = rd.startedAt;
+  planTurn(room, rd.startedAt);
+  if (room.activePlayers().some((p) => p.bot)) botsRun(room);
+}

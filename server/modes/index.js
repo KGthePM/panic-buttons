@@ -2,5 +2,6 @@
 // client/src/games.jsx.
 import { hotWireMode } from './hot-wire.js';
 import { sewerSlapMode } from './sewer-slap.js';
+import { dontMoveMode } from './dont-move.js';
 
-export const modes = { [hotWireMode.id]: hotWireMode, [sewerSlapMode.id]: sewerSlapMode };
+export const modes = { [hotWireMode.id]: hotWireMode, [sewerSlapMode.id]: sewerSlapMode, [dontMoveMode.id]: dontMoveMode };

@@ -2,6 +2,35 @@
 
 Newest first.
 
+## 2026-12-22: Don't Move Phase 1, the game on the server
+
+**Done**
+- **Rules** (`server/modes/dont-move.js`): 4 races, Sudden Death, the guard with real and fake turns, catches with the grace, Spotters and the Whistle, scoring, Gentle mode, bots.
+- **Press and release:** phones say when the finger went down, that it's still down, and when it lifted, all in server time. The server works out distance and catches from that.
+- **Simulator** (`scripts/sim-dont-move.mjs`): round length and catches with made-up reaction times.
+- No engine changes were needed.
+
+**Changes from the spec:** the box at the top of `SPEC-dont-move.md`.
+
+**Tested:** 107 tests, including full games with fake players and with bots. One full game over real sockets: 4 fake phones, up to 150 ms of delay, one drop and rejoin. It took 6.1 minutes without errors, and catches were decided about 0.3 s after the guard turned.
+
+**Not tested:** real phones and real people. Street length and warning times are tuned on guessed reaction times. After every round the server logs how early each phone let go and how often the grace saved it (⏱ lines).
+
+**How to test:** `npm test`, or `node scripts/sim-dont-move.mjs`. There is nothing to see yet: the picker still says "coming soon".
+
+**Next, Phase 2 (screens and sound).** What the server sends:
+- `room:state`: `track`, `races`, `roundType` (race, sudden), `runners` { id: d, from, caught, caughtIn, out, finished }, `guard`, `whistling`, `result` (FINISH and BREAK: why, order, closest), `end`. While `from` is set, a player is at `d + runDistance(serverNow() - from)`, but never moves past `guard.face` of a real turn.
+- Phases: READY, LIVE, FINISH (2.5 s, the winning moment), BREAK, GAME_END.
+- `player:private`: `spotter`, `whistle` (still has it).
+- `move:guard` { n, kind: turn or fake, at, face }, 0.5 s ahead. The warning runs from `at` to `face`. A fake is over at `face`.
+- `move:back` { n, at }, 0.5 s ahead: the guard looks away.
+- `move:run` { id, d, on, at }: someone started or stopped.
+- `move:caught` { id, n, d, out }: `d` is where they were. Grey until the `move:back` with the same `n`.
+- `move:whistle` {}: show the icon, nobody knows who.
+- `move:stop` {} (one phone): the server ended your run, lift and press again.
+
+What phones send: `player:hold`, `player:still` (every 200 ms while held) and `player:letGo`, each with `{ at: serverNow() }`, and `player:whistle`. Without `player:still`, a runner counts as gone and nobody is ever caught holding.
+
 ## 2026-12-22: Sewer Slap Phase 2, screens and sound
 
 **Done**
