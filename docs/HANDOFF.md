@@ -19,8 +19,9 @@ We're continuing Panic Buttons in this repo. All four games and the
 music radio are built and playable. Read docs/HANDOFF.md, docs/BUILD-LOG.md and
 section 2 (pack rules) of docs/PLAN-panic-buttons.md.
 The PC can host, and dev mode can be used without a phone.
-Next: the rest of the dev controls (jump to the moment, bots that play like people,
-info panel), then radio shuffle. See "Next up" 1 and 2 in the handoff. Also fix what came out of playing on real phones ("Waiting on the owner").
+The radio has DJs now ("Radio DJs" in the handoff).
+Next: radio shuffle ("Next up 2"), then the rest of the dev controls ("Next up 1"),
+bots with personalities first. Also fix what came out of playing on real phones ("Waiting on the owner").
 ```
 
 ## Done Dec 23: the PC can host
@@ -65,6 +66,7 @@ Today a station is one song on a loop. The owner wants to choose between shuffle
 - Picking a station turns shuffle off and stays on that one.
 - `quietIn` still wins: Don't Move races stay silent. The lower volume during games stays too.
 - The server picks the next station, so the TV and phones show the same one. The TV tells it when a song has ended (`el.loop` off in `audio/music.js`).
+- The DJs need no changes for it: a new station brings its own host after 2.5 s (`setDj` in `audio/djs.js`). Check that a song ending while a DJ talks doesn't cut them off: wait for the line to finish, then change.
 
 ## Radio DJs (done Dec 23)
 11 hosts, 53 recorded lines, made with Kokoro. The owner on the cast: "nailing the aura, randomness and fun". Nell ("perfect") is the guide for the tone: fun and provocative.
