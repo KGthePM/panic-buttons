@@ -58,6 +58,16 @@ export const playZap = with_((c, o, v) => {
   tone(c, o, 'square', 1900, 90, 0.24, 0.16 * v);
   hiss(c, o, 'highpass', 5000, 1800, 0.55, 0.3 * v);
 });
+// An item: three quick notes up. The rocket: a whoosh. The mirror: a bright ping.
+export const playItem = steps([[0, 880], [70, 1175], [140, 1568]].map(([ms, hz]) => [ms, (c, o, v) => tone(c, o, 'square', hz, hz, 0.1, 0.16 * v)]));
+export const playRocket = with_((c, o, v) => {
+  hiss(c, o, 'bandpass', 500, 3200, 0.9, 0.6 * v, 1.2);
+  tone(c, o, 'sawtooth', 110, 520, 0.8, 0.22 * v);
+});
+export const playPing = with_((c, o, v) => {
+  tone(c, o, 'triangle', 2100, 2050, 0.6, 0.4 * v);
+  tone(c, o, 'sine', 3150, 3100, 0.5, 0.2 * v);
+});
 export const playDragged = with_((c, o, v) => {
   tone(c, o, 'sawtooth', 520, 130, 0.75, 0.13 * v);
   hiss(c, o, 'bandpass', 900, 350, 0.75, 0.4 * v, 1.5);

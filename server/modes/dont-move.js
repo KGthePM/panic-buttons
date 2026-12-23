@@ -34,22 +34,27 @@ const OLDEST = 1_500; // a message can't claim to be older than this
 // fakes: the chance after a real turn. Never two in a row, so 1 in 3 makes 1 in 4
 // overall. gapMin, gapMax: its back is turned this long. look: and it looks so long.
 const WARN = [1_000, 900, 800, 700, 600];
-const NORMAL = { warn: WARN, fakes: 1 / 3, gapMin: 2_000, gapMax: [6_000, 5_500, 5_000, 4_500, 4_000], look: [2_000, 4_000] };
+// sprint: a run this long wins an item.
+const NORMAL = { sprint: 3_000, warn: WARN, fakes: 1 / 3, gapMin: 2_000, gapMax: [6_000, 5_500, 5_000, 4_500, 4_000], look: [2_000, 4_000] };
 const LEVELS = {
   gentle: { ...NORMAL, warn: WARN.map((ms) => ms * 1.5), fakes: 0 },
   normal: NORMAL,
-  hard: { warn: [600, 560, 520, 480, 450], fakes: 1 / 3, gapMin: 700, gapMax: [3_000, 2_800, 2_600, 2_400, 2_200], look: [1_200, 2_500] },
-  extra: { warn: [500, 475, 450, 425, 400], fakes: 1 / 2, gapMin: 600, gapMax: [2_800, 2_600, 2_400, 2_200, 2_000], look: [1_000, 2_000] },
+  hard: { sprint: 2_000, warn: [600, 560, 520, 480, 450], fakes: 1 / 3, gapMin: 700, gapMax: [3_000, 2_800, 2_600, 2_400, 2_200], look: [1_200, 2_500] },
+  extra: { sprint: 1_700, warn: [500, 475, 450, 425, 400], fakes: 1 / 2, gapMin: 600, gapMax: [2_800, 2_600, 2_400, 2_200, 2_000], look: [1_000, 2_000] },
 };
 const level = (room) => LEVELS[room.settings.difficulty];
 export const BOOST = 2; // last round's closest call runs this much faster until the first look
 const WHISTLE_WAIT = 1_000; // with LEAD, it turns within 1.5 s
 export const LOCKOUT = 3_000; // Handicap: whoever last place picked can't run this long
+// The items. Our own: a tire knocks over whoever is just ahead, a mirror bounces
+// the laser off once, a rocket is a burst of speed.
+export const STUN = 1_200;
+export const ROCKET = { k: 3, ms: 2_000 };
 const POINTS = [5, 4, 3, 2, 1];
 
 const SILENT = { silent: true };
 const ignore = () => SILENT; // touches that cross a phase change are normal
-const IGNORE_TOUCH = { 'player:hold': ignore, 'player:still': ignore, 'player:letGo': ignore, 'player:whistle': ignore };
+const IGNORE_TOUCH = { 'player:hold': ignore, 'player:still': ignore, 'player:letGo': ignore, 'player:whistle': ignore, 'player:item': ignore };
 
 // ---------- running ----------
 const RAMP = ((WALK + SPRINT) / 2) * SPEED_UP; // covered by the time you sprint
@@ -67,7 +72,13 @@ export function runTime(d) {
 
 const newRunner = () => ({
   d: 0, // where they stand; while running, where this run began
-  hold: null, // { from, seen, k }: finger down since, last heard of, times the speed
+  // Finger down since, last heard of, times the speed, and how far into the
+  // speeding up it already was (a rocket goes off in the middle of a run).
+  hold: null, // { from, seen, k, ramp }
+  item: null, // tire, mirror or rocket
+  stun: null, // knocked over until
+  rocket: null, // burning until
+  savedIn: null, // the turn the mirror was good for
   fast: null, // has the boost since. See isFast
   lastAt: 0, // nothing they send can be older than what they sent before
   caught: 0,
@@ -75,26 +86,37 @@ const newRunner = () => ({
   out: null, // Sudden Death: { n, d }
   finishedAt: null,
 });
+const covered = (ramp, ms) => runDistance(ramp + Math.max(0, ms)) - runDistance(ramp);
 // Nobody moves while the guard looks, not even in the grace time.
 function placeAt(room, r, t) {
   if (!r.hold) return r.d;
   const face = room.roundData.look?.face ?? Infinity;
   const until = face > r.hold.from ? Math.min(t, face) : t;
-  return Math.min(TRACK, r.d + r.hold.k * runDistance(until - r.hold.from));
+  return Math.min(TRACK, r.d + r.hold.k * covered(r.hold.ramp, until - r.hold.from));
 }
 // The boost lasts until the guard has really looked.
 const isFast = (room, r, t) => {
   const { look } = room.roundData;
   return !!r.fast && !(look && look.face > r.fast && t >= look.face);
 };
-const newHold = (room, r, from) => ({ from, seen: from, k: isFast(room, r, from) ? BOOST : 1 });
+const speedOf = (room, r, t) => (r.rocket && t < r.rocket ? ROCKET.k : isFast(room, r, t) ? BOOST : 1);
+const newHold = (room, r, from) => ({ from, seen: from, k: speedOf(room, r, from), ramp: 0 });
+// Another speed from `at` on, in the middle of a run.
+function changeSpeed(room, id, at) {
+  const r = room.roundData.runners.get(id);
+  if (!r.hold) return;
+  const { from, seen, ramp } = r.hold;
+  r.d = placeAt(room, r, at);
+  r.hold = { from: at, seen, k: speedOf(room, r, at), ramp: ramp + Math.max(0, at - from) };
+  sendRun(room, id, at);
+}
 function dropBoost(rd, id) {
   rd.runners.get(id).fast = null;
   if (rd.boost === id) rd.boost = null;
 }
 function sendRun(room, id, at) {
   const r = room.roundData.runners.get(id);
-  room.emitRoom('move:run', { id, d: r.d, on: !!r.hold, k: r.hold?.k ?? 1, at });
+  room.emitRoom('move:run', { id, d: r.d, on: !!r.hold, k: r.hold?.k ?? 1, ramp: r.hold?.ramp ?? 0, at });
 }
 function stop(room, id, at) {
   const r = room.roundData.runners.get(id);
@@ -122,7 +144,7 @@ function hold(room, id, payload) {
   const r = runnerFor(room, id);
   if (!r) return SILENT;
   let from = touchTime(r, payload);
-  if (isLocked(room.roundData, id, from + GRACE)) return SILENT;
+  if (isLocked(room.roundData, id, from + GRACE) || isDown(room, id, from + GRACE)) return SILENT;
   if (r.hold) stop(room, id, r.hold.seen); // its letGo got lost
   const { look } = room.roundData;
   if (look && from >= look.face && !(look.back && from >= look.back)) {
@@ -142,7 +164,7 @@ function still(room, id, payload) {
   const r = runnerFor(room, id);
   if (!r) return SILENT;
   const t = touchTime(r, payload);
-  if (!r.hold) tellStopped(room, id);
+  if (!r.hold) { if (!isDown(room, id, t)) tellStopped(room, id); } // the tire's news is on its way
   else seenHolding(room, id, r, t);
   return SILENT;
 }
@@ -165,7 +187,7 @@ function seenHolding(room, id, r, t) {
   const facing = look && from < look.face;
   // Reaching the guard before it faces you beats being caught.
   if (placeAt(room, r, end) >= TRACK) {
-    finish(room, id, r, from + runTime((TRACK - r.d) / r.hold.k));
+    finish(room, id, r, from + runTime((TRACK - r.d) / r.hold.k + runDistance(r.hold.ramp)) - r.hold.ramp);
     return false;
   }
   if (facing && end > look.face + GRACE) {
@@ -173,6 +195,7 @@ function seenHolding(room, id, r, t) {
     return false;
   }
   r.hold.seen = Math.max(r.hold.seen, end);
+  winItem(room, id, r, facing ? Math.min(end, look.face) : end);
   if (end < t) {
     stop(room, id, end);
     tellStopped(room, id);
@@ -204,6 +227,12 @@ function catchRunner(room, id, look) {
   const r = rd.runners.get(id);
   const d = placeAt(room, r, look.face);
   r.hold = null;
+  r.rocket = null;
+  if (r.item === 'mirror') {
+    Object.assign(r, { d, item: null, caughtIn: look.n, savedIn: look.n });
+    room.emitRoom('move:saved', { id, n: look.n, d });
+    return;
+  }
   r.fast = null;
   r.caught += 1;
   r.caughtIn = look.n;
@@ -333,6 +362,69 @@ function whistle(room, id) {
 }
 const sendPrivate = (room, id) => room.privateTo(id, 'player:private', room.privateSnapshot(id));
 
+// ---------- the items ----------
+const isLooking = ({ look }, t) => !!look && t >= look.face && !(look.back && t >= look.back);
+const isDown = (room, id, t) => {
+  const stun = room.roundData.runners.get(id)?.stun;
+  return !!stun && isLocked({ lock: { id, until: stun }, look: room.roundData.look }, id, t);
+};
+function setItem(room, id, item) {
+  room.roundData.runners.get(id).item = item;
+  room.emitRoom('move:item', { id, item });
+}
+// Everybody still running, whoever is ahead first.
+function field(room, now = Date.now()) {
+  return [...room.roundData.runners].filter(([, r]) => !r.out && !r.finishedAt)
+    .map(([id, r]) => ({ id, d: placeAt(room, r, now) })).sort((a, b) => b.d - a.d);
+}
+// Once per run, one at a time. Mirrors are rare: with many
+// of them hardly anybody gets caught any more. They're likeliest in front.
+function winItem(room, id, r, t) {
+  if (!room.settings.items || r.item || r.hold.won) return;
+  if (r.hold.ramp + t - r.hold.from < level(room).sprint) return;
+  r.hold.won = true;
+  const list = field(room);
+  const mine = list.find((x) => x.id === id).d;
+  const back = list.filter((x) => x.d > mine).length / Math.max(1, list.length - 1); // 0 first, 1 last
+  const odds = { tire: 0.6 + back, rocket: 0.6 + back, mirror: 0.15 };
+  let x = room.rng.next() * Object.values(odds).reduce((a, b) => a + b, 0);
+  setItem(room, id, Object.keys(odds).find((k) => (x -= odds[k]) < 0) ?? 'mirror');
+}
+// A tap. The mirror works by itself. Nothing happens while the guard looks.
+function useItem(room, id) {
+  const r = runnerFor(room, id);
+  const now = Date.now();
+  if (!r || isLooking(room.roundData, now)) return SILENT;
+  if (r.item === 'rocket') {
+    if (isLocked(room.roundData, id, now) || isDown(room, id, now)) return SILENT;
+    setItem(room, id, null);
+    r.rocket = now + ROCKET.ms;
+    changeSpeed(room, id, now);
+    if (r.hold) r.hold.won = true; // the rest of this run wins nothing
+    const { rocket } = r;
+    room.after(ROCKET.ms, () => {
+      // Held into the look: that run is about to be judged.
+      if (r.rocket !== rocket || isLooking(room.roundData, rocket)) return;
+      r.rocket = null;
+      changeSpeed(room, id, rocket);
+      if (r.hold) r.hold.won = true;
+    });
+  }
+  if (r.item === 'tire') {
+    const list = field(room, now);
+    const mine = list.find((x) => x.id === id).d;
+    // Whoever is just ahead, or for the leader whoever is closest behind.
+    const target = list.filter((x) => x.d > mine).at(-1) ?? list.find((x) => x.id !== id);
+    if (!target) return SILENT;
+    setItem(room, id, null);
+    const hit = room.roundData.runners.get(target.id);
+    stop(room, target.id, now);
+    Object.assign(hit, { stun: now + STUN, rocket: null });
+    room.emitRoom('move:tire', { by: id, id: target.id, from: mine, to: target.d, until: hit.stun });
+  }
+  return SILENT;
+}
+
 // ---------- the handicap ----------
 // Locked out of the start. If the guard is turning or looking when the time is
 // up, it lasts until it looks away, or a finger that's down would be caught.
@@ -437,6 +529,7 @@ function botsRun(room) {
       if (!room.botPlays(p.id) || room.phase !== 'LIVE') continue;
       if (isSpotter(room, p.id)) { if (rng.next() < 0.02) whistle(room, p.id); continue; }
       if (hasWhistle(room, p.id) && rng.next() < 0.02) whistle(room, p.id);
+      if (rd.runners.get(p.id)?.item && rng.next() < 0.06) useItem(room, p.id);
       const m = rd.guard;
       const b = rd.bots.get(p.id) ?? { n: null, letGoAt: Infinity, wait: rng.int(150, 600) };
       rd.bots.set(p.id, b);
@@ -473,6 +566,7 @@ export const dontMoveMode = {
       optionLabels: { gentle: 'Gentle (slower, no fakes)', normal: 'Normal', hard: 'Hard (looks far more often)', extra: 'Extra hard (good luck)' },
       validate: (v) => Object.hasOwn(LEVELS, v),
     },
+    { key: 'items', label: 'Items', default: true, optionLabels: { false: 'Off', true: 'On: long runs win items' }, validate: (v) => typeof v === 'boolean' },
     { key: 'handicap', label: 'Handicap', default: false, optionLabels: { false: 'Off', true: 'On: last place locks someone out' }, validate: (v) => typeof v === 'boolean' },
   ],
 
@@ -577,6 +671,7 @@ export const dontMoveMode = {
         if (cutOff) rd.whistled.delete(cutOff);
         // Once it has looked, the boost doesn't come back.
         for (const [id, r] of rd.runners) if (!isFast(room, r, Date.now())) dropBoost(rd, id);
+        for (const r of rd.runners.values()) Object.assign(r, { stun: null, rocket: null });
         if (rd.lock) rd.lock.left = Math.max(0, rd.lock.until - Date.now());
         Object.assign(rd, { guard: null, look: null, fake: null, whistling: null });
       },
@@ -587,7 +682,7 @@ export const dontMoveMode = {
         go(room);
         checkFinal(room);
       },
-      actions: { 'player:hold': hold, 'player:still': still, 'player:letGo': letGo, 'player:whistle': whistle },
+      actions: { 'player:hold': hold, 'player:still': still, 'player:letGo': letGo, 'player:whistle': whistle, 'player:item': useItem },
     },
 
     // The moment itself: who tapped the guard out, or who was left.
@@ -629,13 +724,13 @@ export const dontMoveMode = {
   publicView(room) {
     const g = room.gameData;
     const rd = room.roundData;
-    const out = { races: RACES, track: TRACK, roundType: null, runners: {}, guard: null, boost: null, lock: null, handicap: null, result: null, end: null };
+    const out = { sprint: room.settings.items ? level(room).sprint : null, races: RACES, track: TRACK, roundType: null, runners: {}, guard: null, boost: null, lock: null, handicap: null, result: null, end: null };
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], stats: g.stats, closest: g.closest, result: g.result };
     if (!rd) return out;
     out.roundType = rd.type;
     // from: running since then, starting at d (see runDistance).
     out.runners = Object.fromEntries([...rd.runners].map(([id, r]) => [id, {
-      d: r.d, from: r.hold?.from ?? null, k: r.hold?.k ?? 1, caught: r.caught, caughtIn: r.caughtIn, out: !!r.out, finished: !!r.finishedAt,
+      d: r.d, from: r.hold?.from ?? null, k: r.hold?.k ?? 1, ramp: r.hold?.ramp ?? 0, item: r.item, stun: r.stun, savedIn: r.savedIn, caught: r.caught, caughtIn: r.caughtIn, out: !!r.out, finished: !!r.finishedAt,
     }]));
     out.guard = rd.guard && guardView(rd.guard);
     const b = rd.runners.get(rd.boost);

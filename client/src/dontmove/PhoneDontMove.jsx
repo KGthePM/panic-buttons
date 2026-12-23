@@ -10,10 +10,11 @@ import { vibrate } from '../audio/sound.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { listNames, nameIn, signed } from '../words.js';
-import { TRACK, guardStage, isGrey, isLocked, livePlace, momentsOf, placeAt, whistleStage } from './move-state.js';
-import { closeCall, lockLine, outcome, placeOf } from './move-ui.js';
+import { TRACK, guardStage, isDown, isGrey, isLocked, livePlace, momentsOf, placeAt, whistleStage } from './move-state.js';
+import { Item } from './figures.jsx';
+import { ITEMS, closeCall, lockLine, outcome, placeOf } from './move-ui.js';
 import { useFinger } from './useFinger.js';
-import { playAlarm, playClear, playDragged, playThunk, playTwitch, playWon, playZap, useFootsteps } from './moveSounds.js';
+import { playAlarm, playClear, playDragged, playItem, playPing, playRocket, playThunk, playTwitch, playWon, playZap, useFootsteps } from './moveSounds.js';
 
 export default function PhoneDontMove({ st, priv }) {
   const id = priv.playerId;
@@ -36,7 +37,7 @@ const Late = ({ st }) => (
 );
 
 // ---------- running ----------
-const WORDS = { warn: 'Let go!', look: 'Don’t move', fake: '?', caught: 'Caught', paused: 'Paused', locked: 'Locked out!', done: 'You made it!' };
+const WORDS = { warn: 'Let go!', look: 'Don’t move', fake: '?', caught: 'Caught', paused: 'Paused', locked: 'Locked out!', down: 'Ouch!', saved: 'Phew!', done: 'You made it!' };
 
 function Race({ st, id, has }) {
   const move = useGame((s) => s.move);
@@ -45,14 +46,15 @@ function Race({ st, id, has }) {
   const me = move.runners[id] ?? st.runners[id];
   const boosted = move.boost === id;
   const { paused } = st.timer;
-  const now = useServerTime([...momentsOf(guard), st.lock?.until ?? 0]);
+  const now = useServerTime([...momentsOf(guard), st.lock?.until ?? 0, me.stun ?? 0]);
   const locked = st.phase === 'LIVE' && isLocked(st.lock, id, guard, now);
+  const down = isDown(me, id, guard, now);
   const grey = isGrey(me, guard, now);
   const live = st.phase === 'LIVE' && !paused;
-  const { running, spent } = useFinger({ able: live && !grey && !locked && !me.out && !me.finished, paused, caughtIn: me.caughtIn, guard });
+  const { running, spent } = useFinger({ able: live && !grey && !locked && !down && !me.out && !me.finished, paused, caughtIn: me.caughtIn, guard });
 
   const guardIs = guardStage(guard, now);
-  const stage = st.phase === 'READY' ? 'ready' : paused ? 'paused' : me.finished ? 'done' : grey ? 'caught' : locked ? 'locked' : guardIs === 'away' ? 'go' : guardIs;
+  const stage = st.phase === 'READY' ? 'ready' : paused ? 'paused' : me.finished ? 'done' : grey ? (me.savedIn === guard.n ? 'saved' : 'caught') : locked ? 'locked' : down ? 'down' : guardIs === 'away' ? 'go' : guardIs;
 
   useFootsteps(running && stage !== 'look', 0.8);
   const was = useRef(stage);
@@ -60,8 +62,10 @@ function Race({ st, id, has }) {
     if (stage === 'warn') { playAlarm(1, guard.face - serverNow()); vibrate([90, 50, 90]); }
     if (stage === 'fake') playTwitch(1);
     if (stage === 'caught') { playZap(1); playThunk(1); playDragged(0.5); vibrate(250); }
+    if (stage === 'saved') { playZap(1); playPing(1); vibrate([60, 40, 60]); }
+    if (stage === 'down') { playThunk(1); vibrate(200); }
     if (stage === 'locked') { playDragged(1); vibrate(200); }
-    if (stage === 'go' && ['look', 'caught', 'locked'].includes(was.current)) playClear(0.7);
+    if (stage === 'go' && ['look', 'caught', 'saved', 'locked', 'down'].includes(was.current)) playClear(0.7);
     was.current = stage;
   }, [stage, guard?.n]);
   useEffect(() => { if (st.phase === 'READY' && secondsLeft > 0 && secondsLeft <= 3) playTick(0.5); }, [secondsLeft, st.phase]);
@@ -70,6 +74,8 @@ function Race({ st, id, has }) {
   let small = null;
   if (stage === 'ready') small = st.lock?.id === id ? 'You’re locked out at the start' : boosted ? 'You start extra fast!' : final ? 'Caught means out' : 'Hold to run';
   else if (stage === 'caught') small = spent ? 'Lift your finger' : final ? null : 'Back to the start, with a whistle';
+  else if (stage === 'saved') small = 'Your mirror bounced the laser';
+  else if (stage === 'down') small = move.tire?.id === id ? `${nameIn(st, move.tire.by)} rolled a tire at you` : null;
   else if (stage === 'locked') small = now < st.lock.until ? `Thank ${nameIn(st, st.lock.by)}` : 'Wait until it looks away';
   else if (stage === 'go' && spent) small = 'Lift, then hold';
   else if (stage === 'go' && boosted) small = 'Extra fast until it looks!';
@@ -83,7 +89,12 @@ function Race({ st, id, has }) {
         <div className="dm-disc"><b key={stage === 'ready' ? word : stage} style={{ '--len': Math.max(...String(word).split(' ').map((w) => w.length)) }}>{word}</b></div>
       </div>
       <p className="dm-small">{small}</p>
-      {!final && <Peep live={live} has={has} guard={guard} now={now} />}
+      {(!final || st.sprint) && (
+        <div className="dm-tools">
+          {!final && <Peep live={live} has={has} guard={guard} now={now} />}
+          {st.sprint && live && <Slot item={me.item} sprint={st.sprint} run={running && me.from ? `${me.from - (me.ramp ?? 0)}` : null} ready={guardIs !== 'look' && !locked && !down} />}
+        </div>
+      )}
     </div>
   );
 }
@@ -107,6 +118,24 @@ function Peep({ live, has, guard, now }) {
   return (
     <button type="button" className={`dm-peep ${is}`} aria-disabled={is !== 'ready'} onPointerDown={blow} onClick={(e) => { if (e.detail === 0) blow(); }}>
       <Pea /><b>{is === 'blown' ? 'It’s about to look!' : is === 'wait' ? 'Not yet' : 'Whistle'}</b>
+    </button>
+  );
+}
+
+// The item, or how close this run is to winning one.
+function Slot({ item, sprint, run, ready }) {
+  const had = useRef(item);
+  useEffect(() => {
+    if (item && !had.current) { playItem(0.9); vibrate(60); }
+    if (!item && had.current === 'rocket') playRocket(0.8);
+    had.current = item;
+  }, [item]);
+  if (!item) return <div className="dm-slot">{run && <i key={run} style={{ animationDuration: `${sprint}ms` }} />}<b>Item</b></div>;
+  const tap = item !== 'mirror';
+  const use = () => { if (tap && ready) socket.emit('player:item'); };
+  return (
+    <button type="button" className={`dm-peep item ${tap && !ready ? 'wait' : ''}`} data-item={item} aria-disabled={!tap || !ready} onPointerDown={use} onClick={(e) => { if (e.detail === 0) use(); }}>
+      <svg viewBox="0 0 60 60" aria-hidden="true"><Item item={item} /></svg><b>{ITEMS[item]}{!tap && <small>saves you once</small>}</b>
     </button>
   );
 }

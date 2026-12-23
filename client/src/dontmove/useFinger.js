@@ -9,7 +9,7 @@ import { BEAT, GRACE } from './move-state.js';
 
 // These keep their own touches. The host's crown too: it opens with a hold,
 // and nobody should run while they reach for Pause.
-const NOT_RUN = '.sheet-back, .bar, .remote, .dm-peep';
+const NOT_RUN = '.sheet-back, .bar, .remote, .dm-tools';
 const isRun = (e) => !e.target.closest?.(NOT_RUN);
 
 export function useFinger({ able, paused, caughtIn, guard }) {

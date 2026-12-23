@@ -71,7 +71,7 @@ export const GAMES = [
     Tv: TvDontMove,
     LobbyArt: StreetLobby,
     listen: listenDontMove,
-    howTo: (st) => howToRun(st.settings?.difficulty),
+    howTo: (st) => howToRun(st.settings),
     title: (st) => `Don't Move, ${raceTitle(st)}`,
     holdRemote: (st) => ['READY', 'LIVE'].includes(st.phase),
     skipLabel: (st) => (st.phase === 'LIVE' ? 'End this race' : 'Skip ahead'),

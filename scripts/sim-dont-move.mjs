@@ -1,7 +1,7 @@
 // Don't Move timing simulator: how long are rounds, and how often is anyone
 // caught? Drives the real Room + mode on a virtual clock.
 //
-//   node scripts/sim-dont-move.mjs [games=100] [nowhistle]
+//   node scripts/sim-dont-move.mjs [games=100] [nowhistle] [noitems]
 //
 // nowhistle: nobody whistles in the races, to see what it changes.
 //
@@ -11,7 +11,9 @@ import { mock } from 'node:test';
 import { Room } from '../server/engine/Room.js';
 import { dontMoveMode, BEAT } from '../server/modes/dont-move.js';
 
-const WHISTLES = process.argv[3] !== 'nowhistle';
+const WHISTLES = !process.argv.includes('nowhistle');
+const ITEMS = !process.argv.includes('noitems');
+const used = { tire: 0, mirror: 0, rocket: 0 };
 const GAMES = Number(process.argv[2] ?? 100);
 // ms from the red flash to letting go: middle, spread. dozy: how often they
 // weren't watching and need 500 ms more. fooled: lets go on a fake.
@@ -29,7 +31,7 @@ const normal = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * 
 
 function play(who, count, difficulty, seed) {
   const sockets = new Map();
-  const io = { sockets: { sockets }, to: () => ({ emit() {} }) };
+  const io = { sockets: { sockets }, to: () => ({ emit(e, p) { if (e === 'move:item' && p.item) used[p.item] += 1; } }) };
   const room = new Room({ io, modes: { 'dont-move': dontMoveMode }, roomCode: 'SIM', seed });
   const people = [...Array(count).keys()].map((i) => {
     const socket = { id: `s${i}`, data: {}, join() {}, leave() {}, emit() {} };
@@ -37,7 +39,7 @@ function play(who, count, difficulty, seed) {
     return { id: room.joinPlayer({ socket, name: `P${i}` }).player.id };
   });
   room.pickMode('dont-move');
-  room.applySettings({ difficulty });
+  room.applySettings({ difficulty, items: ITEMS });
   room.startGame();
   const began = Date.now();
   const rounds = [];
@@ -62,6 +64,7 @@ function play(who, count, difficulty, seed) {
       const r = room.roundData.runners.get(p.id);
       if (r.out) { if (Math.random() < 0.002) room.act(p.id, 'player:whistle'); continue; }
       if (WHISTLES && r.caught && room.round <= 4 && Math.random() < 0.01) room.act(p.id, 'player:whistle');
+      if (r.item && r.item !== 'mirror' && Math.random() < 0.02) room.act(p.id, 'player:item');
       if (m && p.n !== m.n && now >= m.at) {
         p.n = m.n;
         const react = Math.max(220, who.mid + who.spread * normal()) + (Math.random() < who.dozy ? 500 : 0);
@@ -83,9 +86,10 @@ function play(who, count, difficulty, seed) {
 
 const avg = (list) => list.reduce((a, b) => a + b, 0) / list.length;
 const pad = (s) => String(s).padEnd(16);
-log(['people', 'game (min)', 'race (s)', 'final (s)', 'time ran out', 'comebacks', 'caught per player: race 1-4', ' final'].map(pad).join(''));
+log(['people', 'game (min)', 'race (s)', 'final (s)', 'time ran out', 'comebacks', 'caught per player: race 1-4', ' final', 'items per player and round: tire, mirror, rocket'].map(pad).join(''));
 for (const [name, who] of Object.entries(PEOPLE)) for (const count of [3, 6, 10]) for (const difficulty of ['gentle', 'normal', 'hard', 'extra']) {
   if (difficulty !== 'normal' && count !== 6) continue;
+  Object.assign(used, { tire: 0, mirror: 0, rocket: 0 });
   const games = [...Array(GAMES).keys()].map((i) => play(who, count, difficulty, i + 1));
   const races = games.flatMap((g) => g.rounds.slice(0, 4));
   const finals = games.map((g) => g.rounds[4]);
@@ -93,7 +97,7 @@ for (const [name, who] of Object.entries(PEOPLE)) for (const count of [3, 6, 10]
     `${name} ${count}${difficulty === 'normal' ? '' : ` ${difficulty}`}`, (avg(games.map((g) => g.s)) / 60).toFixed(1), avg(races.map((r) => r.s)).toFixed(0), avg(finals.map((r) => r.s)).toFixed(0),
     `${Math.round(100 * avg(races.concat(finals).map((r) => (r.why === 'time' ? 1 : 0))))}%`,
     `${Math.round(100 * avg(races.map((r) => r.comeback)))}%`,
-    [0, 1, 2, 3].map((i) => avg(games.map((g) => g.rounds[i].caught)).toFixed(2)).join(' ').padEnd(27), avg(finals.map((r) => r.caught)).toFixed(2),
+    [0, 1, 2, 3].map((i) => avg(games.map((g) => g.rounds[i].caught)).toFixed(2)).join(' ').padEnd(27), avg(finals.map((r) => r.caught)).toFixed(2), ['tire', 'mirror', 'rocket'].map((k) => (used[k] / GAMES / 5 / count).toFixed(2)).join(' '),
   ].map(pad).join(''));
 }
 process.exit(0);

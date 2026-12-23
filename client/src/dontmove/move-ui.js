@@ -4,9 +4,9 @@ import { listNames, nameIn, seconds } from '../words.js';
 export const raceTitle = (st) => (st.roundType === 'sudden' ? 'Sudden Death' : `race ${st.round} of ${st.races}`);
 
 // The rules in three lines, same on every phone.
-export function howToRun(difficulty) {
+export function howToRun({ difficulty, items } = {}) {
   return [
-    { b: 'Hold your screen to run.', t: 'Hold longer, go faster.' },
+    { b: 'Hold your screen to run.', t: items ? 'Long runs win you an item.' : 'Hold longer, go faster.' },
     { b: 'Red? Let go!', t: 'Caught? Back to the start, but you get a whistle.' },
     difficulty === 'gentle' ? { b: 'First to the Watchman wins.', t: 'Tap it out!' }
       : { b: 'A yellow “?” is a fake.', t: 'Keep running, if you dare.' },
@@ -25,6 +25,8 @@ export function outcome(st) {
   if (st.runners[first[0].id]?.out) return { title: 'All caught!', sub: `${names} got farthest.` };
   return { title: `${names} ${many ? 'survive' : 'survives'}!`, sub: 'Everybody else got caught.' };
 }
+
+export const ITEMS = { tire: 'Tire', mirror: 'Mirror', rocket: 'Rocket' };
 
 // Between rounds: last place picks who is locked out at the next start.
 export function lockLine(st) {

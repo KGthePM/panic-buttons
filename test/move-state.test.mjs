@@ -50,6 +50,19 @@ test('locked out: until the time is up, or the guard has looked away', () => {
   assert.deepEqual([is(back, 13_999), is(back, 14_000), is({ ...turn, at: 10_600 }, 12_000)], [true, false, false]);
 });
 
+test('items: a rocket in the middle of a run, a tire, and a mirror', () => {
+  const r = run({ d: 4, from: 9_000, k: 3, ramp: 1_000 });
+  assert.equal(m.placeAt(r, null, 10_000), 4 + 3 * (m.runDistance(2_000) - m.runDistance(1_000)));
+  assert.equal(m.placeAt(r, null, 8_900), 4);
+  let s = m.onSnapshot(m.NO_MOVE, st({ a: run({ item: 'mirror' }), b: run() }, turn));
+  s = m.onTire(s, { by: 'a', id: 'b', from: 1, to: 2, until: 9_800 }, 8_600);
+  assert.deepEqual([9_700, 9_800].map((t) => m.isDown(s.runners.b, 'b', s.guard, t)), [true, false]);
+  s = m.onSaved(s, { id: 'a', n: 1, d: 12 }, 11_300);
+  assert.deepEqual([s.runners.a.d, s.runners.a.item, s.runners.a.caught], [12, null, 0]);
+  assert.ok(m.isGrey(s.runners.a, s.guard, 11_400), 'stands still till it looks away');
+  assert.equal(m.dragAt(s.caughts.a, s.runners.a, 11_400), null, 'nobody drags them back');
+});
+
 test('its head is all the way round exactly when it looks, and a fake never is', () => {
   assert.equal(m.headTurn(turn, 10_000), 0);
   assert.ok(m.headTurn(turn, 10_990) < 1);

@@ -2,7 +2,7 @@
 import { test, mock, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { Room } from '../server/engine/Room.js';
-import { dontMoveMode, runDistance, runTime, TRACK, LEAD, BEAT, GRACE, SETTLE, STUCK, BOOST, LOCKOUT } from '../server/modes/dont-move.js';
+import { dontMoveMode, runDistance, runTime, TRACK, LEAD, BEAT, GRACE, SETTLE, STUCK, BOOST, LOCKOUT, STUN, ROCKET } from '../server/modes/dont-move.js';
 
 let logs;
 beforeEach(() => {
@@ -16,7 +16,7 @@ const tick = (ms) => { if (ms > 0) mock.timers.tick(ms); };
 const now = () => Date.now();
 const NAMES = ['Kai', 'Ana', 'Jo', 'Lee', 'Max', 'Zed', 'Ty', 'Bo', 'Sam', 'Ivy'];
 
-function make(n = 4, { difficulty = 'normal', handicap = false, seed = 7 } = {}) {
+function make(n = 4, { difficulty = 'normal', handicap = false, items = false, seed = 7 } = {}) {
   const sent = [];
   const sockets = new Map();
   const send = (to, event, payload) => sent.push({ to, event, payload: structuredClone(payload), at: now() });
@@ -32,7 +32,7 @@ function make(n = 4, { difficulty = 'normal', handicap = false, seed = 7 } = {})
   };
   const ids = NAMES.slice(0, n).map(join);
   room.pickMode('dont-move');
-  room.applySettings({ difficulty, handicap });
+  room.applySettings({ difficulty, handicap, items });
   const all = (event, to) => sent.filter((m) => m.event === event && (!to || m.to === to));
   return { room, ids, join, sent, all, of: (e, to) => all(e, to).map((m) => m.payload), drop: (id) => room.markDisconnected(room.players.get(id).socketId) };
 }
@@ -614,6 +614,110 @@ test('handicap: nobody picks when it is off or all are level; no pick, no lock; 
   assert.equal(t.room.publicSnapshot().lock, null);
 });
 
+test('items: a long run wins one, once per run and one at a time', () => {
+  const t = live(make(3, { items: true }));
+  const [a, b] = t.ids;
+  runTo(t, a, now() + 2_900);
+  assert.equal(t.of('move:item').length, 0);
+  runTo(t, a, now() + 400);
+  assert.equal(t.of('move:item').length, 1);
+  assert.equal(t.room.publicSnapshot().runners[a].item, t.of('move:item')[0].item);
+  runner(t, a).item = null;
+  runTo(t, a, now() + 4_000);
+  assert.equal(t.of('move:item').length, 1, 'this run already had its item');
+  for (let i = 0; i < 5; i++) { runTo(t, b, now() + 1_000); act(t, b, 'letGo'); }
+  assert.equal(runner(t, b).item, null, 'short runs win nothing');
+  const off = live(make(3));
+  runTo(off, off.ids[0], now() + 5_000);
+  assert.equal(off.of('move:item').length, 0);
+});
+
+test('the tire: whoever is just ahead is down, and is never caught by it', () => {
+  const t = live(make(4, { items: true }));
+  const { room, ids: [a, b, c, d] } = t;
+  [[a, 10], [b, 30], [c, 20], [d, 5]].forEach(([id, dist]) => { runner(t, id).d = dist; });
+  runner(t, a).item = 'tire';
+  act(t, c, 'hold');
+  tick(500);
+  room.act(a, 'player:item');
+  assert.equal(runner(t, a).item, null);
+  assert.equal(t.of('move:tire')[0].id, c, 'the closest one ahead');
+  assert.equal(runner(t, c).hold, null);
+  assert.equal(runner(t, c).d, 20 + runDistance(500));
+  act(t, c, 'still');
+  assert.equal(t.of('move:stop', c).length, 0, 'the finger may stay down');
+  act(t, c, 'hold');
+  assert.equal(runner(t, c).hold, null);
+  tick(STUN);
+  act(t, c, 'hold');
+  assert.ok(runner(t, c).hold);
+  // The leader's goes backwards. The guard looks before they're up: safe until it's over.
+  const g = turn(t, { warn: 500 });
+  tick(g.at - now());
+  runner(t, b).item = 'tire';
+  room.act(b, 'player:item');
+  assert.equal(t.of('move:tire')[1].id, c);
+  tick(STUN + 200);
+  act(t, c, 'hold');
+  assert.equal(t.of('move:caught').length, 0);
+  runner(t, a).item = 'tire';
+  room.act(a, 'player:item');
+  assert.equal(runner(t, a).item, 'tire', 'nothing while it looks');
+  tick(3_000);
+  act(t, c, 'hold');
+  assert.ok(runner(t, c).hold);
+});
+
+test('the mirror saves you once, where you stand', () => {
+  const t = make(3, { items: true });
+  live(t, 5); // out would be out
+  const [a] = t.ids;
+  runner(t, a).item = 'mirror';
+  const from = now();
+  act(t, a, 'hold');
+  let g = turn(t);
+  runTo(t, a, g.face + 300);
+  assert.equal(t.of('move:caught').length, 0);
+  assert.deepEqual(t.of('move:saved')[0], { id: a, n: g.n, d: runDistance(g.face - from) });
+  act(t, a, 'hold');
+  assert.equal(t.of('move:caught').length, 0, 'the same look can’t catch them any more');
+  assert.equal(runner(t, a).d, runDistance(g.face - from));
+  tick(3_000);
+  g = turn(t);
+  act(t, a, 'hold');
+  runTo(t, a, g.face + 300);
+  assert.equal(t.of('move:caught').length, 1);
+});
+
+test('the rocket: faster for a moment, without slowing down after, and still caught', () => {
+  const t = live(make(3, { items: true }));
+  const [a, b] = t.ids;
+  runner(t, a).item = runner(t, b).item = 'rocket';
+  const from = now();
+  act(t, a, 'hold');
+  tick(1_000);
+  act(t, a, 'still');
+  t.room.act(a, 'player:item');
+  runTo(t, a, from + 4_000);
+  act(t, a, 'letGo');
+  const want = runDistance(1_000) + ROCKET.k * (runDistance(3_000) - runDistance(1_000)) + (runDistance(4_000) - runDistance(3_000));
+  assert.ok(Math.abs(runner(t, a).d - want) < 1e-9, `${runner(t, a).d} ${want}`);
+  const g = turn(t);
+  act(t, b, 'hold');
+  runTo(t, b, g.face - 500);
+  t.room.act(b, 'player:item');
+  runTo(t, b, g.face + 300);
+  assert.equal(t.of('move:caught').length, 1);
+  runner(t, a).item = 'rocket';
+  tick(3_000);
+  runner(t, a).d = TRACK - 9;
+  act(t, a, 'hold');
+  const go = now();
+  t.room.act(a, 'player:item');
+  runTo(t, a, go + 1_600);
+  assert.ok(Math.abs(runner(t, a).finishedAt - go - runTime(3)) < 1, 'arrives at the right moment');
+});
+
 test('kicks: the round goes on, and the final notices who is left', () => {
   const t = make(4);
   live(t, 5);
@@ -692,11 +796,12 @@ test('bots play a whole game by themselves', () => {
   const t = make(1);
   t.room.dev = true;
   t.room.setBots(5);
-  t.room.applySettings({ handicap: true });
+  t.room.applySettings({ handicap: true, items: true });
   t.room.startGame();
   t.room.players.get(t.ids[0]).score = 90; // the one person here isn't last
   until(t.room, 'GAME_END');
   assert.ok(t.of('room:state').some((m) => m.lock?.until), 'a bot in last place picks too');
+  assert.ok(t.of('move:tire').length && t.of('move:saved').length && t.of('move:run').some((m) => m.k === ROCKET.k), 'bots use every item');
   assert.ok(t.of('move:run').length > 100);
   assert.ok(t.room.gameData.winners.length >= 1);
   t.room.destroy();

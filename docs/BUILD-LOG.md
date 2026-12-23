@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-23: Don't Move, items for long runs
+
+**Feedback:** rewards for longer sprints, like shells in Mario Kart.
+
+**Done:** Tire, Mirror and Rocket, with an on/off setting. See "Items" in the box of the spec. The simulator plays with them; `noitems` turns them off.
+
+**Tested:** `npm test`, the simulator, and each item once in Chrome with three phones (handed out by the test, not won).
+
+**Not tested:** real phones, the sounds, ten players, and `qa-move.mjs`.
+
+**Seen on the way:** the Hot Wire test "400 passes raced against the boom" fails now and then when the PC is busy, also without these changes.
+
 ## 2026-12-23: Don't Move, Extra hard
 
 **Feedback:** Hard is far more fun than Normal.

@@ -132,3 +132,12 @@ export function poseRunner(p, { d = 0, how = 'run', moving = false }) {
   p.eyes.style.display = bad ? 'none' : '';
   p.dizzy.style.display = bad ? '' : 'none';
 }
+
+// ---------- the items ----------
+// In a box of 60 by 60.
+export function Item({ item }) {
+  const l = { stroke: INK, strokeWidth: 5, strokeLinejoin: 'round', strokeLinecap: 'round' };
+  if (item === 'tire') return <g {...l}><circle cx="30" cy="30" r="25" fill="#33424B" /><circle cx="30" cy="30" r="12" fill="#A9B7BC" /><path d="M30 5 V11 M30 49 V55 M5 30 H11 M49 30 H55 M12 12 L17 17 M43 43 L48 48 M48 12 L43 17 M12 48 L17 43" stroke="#A9B7BC" strokeWidth="4" /></g>;
+  if (item === 'mirror') return <g {...l}><path d="M30 42 V56" strokeWidth="11" /><path d="M30 43 V55" stroke="#C2693A" strokeWidth="5" /><ellipse cx="30" cy="23" rx="19" ry="20" fill="#BFE9F5" /><path d="M22 26 L32 13 M29 31 L38 19" stroke="#fff" strokeWidth="4" /></g>;
+  return <g {...l}><path d="M8 46 L20 34 L26 40 Z" fill="#FFC61A" /><path d="M18 26 L8 32 L20 38 L22 50 L34 42" fill="#24506B" /><path d="M18 34 Q26 8 53 7 Q52 34 26 42 Z" fill="#FF5A45" /><circle cx="37" cy="23" r="6" fill="#FFFDF5" /></g>;
+}

@@ -38,6 +38,13 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 > - Last: the lowest score, then caught the most, then luck. While everybody is level nobody picks. 10 seconds to pick; no pick, no lock.
 > - A finger that's already down runs as soon as the lock ends. If the guard is turning or looking right then, the lock lasts until it looks away, so nobody gets caught by it.
 >
+> **Items (Dec 23, the owner's idea: Mario shells for long sprints)**
+> - A setting, on at first. A run of 3 seconds without stopping wins an item (2 on Hard, 1.7 on Extra hard: `sprint` in `LEVELS`). One per run, one at a time, kept through a catch, gone after the round. The phone shows how close you are, the TV shows who has what.
+> - **Tire:** knocks over whoever is just ahead for 1.2 s (`STUN`), or the closest one behind if you lead. If the guard is busy when they're up, they stay down until it looks away, so a tire never gets anyone caught.
+> - **Rocket:** 3 times as fast for 2 s (`ROCKET`). You can still get caught.
+> - **Mirror:** works by itself. The laser bounces off once and you stay where you are, also in Sudden Death.
+> - Further back means more tires and rockets. Mirrors are rare on purpose: when they were common, simulated players got caught about 70% less, and Hard wasn't hard any more. With items as they are, the owner's speed on Hard is caught 0.4 to 0.7 times a race (0.6 to 1.2 without).
+>
 > **For Phase 2**
 > - Long presses: block text selection, the context menu and the magnifier, or phones will interrupt the hold. Make the whole screen the button, and keep holding if the finger slides.
 > - Two fingers: still running until the last one lifts.

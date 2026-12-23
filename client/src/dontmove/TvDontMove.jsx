@@ -8,11 +8,11 @@ import { useFrame, useServerTime } from '../useServerTime.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { fit, listNames, nameIn, signed } from '../words.js';
-import { TRACK, dragAt, guardStage, headTurn, isLocked, momentsOf, placeAt } from './move-state.js';
+import { TRACK, dragAt, guardStage, headTurn, isDown, isLocked, momentsOf, placeAt } from './move-state.js';
 import { closeCall, lockLine, outcome, placeOf, raceTitle, ranked } from './move-ui.js';
-import { EYE_Y, FACING, Runner, Watchman, beamOf, poseRunner, poseWatchman } from './figures.jsx';
+import { EYE_Y, FACING, Item, Runner, Watchman, beamOf, poseRunner, poseWatchman } from './figures.jsx';
 import { Pea } from './PhoneDontMove.jsx';
-import { playAlarm, playDoom, playDragged, playLook, playPea, playTappedOut, playThunk, playTwitch, playWon, playZap, useFootsteps } from './moveSounds.js';
+import { playAlarm, playDoom, playDragged, playLook, playPea, playTappedOut, playThunk, playTwitch, playPing, playRocket, playWon, playZap, useFootsteps } from './moveSounds.js';
 
 const W = 1920;
 const H = 968;
@@ -36,7 +36,7 @@ export default function TvDontMove({ st }) {
 // ---------- the street ----------
 function Street({ st }) {
   const move = useGame((s) => s.move);
-  const { guard, caughts, lastCaught, whistleAt } = move;
+  const { guard, caughts, lastCaught, whistleAt, tire } = move;
   const live = st.phase === 'LIVE' && !st.timer.paused;
   const over = st.phase === 'FINISH';
   const tapped = over && st.result?.why === 'finish';
@@ -67,7 +67,7 @@ function Street({ st }) {
       if (!r || !el?.g) return;
       const drag = dragAt(m.caughts[id], r, t);
       const d = drag ? drag.d : placeAt(r, m.guard, t);
-      const how = drag ? (drag.held ? 'caught' : 'drag') : r.out ? (t < (m.caughts[id]?.at ?? 0) + 900 ? 'caught' : 'out') : 'run';
+      const how = drag ? (drag.held ? 'caught' : 'drag') : r.out ? (t < (m.caughts[id]?.at ?? 0) + 900 ? 'caught' : 'out') : isDown(r, id, m.guard, t) ? 'out' : t < (m.caughts[id]?.at ?? 0) + 500 ? 'caught' : 'run';
       const moving = how === 'run' && !!r.from && d < TRACK && guardStage(m.guard, t) !== 'look';
       const flat = how === 'drag' ? ` translate(-30 -14) rotate(-84)` : '';
       el.g.setAttribute('transform', `translate(${xOf(d)} ${feet(i)}) scale(${size})${flat}`);
@@ -79,7 +79,7 @@ function Street({ st }) {
     });
   });
 
-  useStreetSounds({ st, stage, guard, lastCaught, whistleAt, tapped, live, running: ids.some((id) => move.runners[id].from) });
+  useStreetSounds({ tire, rockets: ids.filter((id) => move.runners[id].k > 2).length, st, stage, guard, lastCaught, whistleAt, tapped, live, running: ids.some((id) => move.runners[id].from) });
   return (
     <div className={`dm-tv ${stage} ${st.roundType === 'sudden' ? 'sudden' : ''}`} data-stage={stage} data-n={guard?.n ?? 0}>
       <svg className="dm-scene" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
@@ -97,6 +97,7 @@ function Street({ st }) {
             <g key={id} transform={`translate(24 ${top + lane * (i + 0.5) - h / 2})`} opacity={move.runners[id].out || !playerIn(st, id)?.connected ? 0.45 : 1}>
               <rect width="258" height={h} rx="12" fill={colorOf(st, id)} stroke="#161310" strokeWidth="6" />
               <text className="dm-name" x="129" y={h / 2} fontSize={fit(name, h * 0.62, 236)}>{name}</text>
+              {move.runners[id].item && <g key={move.runners[id].item} transform={`translate(232 ${h / 2 - 28}) scale(.93)`}><g className="dm-got"><circle cx="30" cy="30" r="37" fill="#FFFDF5" stroke="#161310" strokeWidth="5" /><Item item={move.runners[id].item} /></g></g>}
             </g>
           );
         })}
@@ -115,13 +116,16 @@ function Street({ st }) {
         ))}
         {ids.map((id, i) => {
           const hit = caughts[id];
-          return hit && now < hit.at + 2_000 ? <Laser key={`${id}${hit.n}`} x={xOf(hit.d)} y={feet(i) - 56 * size} size={size} /> : null;
+          return hit && now < hit.at + 2_000 ? <Laser key={`${id}${hit.n}`} x={xOf(hit.d)} y={feet(i) - 56 * size} size={size} saved={hit.saved} /> : null;
         })}
+        {tire && ids.includes(tire.id) && (
+          <g key={tire.at} className="dm-tire" style={{ '--x0': `${xOf(tire.from)}px`, '--y0': `${feet(ids.indexOf(tire.by)) - 26 * size}px`, '--x1': `${xOf(tire.to)}px`, '--y1': `${feet(ids.indexOf(tire.id)) - 26 * size}px` }}><g><g transform={`scale(${size}) translate(-30 -30)`}><Item item="tire" /></g></g></g>
+        )}
         {ids.map((id, i) => {
           const hit = caughts[id];
           if (!hit) return null;
           const type = Math.min(104, Math.max(58, lane * 0.8));
-          return <text key={`${id}${hit.n}`} className="dm-caught" x={Math.min(FINISH - 190, Math.max(START + 230, xOf(hit.d) + 60))} y={feet(i) - 34 * size} fontSize={type}>{hit.out ? 'Out!' : 'Caught!'}</text>;
+          return <text key={`${id}${hit.n}`} className={`dm-caught ${hit.saved ? 'saved' : ''}`} x={Math.min(FINISH - 190, Math.max(START + 230, xOf(hit.d) + 60))} y={feet(i) - 34 * size} fontSize={type}>{hit.saved ? 'Saved!' : hit.out ? 'Out!' : 'Caught!'}</text>;
         })}
       </svg>
       <div className="dm-edge" />
@@ -138,15 +142,16 @@ function Street({ st }) {
 
 // From its eye to whoever it caught.
 const SPARKS = 'M0 -70 L14 -24 L58 -44 L28 -4 L74 20 L24 22 L18 70 L-8 28 L-50 52 L-28 10 L-76 -6 L-28 -16 L-46 -56 L-12 -28 Z';
-const Laser = ({ x, y, size }) => (
+const Laser = ({ x, y, size, saved }) => (
   <g className="dm-laser">
+    {saved && <path className="dm-bounce" pathLength="1" d={`M${x} ${y} L${x + 420} ${-60}`} stroke="#BFE9F5" strokeWidth="22" />}
     <path pathLength="1" d={`M${LENS} ${EYE.y} L${x} ${y}`} stroke="#E3201B" strokeWidth="34" />
     <path pathLength="1" d={`M${LENS} ${EYE.y} L${x} ${y}`} stroke="#FFFDF5" strokeWidth="12" />
     <g transform={`translate(${x} ${y}) scale(${size * 0.62})`}><path className="dm-sparks" d={SPARKS} /></g>
   </g>
 );
 
-function useStreetSounds({ st, stage, guard, lastCaught, whistleAt, tapped, live, running }) {
+function useStreetSounds({ tire, rockets, st, stage, guard, lastCaught, whistleAt, tapped, live, running }) {
   useFootsteps(live && running && stage !== 'look', 0.3);
   useEffect(() => {
     if (stage === 'warn') playAlarm(VOL, guard.face - serverNow());
@@ -156,11 +161,14 @@ function useStreetSounds({ st, stage, guard, lastCaught, whistleAt, tapped, live
   useEffect(() => {
     if (!lastCaught || serverNow() - lastCaught.at > 1_000) return undefined;
     playZap(0.7);
+    if (lastCaught.saved) { playPing(0.8); return undefined; }
     playThunk(0.9);
     if (lastCaught.out) return undefined;
     const t = setTimeout(() => playDragged(VOL), 750);
     return () => clearTimeout(t);
   }, [lastCaught]);
+  useEffect(() => { if (tire && serverNow() - tire.at < 1_000) playThunk(0.8); }, [tire]);
+  useEffect(() => { if (rockets) playRocket(VOL); }, [rockets]);
   useEffect(() => { if (whistleAt && serverNow() - whistleAt < 1_000) playPea(VOL); }, [whistleAt]);
   useEffect(() => { if (st.phase === 'FINISH') (tapped ? playTappedOut : playWon)(0.8); }, [st.phase]);
 }
@@ -200,7 +208,7 @@ function Ready({ st }) {
   return (
     <div className="dm-ready">
       <h1>{title}</h1>
-      {!(boosted && st.lock) && <p>{final ? 'Double points. Caught means out.' : st.round === 1 ? 'Hold to run. Let go before it looks.' : 'Caught? Whistle, and it turns round.'}</p>}
+      {!(boosted && st.lock) && <p>{final ? 'Double points. Caught means out.' : st.round === 1 ? 'Hold to run. Let go before it looks.' : st.sprint && st.round === 3 ? 'Long runs win you an item.' : 'Caught? Whistle, and it turns round.'}</p>}
       {boosted && <p><b style={{ color: colorOf(st, st.boost) }}>{boosted}</b> starts extra fast!</p>}
       {st.lock && <p><b style={{ color: colorOf(st, st.lock.id) }}>{nameIn(st, st.lock.id)}</b> is locked out for 3 seconds!</p>}
       <b key={n}>{n}</b>
