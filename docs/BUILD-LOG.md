@@ -2,6 +2,30 @@
 
 Newest first.
 
+## 2026-12-22: Don't Move Phase 2, screens and sound
+
+**Done**
+- **Playable from the picker**, with Gentle mode in the settings. Screens and sounds are in `client/src/dontmove/`.
+- **Phone:** the whole screen is the button. Green, red, yellow and grey, each with a big word. Progress bar and place, Spotter screen with the Whistle and a small view of the race.
+- **TV:** the Night Watchman (our own design), whose light sweeps down the street and reaches the start line exactly when it looks. One lane per player, CAUGHT and the drag back, the "?" twitch, Sudden Death, closest call in slow motion, winner and stats.
+- **Sound:** all synthesized, no files. The street is silent except for footsteps, on purpose.
+- What a finger means is in `finger.js`, positions and the guard in `move-state.js`. Both have tests.
+
+**Decided while building**
+- **The host's crown never makes you run.** In Sewer Slap a quick touch on it counts as a slap, but here opening it takes a hold, and a hold is a run.
+- **A press while you're grey** starts your run when the guard turns away, like a finger that's down before Go.
+- **If you already let go**, the red screen says "Don't move" instead of "Let go!".
+- **The phone reports right after the look begins** if the finger is still down, so "Caught" comes sooner.
+- `useServerTime.js` and the text helpers (`words.js`) moved out of `sewer/`, because both games use them.
+
+**Tested in Chrome:** a full game with a TV and 5 phones (early finger, two fingers, pause, a catch while still holding, a dropped phone, a latecomer, Sudden Death, a winner), then 10 players with bots. Warnings show on the TV and phones about 3 ms apart (half of them; 9 in 10 within 16 ms), all on one computer. The Sewer Slap run was repeated and still passes.
+
+**Not tested:** real phones, and nobody has listened to the sounds. Long presses are the thing to watch on iPhones. The Hot Wire browser run was not repeated; its code didn't change.
+
+**How to test:** `PORT=3047 node server/index.js`, then `node test/qa-move.mjs http://<LAN IP>:3047 /tmp/pb-move` (about 9 minutes, saves screenshots).
+
+**Next:** Mayday.
+
 ## 2026-12-22: Don't Move Phase 1, the game on the server
 
 **Done**

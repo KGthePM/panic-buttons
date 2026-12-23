@@ -1,0 +1,195 @@
+// Don't Move on the phone: the whole screen is one button. Its color says run or
+// stop, and so does a big word, because half the time you're watching the TV.
+import { useEffect, useRef } from 'react';
+import { socket } from '../socket.js';
+import { useGame } from '../store.js';
+import { useClock } from '../useClock.js';
+import { serverNow } from '../server-clock.js';
+import { useFrame, useServerTime } from '../useServerTime.js';
+import { vibrate } from '../audio/sound.js';
+import { playTick } from '../audio/uiSounds.js';
+import { colorOf, playerIn } from '../ui.jsx';
+import { listNames, nameIn, signed } from '../words.js';
+import { TRACK, guardStage, isGrey, livePlace, momentsOf, placeAt } from './move-state.js';
+import { closeCall, outcome, placeOf } from './move-ui.js';
+import { useFinger } from './useFinger.js';
+import { playAlarm, playClear, playDragged, playPea, playThunk, playTwitch, playWon, useFootsteps } from './moveSounds.js';
+
+export default function PhoneDontMove({ st, priv }) {
+  const id = priv.playerId;
+  const racing = st.phase === 'READY' || st.phase === 'LIVE';
+  let screen;
+  if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
+  else if (!racing) screen = <Result st={st} id={id} />;
+  else if (priv.spotter) screen = <Spotter st={st} priv={priv} />;
+  else if (!st.runners[id]) screen = <Late st={st} />;
+  // One screen from "get ready" to the end, so a finger that's down early counts.
+  else screen = <Race st={st} id={id} />;
+  return <div className="phone dm" style={{ '--me': colorOf(st, id) }}>{screen}</div>;
+}
+
+const Late = ({ st }) => (
+  <div className="dm-still">
+    <h1>{st.phase === 'READY' ? 'Get ready' : 'You’re in the next race'}</h1>
+    <p>{st.phase === 'READY' ? 'You’re about to run.' : 'Watch how they do it.'}</p>
+  </div>
+);
+
+// ---------- running ----------
+const WORDS = { warn: 'Let go!', look: 'Don’t move', fake: '?', caught: 'Caught', paused: 'Paused', done: 'You made it!' };
+
+function Race({ st, id }) {
+  const move = useGame((s) => s.move);
+  const { secondsLeft } = useClock(st.timer);
+  const { guard } = move;
+  const me = move.runners[id] ?? st.runners[id];
+  const { paused } = st.timer;
+  const now = useServerTime(momentsOf(guard));
+  const grey = isGrey(me, guard, now);
+  const live = st.phase === 'LIVE' && !paused;
+  const { running, spent } = useFinger({ able: live && !grey && !me.out && !me.finished, paused, caughtIn: me.caughtIn, guard });
+
+  const guardIs = guardStage(guard, now);
+  const stage = st.phase === 'READY' ? 'ready' : paused ? 'paused' : me.finished ? 'done' : grey ? 'caught' : guardIs === 'away' ? 'go' : guardIs;
+
+  useFootsteps(running && stage !== 'look', 0.8);
+  const was = useRef(stage);
+  useEffect(() => {
+    if (stage === 'warn') { playAlarm(1, guard.face - serverNow()); vibrate([90, 50, 90]); }
+    if (stage === 'fake') playTwitch(1);
+    if (stage === 'caught') { playThunk(1); playDragged(0.5); vibrate(250); }
+    if (stage === 'go' && ['look', 'caught'].includes(was.current)) playClear(0.7);
+    was.current = stage;
+  }, [stage, guard?.n]);
+  useEffect(() => { if (st.phase === 'READY' && secondsLeft > 0 && secondsLeft <= 3) playTick(0.5); }, [secondsLeft, st.phase]);
+
+  const final = st.roundType === 'sudden';
+  let small = null;
+  if (stage === 'ready') small = final ? 'Caught means out' : 'Hold to run';
+  else if (stage === 'caught') small = spent ? 'Lift your finger' : 'Back to the start';
+  else if (stage === 'go' && spent) small = 'Lift, then hold';
+  const word = stage === 'ready' ? Math.min(3, Math.max(1, secondsLeft ?? 3))
+    : stage === 'go' ? (running ? 'Run!' : 'Hold to run')
+      : stage === 'warn' && !running ? 'Don’t move' : WORDS[stage];
+  return (
+    <div className={`dm-play ${stage} ${running ? 'running' : ''}`} data-stage={stage} data-n={guard?.n ?? 0}>
+      <Progress id={id} on={stage !== 'ready'} title={final ? 'Sudden Death' : `Race ${st.round} of ${st.races}`} />
+      <div className="dm-mid">
+        <div className="dm-disc"><b key={stage === 'ready' ? word : stage} style={{ '--len': Math.max(...String(word).split(' ').map((w) => w.length)) }}>{word}</b></div>
+      </div>
+      <p className="dm-small">{small}</p>
+    </div>
+  );
+}
+
+function Progress({ id, on, title }) {
+  const bar = useRef(null);
+  const place = useRef(null);
+  useFrame((t) => {
+    const { runners, guard } = useGame.getState().move;
+    if (!runners[id] || !bar.current) return;
+    bar.current.style.transform = `scaleX(${placeAt(runners[id], guard, t) / TRACK})`;
+    const text = on ? `Place ${livePlace(runners, id, guard, t)}` : '';
+    if (place.current.textContent !== text) place.current.textContent = text;
+  });
+  return (
+    <header className="dm-head">
+      <span>{title}</span><span ref={place} />
+      <div className="dm-bar"><i ref={bar} /></div>
+    </header>
+  );
+}
+
+// ---------- Spotters ----------
+function Spotter({ st, priv }) {
+  const move = useGame((s) => s.move);
+  const { guard } = move;
+  const now = useServerTime([...momentsOf(guard), (move.whistleAt ?? 0) + 2_600]);
+  const stage = guardStage(guard, now);
+  const busy = st.phase !== 'LIVE' || st.timer.paused || stage !== 'away' || (move.whistleAt && now < move.whistleAt + 2_600 && !(guard?.at > move.whistleAt));
+  const mine = move.runners[priv.playerId];
+  const justOut = isGrey(mine, guard, now);
+  useEffect(() => { if (justOut) { playThunk(1); vibrate(250); } }, [justOut]);
+  const blow = () => {
+    if (busy || !priv.whistle) return;
+    playPea(0.8);
+    vibrate(40);
+    socket.emit('player:whistle');
+  };
+  return (
+    <div className={`dm-still dm-spot ${justOut ? 'grey' : ''}`} data-stage={justOut ? 'caught' : 'spotter'}>
+      <h1>{mine ? 'You’re out!' : 'You’re a Spotter'}</h1>
+      <button type="button" className="dm-whistle" disabled={!priv.whistle || !!busy} onPointerDown={blow} onClick={(e) => { if (e.detail === 0) blow(); }}>
+        <Pea /><b>{priv.whistle ? 'Whistle' : 'Used'}</b>
+      </button>
+      <p>{!priv.whistle ? 'Did anyone fall for it?' : busy ? 'Wait until its back is turned.' : 'One tap makes it twitch. Nobody knows it was you.'}</p>
+      <MiniStreet st={st} stage={stage} />
+    </div>
+  );
+}
+export const Pea = () => (
+  <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 16 H76 V34 A28 28 0 1 1 26 40 L8 40 Z" fill="#FFC61A" stroke="#161310" strokeWidth="7" strokeLinejoin="round" /><circle cx="50" cy="48" r="11" fill="#161310" /><path d="M88 12 L104 4 M90 26 H110 M88 40 L102 48" stroke="#161310" strokeWidth="7" strokeLinecap="round" /></svg>
+);
+
+function MiniStreet({ st, stage }) {
+  const ids = st.players.map((p) => p.id).filter((p) => st.runners[p]);
+  const dots = useRef({});
+  const h = Math.min(30, 150 / Math.max(1, ids.length));
+  useFrame((t) => {
+    const { runners, guard } = useGame.getState().move;
+    for (const id of ids) if (runners[id]) dots.current[id]?.setAttribute('cx', 16 + (placeAt(runners[id], guard, t) / TRACK) * 268);
+  });
+  const out = useGame((s) => s.move.runners);
+  return (
+    <svg className={`dm-mini ${stage}`} viewBox={`0 0 330 ${ids.length * h + 12}`} role="img" aria-label="The race">
+      {ids.map((id, i) => (
+        <g key={id} opacity={out[id]?.out ? 0.3 : 1}>
+          <path d={`M12 ${(i + 0.5) * h + 6} H288`} stroke="#2F5A61" strokeWidth="3" />
+          <circle ref={(el) => { dots.current[id] = el; }} cx="16" cy={(i + 0.5) * h + 6} r={Math.min(11, h * 0.42)} fill={colorOf(st, id)} stroke="#161310" strokeWidth="3" />
+        </g>
+      ))}
+      <rect className="dm-mini-guard" x="298" y="4" width="26" height={ids.length * h + 4} rx="8" />
+    </svg>
+  );
+}
+
+// ---------- after a race ----------
+function Result({ st, id }) {
+  const mine = st.result?.order.find((o) => o.id === id);
+  const me = playerIn(st, id);
+  const close = st.result?.closest?.id === id ? st.result.closest : null;
+  const { title } = outcome(st);
+  const won = mine?.place === 1 && mine.points > 0;
+  useEffect(() => { if (won) playWon(0.8); }, []);
+  const heading = !mine ? title : st.runners[id]?.finished ? 'You made it!' : mine.place ? `Place ${mine.place} of ${st.result.order.filter((o) => o.place).length}` : title;
+  return (
+    <div className={`dm-still ${won ? 'won' : ''}`}>
+      <h1>{heading}</h1>
+      {mine && <b className="dm-gain">{signed(mine.points)}</b>}
+      {mine?.coldFeet && <p className="dm-bonus">+1 Cold Feet: never caught</p>}
+      {mine?.whistle && <p className="dm-bonus">+1 Your whistle got someone</p>}
+      {close && <p>Closest call: {closeCall(close.margin)}</p>}
+      <p>{me?.score ?? 0} points in all</p>
+    </div>
+  );
+}
+
+function End({ st, id }) {
+  const { winners = [], stats = {} } = st.end ?? {};
+  const won = winners.includes(id);
+  const me = playerIn(st, id);
+  const s = stats[id];
+  useEffect(() => { if (won) playWon(); }, []);
+  const title = won ? (winners.length > 1 ? 'You share the win!' : 'You win!') : winners.length ? `${listNames(winners.map((w) => nameIn(st, w)))} ${winners.length > 1 ? 'win' : 'wins'}` : 'Game over';
+  return (
+    <div className={`dm-still dm-end ${won ? 'won' : ''}`}>
+      <h1>{title}</h1>
+      <p>Place {placeOf(st, me)}</p>
+      <div className="stat-card">
+        <div className="stat"><span className="stat-num">{me?.score ?? 0}</span><span className="dim">points</span></div>
+        <div className="stat"><span className="stat-num">{s?.caught ?? 0}</span><span className="dim">caught</span></div>
+        <div className="stat"><span className="stat-num">{s?.fakes ?? 0}</span><span className="dim">fooled</span></div>
+      </div>
+    </div>
+  );
+}

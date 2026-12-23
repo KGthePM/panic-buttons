@@ -100,6 +100,7 @@ ul, ol { list-style: none; }
 .cut path { stroke: var(--white); stroke-width: 5; stroke-linecap: round; fill: none !important; }
 .soon .cut path, .hole { stroke: var(--yellow); }
 .hole { fill: var(--yellow); }
+.games li:not(.soon) .hole, .p-games button:not(:disabled) .hole { fill: var(--white); stroke: var(--white); }
 
 .lobby { position: absolute; inset: 28px 0; padding: 44px 72px; display: grid; grid-template-columns: 440px 1fr 470px; grid-template-rows: 1fr auto; gap: 30px 40px; align-items: center; }
 .lobby-mid { display: flex; flex-direction: column; align-items: center; gap: 34px; }

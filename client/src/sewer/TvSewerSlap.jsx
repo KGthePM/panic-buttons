@@ -4,15 +4,15 @@
 import { useEffect, useRef } from 'react';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
-import { serverNow } from '../server-clock.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { momentsOf, stageOf } from './sewer-state.js';
 import { GROUND, H, TUNNEL, W, ZIP, columns, overPose, underPose } from './tv-motion.js';
 import { playBonk, playClang, playFanfare, playGiggle, playKnockout, playRoar, playWhistle, playYank, useRumble } from './sewerSounds.js';
-import { useServerTime } from './useServerTime.js';
+import { useFrame, useServerTime } from '../useServerTime.js';
+import { fit, listNames, nameIn, seconds, signed } from '../words.js';
 import { Folk, Hand, King, LidTop } from './folk.jsx';
-import { fit, listNames, nameIn, placeOf, ranked, seconds, signed } from './sewer-ui.jsx';
+import { placeOf, ranked } from './sewer-ui.jsx';
 
 const VOL = 0.6; // the phones should be the loud ones
 
@@ -20,17 +20,6 @@ export default function TvSewerSlap({ st }) {
   if (st.phase === 'GAME_END') return <End st={st} />;
   if (st.phase === 'BREAK') return <Break key={st.round} st={st} />;
   return <Street st={st} />;
-}
-
-function useFrame(fn) {
-  const latest = useRef(fn);
-  latest.current = fn;
-  useEffect(() => {
-    let raf;
-    const loop = () => { latest.current(serverNow()); raf = requestAnimationFrame(loop); };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, []);
 }
 
 // ---------- the street ----------

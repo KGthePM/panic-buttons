@@ -184,7 +184,7 @@ function Lobby({ st, tv, game }) {
       <section className="lobby-side">
         <div className="lobby-game">{game.icon}<h1>{game.name}</h1></div>
         <ol>{game.howTo(st).map((l) => <li key={l.b}><b>{l.b}</b> {l.t}</li>)}</ol>
-        {game.LobbyArt && <game.LobbyArt pressed={pressed} />}
+        {game.LobbyArt && <game.LobbyArt st={st} pressed={pressed} />}
       </section>
       <ul className="lamps" style={{ '--n': Math.max(5, Math.ceil(st.players.length / (st.players.length > 6 ? 2 : 1))) }}>
         {st.players.map((p) => (

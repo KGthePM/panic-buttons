@@ -10,9 +10,10 @@ import { playSmash, playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { TAP_GAP, momentsOf, onTap, phoneView, readTap } from './sewer-state.js';
 import { playBonk, playChirp, playCoins, playFanfare, playFrozen, playGiggle, playPop, playRobbed, playShimmer, playWhistle, playYank, useRumble } from './sewerSounds.js';
-import { useServerTime } from './useServerTime.js';
+import { useServerTime } from '../useServerTime.js';
+import { fit, listNames, nameIn, seconds, signed } from '../words.js';
 import { Folk, Hand, LidTop } from './folk.jsx';
-import { fit, listNames, nameIn, placeOf, seconds, signed } from './sewer-ui.jsx';
+import { placeOf } from './sewer-ui.jsx';
 
 export default function PhoneSewerSlap({ st, priv }) {
   const id = priv.playerId;

@@ -1,5 +1,5 @@
-import { useEffect, useReducer } from 'react';
-import { serverNow } from '../server-clock.js';
+import { useEffect, useReducer, useRef } from 'react';
+import { serverNow } from './server-clock.js';
 
 // The server's time, re-rendering when the next of `times` has come.
 export function useServerTime(times) {
@@ -13,4 +13,16 @@ export function useServerTime(times) {
     return () => clearTimeout(t);
   }, [next, n]);
   return now;
+}
+
+// Runs fn(server time) on every frame, for things that move all the time.
+export function useFrame(fn) {
+  const latest = useRef(fn);
+  latest.current = fn;
+  useEffect(() => {
+    let raf;
+    const loop = () => { latest.current(serverNow()); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 }

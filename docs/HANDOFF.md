@@ -9,8 +9,8 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 | Phase 0: engine | Done | `PLAN-panic-buttons.md` |
 | Hot Wire | Playable, copied from the earlier project. **Not yet tried on real phones in this version** | `SPEC-hot-wire.md` (section 10 wins) |
 | **Sewer Slap** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
-| **Don't Move** | **Phase 1 done:** the game runs on the server, no screens yet. **Next: Phase 2 (screens and sound)** | `SPEC-dont-move.md` (the box at the top wins) |
-| Mayday | Not started. Biggest, so it goes last | `SPEC-mayday.md` (the box at the top wins) |
+| **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
+| **Mayday** | **Next.** Not started. The biggest one | `SPEC-mayday.md` (the box at the top wins) |
 
 ## Prompt for the next chat
 
@@ -18,8 +18,9 @@ Updated Dec 22, 2026. Start here in a new chat. Update this file at the end of e
 We're continuing Panic Buttons in this repo.
 Read docs/HANDOFF.md,
 then docs/BUILD-LOG.md and section 2 (pack rules) of docs/PLAN-panic-buttons.md.
-Next: Don't Move Phase 2, the screens and the sound. Read docs/SPEC-dont-move.md
-(the box at the top wins). The top entry in BUILD-LOG.md lists what the server sends.
+Don't Move Phases 1 and 2 are on the local branch dont-move-phase-2. If main doesn't
+have client/src/dontmove yet, merge that branch into main first.
+Next: Mayday. Read docs/SPEC-mayday.md (the box at the top wins) and build Phase 1.
 ```
 
 ## What Sewer Slap added to the engine
@@ -39,7 +40,7 @@ Next: Don't Move Phase 2, the screens and the sound. Read docs/SPEC-dont-move.md
 
 At the end, when all the games are built:
 - [ ] Play Sewer Slap on real phones. Do big slaps register, are the rumble and bonk loud enough, is 3 minutes long enough, and is the golden one too fast?
-- [ ] Play Don't Move on real phones (after Phase 2). Is anyone caught in the first two races, are the fakes fun, is the Whistle too mean? Read the ⏱ lines in the server log afterwards.
+- [ ] Play Don't Move on real phones. Does a long hold ever get interrupted (menu, magnifier, swipe back)? Is anyone caught in the first two races, are the fakes fun, is the Whistle too mean? Read the ⏱ lines in the server log afterwards.
 - [ ] Play Hot Wire on real phones. iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
 - [ ] If phones can't load the page: `sudo ufw allow 3003/tcp`.
 
@@ -47,13 +48,13 @@ At the end, when all the games are built:
 - No lobby music yet. The plan wants a short loop per game.
 - The server doesn't restart after a reboot (no service set up).
 - Git is local only, nothing is pushed.
-- The browser runs (`qa-browser.mjs`, `qa-sewer.mjs`) have only been done in Chrome.
+- The browser runs (`qa-browser.mjs`, `qa-sewer.mjs`, `qa-move.mjs`) have only been done in Chrome.
 
 ## Running it
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 107 pass
+npm test                                 # 120 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: add `?dev=1`, join by phone, tap the crown, add bots.
 - Test on a spare port (`PORT=3047`), not 3003.

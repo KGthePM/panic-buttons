@@ -8,6 +8,10 @@ import PhoneSewerSlap from './sewer/PhoneSewerSlap.jsx';
 import TvSewerSlap, { SewerLobby } from './sewer/TvSewerSlap.jsx';
 import { listenSewerSlap } from './sewer/events.js';
 import { howToSlap, roundTitle } from './sewer/sewer-ui.jsx';
+import PhoneDontMove from './dontmove/PhoneDontMove.jsx';
+import TvDontMove, { StreetLobby } from './dontmove/TvDontMove.jsx';
+import { listenDontMove } from './dontmove/events.js';
+import { howToRun, raceTitle } from './dontmove/move-ui.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -45,9 +49,17 @@ export const GAMES = [
     icon: icon('M6 38 H58 L48 56 H16 Z M30 6 H35 V34 H30 Z M38 10 L54 32 H38 Z'),
   },
   {
-    id: 'dont-move', name: "Don't Move", soon: true, range: '3 to 10 players',
+    id: 'dont-move', name: "Don't Move", range: '3 to 10 players',
     tag: 'Hold to run at the Watchman. Let go before it turns.',
     icon: icon('M4 32 Q32 4 60 32 Q32 60 4 32 Z', <circle className="hole" cx="32" cy="32" r="10" />),
+    Phone: PhoneDontMove,
+    Tv: TvDontMove,
+    LobbyArt: StreetLobby,
+    listen: listenDontMove,
+    howTo: (st) => howToRun(!!st.settings?.gentle),
+    title: (st) => `Don't Move, ${raceTitle(st)}`,
+    holdRemote: (st) => ['READY', 'LIVE'].includes(st.phase),
+    skipLabel: (st) => (st.phase === 'LIVE' ? 'End this race' : 'Skip ahead'),
   },
 ];
 export const gameOf = (st) => GAMES.find((g) => g.id === st?.mode) ?? null;
