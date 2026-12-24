@@ -8,7 +8,7 @@ import { unlockSound, unlockSoundOnGesture, vibrate } from '../audio/sound.js';
 import { playSmash } from '../audio/uiSounds.js';
 import { keepAwake, useKeepAwake } from '../keep-awake.js';
 import { GAMES, gameOf } from '../games.jsx';
-import { DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
+import { Credit, DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 import { BackToGames, HostRemote, PickList, LobbyTools, EndTools } from './HostRemote.jsx';
 
 const KEY = 'pb_me'; // { roomCode, token, name }: this phone's seat
@@ -122,6 +122,7 @@ function Join({ out }) {
         <input value={name} maxLength={16} autoComplete="nickname" autoCorrect="off" placeholder="Type a name" onChange={(e) => setName(e.target.value)} />
       </label>
       <button className="btn go" disabled={code.length !== 4 || !name.trim()}>Join room {code}</button>
+      <Credit />
     </form>
   );
 }

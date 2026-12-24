@@ -15,7 +15,7 @@ import Radio from './Radio.jsx';
 import PcHost, { useMouse } from './PcHost.jsx';
 import { Arrow, BackToGames, Bots } from '../play/HostRemote.jsx';
 import { GAMES, gameOf } from '../games.jsx';
-import { DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
+import { Credit, DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 
 // A refresh goes back to the same room. Opening the page fresh always starts a
 // new room on the picker, and offers the old one if people are still in it.
@@ -196,6 +196,7 @@ function Picker({ st, tv, offer, onRadio }) {
           </li>
         ))}
       </ul>
+      <Credit />
     </div>
   );
 }

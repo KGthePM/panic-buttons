@@ -56,3 +56,6 @@ export function RedButton({ down = false, children, onPress, label, className = 
     </Tag>
   );
 }
+
+// Who made it, and which build this is.
+export const Credit = () => <footer className="credit">Made by PineCompute · v{__APP_VERSION__}</footer>;
