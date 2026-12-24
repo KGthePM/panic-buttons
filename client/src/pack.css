@@ -291,8 +291,12 @@ ul, ol { list-style: none; }
 .p-tools { display: flex; flex-direction: column; gap: 10px; padding-right: 0; }
 
 /* the host's corner button and sheet */
-.remote { position: fixed; z-index: 20; left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--black); background: var(--yellow); color: var(--black); display: grid; place-items: center; }
+.remote { position: fixed; z-index: 20; left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--black); background: var(--yellow); color: var(--black); display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .remote svg { width: 28px; height: 28px; fill: currentColor; }
+/* games where the crown takes a hold: it fills up while a finger is on it (600 ms, as in HostRemote.jsx) */
+.remote-hint { position: fixed; z-index: 20; left: 74px; bottom: max(12px, env(safe-area-inset-bottom)); height: 52px; display: flex; align-items: center; padding: 0 20px; border-radius: 999px; border: 3px solid var(--black); background: var(--white) linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 0 / 0 100%; color: var(--black); font-weight: 700; pointer-events: none; }
+.remote-hint.holding { animation: remote-fill 600ms linear both; }
+@keyframes remote-fill { to { background-size: 100% 100%; } }
 .phone.pack:has(.p-tools) { padding-bottom: calc(max(12px, env(safe-area-inset-bottom)) + 66px); }
 .phone.pack:has(.p-games) { padding-bottom: calc(max(12px, env(safe-area-inset-bottom)) + 66px); }
 /* the radio's tuner, between games next to the crown */

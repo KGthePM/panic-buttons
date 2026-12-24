@@ -119,26 +119,34 @@ export function Tuner({ st }) {
 export function HostRemote({ st, me, game }) {
   const [open, setOpen] = useState(false);
   const [tuning, setTuning] = useState(false);
+  const [hint, setHint] = useState(null); // 'holding' | 'short': a tap has to say why nothing opened
   const holdTimer = useRef(null);
   const paused = st.timer.paused;
   // When the whole screen is there to be slapped, a touch must not open this:
   // the game asks for a press and hold instead.
   const hold = !!game?.holdRemote?.(st);
-  const letGo = () => clearTimeout(holdTimer.current);
+  const stop = () => { const was = holdTimer.current; clearTimeout(was); holdTimer.current = null; return !!was; };
+  const letGo = () => { if (stop()) setHint('short'); };
   const opener = hold ? {
-    onPointerDown: () => { holdTimer.current = setTimeout(() => setOpen(true), 600); },
+    onPointerDown: () => { stop(); setHint('holding'); holdTimer.current = setTimeout(() => { stop(); setHint(null); setOpen(true); }, 600); },
     onPointerUp: letGo,
     onPointerCancel: letGo,
     onPointerLeave: letGo,
     onContextMenu: (e) => e.preventDefault(),
     onClick: (e) => { if (e.detail === 0) setOpen(true); }, // keyboard
   } : { onClick: () => setOpen(true) };
-  useEffect(() => letGo, [hold]);
+  useEffect(() => () => { stop(); setHint(null); }, [hold, paused]);
+  useEffect(() => {
+    if (hint !== 'short') return undefined;
+    const t = setTimeout(() => setHint(null), 1800);
+    return () => clearTimeout(t);
+  }, [hint]);
   const playing = !['PICK', 'LOBBY', 'COUNTDOWN'].includes(st.phase);
   return (
     <>
       {paused && !open && <div className="bar"><p>Paused.</p><button className="btn go" onClick={send('host:resume')}>Resume</button></div>}
       {!paused && <button className="remote" aria-label="Host controls" {...opener}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z M3 6l5 4 4-7 4 7 5-4-2 10H5z" /></svg></button>}
+      {!paused && hint && <span className={`remote-hint ${hint}`} role="status">{hint === 'holding' ? 'Keep holding' : 'Hold to open'}</span>}
       {/* between games there's room for the radio next to the crown; in a game it's behind it */}
       {!playing && <button className="radio-btn" onClick={() => setTuning(true)}><Note /><span>{tunedTo(st)}</span></button>}
       {tuning && <Sheet title="Radio" onClose={() => setTuning(false)}><Tuner st={st} /></Sheet>}
