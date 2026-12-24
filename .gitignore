@@ -1,5 +1,21 @@
+# Installed and built
 node_modules/
 client/dist/
-*.log
-.DS_Store
+coverage/
+__pycache__/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 .claude/
+
+# Logs, scratch and editor files
+*.log
+*.wav
+.DS_Store
+.vscode/
+.idea/
+*.swp

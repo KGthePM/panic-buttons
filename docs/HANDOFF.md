@@ -140,7 +140,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 ## Loose ends
 - When the PC is very busy, the Hot Wire test "400 passes raced against the boom" can fail: it uses real timers. Run it alone to check.
 - The server doesn't restart after a reboot (no service set up).
-- Git is local only, nothing is pushed.
+- GitHub: `KGthePM/panic-buttons`, public. Keep keys, addresses and other private details out of commits.
 - The browser runs (`qa-browser.mjs`, `qa-sewer.mjs`, `qa-move.mjs`, `qa-mayday.mjs`, `qa-radio.mjs`) have only been done in Chrome.
 
 ## Running it
