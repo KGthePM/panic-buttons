@@ -37,7 +37,7 @@ git clone https://github.com/KGthePM/panic-buttons.git && cd panic-buttons && ./
 
 ![The TV page, with the code to scan and the six games](docs/images/tv.jpg)
 
-1. The TV page opens by itself, at `http://localhost:3003/tv`. Put it on the TV.
+1. The TV page opens by itself, at `http://localhost:3003/tv`. Put it on the TV, move the mouse and click the full screen button in the corner.
 2. Everyone scans the code with a phone on the same wifi.
 3. The first phone in is the host and picks the game. The computer showing the TV page can host too: move the mouse and click the crown.
 

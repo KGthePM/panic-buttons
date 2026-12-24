@@ -72,6 +72,25 @@ export function CampSwitch() {
   );
 }
 
+// Browsers only allow this from a click, so the page can't start out full screen.
+function FullScreen() {
+  const [full, setFull] = useState(!!document.fullscreenElement);
+  useEffect(() => {
+    const check = () => setFull(!!document.fullscreenElement); // Esc leaves it too
+    document.addEventListener('fullscreenchange', check);
+    return () => document.removeEventListener('fullscreenchange', check);
+  }, []);
+  if (!document.fullscreenEnabled) return null;
+  const click = () => (full ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+  const label = full ? 'Leave full screen' : 'Full screen';
+  return (
+    <button className="pc-crown pc-full" aria-label={label} onClick={click}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={full ? 'M7 2h3v8H2V7h5z M14 2h3v5h5v3h-8z M2 14h8v8H7v-5H2z M14 14h8v3h-5v5h-3z' : 'M2 2h8v3H5v5H2z M14 2h8v8h-3V5h-5z M2 14h3v5h5v3H2z M19 14h3v8h-8v-3h5z'} /></svg>
+      <span>{label}</span>
+    </button>
+  );
+}
+
 // open: null, 'crown' or 'radio'.
 export default function PcHost({ st, game, open, setOpen }) {
   const seats = useGame((s) => s.devSeats);
@@ -88,7 +107,8 @@ export default function PcHost({ st, game, open, setOpen }) {
   const extras = playing ? game?.hostExtras?.(st) ?? [] : [];
   return (
     <>
-      <button className="pc-crown" aria-label="Host controls" onClick={() => setOpen('crown')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z M3 6l5 4 4-7 4 7 5-4-2 10H5z" /></svg></button>
+      <FullScreen />
+      <button className="pc-crown" aria-label="Settings and host controls" onClick={() => setOpen('crown')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z M3 6l5 4 4-7 4 7 5-4-2 10H5z" /></svg><span>Settings and host controls</span></button>
       {open === 'radio' && <Sheet title="Radio" onClose={close}><Tuner st={st} /></Sheet>}
       {open === 'crown' && (
         <Sheet title="Host controls" onClose={close}>

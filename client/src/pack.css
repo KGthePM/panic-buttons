@@ -201,8 +201,12 @@ ul, ol { list-style: none; }
 
 /* hosting from the PC: everything here waits for the mouse */
 .viewport:not(.mouse), .viewport:not(.mouse) button { cursor: none; }
-.pc-crown { position: absolute; z-index: 35; right: 10px; bottom: 10px; width: 76px; height: 76px; border-radius: 50%; border: 5px solid var(--black); background: var(--yellow); color: var(--black); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity 200ms; }
-.pc-crown svg { width: 40px; height: 40px; fill: currentColor; }
+.pc-crown { position: absolute; z-index: 35; right: 10px; bottom: 10px; width: 100px; height: 100px; border-radius: 50%; border: 5px solid var(--black); background: var(--yellow); color: var(--black); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity 200ms; }
+.pc-crown.pc-full { right: 120px; }
+.pc-crown svg { width: 54px; height: 54px; fill: currentColor; }
+.pc-crown span { position: absolute; right: 0; bottom: calc(100% + 14px); background: var(--black); color: var(--white); font-weight: 700; font-size: 30px; line-height: 1; padding: 14px 24px; border-radius: 999px; white-space: nowrap; pointer-events: none; visibility: hidden; }
+.pc-crown:hover span, .pc-crown:focus-visible span { visibility: visible; }
+.mouse .pc-crown:hover { background: var(--yellow-2); }
 .mouse .pc-crown, .pc-crown:focus-visible { opacity: 1; pointer-events: auto; }
 /* bar and camping mode: under the radio on the game list, and behind the crown */
 .bar-switch b, .bar-switch span { display: block; }

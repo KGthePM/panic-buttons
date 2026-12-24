@@ -1,6 +1,6 @@
 {
   "name": "panic-buttons",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Panic Buttons: a loud, fast party game pack. One TV, everyone's phone.",
   "type": "module",
