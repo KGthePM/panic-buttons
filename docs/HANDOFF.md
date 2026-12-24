@@ -11,8 +11,8 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 | **Sewer Slap** | **Phase 2 done: playable.** The owner played it Dec 23: hard for a human, so Yanks are off for now. Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
-| **Last Rocket Out** | Spec reviewed Dec 23, not built. **Next: Phase 1** | `SPEC-last-rocket-out.md` (the box at the top wins) |
-| **High Moon** | Spec reviewed Dec 23, not built. Right after Last Rocket Out's Phase 2 | `SPEC-high-moon.md` (the box at the top wins) |
+| **Last Rocket Out** | **Phase 1 done:** the rules on the server, not on the menu yet. **Next: Phase 2** | `SPEC-last-rocket-out.md` (the box at the top wins) |
+| **High Moon** | Spec reviewed Dec 23, not built. Right after Last Rocket Out's Phase 2. Reuses `server/engine/quick-tap.js` | `SPEC-high-moon.md` (the box at the top wins) |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both get built first, then people test them (Dec 23). Not every game may make the final cut.
 
@@ -20,16 +20,18 @@ The steps for the two new games are in `PLAN-new-games.md`. Both get built first
 
 ```
 We're continuing Panic Buttons in this repo. The first four games and
-the music radio are built and playable. Now two new ones: Last Rocket Out, then High Moon.
+the music radio are built and playable. Now two new ones: Last Rocket Out (its rules
+are done on the server), then High Moon.
 Read docs/HANDOFF.md, docs/PLAN-new-games.md, docs/SPEC-last-rocket-out.md (the box at
 the top wins), the newest entries and "Adding a game" in docs/BUILD-LOG.md, and section 2
 (pack rules) of docs/PLAN-panic-buttons.md.
 The PC can host, and dev mode can be used without a phone.
 The radio has DJs now ("Radio DJs" in the handoff).
 The radio can shuffle too ("Shuffle").
-This chat: Last Rocket Out, Phase 1 only. The rules on the server with bots, tests and a
-simulator. No screens, and not on the menu yet (a fifth card breaks it). Then update the build log and this handoff,
-commit, merge into main, and stop.
+This chat: Last Rocket Out, Phase 2 only. Phone, TV and sound, playable from the menu. The
+menu gets room for six games ("The menu" in the plan). What the server sends is in the
+game's Phase 1 entry in the build log. Then update the build log and this handoff, commit,
+merge into main, and stop.
 Later: the rest of the dev controls ("Next up"), and what came out of playing on real
 phones ("Waiting on the owner").
 ```
@@ -148,7 +150,7 @@ All the games are built, so it's time to play them:
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 203 pass
+npm test                                 # 229 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

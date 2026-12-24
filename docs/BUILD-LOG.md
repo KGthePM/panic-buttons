@@ -2,6 +2,45 @@
 
 Newest first.
 
+## 2026-12-23: Last Rocket Out Phase 1, the game on the server
+
+**Done**
+- **Rules** (`server/modes/last-rocket-out.js`): runs, eruptions, burps, calms, rocks, slips, Spectator burps, the final, scoring, Gentle mode, bots.
+- **Shared with High Moon** (`server/engine/quick-tap.js`): the hidden wait with fakes, a player's own fake, early taps, reaction times, the 0.4 s for slow wifi, ties and the log.
+- **Simulator** (`scripts/sim-last-rocket-out.mjs`, add `gentle`).
+- No changes to `Room.js`.
+
+**Changes from the spec:** "Settled while building Phase 1" in the box at the top of it.
+
+**Simulated,** 200 games each. One run takes 25 s with 3 players, 61 s with 6 and 112 s with 10; a game of 3 runs 1.6, 3.4 and 5.9 minutes.
+- **A slip** makes you fall in 59% of the time with 3 players (32% without) and 26% with 6 (16%). That's milder than the review said, because a slipper is often saved by two others hitting the same rock.
+- **Bots** react in 300 to 570 ms. Slower ones lost too much: one person against nine of them won half the runs. Now it's 25% with 10 players, 35% with 6 and 49% with 3 (fair is 10, 17 and 33).
+- **With Spectator bots** about 1 in 3 quiet moments is a burp, not 1 in 4.
+
+**Tested:** `npm test` (229), with full games of 3, 6 and 10 fake players on slow wifi, and one run over real sockets with 3 fake phones and 2 bots.
+
+**Not tested:** real phones and people.
+
+**How to test:** `npm test`, or `node scripts/sim-last-rocket-out.mjs`. It isn't on the menu: the server knows the game, `client/src/games.jsx` doesn't.
+
+**Next, Phase 2 (screens and sound).** What the server sends:
+- Phases: READY (on the shore), JUMP (eruption and calm in one), SPLASH, LAUNCH (rocket and standings), GAME_END.
+- `room:state`: `runs`, `runsWon`, `alive`, `out` [{ id, place }], `jumps`, `final`, `replay` (nobody jumped, so once more), `from` (the eruption began; taps in the first second don't count), `burp`, `calm` { n, at, until, final, rocks: { A: { owner, jumping } } }, `slipped`, `result` (SPLASH, LAUNCH: landed, fallen, rocks, fastest, closest, deltas; null if somebody just left), `order` (LAUNCH: id, place, points), `end`.
+- `player:private`: `spectator`, `canBurp`, `late` (ms), `spots` (letter -> place on the grid, see `spotsFor`).
+- `lava:calm` { n, at, until, final, rocks: letters }, 0.5 s ahead, and to each player still in `lava:spots` { n, spots, late }.
+- `lava:burp` { at, until, sent }, 0.5 s ahead. `sent`: a Spectator did it, nobody knows who.
+- `lava:slip` { id, n, late }: their rocks show up `late` ms after the calm.
+- `lava:leap` { n, rock, id }: grey the rock out, they're in the air. `lava:land` { n, rock, id, bounced } 0.4 s after the tap.
+- `lava:bounce` { n, rock } (one phone): too late, that rock was gone.
+- `lava:burpUsed` { mine } (Spectators only).
+- A `room:state` in JUMP with `calm: null` means a new eruption: also after a pause, a replay or somebody leaving. Forget slips and jumps.
+
+What phones send:
+- `player:jump` { n, rock, r }. `r` is ms from when this phone showed ITS rocks to the tap, so after a slip it starts counting later.
+- `player:early` { at: serverNow() } for a tap on WAIT or "?". Show the slip at once, but not in the first second.
+- `player:early` { n, r } for a tap while waiting for your rocks after a slip. Here `r` counts from the calm.
+- `player:burp` {}. No answer means it came too late and isn't used up.
+
 ## 2026-12-23: radio shuffle
 
 **Feedback:** choose between shuffle and a single station.

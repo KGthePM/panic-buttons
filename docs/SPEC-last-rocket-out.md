@@ -22,6 +22,15 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 > - **Pause:** the jump starts over with a new eruption. Nobody slips from it.
 > - Level at the end: whoever won more runs, then they share it.
 >
+> **Settled while building Phase 1**
+> - **Players who fall in together share the higher place** and its points.
+> - **Sharing the rocket splits the points:** 8 each for two, not 10. Standing still shouldn't pay.
+> - **Nobody jumps twice in a row, in any jump:** everyone still in shares the rocket. Otherwise phones that are away keep a run going forever.
+> - **Rocks lie on a grid with empty spots** (6 for up to 4 rocks, else 12). With a rock on every spot, your thumb could wait anywhere.
+> - **Closest jump** is the smallest gap between two taps on the same rock.
+> - **Somebody leaves during a jump:** it starts over, as after a pause, or there'd be a rock too many.
+> - **A run's points count when the run is over.** End the game halfway and only the bonuses of that run stay.
+>
 > **Look and sound**
 > - **Waiting is not red.** In this pack red means "press me". Waiting is black rock with glowing cracks and WAIT, calm flips the screen to pale and cool. Dark to light is also easier to see at a glance.
 > - **ROCKET is the pack's big red button.** It's the one moment you should press.
