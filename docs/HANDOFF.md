@@ -26,7 +26,8 @@ Read the ⏱ lines in the server log, then tell me per game: keep, change or dro
 what you'd fix first. For a game that stays, read the box at the top of its spec and
 its entries in docs/BUILD-LOG.md before changing it. Then update the build log and
 this handoff, commit, merge into main, and stop.
-Not played yet? Then the rest of the dev controls ("Next up") is the next job.
+Not played yet? Then camping mode ("Next up") is the next job.
+The first bar test of bar mode was the night of Dec 23. What happened: [notes here].
 ```
 
 ## Done Dec 23: the PC can host
@@ -39,9 +40,24 @@ Not played yet? Then the rest of the dev controls ("Next up") is the next job.
 ## Bots (Dec 23)
 The host adds them before any game, on the phone or the PC: with the mouse in use, − and + are right on the TV's lobby, under the radio, and also behind the crown (`Bots` in `play/HostRemote.jsx`, "bots" in `server/engine/Room.js`). They make room for people. Dev mode keeps only the testing tools.
 
-**Add soon (Dec 23): bot personalities.** Now that bots play in normal games, they all play about the same. The full idea is under "bots that play like people" in Next up. New for Don't Move since then: a brave one lets go late, a nervous one stops at every fake, and one with a grudge saves its tire for whoever hit it (a tire hits whoever is just ahead, so it has to wait for the right moment). In the server log the bots' reaction times are mixed in with the people's: leave them out when tuning.
+**Add soon (Dec 23): bot personalities.** Now that bots play in normal games, they all play about the same. The full idea is under "bots that play like people" in the dev controls. New for Don't Move since then: a brave one lets go late, a nervous one stops at every fake, and one with a grudge saves its tire for whoever hit it (a tire hits whoever is just ahead, so it has to wait for the right moment). In the server log the bots' reaction times are mixed in with the people's: leave them out when tuning.
 
-## Next up: the rest of the dev controls
+## Next up: camping mode
+The owner's name and idea (Dec 23): the PC or laptop hosts its own wifi, so people can play where there is no internet and no signal. Bar mode (`npm run bar`, done) covers places that do have signal. Nothing is built yet.
+
+**The plan, to check with the owner**
+- One command, `npm run camp`, next to `npm run bar`: it starts the hotspot and the game, and Ctrl+C stops both and puts the old wifi back.
+- Two codes on the TV: "1. Join the wifi" (a `WIFI:T:WPA;S:name;P:password;;` code), then "2. Join the game". Show the name and password as text too.
+- On Linux with NetworkManager: `nmcli device wifi hotspot ifname <wifi> ssid PanicButtons password <password>`. The owner's PC reports that its card can host. Mac and Windows would need their own way, or a travel router.
+
+**Watch out for**
+- One wifi card can't comfortably host and stay online, so the PC goes offline, along with anything else that uses it. The game itself must need no internet: check that.
+- Phones warn about "no internet" or drift back to cell data, which cuts them off. Test on iPhone and Android, and say on the TV to choose "stay connected".
+- `lanOrigin()` takes the first address it finds, so with ethernet plugged in too it could show the wrong one. In camping mode, use the wifi card's address.
+- The wifi may need a moment before it has an address: start the game after that.
+- Not known yet: how many phones the card can handle. Try it with 10.
+
+## After that: the rest of the dev controls
 **Done Dec 23:** on the PC's game list, crown, "Dev mode" (or `/tv?dev=1` as before).
 - Any number of bots, fill to the minimum or maximum, pause the bots, fast timers.
 - Play with bots only, no phone needed: "Start now".
