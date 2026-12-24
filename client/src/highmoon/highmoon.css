@@ -141,33 +141,36 @@
 .hm-shout.hm-down { color: #FF9E4A; font-size: 190px; }
 .hm-line { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; white-space: pre; font: 400 54px/1.1 var(--display); background: #161310; padding: 14px 36px 18px; border-radius: 24px; }
 .hm-line:empty { display: none; }
+/* A host says it instead. */
+.hm-tv:has(+ .hm-host) .hm-line { visibility: hidden; }
 .hm-line i { font-style: normal; background: #FFC61A; color: #161310; border-radius: 50%; min-width: 1.35em; line-height: 1.35em; text-align: center; margin: 0 22px 0 -12px; }
 .hm-ready { position: absolute; left: 0; right: 0; top: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .hm-ready h1 { font: 400 160px/1 var(--display); -webkit-text-stroke: 26px #161310; paint-order: stroke fill; }
 .hm-ready p { font: 700 42px/1 var(--body); background: #161310; padding: 16px 30px; border-radius: 16px; }
 .hm-space { background: #241630; transform-origin: 960px 520px; animation: hm-arrive 1400ms 300ms ease-in both; }
+.hm-space.still { animation: none; }
 @keyframes hm-arrive { 0% { transform: none; opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(5); opacity: 0; visibility: hidden; } }
 .hm-leave { transform: translate(410px, 640px) scale(0.35); animation: hm-leave 4200ms cubic-bezier(.3, .3, .5, 1) both; }
 @keyframes hm-leave { from { transform: translate(330px, 940px) scale(3); } }
 .hm-trot { animation: hm-trot 260ms ease-in-out infinite alternate; }
 @keyframes hm-trot { from { transform: rotate(-3deg); } to { transform: translateY(-14px) rotate(3deg); } }
-.hm-board { position: absolute; right: 60px; top: 24px; bottom: 24px; width: 1100px; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 0 0; text-align: center; animation: land 260ms 900ms ease-out both; }
+.hm-board { position: absolute; right: 60px; top: 20px; bottom: 106px; width: 1100px; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 0 0; text-align: center; animation: land 260ms 900ms ease-out both; }
 .hm-board h1 { font-family: var(--display); font-weight: 400; line-height: 1.05; white-space: nowrap; -webkit-text-stroke: 18px #161310; paint-order: stroke fill; }
-.hm-rows { --h: min(84px, calc((740px - 9px * var(--n)) / var(--n))); display: flex; flex-direction: column; justify-content: center; gap: 9px; min-height: 0; text-align: left; }
+.hm-rows { --h: min(84px, calc((690px - 9px * var(--n)) / var(--n))); display: flex; flex-direction: column; justify-content: center; gap: 9px; min-height: 0; text-align: left; }
 .hm-rows li { display: grid; grid-template-columns: 56px 1fr 100px 120px; align-items: center; gap: 16px; height: var(--h); flex: none; padding: 0 28px; background: #33203D; border-radius: 18px; color: var(--pc); }
 .hm-rows b { font-family: var(--display); font-weight: 400; line-height: 1.1; white-space: nowrap; overflow: hidden; }
 .hm-nth { font: 400 42px/1 var(--display); color: #FFFDF5; }
 .hm-got { font: 700 40px/1 var(--body); color: #FFFDF5; text-align: right; }
 .hm-total { font: 400 58px/1 var(--display); text-align: right; }
 
-.hm-end-tv { display: grid; grid-template-columns: 960px 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 6px 70px; padding: 14px 70px 24px; background: #54315F; }
+.hm-end-tv { display: grid; grid-template-columns: 960px 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 6px 70px; padding: 14px 70px 106px; background: #54315F; }
 .hm-end-tv h1 { grid-column: 1 / -1; font-family: var(--display); font-weight: 400; line-height: 1.05; min-height: 150px; display: grid; place-items: center; white-space: nowrap; }
 .hm-awards { display: flex; flex-direction: column; justify-content: center; gap: 20px; min-height: 0; }
 .hm-awards > div { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 30px; }
 .hm-awards span { display: block; font-size: 28px; font-weight: 700; }
 .hm-awards b { display: block; font: 400 46px/1.05 var(--display); overflow-wrap: anywhere; }
 .hm-awards i { font: 400 32px/1.1 var(--display); color: #FFC61A; }
-.hm-awards svg { width: 440px; max-height: 420px; align-self: center; overflow: visible; }
+.hm-awards svg { width: 440px; max-height: 330px; align-self: center; overflow: visible; }
 
 .lobby:has(.hm-lobby) .lobby-game h1 { font-size: 78px; }
 .hm-lobby { width: 100%; margin-top: 26px; }

@@ -4355,5 +4355,2716 @@
     ]
    }
   ]
+ },
+ "high-moon": {
+  "intro": [
+   {
+    "file": "high-moon-intro-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 14.29,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Howdy, everybody! I'm Tank! When the bell rings, tap who you want to zap, or tap Shield. Go too early, and the sheriff zaps you. Last one standing gets the cow!"
+     },
+     {
+      "at": 9.61,
+      "who": "Ruby Nightcap",
+      "text": "That was very clear, sweetheart."
+     },
+     {
+      "at": 11.63,
+      "who": "Tank",
+      "text": "Can everybody get a cow?"
+     },
+     {
+      "at": 13.04,
+      "who": "Ruby Nightcap",
+      "text": "No, Tank."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-2.mp3",
+    "dj": "Ruby Nightcap and Tank",
+    "s": 13.53,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Welcome to High Moon. One bell, one cow, and a room full of bad intentions. Wait for the bell, then tap who to zap, or tap Shield. Last one standing takes the cow."
+     },
+     {
+      "at": 9.83,
+      "who": "Tank",
+      "text": "Her name is Brisket!"
+     },
+     {
+      "at": 11.14,
+      "who": "Ruby Nightcap",
+      "text": "... Who told you that?"
+     },
+     {
+      "at": 12.66,
+      "who": "Tank",
+      "text": "The menu!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-3.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 12.88,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Dante Sparks! Fastest gun on the moon!"
+     },
+     {
+      "at": 2.57,
+      "who": "Ruby Nightcap",
+      "text": "He goes before the bell, darlings. Every time. And the sheriff zaps anyone who does. So wait for the bell, then pick who to zap."
+     },
+     {
+      "at": 9.93,
+      "who": "Dante Sparks",
+      "text": "It's called passion!"
+     },
+     {
+      "at": 11.41,
+      "who": "Ruby Nightcap",
+      "text": "It's called a jar."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-4.mp3",
+    "dj": "Tank",
+    "s": 13.48,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Okay. Gunfight rules. Wait for the bell. Then tap somebody to zap them, or tap Shield, and feel safe. Go early, and the sheriff gets you. And if you get zapped, you go in a jar. It's okay. I put little pillows in the jars."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-5.mp3",
+    "dj": "Ruby Nightcap and Tank",
+    "s": 10.32,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Wait for the bell. Then tap whoever has it coming, or tap Shield. Last one standing takes the cow."
+     },
+     {
+      "at": 5.89,
+      "who": "Tank",
+      "text": "What if they're all friends?"
+     },
+     {
+      "at": 7.21,
+      "who": "Ruby Nightcap",
+      "text": "Then it'll be quicker. Friends know where to aim."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-6.mp3",
+    "dj": "Dante Sparks and Tank",
+    "s": 9.67,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Wait for the bell, then zap somebody! Or tap Shield, if you're a coward! Last one standing gets the cow!"
+     },
+     {
+      "at": 5.32,
+      "who": "Tank",
+      "text": "I'd tap Shield."
+     },
+     {
+      "at": 6.42,
+      "who": "Dante Sparks",
+      "text": "You're the size of a barn!"
+     },
+     {
+      "at": 8.14,
+      "who": "Tank",
+      "text": "I have a lot to protect."
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "high-moon-intro-again-1.mp3",
+    "dj": "Tank",
+    "s": 3.4,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "You came back! Brisket missed you! She can't show it. She's a cow."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-again-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.29,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Back again, darlings. I washed the jars. Most of them."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-again-3.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.24,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "You know how it works. First the bell, then the betrayal."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-again-4.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 4.88,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "This is my night!"
+     },
+     {
+      "at": 1.5,
+      "who": "Ruby Nightcap",
+      "text": "You said that last night."
+     },
+     {
+      "at": 3.23,
+      "who": "Dante Sparks",
+      "text": "I'm building up to it!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-again-5.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 6.71,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Same rules! Wait for the bell. Zap somebody. Be nice."
+     },
+     {
+      "at": 2.99,
+      "who": "Ruby Nightcap",
+      "text": "That last one isn't a rule, Tank."
+     },
+     {
+      "at": 5.19,
+      "who": "Tank",
+      "text": "I know. I just snuck it in."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-intro-again-6.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 4.99,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "I practiced all day! Against the mirror!"
+     },
+     {
+      "at": 2.46,
+      "who": "Ruby Nightcap",
+      "text": "Who won?"
+     },
+     {
+      "at": 3.54,
+      "who": "Dante Sparks",
+      "text": "... It was close."
+     }
+    ]
+   }
+  ],
+  "fake-out": [
+   {
+    "file": "high-moon-fake-out-1.mp3",
+    "dj": "Tank",
+    "s": 1.18,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Hello, Brisket!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fake-out-2.mp3",
+    "dj": "Tank",
+    "s": 1.15,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Hey, look, a duck!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fake-out-3.mp3",
+    "dj": "Tank",
+    "s": 0.91,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Ding dong!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fake-out-4.mp3",
+    "dj": "Tank",
+    "s": 1.23,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Who wants cookies?"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fake-out-5.mp3",
+    "dj": "Tank",
+    "s": 1.02,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Oops! Sorry!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fake-out-6.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.83,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Last orders, darlings."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fake-out-7.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.15,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Watch this!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fake-out-8.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.31,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Piece of cake!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fake-out-9.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.52,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "That cow is mine!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fake-out-10.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.91,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Nobody's faster than me!"
+     }
+    ]
+   }
+  ],
+  "fell-for-it": [
+   {
+    "file": "high-moon-fell-for-it-1.mp3",
+    "dj": "Tank",
+    "s": 1.62,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "That was me! I'm so sorry!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fell-for-it-2.mp3",
+    "dj": "Tank",
+    "s": 1.33,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "I was just saying hi!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fell-for-it-3.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 3.4,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Oh no. Did I do that?"
+     },
+     {
+      "at": 1.41,
+      "who": "Ruby Nightcap",
+      "text": "Yes, sweetheart. Do it again."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fell-for-it-4.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.08,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "I'd apologize for him. But I had money on it."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fell-for-it-5.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 3.4,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "I didn't mean to! I just get excited!"
+     },
+     {
+      "at": 2.13,
+      "who": "Ruby Nightcap",
+      "text": "So did they."
+     }
+    ]
+   }
+  ],
+  "dante-jarred": [
+   {
+    "file": "high-moon-dante-jarred-1.mp3",
+    "dj": "Dante Sparks, in a jar",
+    "s": 2.06,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks, in a jar",
+      "text": "I'm fine! I meant to do that!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-dante-jarred-2.mp3",
+    "dj": "Dante Sparks, in a jar",
+    "s": 1.91,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks, in a jar",
+      "text": "Hey! It's nice in here!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-dante-jarred-3.mp3",
+    "dj": "Dante Sparks, in a jar and Ruby Nightcap",
+    "s": 4.0,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks, in a jar",
+      "text": "Ruby! Let me out!"
+     },
+     {
+      "at": 1.56,
+      "who": "Ruby Nightcap",
+      "text": "Say please."
+     },
+     {
+      "at": 2.82,
+      "who": "Dante Sparks, in a jar",
+      "text": "... Never!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-dante-jarred-4.mp3",
+    "dj": "Dante Sparks, in a jar and Ruby Nightcap",
+    "s": 4.96,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks, in a jar",
+      "text": "I was fast, though! Right?"
+     },
+     {
+      "at": 1.85,
+      "who": "Ruby Nightcap",
+      "text": "Very fast, darling. Nobody asked you to be."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-dante-jarred-5.mp3",
+    "dj": "Tank and Dante Sparks, in a jar",
+    "s": 4.31,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Dante's in the jar again."
+     },
+     {
+      "at": 1.5,
+      "who": "Dante Sparks, in a jar",
+      "text": "Tell them my story!"
+     },
+     {
+      "at": 3.16,
+      "who": "Tank",
+      "text": "It's really short."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-dante-jarred-6.mp3",
+    "dj": "Tank and Dante Sparks, in a jar",
+    "s": 4.41,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "I put a pillow in there for you."
+     },
+     {
+      "at": 1.57,
+      "who": "Dante Sparks, in a jar",
+      "text": "I'm not using the pillow! ... It's a good pillow."
+     }
+    ]
+   }
+  ],
+  "early": [
+   {
+    "file": "high-moon-early-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.25,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "The bell, darling. It's the loud thing."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.61,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Too soon. Just like my second wedding."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-3.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.11,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "The sheriff never misses. He never calls, either."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-4.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.99,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "All you had to do was nothing."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-5.mp3",
+    "dj": "Tank",
+    "s": 1.28,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They were just excited!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-6.mp3",
+    "dj": "Tank",
+    "s": 1.46,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "The sheriff is so strict!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-7.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.62,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Hey! That's my move!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-8.mp3",
+    "dj": "Dante Sparks",
+    "s": 2.25,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "They weren't early! The bell was late!"
+     }
+    ]
+   }
+  ],
+  "early-many": [
+   {
+    "file": "high-moon-early-many-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.3,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "A group booking. I'll get the big jar."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-many-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.03,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "One of them flinched, and the rest had to have one, too."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-many-3.mp3",
+    "dj": "Tank",
+    "s": 1.54,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "He got a whole bunch of them!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-many-4.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.18,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "My people!"
+     }
+    ]
+   }
+  ],
+  "early-all": [
+   {
+    "file": "high-moon-early-all-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 3.47,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "He zapped everybody!"
+     },
+     {
+      "at": 1.28,
+      "who": "Ruby Nightcap",
+      "text": "Well. That's one way to close early."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-all-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.55,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Nobody could wait. Not one of you. And they let you drive."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-early-all-3.mp3",
+    "dj": "Dante Sparks",
+    "s": 2.77,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "That's the most beautiful thing I've ever seen!"
+     }
+    ]
+   }
+  ],
+  "rattle": [
+   {
+    "file": "high-moon-rattle-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.32,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Careful. The pickles are fighting back."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-rattle-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.32,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Beaten by a jar. I'd leave town."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-rattle-3.mp3",
+    "dj": "Tank",
+    "s": 1.38,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "The jars are mad at you!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-rattle-4.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.28,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Somebody in a jar did that!"
+     },
+     {
+      "at": 1.48,
+      "who": "Ruby Nightcap",
+      "text": "Spite, darling. It keeps very well in glass."
+     }
+    ]
+   }
+  ],
+  "zap": [
+   {
+    "file": "high-moon-zap-1.mp3",
+    "dj": "Tank",
+    "s": 1.07,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Right in the hat!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-2.mp3",
+    "dj": "Tank",
+    "s": 1.33,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Not them! I liked them!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-3.mp3",
+    "dj": "Tank",
+    "s": 1.28,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Into the jar, buddy."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-4.mp3",
+    "dj": "Tank",
+    "s": 1.31,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "I'll bring you a snack!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-5.mp3",
+    "dj": "Tank",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "That's not very neighborly."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-6.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 0.97,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Pickled."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-7.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.59,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "One more for the shelf."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-8.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.66,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Nothing personal. Except that it was."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-9.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.4,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "I saw that coming. I said nothing."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-10.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.7,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "And they came here together."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-11.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.93,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Rude. Accurate, but rude."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-12.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.54,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "I taught them that!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-13.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.67,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "I would've been faster!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-14.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.59,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Lights out, cowboy!"
+     }
+    ]
+   }
+  ],
+  "zap-many": [
+   {
+    "file": "high-moon-zap-many-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.88,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "I'm going to need more jars."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-many-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.87,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "That's not a gunfight. That's a family dinner."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-many-3.mp3",
+    "dj": "Tank",
+    "s": 1.23,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "It's raining hats!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-many-4.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Now that's a party!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-zap-many-5.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.31,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Can everybody say sorry?"
+     },
+     {
+      "at": 1.52,
+      "who": "Ruby Nightcap",
+      "text": "They can't hear you, sweetheart. They're in glass."
+     }
+    ]
+   }
+  ],
+  "color": [
+   {
+    "file": "high-moon-color-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.8,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Gold. The fake kind."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-color-2.mp3",
+    "dj": "Tank",
+    "s": 1.7,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Mint! Stays fresh in the jar!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-color-3.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.91,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Purple. And now it's jam."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-color-4.mp3",
+    "dj": "Tank",
+    "s": 1.36,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Blue! Now I'm blue, too!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-color-5.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.93,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Coral. Back in the aquarium."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-color-6.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.88,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Lime. I'll get the tequila."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-color-7.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.62,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Pink! Tickled pink!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-color-8.mp3",
+    "dj": "Tank",
+    "s": 1.67,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Teal! I was rooting for teal!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-color-9.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.4,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Sand. There's plenty more outside."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-color-10.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.35,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "White. You're supposed to wave it, darling."
+     }
+    ]
+   }
+  ],
+  "payback": [
+   {
+    "file": "high-moon-payback-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.78,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "And that settles the bill."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-payback-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.3,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "They remembered. They always remember."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-payback-3.mp3",
+    "dj": "Tank",
+    "s": 1.67,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Okay, now you're even! Now hug!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-payback-4.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.67,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Payback! With interest!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-payback-5.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 5.33,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Revenge doesn't make you feel better."
+     },
+     {
+      "at": 1.97,
+      "who": "Ruby Nightcap",
+      "text": "Look at that smile, Tank."
+     },
+     {
+      "at": 3.76,
+      "who": "Tank",
+      "text": "... Okay. It helped a little."
+     }
+    ]
+   }
+  ],
+  "ganged-up": [
+   {
+    "file": "high-moon-ganged-up-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.32,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "All of you, at the same person? What did you do, darling?"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ganged-up-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.06,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Isn't it lovely when a whole room agrees on something?"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ganged-up-3.mp3",
+    "dj": "Tank",
+    "s": 1.72,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Hey! One at a time! There's a line!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ganged-up-4.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 3.16,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Why is everybody picking on them?"
+     },
+     {
+      "at": 1.82,
+      "who": "Ruby Nightcap",
+      "text": "Have you met them?"
+     }
+    ]
+   }
+  ],
+  "blocked": [
+   {
+    "file": "high-moon-blocked-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.27,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Turned down. In front of everybody."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-blocked-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.85,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Somebody knows their friends."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-blocked-3.mp3",
+    "dj": "Tank",
+    "s": 1.75,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Good shield! Good, good shield!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-blocked-4.mp3",
+    "dj": "Tank",
+    "s": 1.49,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Safe! Like a little turtle!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-blocked-5.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.99,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Boo! That's just an umbrella!"
+     }
+    ]
+   }
+  ],
+  "wasted-shield": [
+   {
+    "file": "high-moon-wasted-shield-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 4.08,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "A shield, and nobody even aimed at them. That has to sting more."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-wasted-shield-2.mp3",
+    "dj": "Tank",
+    "s": 3.45,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They got all ready, and nobody came. That was my birthday."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-wasted-shield-3.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 4.08,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "All dressed up, and nobody shot at them!"
+     },
+     {
+      "at": 2.46,
+      "who": "Ruby Nightcap",
+      "text": "You'd know, darling."
+     }
+    ]
+   }
+  ],
+  "too-slow": [
+   {
+    "file": "high-moon-too-slow-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.56,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "So close. They're going to say it was the phone."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-too-slow-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.01,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "A lovely shot. It would have been."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-too-slow-3.mp3",
+    "dj": "Tank",
+    "s": 2.22,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They were still thinking! Thinking is good!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-too-slow-4.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.85,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Did they stop for directions?"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-too-slow-5.mp3",
+    "dj": "Dante Sparks",
+    "s": 2.93,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "My grandma draws faster! And she's in a jar!"
+     }
+    ]
+   }
+  ],
+  "already-gone": [
+   {
+    "file": "high-moon-already-gone-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.25,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "They shot an empty pair of boots."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-already-gone-2.mp3",
+    "dj": "Tank",
+    "s": 1.52,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They already left, buddy."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-already-gone-3.mp3",
+    "dj": "Dante Sparks",
+    "s": 1.72,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Shooting the leftovers!"
+     }
+    ]
+   }
+  ],
+  "fastest": [
+   {
+    "file": "high-moon-fastest-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.48,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Quick hands. Somebody count the silverware."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fastest-2.mp3",
+    "dj": "Tank",
+    "s": 2.17,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "So fast! My snack is still in the air!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-fastest-3.mp3",
+    "dj": "Dante Sparks",
+    "s": 2.09,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "That finger's been to the gym!"
+     }
+    ]
+   }
+  ],
+  "slowpokes": [
+   {
+    "file": "high-moon-slowpokes-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.53,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "It's a gunfight, darlings. Not a picnic."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-slowpokes-2.mp3",
+    "dj": "Dante Sparks and Tank",
+    "s": 3.21,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "I grew a beard waiting for that!"
+     },
+     {
+      "at": 2.15,
+      "who": "Tank",
+      "text": "It looks nice."
+     }
+    ]
+   }
+  ],
+  "nobody": [
+   {
+    "file": "high-moon-nobody-1.mp3",
+    "dj": "Tank",
+    "s": 1.91,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Nobody got hurt! Best one yet!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-nobody-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.68,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "All that staring, and nothing happened. I've been on that date."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-nobody-3.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 1.96,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "The cow is embarrassed for you."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-nobody-4.mp3",
+    "dj": "Dante Sparks",
+    "s": 2.19,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "That's it? I ironed a shirt for this!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-nobody-5.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 3.6,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "See? They don't want to fight!"
+     },
+     {
+      "at": 1.44,
+      "who": "Ruby Nightcap",
+      "text": "Give them a minute, Tank. And a grudge."
+     }
+    ]
+   }
+  ],
+  "sundown": [
+   {
+    "file": "high-moon-sundown-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.34,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "No more shields. Now we find out who your friends are."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-sundown-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 2.17,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "The shields are gone. I sold them."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-sundown-3.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 5.83,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They took the shields! What am I going to hide behind?"
+     },
+     {
+      "at": 2.78,
+      "who": "Ruby Nightcap",
+      "text": "Nothing, sweetheart. There is nothing that size."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-sundown-4.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 4.15,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Sundown! No shields! No shirt!"
+     },
+     {
+      "at": 2.18,
+      "who": "Ruby Nightcap",
+      "text": "Keep the shirt on, Dante."
+     }
+    ]
+   }
+  ],
+  "duel": [
+   {
+    "file": "high-moon-duel-1.mp3",
+    "dj": "Ruby Nightcap and Tank",
+    "s": 5.77,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Two left."
+     },
+     {
+      "at": 1.11,
+      "who": "Tank",
+      "text": "Maybe they'll share the cow!"
+     },
+     {
+      "at": 2.5,
+      "who": "Ruby Nightcap",
+      "text": "Which half would you like?"
+     },
+     {
+      "at": 4.14,
+      "who": "Tank",
+      "text": "... Don't listen to her, Brisket."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-duel-2.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.52,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Brisket, close your eyes."
+     },
+     {
+      "at": 1.45,
+      "who": "Ruby Nightcap",
+      "text": "She's chewing, Tank."
+     },
+     {
+      "at": 3.04,
+      "who": "Tank",
+      "text": "She chews when she's scared."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-duel-3.mp3",
+    "dj": "Ruby Nightcap and Tank",
+    "s": 6.43,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Two outlaws. No shields. Nowhere to hide."
+     },
+     {
+      "at": 2.77,
+      "who": "Tank",
+      "text": "They could just talk about it."
+     },
+     {
+      "at": 4.2,
+      "who": "Ruby Nightcap",
+      "text": "They did, Tank. That's how it started."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-duel-4.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 5.8,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "A duel! I've been in eleven duels!"
+     },
+     {
+      "at": 2.3,
+      "who": "Ruby Nightcap",
+      "text": "And?"
+     },
+     {
+      "at": 3.39,
+      "who": "Dante Sparks",
+      "text": "I'm on first name terms with the doctor!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-duel-5.mp3",
+    "dj": "Tank",
+    "s": 3.74,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Only two left. I can't look. Somebody hold my hand. Somebody big."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-duel-6.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.5,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Two left. One of them gets a cow. The other gets a lid."
+     }
+    ]
+   }
+  ],
+  "duel-tie": [
+   {
+    "file": "high-moon-duel-tie-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 3.81,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They both missed! It's a sign!"
+     },
+     {
+      "at": 1.72,
+      "who": "Ruby Nightcap",
+      "text": "It's a sign they need glasses."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-duel-tie-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.92,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "At exactly the same time. Most couples never manage that."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-duel-tie-3.mp3",
+    "dj": "Dante Sparks",
+    "s": 2.9,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "A tie! I hate ties! I've never even worn one!"
+     }
+    ]
+   }
+  ],
+  "between": [
+   {
+    "file": "high-moon-between-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.83,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "I knitted Brisket a sweater."
+     },
+     {
+      "at": 1.56,
+      "who": "Ruby Nightcap",
+      "text": "She's a cow, Tank."
+     },
+     {
+      "at": 3.15,
+      "who": "Tank",
+      "text": "I know. It has four sleeves."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-2.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.39,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Ruby? What was in these jars before?"
+     },
+     {
+      "at": 2.13,
+      "who": "Ruby Nightcap",
+      "text": "The last person who asked me that."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-3.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 6.56,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Nobody's ever beaten me after the bell!"
+     },
+     {
+      "at": 2.5,
+      "who": "Ruby Nightcap",
+      "text": "You've never made it to the bell."
+     },
+     {
+      "at": 4.4,
+      "who": "Dante Sparks",
+      "text": "So nobody's ever beaten me!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-4.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.02,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Brisket gave me a kiss!"
+     },
+     {
+      "at": 1.4,
+      "who": "Ruby Nightcap",
+      "text": "She was eating your hat."
+     },
+     {
+      "at": 3.1,
+      "who": "Tank",
+      "text": "With love."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-5.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 5.93,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Do you know what they call me in this town?"
+     },
+     {
+      "at": 2.16,
+      "who": "Ruby Nightcap",
+      "text": "Yes."
+     },
+     {
+      "at": 3.28,
+      "who": "Dante Sparks",
+      "text": "... Is it the good one?"
+     },
+     {
+      "at": 4.84,
+      "who": "Ruby Nightcap",
+      "text": "No."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-6.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 5.38,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Are the two suns married?"
+     },
+     {
+      "at": 1.36,
+      "who": "Ruby Nightcap",
+      "text": "They meet once a day, and somebody always gets shot."
+     },
+     {
+      "at": 4.32,
+      "who": "Tank",
+      "text": "So... yes?"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-7.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.73,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "I was in a gunfight once. I brought soup."
+     },
+     {
+      "at": 2.35,
+      "who": "Ruby Nightcap",
+      "text": "Who won?"
+     },
+     {
+      "at": 3.41,
+      "who": "Tank",
+      "text": "Everybody had soup."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-8.mp3",
+    "dj": "Dante Sparks, in a jar and Ruby Nightcap",
+    "s": 6.01,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks, in a jar",
+      "text": "How do I get out of this jar?"
+     },
+     {
+      "at": 1.93,
+      "who": "Ruby Nightcap",
+      "text": "The lid turns to the left."
+     },
+     {
+      "at": 3.72,
+      "who": "Dante Sparks, in a jar",
+      "text": "... I've been in here for four years!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-9.mp3",
+    "dj": "Ruby Nightcap and Tank",
+    "s": 6.5,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "I made good money on that one."
+     },
+     {
+      "at": 1.95,
+      "who": "Tank",
+      "text": "You bet on who wins?"
+     },
+     {
+      "at": 3.23,
+      "who": "Ruby Nightcap",
+      "text": "I bet on who cries. You've been very good to me, Tank."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-10.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 7.03,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Do you think Brisket knows that she's the prize?"
+     },
+     {
+      "at": 2.44,
+      "who": "Ruby Nightcap",
+      "text": "She's met the winners, Tank."
+     },
+     {
+      "at": 4.25,
+      "who": "Tank",
+      "text": "And?"
+     },
+     {
+      "at": 4.95,
+      "who": "Ruby Nightcap",
+      "text": "She's been asking about trains."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-11.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.81,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "The sheriff winked at me!"
+     },
+     {
+      "at": 1.37,
+      "who": "Ruby Nightcap",
+      "text": "He's made of tin, sweetheart."
+     },
+     {
+      "at": 3.45,
+      "who": "Tank",
+      "text": "... It was a slow wink."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-12.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 7.68,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Ruby! Just one drink! You and me!"
+     },
+     {
+      "at": 2.16,
+      "who": "Ruby Nightcap",
+      "text": "When the bell rings, Dante."
+     },
+     {
+      "at": 3.94,
+      "who": "Dante Sparks",
+      "text": "It rang an hour ago!"
+     },
+     {
+      "at": 5.73,
+      "who": "Ruby Nightcap",
+      "text": "And you missed it. What a shame."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-13.mp3",
+    "dj": "Tank",
+    "s": 6.16,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Okay, everybody's out of the jars! Drink some water. Tell somebody you love them. And... back to the shooting."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-14.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.79,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "I buried three husbands on this moon. Only one of them complained."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-15.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 6.48,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "A little advice. Watch the quiet one. There's always a quiet one. And now you're all looking at each other. Lovely."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-between-16.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 5.3,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Somebody here got zapped by the person who drove them. Think about that. All the way home."
+     }
+    ]
+   }
+  ],
+  "ride": [
+   {
+    "file": "high-moon-ride-1.mp3",
+    "dj": "Tank",
+    "s": 2.43,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Goodbye, Brisket! Text me when you get there!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-2.mp3",
+    "dj": "Tank",
+    "s": 4.78,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Feed her at six! She likes the crusts cut off! And sing to her! Only slow songs!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-3.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 4.08,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "One outlaw, one cow, two suns. I'd cry, but I've smelled the cow."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-4.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 4.08,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "One rides off into the suns. The rest of you look lovely in glass."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-5.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 4.49,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "That should've been me!"
+     },
+     {
+      "at": 1.52,
+      "who": "Ruby Nightcap",
+      "text": "The rider, or the cow?"
+     },
+     {
+      "at": 3.21,
+      "who": "Dante Sparks",
+      "text": "I'm not picky!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-6.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.88,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "She looked back! Did you see that? She looked back at me!"
+     },
+     {
+      "at": 2.88,
+      "who": "Ruby Nightcap",
+      "text": "You're holding a sandwich, Tank."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-7.mp3",
+    "dj": "Ruby Nightcap and Tank",
+    "s": 6.09,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "And off they go, into the suns."
+     },
+     {
+      "at": 2.11,
+      "who": "Tank",
+      "text": "Isn't it really hot in there?"
+     },
+     {
+      "at": 3.67,
+      "who": "Ruby Nightcap",
+      "text": "Nobody's ever come back to complain."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-8.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 6.16,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They look so happy together."
+     },
+     {
+      "at": 1.54,
+      "who": "Ruby Nightcap",
+      "text": "She'll be back by dinner."
+     },
+     {
+      "at": 3.07,
+      "who": "Tank",
+      "text": "For dinner?"
+     },
+     {
+      "at": 3.98,
+      "who": "Ruby Nightcap",
+      "text": "I chose my words very carefully."
+     }
+    ]
+   }
+  ],
+  "ride-again": [
+   {
+    "file": "high-moon-ride-again-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 4.99,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "The same one, twice in a row. Take a good look, darlings. That's what a target looks like."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-again-2.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.78,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "The same one again! Brisket has a favorite!"
+     },
+     {
+      "at": 2.4,
+      "who": "Ruby Nightcap",
+      "text": "The rest of you know what to do about that."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-again-3.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 4.68,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "They won again? Check their boots!"
+     },
+     {
+      "at": 2.04,
+      "who": "Ruby Nightcap",
+      "text": "For what?"
+     },
+     {
+      "at": 3.22,
+      "who": "Dante Sparks",
+      "text": "I don't know! Speed!"
+     }
+    ]
+   }
+  ],
+  "ride-no-zaps": [
+   {
+    "file": "high-moon-ride-no-zaps-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 5.38,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They won, and they didn't zap anybody!"
+     },
+     {
+      "at": 2.12,
+      "who": "Ruby Nightcap",
+      "text": "Everybody else did the work. That's called management."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-no-zaps-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.84,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Not one zap, and they got the cow. Never trust the polite ones."
+     }
+    ]
+   }
+  ],
+  "ride-gift": [
+   {
+    "file": "high-moon-ride-gift-1.mp3",
+    "dj": "Ruby Nightcap and Tank",
+    "s": 3.76,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "They won it by standing still."
+     },
+     {
+      "at": 1.98,
+      "who": "Tank",
+      "text": "Hey! That's my best move, too!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-gift-2.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 5.2,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Too early! In the final duel! Who does that?"
+     },
+     {
+      "at": 2.63,
+      "who": "Ruby Nightcap",
+      "text": "I keep a list, Dante. It's one name."
+     }
+    ]
+   }
+  ],
+  "ride-shared": [
+   {
+    "file": "high-moon-ride-shared-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.26,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They're sharing! I knew it! I knew they were nice!"
+     },
+     {
+      "at": 2.29,
+      "who": "Ruby Nightcap",
+      "text": "Don't cry on the cow, Tank."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-shared-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 4.36,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "All that dust, all that staring, and it ends in friendship. Disgusting."
+     }
+    ]
+   }
+  ],
+  "ride-comeback": [
+   {
+    "file": "high-moon-ride-comeback-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 6.69,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They were the first one in a jar last time! And now look!"
+     },
+     {
+      "at": 3.11,
+      "who": "Ruby Nightcap",
+      "text": "A little time in glass. It does wonders for the character."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-ride-comeback-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 4.78,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "First one jarred, and then the last one standing. I do love a grudge with legs."
+     }
+    ]
+   }
+  ],
+  "winner": [
+   {
+    "file": "high-moon-winner-1.mp3",
+    "dj": "Ruby Nightcap and Tank",
+    "s": 4.88,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "The cow goes to the winner."
+     },
+     {
+      "at": 1.73,
+      "who": "Tank",
+      "text": "I packed her a bag."
+     },
+     {
+      "at": 2.99,
+      "who": "Ruby Nightcap",
+      "text": "What's in it?"
+     },
+     {
+      "at": 4.18,
+      "who": "Tank",
+      "text": "Me."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-winner-2.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 4.44,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "Good shooting! You and me, tomorrow, at noon!"
+     },
+     {
+      "at": 2.51,
+      "who": "Ruby Nightcap",
+      "text": "He'll be there by eleven."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-winner-3.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Everybody did so good! Group hug!"
+     },
+     {
+      "at": 2.12,
+      "who": "Ruby Nightcap",
+      "text": "Half of them shot the other half."
+     },
+     {
+      "at": 4.24,
+      "who": "Tank",
+      "text": "That's why they need it!"
+     }
+    ]
+   },
+   {
+    "file": "high-moon-winner-4.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 7.37,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Can the winner keep a jar, too?"
+     },
+     {
+      "at": 1.7,
+      "who": "Ruby Nightcap",
+      "text": "Those are my jars, Tank."
+     },
+     {
+      "at": 3.56,
+      "who": "Tank",
+      "text": "What do you need so many jars for?"
+     },
+     {
+      "at": 5.35,
+      "who": "Ruby Nightcap",
+      "text": "... Have some more soup, sweetheart."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-winner-5.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 6.22,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "We have a winner. The losers are buying. The losers are also in jars. So I'll just help myself to their wallets."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-winner-6.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 4.91,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Congratulations, darling. Quickest hands on the moon. I'll be counting my spoons."
+     }
+    ]
+   }
+  ],
+  "winner-all": [
+   {
+    "file": "high-moon-winner-all-1.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 5.12,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Dante Sparks",
+      "text": "They won every single one! That's not fair!"
+     },
+     {
+      "at": 2.78,
+      "who": "Ruby Nightcap",
+      "text": "No. It's expensive. I bet on you."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-winner-all-2.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 5.41,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They won them all! Brisket only knows one person now!"
+     },
+     {
+      "at": 3.2,
+      "who": "Ruby Nightcap",
+      "text": "She's thrilled. Look at her. Chewing."
+     }
+    ]
+   }
+  ],
+  "winner-no-cow": [
+   {
+    "file": "high-moon-winner-no-cow-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 6.95,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "They won, and they never even got to ride the cow!"
+     },
+     {
+      "at": 2.68,
+      "who": "Ruby Nightcap",
+      "text": "They never touched the cow, and walked off with the ranch. I taught somebody well."
+     }
+    ]
+   }
+  ],
+  "winner-grudge": [
+   {
+    "file": "high-moon-winner-grudge-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 5.49,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Somebody here aimed at the same person all night. That's not a strategy, darling. That's a crush."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-winner-grudge-2.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 5.09,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "One of you kept on shooting at the same friend."
+     },
+     {
+      "at": 2.3,
+      "who": "Ruby Nightcap",
+      "text": "It's up there on the screen. I'd change seats."
+     }
+    ]
+   }
+  ],
+  "tie": [
+   {
+    "file": "high-moon-tie-1.mp3",
+    "dj": "Ruby Nightcap and Tank",
+    "s": 4.83,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "It's a tie. Too many winners, and only one cow."
+     },
+     {
+      "at": 2.86,
+      "who": "Tank",
+      "text": "Shared custody! I get weekends!"
+     }
+    ]
+   }
+  ]
  }
 }

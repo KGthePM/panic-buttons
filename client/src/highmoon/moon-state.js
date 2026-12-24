@@ -143,13 +143,13 @@ export function placeOnCircle(i, n) {
 export function replayAt(st, now) {
   if (st.phase !== 'REPLAY' || !st.result) return Infinity;
   const { paused, remainingMs, endsAt } = st.timer;
-  return st.result.ms - Math.max(0, paused ? remainingMs : endsAt - now);
+  return st.result.ms + (st.result.hold ?? 0) - Math.max(0, paused ? remainingMs : endsAt - now);
 }
 export const tailFrom = (r) => r.ms - (r.gone.length ? TAIL.jars : TAIL.nothing) - (r.sundown ? TAIL.sundown : 0);
 // The server times to look again.
 export function replayMoments(st) {
   if (st.phase !== 'REPLAY' || !st.result || st.timer.paused) return [];
-  const began = st.timer.endsAt - st.result.ms;
+  const began = st.timer.endsAt - st.result.ms - (st.result.hold ?? 0);
   const r = st.result;
   return [...r.steps.flatMap((x) => [x.from, x.from + HIT, x.from + 2 * HIT]), tailFrom(r), r.ms - TAIL.sundown].map((ms) => began + ms);
 }

@@ -42,13 +42,24 @@ import json, sys
 import numpy as np, soundfile as sf
 from kokoro import KPipeline
 pipes = {}
+def in_a_jar(x):
+    # Dull, with a glassy ring: every sound comes back off the wall a few times.
+    x = np.convolve(x, np.hanning(9) / np.hanning(9).sum(), "same")
+    out = np.concatenate([x, np.zeros(2400)])
+    for ms, loud in [(4.1, .55), (7.3, .4), (11.9, .3), (19, .22), (31, .14), (47, .08)]:
+        n = int(ms * 24)
+        out[n:n + len(x)] += loud * x
+    return out
 def say(turn):
-    lang = turn["voice"][0]
+    # "lang": "a" lets a Spanish or Italian voice speak English, with its accent.
+    lang = turn.get("lang", turn["voice"][0])
     if lang not in pipes:
         pipes[lang] = KPipeline(repo_id="hexgrad/Kokoro-82M", lang_code=lang)
     audio = np.concatenate([a for _, _, a in pipes[lang](turn["text"], voice=turn["voice"], speed=turn["speed"])])
     loud = np.where(np.abs(audio) > 0.01 * np.abs(audio).max())[0]
     audio = audio[max(0, loud[0] - 1200):loud[-1] + 4800]
+    if turn.get("jar"):
+        audio = in_a_jar(audio)
     # Everyone in a conversation is equally loud.
     return audio * 0.08 / np.sqrt(np.mean(audio[np.abs(audio) > 0.01 * np.abs(audio).max()] ** 2))
 for job in json.load(open(sys.argv[1])):
@@ -103,6 +114,7 @@ def main():
     ap.add_argument("--out", type=Path, help="somewhere else than the game")
     ap.add_argument("--station")
     ap.add_argument("--game")
+    ap.add_argument("--only", help="with --game and --out: just these lines again, like zap-3,color-1")
     ap.add_argument("--voices", help="comma-separated, instead of the DJs' own")
     ap.add_argument("--mix", action="store_true")
     args = ap.parse_args()
@@ -110,6 +122,8 @@ def main():
         ap.error("the game always gets everything: use --out for a part, other voices or a mix")
     if args.game and (args.station or args.mix):
         ap.error("--game goes without --station and --mix")
+    if args.only and not (args.game and args.out):
+        ap.error("--only goes with --game and --out")
     out = args.out or (HOST if args.game else GAME)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -133,6 +147,8 @@ def main():
                     jobs.append({"name": name, "station": station, "wav": f"{tmp}/{name}.wav",
                                  "turns": [{**script["djs"][who], **({"voice": voice} if voice else {}), "text": text}
                                            for who, text in turns]})
+        if args.only:
+            jobs = [j for j in jobs if j["name"].removeprefix(f"{args.game}-") in args.only.split(",")]
         todo = Path(tmp) / "jobs.json"
         todo.write_text(json.dumps(jobs))
         subprocess.run([str(KOKORO_PY), "-W", "ignore", "-c", KOKORO_SRC, str(todo)], check=True)

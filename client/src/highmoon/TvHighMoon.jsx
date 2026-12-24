@@ -6,10 +6,13 @@ import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
 import { useFrame, useServerTime } from '../useServerTime.js';
 import { playTick } from '../audio/uiSounds.js';
+import { hostBusy } from '../audio/host.js';
+import HostCaption from '../tv/HostCaption.jsx';
 import { colorOf, playerIn } from '../ui.jsx';
 import { fit, listNames, nameIn, seconds, signed } from '../words.js';
 import { HIT, momentsOf, placeOnCircle, replayAt, replayMoments, shownAt, streetStage, sunGap } from './moon-state.js';
 import { bountyTitle, placeOf, ranked, rideTitle, tagName, winnersOf } from './moon-ui.js';
+import { useHost } from './useHost.js';
 import { Bubble, Cow, Critter, Jar, Moon, Outlaw, REACH, Riders, SHOULDER, STAR, Sheriff, Stars, Town, Tumbleweed } from './figures.jsx';
 import { playBell, playBlocked, playDuel, playFake, playGun, playHit, playJar, playMoo, playRattle, playSheriff, playShield, playShot, playSlow, playSundown, playWon, useClockTicks, useWind } from './moonSounds.js';
 
@@ -22,22 +25,35 @@ const SUN_Y = 104;
 const ZAPPED_MS = 900; // on the street, before the jar
 const EARLY_MS = 2_600; // how long the TV says who fired early
 const VOL = 0.7;
+const DANTE = { x: 100, y: 912, k: 0.95, color: '#FFC61A' }; // his jar, clear of the circle and the captions
 
 export default function TvHighMoon({ st }) {
-  if (st.phase === 'GAME_END') return <End st={st} />;
-  if (st.phase === 'RIDE') return <Ride st={st} />;
-  return <Street key={st.round} st={st} />;
+  const dante = useHost(st);
+  const screen = {
+    INTRO: () => <Intro />,
+    GAME_END: () => <End st={st} />,
+    RIDE: () => <Ride st={st} />,
+  }[st.phase]?.() ?? <Street key={st.round} st={st} dante={dante} />;
+  return <>{screen}<HostCaption className="hm-host" /></>;
 }
+
+// The hosts talk. Then READY flies in from here.
+const Space = ({ still }) => (
+  <svg className={`hm-space ${still ? 'still' : ''}`} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+    <Stars /><circle cx="420" cy="230" r="90" fill="#FFE08A" /><circle cx="1490" cy="190" r="58" fill="#FF9E7A" /><g transform="translate(960 520) scale(1.5)"><Moon /></g>
+  </svg>
+);
+const Intro = () => <div className="hm-tv"><Space still /><div className="hm-ready"><h1>High Moon</h1></div></div>;
 
 const slotOf = (i) => ({ x: i % 2 ? W - 84 - 126 * ((i - 1) / 2) : 84 + 126 * (i / 2), y: 158, k: 0.74 });
 
 // ---------- the street ----------
-function Street({ st }) {
+function Street({ st, dante }) {
   const s = useGame((g) => g.moon);
   const drawing = st.phase === 'DRAW';
   const { paused } = st.timer;
   const early = Object.entries(s.early).filter(([, e]) => e.out).sort((a, b) => a[1].at - b[1].at);
-  const now = useServerTime([...momentsOf(s), ...replayMoments(st), ...Object.values(s.early).flatMap((e) => [e.at + ZAPPED_MS, e.at + EARLY_MS])]);
+  const now = useServerTime([...momentsOf(s), ...replayMoments(st), ...Object.values(s.early).flatMap((e) => [e.at + ZAPPED_MS, e.at + EARLY_MS]), dante ? dante + ZAPPED_MS : 0].filter(Boolean));
   const stage = drawing && !paused ? streetStage(s, now) : drawing || st.phase === 'READY' ? 'wait' : 'over';
   const r = st.phase === 'REPLAY' ? st.result : null;
   const at = replayAt(st, now);
@@ -130,6 +146,9 @@ function Street({ st }) {
             </g>
           );
         })}
+        {dante && (now < dante + ZAPPED_MS
+          ? <Bolt x1={SHERIFF.x + STAR.x} y1={SHERIFF.y + STAR.y} x2={DANTE.x} y2={DANTE.y - 60} />
+          : <g transform={`translate(${DANTE.x} ${DANTE.y})`}><g className="hm-pop"><g transform={`scale(${DANTE.k})`}><Jar color={DANTE.color} /></g></g><g className="hm-tag" transform="translate(0 6)"><rect x="-62" width="124" height="40" rx="10" /><text y="21" fontSize="32" fill={DANTE.color}>Dante</text></g></g>)}
         {step && step.target !== 'shield' && !['slow'].includes(step.what) && <Beam key={seen.step} step={step} from={spotOf(step.id)} to={spotOf(step.target)} angle={aimAt(spotOf(step.id), step.target)} color={colorOf(st, step.id)} />}
         {early.filter(([, e]) => now < e.at + ZAPPED_MS).map(([id]) => {
           const p = spotOf(id);
@@ -256,11 +275,11 @@ function useStreetSounds({ st, s, stage, drawing, paused, r, seen, step }) {
 // ---------- before a bounty ----------
 function Ready({ st }) {
   const { secondsLeft } = useClock(st.timer);
-  useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3) playTick(0.6); }, [secondsLeft]);
+  useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3 && !hostBusy()) playTick(0.6); }, [secondsLeft]);
   useEffect(() => { const t = setTimeout(() => playMoo(0.6), st.round === 1 ? 1_700 : 300); return () => clearTimeout(t); }, []);
   return (
     <>
-      {st.round === 1 && <svg className="hm-space" viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><Stars /><circle cx="420" cy="230" r="90" fill="#FFE08A" /><circle cx="1490" cy="190" r="58" fill="#FF9E7A" /><g transform="translate(960 520) scale(1.5)"><Moon /></g></svg>}
+      {st.round === 1 && <Space />}
       <div className="hm-ready"><h1>{bountyTitle(st).replace(/^b/, 'B')}</h1><p>{st.round === 1 ? 'Last one standing gets the space cow.' : 'Everybody is out of their jar. The cow is back too.'}</p></div>
     </>
   );

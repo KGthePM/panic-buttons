@@ -86,7 +86,7 @@ const playHonk = steps([[0, 330], [230, 270]].map(([ms, hz]) => [ms, (c, o, v) =
   tone(c, o, 'sawtooth', hz, hz * 0.94, 0.2, 0.34 * v);
   tone(c, o, 'square', hz * 1.5, hz * 1.4, 0.2, 0.12 * v);
 }]));
-const FAKES = { tumbleweed: playTumbleweed, hiccup: playHiccup, honk: playHonk };
+const FAKES = { tumbleweed: playTumbleweed, hiccup: playHiccup, honk: playHonk, host: () => {} }; // a host: you hear them on the TV
 export const playFake = (kind, vol) => (FAKES[kind] ?? playHonk)(vol);
 
 // The jars, when somebody rattles.

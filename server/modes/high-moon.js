@@ -19,6 +19,7 @@
 import {
   SLIP, WIFI, canForce, earlyTap, forceFake, noteTap, reaction, signalNow, startWait, stopWait, timingText,
 } from '../engine/quick-tap.js';
+import { INTRO, hasHost } from '../engine/host.js';
 
 const MS = {
   ready: 4_000, // everyone walks into the circle
@@ -33,6 +34,7 @@ export const SHIELDS = 1;
 const POINTS = [10, 6, 4, 3, 2, 1]; // by place, then nothing
 const ZAP_POINTS = 2;
 const FAKE_KINDS = ['tumbleweed', 'hiccup', 'honk'];
+const HOST_FAKES = 0.45; // of the natural fake outs are somebody on the TV who can't keep quiet
 // Draws in a row that got nobody: this many until Sundown, then until whoever is
 // standing shares the bounty. A duel has its own count.
 const QUIET = { sundown: 2, share: 3, duel: 2 };
@@ -89,7 +91,7 @@ function stareDown(room) {
     min: STARE[0], max: STARE[1], odds,
     onFake: (f) => {
       if (!f.by) g.faked = true;
-      f.kind = room.rng.pick(FAKE_KINDS);
+      f.kind = !f.by && hasHost(room) && room.rng.next() < HOST_FAKES ? 'host' : room.rng.pick(FAKE_KINDS);
       room.emitRoom('moon:fake', fakeView(f));
       botsFallForIt(room, f);
     },
@@ -296,6 +298,8 @@ function endDraw(room) {
   rd.result = {
     duel: d.duel, before, sheriff: d.sheriff.map((s) => s.id), back, steps: timed, ms, deltas, sundown,
     gone, fastest: quick ? { id: quick.id, ms: quick.t } : null,
+    hold: 0, // how much longer it takes because a host is still talking
+    fooled: d.early.some((e) => e.fake?.kind === 'host') ? 'host' : d.caught.size ? 'rattle' : null,
   };
 }
 // When each shot is shown, so the TV and the phones tell it at the same moment.
@@ -414,6 +418,7 @@ export const highMoonMode = {
   name: 'High Moon',
   music: 'heavy-boots',
   quietIn: ['DRAW', 'REPLAY'], // the silence is the game
+  hostWaits: ['INTRO', 'READY', 'REPLAY', 'RIDE'], // Tank and Ruby get to finish, unless it's a draw
   minPlayers: 3,
   maxPlayers: 10,
 
@@ -437,11 +442,19 @@ export const highMoonMode = {
 
   firstPhase: 'READY',
 
+  onHostTalks(room, ms) {
+    if (room.phase === 'REPLAY' && room.roundData.result) room.roundData.result.hold += ms;
+  },
+
   onPlayerDisconnected(room) {
     if (room.phase === 'DRAW' && !room.timer.paused) endIfAllActed(room);
   },
 
   onPlayerKicked(room, id) {
+    if (room.phase === 'INTRO') { // no bounty yet
+      if (room.activePlayers().length < 2) room.setPhase('GAME_END');
+      return;
+    }
     const g = room.gameData;
     const rd = room.roundData;
     delete g.stats[id];
@@ -465,6 +478,8 @@ export const highMoonMode = {
   },
 
   phases: {
+    INTRO,
+
     // Into the circle, before the first draw of a bounty.
     READY: {
       onEnter(room) {
@@ -520,8 +535,8 @@ export const highMoonMode = {
       actions: { 'player:draw': draw, 'player:early': early, 'player:rattle': rattle },
     },
 
-    // The shots in slow motion, then the jars. How far it is: result.ms minus the
-    // time left on the timer, also after a pause.
+    // The shots in slow motion, then the jars. How far it is: result.ms + hold
+    // minus the time left on the timer, also after a pause.
     REPLAY: {
       onEnter(room) {
         room.roundData.draw = blankDraw();
@@ -564,7 +579,7 @@ export const highMoonMode = {
       const stats = Object.fromEntries(Object.entries(g.stats).map(([id, { shotAt, ...s }]) => [id, s]));
       out.end = { winners: g.winners ?? [], stats, grudge: grudge(g), order: g.order };
     }
-    if (!rd) return out;
+    if (!rd?.draw) return out; // nor during the intro
     const d = rd.draw;
     const lastFake = d.wait?.fakes.at(-1);
     return Object.assign(out, {
@@ -588,7 +603,7 @@ export const highMoonMode = {
 
   privateView(room, id) {
     const rd = room.roundData;
-    if (!rd) return { jarred: false, canRattle: false, shields: 0, aimed: null, late: 0 };
+    if (!rd?.draw) return { jarred: false, canRattle: false, shields: 0, aimed: null, late: 0 };
     const d = rd.draw;
     const jarred = inJar(rd, id);
     return {

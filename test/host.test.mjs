@@ -13,6 +13,8 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const CLIPS = read('../client/src/audio/host-clips.json');
 const SCRIPT = read('../scripts/dj_script.json').games;
 import * as wire from '../client/src/hotwire/host.js';
+import * as moon from '../client/src/highmoon/host.js';
+import { replayAt } from '../client/src/highmoon/moon-state.js';
 import { pieces } from '../client/src/audio/captions.js';
 
 beforeEach(() => mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: 1_800_000_000_000 }));
@@ -243,4 +245,114 @@ test('captions come in pieces that fit, in order, with nothing lost', () => {
     for (const x of all) assert.ok(x.text.length <= 40, x.text);
     all.forEach((x, i) => assert.ok(x.at < c.s && (i === 0 || x.at > all[i - 1].at)));
   }
+});
+
+// ---------- High Moon ----------
+const HM = CLIPS['high-moon'];
+
+test('High Moon: the lines fit the game', () => {
+  assert.equal(HM.color.length, PLAYER_COLORS_ORDER.length);
+  HM.color.forEach((c, i) => assert.ok(c.turns[0].text.startsWith(PLAYER_COLORS_ORDER[i])));
+  // A fake out is over well before the next thing can happen, and never sounds like the real one.
+  for (const c of HM['fake-out']) { assert.ok(c.s <= 2.2, c.file); assert.doesNotMatch(c.turns[0].text, /\b(draw|shoot|fire|zap|now|bell)\b/i); }
+  // Dante is out of his jar or in it. Either way every moment has something to say.
+  for (const inJar of [true, false]) {
+    for (const [moment, lines] of Object.entries(HM)) if (moment !== 'dante-jarred') assert.ok(lines.some(moon.fitsDante(inJar)), moment);
+  }
+  assert.ok(HM['dante-jarred'].every(moon.fitsDante(true)));
+  assert.ok(!HM['fake-out'].filter(moon.fitsDante(true)).some((c) => c.dj.startsWith('Dante')));
+});
+
+test('High Moon: one reaction to a draw, the best one', () => {
+  const zap = (id, target, t = 450) => ({ id, target, t, what: 'zap' });
+  const result = { duel: false, sheriff: [], back: [], steps: [zap('a', 'b')], gone: ['b'], fastest: { id: 'a', ms: 450 }, sundown: false, fooled: null };
+  const after = (r, more, rnd = 0.1) => moon.afterDraw({ result: { ...result, ...r }, next: 'draw', ...more }, () => rnd);
+  const about = (...a) => after(...a)?.moment ?? null;
+  assert.equal(moon.afterDraw({ result: null }), null, 'somebody left');
+  assert.equal(about({}), 'color');
+  assert.equal(about({}, {}, 0.9), null);
+  assert.equal(about({}, { next: 'ride' }), null);
+  assert.equal(about({}, { streak: 2 }), null);
+  assert.equal(about({ back: ['a', 'b'], sheriff: ['a', 'b'], fooled: 'host' }, { faker: 'Tank' }), 'early-all');
+  const early = { sheriff: ['b'], steps: [], fastest: null, fooled: 'host' };
+  assert.deepEqual(after(early, { faker: 'Dante Sparks', dante: true }), { moment: 'fell-for-it', only: [3] });
+  assert.equal(about(early, { faker: 'Ruby Nightcap' }), 'early');
+  assert.equal(about({}, { dante: true, next: 'duel', streak: 2 }), 'dante-jarred');
+  assert.equal(about({ sundown: true, gone: [] }), 'sundown');
+  assert.equal(about({ duel: true, gone: [], steps: [{ id: 'a', target: 'b', what: 'miss' }] }, { next: 'duel' }), 'duel-tie');
+  assert.equal(about({}, { next: 'duel', streak: 2 }, 0.9), 'duel', 'the first duel always');
+  assert.equal(about({}, { next: 'duel', streak: 2, said: ['duel'] }, 0.9), null);
+  assert.equal(about({ sheriff: ['b'], steps: [], fooled: 'rattle' }), 'rattle');
+  assert.equal(about({ sheriff: ['b', 'c'], steps: [] }), 'early-many');
+  assert.equal(about({ steps: [zap('a', 'b'), zap('b', 'c'), zap('c', 'd')], gone: ['b', 'c', 'd'] }), 'zap-many');
+  assert.equal(about({}, { payback: true }), 'payback');
+  assert.equal(about({}, { payback: true, said: ['payback'] }), 'color');
+  assert.equal(about({ steps: [zap('a', 'b'), { id: 'c', target: 'shield', what: 'shield' }] }), 'wasted-shield');
+  assert.equal(about({ steps: [], gone: [], fastest: null }), 'nobody');
+});
+
+test('High Moon: the ride and the end', () => {
+  const order = [{ id: 'a', place: 1 }, { id: 'b', place: 2 }];
+  const ride = (more) => moon.rideMoment({ order, out: [{ id: 'b', by: 'a' }], ...more }, () => 0.1);
+  assert.equal(ride(), 'ride');
+  assert.equal(ride({ order: [] }), null);
+  assert.equal(ride({ order: [order[0], { id: 'b', place: 1 }] }), 'ride-shared');
+  assert.equal(ride({ result: { duel: true, sheriff: ['b'] } }), 'ride-gift');
+  assert.equal(ride({ last: { winner: 'a', first: 'b' } }), 'ride-again');
+  assert.equal(ride({ last: { winner: 'a', first: 'b' }, said: ['ride-again'] }), 'ride');
+  assert.equal(ride({ last: { winner: 'b', first: 'a' } }), 'ride-comeback');
+  assert.equal(ride({ out: [{ id: 'b', by: null }] }), 'ride-no-zaps');
+  const end = (e, g) => moon.endMoment(e, { bounties: 3, bountiesWon: { a: 1 }, ...g }, () => 0.1);
+  assert.equal(end({}), null);
+  assert.equal(end({ winners: ['a', 'b'] }), 'tie');
+  assert.equal(end({ winners: ['a'] }), 'winner');
+  assert.equal(end({ winners: ['b'] }), 'winner-no-cow');
+  assert.equal(end({ winners: ['a'] }, { bountiesWon: { a: 3 } }), 'winner-all');
+  assert.equal(end({ winners: ['a'], grudge: {} }), 'winner-grudge');
+});
+
+test('High Moon: the replay waits for the punchline and stays where it was', () => {
+  const room = make({ game: 'high-moon' });
+  room.startGame();
+  assert.equal(room.phase, 'INTRO');
+  assert.doesNotThrow(() => { room.publicSnapshot(); room.mode.privateView(room, room.seats()[0].id); });
+  room.removePlayer(room.seats()[3].id);
+  assert.equal(room.phase, 'INTRO');
+  room.hostSkip();
+  assert.equal(room.phase, 'READY');
+  for (let i = 0; i < 9_000 && room.phase !== 'REPLAY'; i++) {
+    if (room.phase === 'DRAW') hostTalks(room, { phase: 'DRAW', round: 1, ms: 20_000 });
+    mock.timers.tick(10);
+  }
+  assert.equal(room.phase, 'REPLAY', 'talking never holds up a draw');
+  mock.timers.tick(500);
+  const at = () => { const st = room.publicSnapshot(); return replayAt(st, Date.now()); };
+  const before = at();
+  hostTalks(room, { phase: 'REPLAY', round: 1, ms: 15_000 });
+  assert.equal(left(room), 15_000);
+  assert.equal(at(), before);
+  const small = make({ game: 'high-moon' });
+  small.startGame();
+  for (const p of small.seats().slice(1)) small.removePlayer(p.id);
+  assert.equal(small.phase, 'GAME_END');
+});
+
+test('High Moon: some fake outs are the hosts, but not without a TV or with the DJs off', () => {
+  const kinds = (options) => {
+    const room = make({ game: 'high-moon', ...options });
+    const seen = [];
+    const emit = room.emitRoom.bind(room);
+    room.emitRoom = (e, p) => { if (e === 'moon:fake') seen.push(p); emit(e, p); };
+    for (let game = 0; game < 12; game++) {
+      room.startGame();
+      for (let i = 0; i < 60_000 && room.phase !== 'GAME_END'; i++) mock.timers.tick(20);
+    }
+    assert.ok(seen.length > 10);
+    assert.ok(seen.every((f) => !(f.rattle && f.kind === 'host')));
+    return seen.filter((f) => f.kind === 'host').length / seen.length;
+  };
+  const share = kinds();
+  assert.ok(share > 0.15 && share < 0.6, `${share}`);
+  assert.equal(kinds({ tv: false }), 0);
+  assert.equal(kinds({ djs: false }), 0);
 });

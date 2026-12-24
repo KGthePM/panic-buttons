@@ -108,7 +108,7 @@ export const GAMES = [
     LobbyArt: TownLobby,
     listen: listenHighMoon,
     howTo: howToDraw,
-    title: (st) => `High Moon, ${bountyTitle(st)}`,
+    title: (st) => (st.phase === 'INTRO' ? 'High Moon' : `High Moon, ${bountyTitle(st)}`),
     // Reaching for a target mustn't open the host's menu, so the crown takes a hold.
     holdRemote: (st) => ['READY', 'DRAW', 'REPLAY'].includes(st.phase),
     skipLabel: (st) => (st.phase === 'DRAW' ? 'End the wait' : 'Skip ahead'),

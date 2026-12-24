@@ -5,6 +5,7 @@
 // A game joins in with two lines in its mode:
 //   phases: { INTRO, ... }           the intro, skipped when nobody could hear it
 //   hostWaits: ['INTRO', 'BREAK']    phases that wait for the end of a sentence
+//   onHostTalks(room, ms)            optional: a phase just got this much longer
 const NO_WORD = 3_000; // the TV says nothing: on with the game
 const LONGEST = 25_000;
 
@@ -13,7 +14,8 @@ export const INTRO = {
   onTimeout(room) { return { to: room.mode.firstPhase }; },
   actions: {},
 };
-export const wantsIntro = (room) => !!room.mode.phases.INTRO && room.radio.djs && room.tvSockets.size > 0;
+export const hasHost = (room) => room.radio.djs && room.tvSockets.size > 0;
+export const wantsIntro = (room) => !!room.mode.phases.INTRO && hasHost(room);
 
 // The TV: "I'll be talking for ms". An intro lasts as long as that, any other
 // phase only gets longer. It names the phase, so a late message changes nothing.
@@ -21,8 +23,10 @@ export function hostTalks(room, { phase, round, ms } = {}) {
   if (phase !== room.phase || round !== room.round || !room.mode?.hostWaits?.includes(phase)) return {};
   if (!Number.isFinite(ms) || ms <= 0 || !room.timerHandle || room.timer.paused || !room.radio.djs) return {};
   const need = Math.min(ms, LONGEST);
-  if (phase !== 'INTRO' && need <= room.timer.endsAt - Date.now()) return {};
+  const longer = need - (room.timer.endsAt - Date.now());
+  if (phase !== 'INTRO' && longer <= 0) return {};
   room.startTimer(need, { raw: true });
+  room.mode.onHostTalks?.(room, longer);
   room.broadcast();
   return {};
 }

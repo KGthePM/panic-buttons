@@ -49,5 +49,12 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **Long lines:** pass `split` to `sayHost` for captions in pieces.
 - `client/src/hotwire/host.js` and `useHost.js` are the example for a game with a secret.
 
+## What High Moon added (done Dec 24)
+- **The hosts can be part of the game.** In the silence before the bell Tank sees a duck, or Dante can't wait, and that is the fake out. The server decides when (`kind: 'host'`), the TV decides who. When it's Dante, the sheriff zaps him too: he sits in a jar in the corner for the rest of the bounty and talks from inside it.
+- **An effect on a voice needs its reason on screen.** On the audition page Dante's jar sounded like a bad, robotic voice until the owner knew he was in a jar. Hence the jar in the corner and "Dante, in a jar" in the captions.
+- **Kokoro says a line a little differently every time.** Keep the clips the owner approved, and put those in the game: render for the captions' timing, then copy the approved files over it.
+- **Kokoro grades its voices** (VOICES.md on its page). A low grade is no reason to recast somebody who sounds good. Compare by ear first.
+- **A replay can wait for a punchline too:** `onHostTalks` in the mode keeps the replay where it was.
+
 ## Next
-Sewer Slap with Kiki Pop, Mayday with Miles Overdue, Last Rocket Out with Sunny Burns, High Moon with Tank. Only for games that make the final cut.
+Sewer Slap with Kiki Pop, Mayday with Miles Overdue, Last Rocket Out with Sunny Burns. Only for games that make the final cut.

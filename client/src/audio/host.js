@@ -29,6 +29,9 @@ const save = (heard) => { try { localStorage.setItem(HEARD, JSON.stringify(heard
 // ms until the host is done, 0 when quiet.
 export const hostBusy = () => (now ? Math.max(1, now.endsAt - Date.now()) : 0);
 
+// The line that is on or about to be: { file, dj, s, turns }, or null.
+export const hostLine = () => now?.clip ?? null;
+
 // { who, text } while somebody can be heard, else null.
 export const hostNow = () => caption;
 
@@ -46,10 +49,10 @@ export function hushHost() {
 }
 
 // One line about `moment`, `delay` ms from now, no longer than `max` seconds.
-// only: just this one of its lines, or a list of them. split: captions in pieces
+// only: just this one of its lines, or a list of them. fits: (clip) => may it be this one? split: captions in pieces
 // of about this many characters. Returns how long it takes in ms, delay included, or 0 if there is nothing to say.
-export function sayHost(game, moment, { delay = 0, max = Infinity, only = null, split = 0 } = {}) {
-  const { clip, heard } = drawLine((CLIPS[game]?.[moment] ?? []).filter((c, i) => c.s <= max && (only === null || [only].flat().includes(i))), load());
+export function sayHost(game, moment, { delay = 0, max = Infinity, only = null, fits = () => true, split = 0 } = {}) {
+  const { clip, heard } = drawLine((CLIPS[game]?.[moment] ?? []).filter((c, i) => c.s <= max && (only === null || [only].flat().includes(i)) && fits(c)), load());
   if (!clip) return 0;
   save(heard);
   hushHost();

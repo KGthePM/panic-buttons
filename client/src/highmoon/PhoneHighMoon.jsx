@@ -19,7 +19,9 @@ export default function PhoneHighMoon({ st, priv }) {
   const id = priv.playerId;
   const shot = useGame((g) => g.moon.early[id]?.out); // by the sheriff, just now
   let screen;
-  if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
+  // The TV is talking. The host may have heard it before.
+  if (st.phase === 'INTRO') screen = <Still><h1>Listen to Tank and Ruby</h1><Me st={st} id={id} pose="still" /><p>They’re on the TV. The one yelling is Dante.</p>{st.hostId === id && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}</Still>;
+  else if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
   else if (!st.circle.includes(id)) screen = <Still><h1>You’re in the next bounty</h1><p>Watch how they do it.</p></Still>;
   else if (st.phase === 'READY') screen = <Ready st={st} id={id} />;
   else if (st.phase === 'RIDE') screen = <Ride st={st} id={id} />;

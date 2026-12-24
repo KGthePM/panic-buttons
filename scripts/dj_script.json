@@ -10,7 +10,8 @@
     "Lefty": { "voice": "am_puck", "speed": 1.12 },
     "The Other Lefty": { "voice": "bm_lewis", "speed": 1.08 },
     "Roxy Fuse": { "voice": "af_kore", "speed": 1.08 },
-    "Dante Sparks": { "voice": "am_echo", "speed": 1.1 }
+    "Dante Sparks": { "voice": "am_echo", "speed": 1.1 },
+    "Dante Sparks, in a jar": { "voice": "am_echo", "speed": 1.05, "jar": true }
   },
   "stations": {
     "cold-sweat": [
@@ -598,6 +599,483 @@
         ["Lefty: They never blew up! Not once!",
          "The Other Lefty: Not a scorch mark. Search their pockets."],
         "Roxy Fuse: Never got burned once. Beautiful. Now I don't trust you at all."
+      ]
+    },
+    "high-moon": {
+      "intro": [
+        [
+          "Tank: Howdy, everybody! I'm Tank! When the bell rings, tap who you want to zap, or tap Shield. Go too early, and the sheriff zaps you. Last one standing gets the cow!",
+          "Ruby Nightcap: That was very clear, sweetheart.",
+          "Tank: Can everybody get a cow?",
+          "Ruby Nightcap: No, Tank."
+        ],
+        [
+          "Ruby Nightcap: Welcome to High Moon. One bell, one cow, and a room full of bad intentions. Wait for the bell, then tap who to zap, or tap Shield. Last one standing takes the cow.",
+          "Tank: Her name is Brisket!",
+          "Ruby Nightcap: ... Who told you that?",
+          "Tank: The menu!"
+        ],
+        [
+          "Dante Sparks: Dante Sparks! Fastest gun on the moon!",
+          "Ruby Nightcap: He goes before the bell, darlings. Every time. And the sheriff zaps anyone who does. So wait for the bell, then pick who to zap.",
+          "Dante Sparks: It's called passion!",
+          "Ruby Nightcap: It's called a jar."
+        ],
+        "Tank: Okay. Gunfight rules. Wait for the bell. Then tap somebody to zap them, or tap Shield, and feel safe. Go early, and the sheriff gets you. And if you get zapped, you go in a jar. It's okay. I put little pillows in the jars.",
+        [
+          "Ruby Nightcap: Wait for the bell. Then tap whoever has it coming, or tap Shield. Last one standing takes the cow.",
+          "Tank: What if they're all friends?",
+          "Ruby Nightcap: Then it'll be quicker. Friends know where to aim."
+        ],
+        [
+          "Dante Sparks: Wait for the bell, then zap somebody! Or tap Shield, if you're a coward! Last one standing gets the cow!",
+          "Tank: I'd tap Shield.",
+          "Dante Sparks: You're the size of a barn!",
+          "Tank: I have a lot to protect."
+        ]
+      ],
+      "intro-again": [
+        "Tank: You came back! Brisket missed you! She can't show it. She's a cow.",
+        "Ruby Nightcap: Back again, darlings. I washed the jars. Most of them.",
+        "Ruby Nightcap: You know how it works. First the bell, then the betrayal.",
+        [
+          "Dante Sparks: This is my night!",
+          "Ruby Nightcap: You said that last night.",
+          "Dante Sparks: I'm building up to it!"
+        ],
+        [
+          "Tank: Same rules! Wait for the bell. Zap somebody. Be nice.",
+          "Ruby Nightcap: That last one isn't a rule, Tank.",
+          "Tank: I know. I just snuck it in."
+        ],
+        [
+          "Dante Sparks: I practiced all day! Against the mirror!",
+          "Ruby Nightcap: Who won?",
+          "Dante Sparks: ... It was close."
+        ]
+      ],
+      "fake-out": [
+        "Tank: Hello, Brisket!",
+        "Tank: Hey, look, a duck!",
+        "Tank: Ding dong!",
+        "Tank: Who wants cookies?",
+        "Tank: Oops! Sorry!",
+        "Ruby Nightcap: Last orders, darlings.",
+        "Dante Sparks: Watch this!",
+        "Dante Sparks: Piece of cake!",
+        "Dante Sparks: That cow is mine!",
+        "Dante Sparks: Nobody's faster than me!"
+      ],
+      "fell-for-it": [
+        "Tank: That was me! I'm so sorry!",
+        "Tank: I was just saying hi!",
+        [
+          "Tank: Oh no. Did I do that?",
+          "Ruby Nightcap: Yes, sweetheart. Do it again."
+        ],
+        "Ruby Nightcap: I'd apologize for him. But I had money on it.",
+        [
+          "Tank: I didn't mean to! I just get excited!",
+          "Ruby Nightcap: So did they."
+        ]
+      ],
+      "dante-jarred": [
+        "Dante Sparks, in a jar: I'm fine! I meant to do that!",
+        "Dante Sparks, in a jar: Hey! It's nice in here!",
+        [
+          "Dante Sparks, in a jar: Ruby! Let me out!",
+          "Ruby Nightcap: Say please.",
+          "Dante Sparks, in a jar: ... Never!"
+        ],
+        [
+          "Dante Sparks, in a jar: I was fast, though! Right?",
+          "Ruby Nightcap: Very fast, darling. Nobody asked you to be."
+        ],
+        [
+          "Tank: Dante's in the jar again.",
+          "Dante Sparks, in a jar: Tell them my story!",
+          "Tank: It's really short."
+        ],
+        [
+          "Tank: I put a pillow in there for you.",
+          "Dante Sparks, in a jar: I'm not using the pillow! ... It's a good pillow."
+        ]
+      ],
+      "early": [
+        "Ruby Nightcap: The bell, darling. It's the loud thing.",
+        "Ruby Nightcap: Too soon. Just like my second wedding.",
+        "Ruby Nightcap: The sheriff never misses. He never calls, either.",
+        "Ruby Nightcap: All you had to do was nothing.",
+        "Tank: They were just excited!",
+        "Tank: The sheriff is so strict!",
+        "Dante Sparks: Hey! That's my move!",
+        "Dante Sparks: They weren't early! The bell was late!"
+      ],
+      "early-many": [
+        "Ruby Nightcap: A group booking. I'll get the big jar.",
+        "Ruby Nightcap: One of them flinched, and the rest had to have one, too.",
+        "Tank: He got a whole bunch of them!",
+        "Dante Sparks: My people!"
+      ],
+      "early-all": [
+        [
+          "Tank: He zapped everybody!",
+          "Ruby Nightcap: Well. That's one way to close early."
+        ],
+        "Ruby Nightcap: Nobody could wait. Not one of you. And they let you drive.",
+        "Dante Sparks: That's the most beautiful thing I've ever seen!"
+      ],
+      "rattle": [
+        "Ruby Nightcap: Careful. The pickles are fighting back.",
+        "Ruby Nightcap: Beaten by a jar. I'd leave town.",
+        "Tank: The jars are mad at you!",
+        [
+          "Tank: Somebody in a jar did that!",
+          "Ruby Nightcap: Spite, darling. It keeps very well in glass."
+        ]
+      ],
+      "zap": [
+        "Tank: Right in the hat!",
+        "Tank: Not them! I liked them!",
+        "Tank: Into the jar, buddy.",
+        "Tank: I'll bring you a snack!",
+        "Tank: That's not very neighborly.",
+        "Ruby Nightcap: Pickled.",
+        "Ruby Nightcap: One more for the shelf.",
+        "Ruby Nightcap: Nothing personal. Except that it was.",
+        "Ruby Nightcap: I saw that coming. I said nothing.",
+        "Ruby Nightcap: And they came here together.",
+        "Ruby Nightcap: Rude. Accurate, but rude.",
+        "Dante Sparks: I taught them that!",
+        "Dante Sparks: I would've been faster!",
+        "Dante Sparks: Lights out, cowboy!"
+      ],
+      "zap-many": [
+        "Ruby Nightcap: I'm going to need more jars.",
+        "Ruby Nightcap: That's not a gunfight. That's a family dinner.",
+        "Tank: It's raining hats!",
+        "Dante Sparks: Now that's a party!",
+        [
+          "Tank: Can everybody say sorry?",
+          "Ruby Nightcap: They can't hear you, sweetheart. They're in glass."
+        ]
+      ],
+      "color": [
+        "Ruby Nightcap: Gold. The fake kind.",
+        "Tank: Mint! Stays fresh in the jar!",
+        "Ruby Nightcap: Purple. And now it's jam.",
+        "Tank: Blue! Now I'm blue, too!",
+        "Ruby Nightcap: Coral. Back in the aquarium.",
+        "Ruby Nightcap: Lime. I'll get the tequila.",
+        "Dante Sparks: Pink! Tickled pink!",
+        "Tank: Teal! I was rooting for teal!",
+        "Ruby Nightcap: Sand. There's plenty more outside.",
+        "Ruby Nightcap: White. You're supposed to wave it, darling."
+      ],
+      "payback": [
+        "Ruby Nightcap: And that settles the bill.",
+        "Ruby Nightcap: They remembered. They always remember.",
+        "Tank: Okay, now you're even! Now hug!",
+        "Dante Sparks: Payback! With interest!",
+        [
+          "Tank: Revenge doesn't make you feel better.",
+          "Ruby Nightcap: Look at that smile, Tank.",
+          "Tank: ... Okay. It helped a little."
+        ]
+      ],
+      "ganged-up": [
+        "Ruby Nightcap: All of you, at the same person? What did you do, darling?",
+        "Ruby Nightcap: Isn't it lovely when a whole room agrees on something?",
+        "Tank: Hey! One at a time! There's a line!",
+        [
+          "Tank: Why is everybody picking on them?",
+          "Ruby Nightcap: Have you met them?"
+        ]
+      ],
+      "blocked": [
+        "Ruby Nightcap: Turned down. In front of everybody.",
+        "Ruby Nightcap: Somebody knows their friends.",
+        "Tank: Good shield! Good, good shield!",
+        "Tank: Safe! Like a little turtle!",
+        "Dante Sparks: Boo! That's just an umbrella!"
+      ],
+      "wasted-shield": [
+        "Ruby Nightcap: A shield, and nobody even aimed at them. That has to sting more.",
+        "Tank: They got all ready, and nobody came. That was my birthday.",
+        [
+          "Dante Sparks: All dressed up, and nobody shot at them!",
+          "Ruby Nightcap: You'd know, darling."
+        ]
+      ],
+      "too-slow": [
+        "Ruby Nightcap: So close. They're going to say it was the phone.",
+        "Ruby Nightcap: A lovely shot. It would have been.",
+        "Tank: They were still thinking! Thinking is good!",
+        "Dante Sparks: Did they stop for directions?",
+        "Dante Sparks: My grandma draws faster! And she's in a jar!"
+      ],
+      "already-gone": [
+        "Ruby Nightcap: They shot an empty pair of boots.",
+        "Tank: They already left, buddy.",
+        "Dante Sparks: Shooting the leftovers!"
+      ],
+      "fastest": [
+        "Ruby Nightcap: Quick hands. Somebody count the silverware.",
+        "Tank: So fast! My snack is still in the air!",
+        "Dante Sparks: That finger's been to the gym!"
+      ],
+      "slowpokes": [
+        "Ruby Nightcap: It's a gunfight, darlings. Not a picnic.",
+        [
+          "Dante Sparks: I grew a beard waiting for that!",
+          "Tank: It looks nice."
+        ]
+      ],
+      "nobody": [
+        "Tank: Nobody got hurt! Best one yet!",
+        "Ruby Nightcap: All that staring, and nothing happened. I've been on that date.",
+        "Ruby Nightcap: The cow is embarrassed for you.",
+        "Dante Sparks: That's it? I ironed a shirt for this!",
+        [
+          "Tank: See? They don't want to fight!",
+          "Ruby Nightcap: Give them a minute, Tank. And a grudge."
+        ]
+      ],
+      "sundown": [
+        "Ruby Nightcap: No more shields. Now we find out who your friends are.",
+        "Ruby Nightcap: The shields are gone. I sold them.",
+        [
+          "Tank: They took the shields! What am I going to hide behind?",
+          "Ruby Nightcap: Nothing, sweetheart. There is nothing that size."
+        ],
+        [
+          "Dante Sparks: Sundown! No shields! No shirt!",
+          "Ruby Nightcap: Keep the shirt on, Dante."
+        ]
+      ],
+      "duel": [
+        [
+          "Ruby Nightcap: Two left.",
+          "Tank: Maybe they'll share the cow!",
+          "Ruby Nightcap: Which half would you like?",
+          "Tank: ... Don't listen to her, Brisket."
+        ],
+        [
+          "Tank: Brisket, close your eyes.",
+          "Ruby Nightcap: She's chewing, Tank.",
+          "Tank: She chews when she's scared."
+        ],
+        [
+          "Ruby Nightcap: Two outlaws. No shields. Nowhere to hide.",
+          "Tank: They could just talk about it.",
+          "Ruby Nightcap: They did, Tank. That's how it started."
+        ],
+        [
+          "Dante Sparks: A duel! I've been in eleven duels!",
+          "Ruby Nightcap: And?",
+          "Dante Sparks: I'm on first name terms with the doctor!"
+        ],
+        "Tank: Only two left. I can't look. Somebody hold my hand. Somebody big.",
+        "Ruby Nightcap: Two left. One of them gets a cow. The other gets a lid."
+      ],
+      "duel-tie": [
+        [
+          "Tank: They both missed! It's a sign!",
+          "Ruby Nightcap: It's a sign they need glasses."
+        ],
+        "Ruby Nightcap: At exactly the same time. Most couples never manage that.",
+        "Dante Sparks: A tie! I hate ties! I've never even worn one!"
+      ],
+      "between": [
+        [
+          "Tank: I knitted Brisket a sweater.",
+          "Ruby Nightcap: She's a cow, Tank.",
+          "Tank: I know. It has four sleeves."
+        ],
+        [
+          "Tank: Ruby? What was in these jars before?",
+          "Ruby Nightcap: The last person who asked me that."
+        ],
+        [
+          "Dante Sparks: Nobody's ever beaten me after the bell!",
+          "Ruby Nightcap: You've never made it to the bell.",
+          "Dante Sparks: So nobody's ever beaten me!"
+        ],
+        [
+          "Tank: Brisket gave me a kiss!",
+          "Ruby Nightcap: She was eating your hat.",
+          "Tank: With love."
+        ],
+        [
+          "Dante Sparks: Do you know what they call me in this town?",
+          "Ruby Nightcap: Yes.",
+          "Dante Sparks: ... Is it the good one?",
+          "Ruby Nightcap: No."
+        ],
+        [
+          "Tank: Are the two suns married?",
+          "Ruby Nightcap: They meet once a day, and somebody always gets shot.",
+          "Tank: So... yes?"
+        ],
+        [
+          "Tank: I was in a gunfight once. I brought soup.",
+          "Ruby Nightcap: Who won?",
+          "Tank: Everybody had soup."
+        ],
+        [
+          "Dante Sparks, in a jar: How do I get out of this jar?",
+          "Ruby Nightcap: The lid turns to the left.",
+          "Dante Sparks, in a jar: ... I've been in here for four years!"
+        ],
+        [
+          "Ruby Nightcap: I made good money on that one.",
+          "Tank: You bet on who wins?",
+          "Ruby Nightcap: I bet on who cries. You've been very good to me, Tank."
+        ],
+        [
+          "Tank: Do you think Brisket knows that she's the prize?",
+          "Ruby Nightcap: She's met the winners, Tank.",
+          "Tank: And?",
+          "Ruby Nightcap: She's been asking about trains."
+        ],
+        [
+          "Tank: The sheriff winked at me!",
+          "Ruby Nightcap: He's made of tin, sweetheart.",
+          "Tank: ... It was a slow wink."
+        ],
+        [
+          "Dante Sparks: Ruby! Just one drink! You and me!",
+          "Ruby Nightcap: When the bell rings, Dante.",
+          "Dante Sparks: It rang an hour ago!",
+          "Ruby Nightcap: And you missed it. What a shame."
+        ],
+        "Tank: Okay, everybody's out of the jars! Drink some water. Tell somebody you love them. And... back to the shooting.",
+        "Ruby Nightcap: I buried three husbands on this moon. Only one of them complained.",
+        "Ruby Nightcap: A little advice. Watch the quiet one. There's always a quiet one. And now you're all looking at each other. Lovely.",
+        "Ruby Nightcap: Somebody here got zapped by the person who drove them. Think about that. All the way home."
+      ],
+      "ride": [
+        "Tank: Goodbye, Brisket! Text me when you get there!",
+        "Tank: Feed her at six! She likes the crusts cut off! And sing to her! Only slow songs!",
+        "Ruby Nightcap: One outlaw, one cow, two suns. I'd cry, but I've smelled the cow.",
+        "Ruby Nightcap: One rides off into the suns. The rest of you look lovely in glass.",
+        [
+          "Dante Sparks: That should've been me!",
+          "Ruby Nightcap: The rider, or the cow?",
+          "Dante Sparks: I'm not picky!"
+        ],
+        [
+          "Tank: She looked back! Did you see that? She looked back at me!",
+          "Ruby Nightcap: You're holding a sandwich, Tank."
+        ],
+        [
+          "Ruby Nightcap: And off they go, into the suns.",
+          "Tank: Isn't it really hot in there?",
+          "Ruby Nightcap: Nobody's ever come back to complain."
+        ],
+        [
+          "Tank: They look so happy together.",
+          "Ruby Nightcap: She'll be back by dinner.",
+          "Tank: For dinner?",
+          "Ruby Nightcap: I chose my words very carefully."
+        ]
+      ],
+      "ride-again": [
+        "Ruby Nightcap: The same one, twice in a row. Take a good look, darlings. That's what a target looks like.",
+        [
+          "Tank: The same one again! Brisket has a favorite!",
+          "Ruby Nightcap: The rest of you know what to do about that."
+        ],
+        [
+          "Dante Sparks: They won again? Check their boots!",
+          "Ruby Nightcap: For what?",
+          "Dante Sparks: I don't know! Speed!"
+        ]
+      ],
+      "ride-no-zaps": [
+        [
+          "Tank: They won, and they didn't zap anybody!",
+          "Ruby Nightcap: Everybody else did the work. That's called management."
+        ],
+        "Ruby Nightcap: Not one zap, and they got the cow. Never trust the polite ones."
+      ],
+      "ride-gift": [
+        [
+          "Ruby Nightcap: They won it by standing still.",
+          "Tank: Hey! That's my best move, too!"
+        ],
+        [
+          "Dante Sparks: Too early! In the final duel! Who does that?",
+          "Ruby Nightcap: I keep a list, Dante. It's one name."
+        ]
+      ],
+      "ride-shared": [
+        [
+          "Tank: They're sharing! I knew it! I knew they were nice!",
+          "Ruby Nightcap: Don't cry on the cow, Tank."
+        ],
+        "Ruby Nightcap: All that dust, all that staring, and it ends in friendship. Disgusting."
+      ],
+      "ride-comeback": [
+        [
+          "Tank: They were the first one in a jar last time! And now look!",
+          "Ruby Nightcap: A little time in glass. It does wonders for the character."
+        ],
+        "Ruby Nightcap: First one jarred, and then the last one standing. I do love a grudge with legs."
+      ],
+      "winner": [
+        [
+          "Ruby Nightcap: The cow goes to the winner.",
+          "Tank: I packed her a bag.",
+          "Ruby Nightcap: What's in it?",
+          "Tank: Me."
+        ],
+        [
+          "Dante Sparks: Good shooting! You and me, tomorrow, at noon!",
+          "Ruby Nightcap: He'll be there by eleven."
+        ],
+        [
+          "Tank: Everybody did so good! Group hug!",
+          "Ruby Nightcap: Half of them shot the other half.",
+          "Tank: That's why they need it!"
+        ],
+        [
+          "Tank: Can the winner keep a jar, too?",
+          "Ruby Nightcap: Those are my jars, Tank.",
+          "Tank: What do you need so many jars for?",
+          "Ruby Nightcap: ... Have some more soup, sweetheart."
+        ],
+        "Ruby Nightcap: We have a winner. The losers are buying. The losers are also in jars. So I'll just help myself to their wallets.",
+        "Ruby Nightcap: Congratulations, darling. Quickest hands on the moon. I'll be counting my spoons."
+      ],
+      "winner-all": [
+        [
+          "Dante Sparks: They won every single one! That's not fair!",
+          "Ruby Nightcap: No. It's expensive. I bet on you."
+        ],
+        [
+          "Tank: They won them all! Brisket only knows one person now!",
+          "Ruby Nightcap: She's thrilled. Look at her. Chewing."
+        ]
+      ],
+      "winner-no-cow": [
+        [
+          "Tank: They won, and they never even got to ride the cow!",
+          "Ruby Nightcap: They never touched the cow, and walked off with the ranch. I taught somebody well."
+        ]
+      ],
+      "winner-grudge": [
+        "Ruby Nightcap: Somebody here aimed at the same person all night. That's not a strategy, darling. That's a crush.",
+        [
+          "Tank: One of you kept on shooting at the same friend.",
+          "Ruby Nightcap: It's up there on the screen. I'd change seats."
+        ]
+      ],
+      "tie": [
+        [
+          "Ruby Nightcap: It's a tie. Too many winners, and only one cow.",
+          "Tank: Shared custody! I get weekends!"
+        ]
       ]
     }
   }
