@@ -12,21 +12,26 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | Spec reviewed Dec 23, not built. **Next: Phase 1** | `SPEC-last-rocket-out.md` (the box at the top wins) |
-| **High Moon** | Spec reviewed Dec 23, not built. After Last Rocket Out has been played | `SPEC-high-moon.md` (the box at the top wins) |
+| **High Moon** | Spec reviewed Dec 23, not built. Right after Last Rocket Out's Phase 2 | `SPEC-high-moon.md` (the box at the top wins) |
 
-The steps for the two new games are in `PLAN-new-games.md`. Not every game may make the final cut (Dec 23).
+The steps for the two new games are in `PLAN-new-games.md`. Both get built first, then people test them (Dec 23). Not every game may make the final cut.
 
 ## Prompt for the next chat
 
 ```
-We're continuing Panic Buttons in this repo. All four games and the
-music radio are built and playable. Read docs/HANDOFF.md, docs/BUILD-LOG.md and
-section 2 (pack rules) of docs/PLAN-panic-buttons.md.
+We're continuing Panic Buttons in this repo. The first four games and
+the music radio are built and playable. Now two new ones: Last Rocket Out, then High Moon.
+Read docs/HANDOFF.md, docs/PLAN-new-games.md, docs/SPEC-last-rocket-out.md (the box at
+the top wins), the newest entries and "Adding a game" in docs/BUILD-LOG.md, and section 2
+(pack rules) of docs/PLAN-panic-buttons.md.
 The PC can host, and dev mode can be used without a phone.
 The radio has DJs now ("Radio DJs" in the handoff).
 The radio can shuffle too ("Shuffle").
-Next: Last Rocket Out, Phase 1 (docs/PLAN-new-games.md, then docs/SPEC-last-rocket-out.md).
-Later: the rest of the dev controls ("Next up"), bots with personalities first. Also fix what came out of playing on real phones ("Waiting on the owner").
+This chat: Last Rocket Out, Phase 1 only. The rules on the server with bots, tests and a
+simulator, shown as "coming soon". No screens. Then update the build log and this handoff,
+commit, merge into main, and stop.
+Later: the rest of the dev controls ("Next up"), and what came out of playing on real
+phones ("Waiting on the owner").
 ```
 
 ## Done Dec 23: the PC can host

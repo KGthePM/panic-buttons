@@ -6,12 +6,12 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 
 > **Review, Dec 23, before building (this box wins over the text below)**
 >
-> Numbers come from a rough simulation with the reaction times in the server log from the first game night. **Waiting on the owner** marks what he can still change.
+> Numbers come from a rough simulation with the reaction times in the server log from the first game night.
 >
 > **Fixed gaps**
 > - **The final duel was often skipped.** One draw can zap several outlaws, so about 1 bounty in 4 or 5 ended without it. Now **shots stop counting once two are standing**, also when a tie would leave fewer. Only the sheriff can still take it below two: one left wins on the spot, nobody left replays the draw.
-> - **Hiding was the best way to win.** With 2 shields and 6 players, somebody who always shields first won 27% of the time (fair is 17%). With **1 shield per bounty** it's 23%, and zaps are worth points. A bounty only has 2 or 3 draws anyway. **Waiting on the owner.**
-> - **Bounties are much shorter than 3-5 minutes:** about 30 s with 3 players, 50 s with 6, a minute with 10. So a game is **3 bounties** (setting: 1, 3 or 5), and everyone is back in for each one. **Waiting on the owner.**
+> - **Hiding was the best way to win.** With 2 shields and 6 players, somebody who always shields first won 27% of the time (fair is 17%). With **1 shield per bounty** it's 23%, and zaps are worth points. A bounty only has 2 or 3 draws anyway (agreed Dec 23).
+> - **Bounties are much shorter than 3-5 minutes:** about 30 s with 3 players, 50 s with 6, a minute with 10. So a game is **3 bounties** (setting: 1, 3 or 5), and everyone is back in for each one (agreed Dec 23).
 > - **Finding the right button under pressure.** Reading up to 9 names in half a second breaks the pack rule about reading. The targets are already visible while you wait, dimmed and in the same places, so you can pick your victim. The bell only lights them up.
 > - **Early means pressing a button** (a target, Shield or ZAP), not brushing the edge of the screen. Out is a hard penalty for a thumb that slipped. The first second is ignored.
 > - **Phones wait for the TV.** "You got zapped by Sam" shows when the replay reaches that shot, or the phone spoils it.
@@ -37,7 +37,7 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 >
 > **Different enough from Last Rocket Out?** Both are "wait, then tap first" and end in a two-player tap race. Here the fun is who you pick and who picked you, so the screens should be about that: the replay, the names, the grudges. If the two feel alike when played, keep the better one.
 >
-> **Kept as written:** firing early is out (you're back within a minute), fake outs 1 in 3, mutual zaps both out, jars, Sundown, scoring in section 6. Wake Lock needs HTTPS, so phones use the pack's silent video.
+> **Kept as written:** firing early is out (you're back within about a minute; the owner agreed, Dec 23), fake outs 1 in 3, mutual zaps both out, jars, Sundown, scoring in section 6. Wake Lock needs HTTPS, so phones use the pack's silent video.
 
 Pack: Panic Buttons. Built on the Panic Buttons engine, separate from the earlier project.
 

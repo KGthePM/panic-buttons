@@ -6,13 +6,14 @@ Dec 23, 2026. Last Rocket Out first, then High Moon. One phase per chat, as with
 |---|---|---|
 | 1. Last Rocket Out, Phase 1 | Rules on the server, bots, simulator. Shown as "coming soon" | Full games with fake players pass, `npm test` passes |
 | 2. Last Rocket Out, Phase 2 | Phone, TV, sound. The menu gets room for six games | Playable from the menu |
-| 3. **The owner plays it** | Keep, change or drop | The owner decides |
-| 4. High Moon, Phase 1 | Rules on the server, bots, simulator | As in step 1 |
-| 5. High Moon, Phase 2 | Phone, TV, sound | Playable from the menu |
-| 6. **The owner plays it** | Keep, change or drop, next to Last Rocket Out | The owner decides |
-| 7. Phase 3, polish | Only for games that stay | |
+| 3. High Moon, Phase 1 | Rules on the server, bots, simulator | As in step 1 |
+| 4. High Moon, Phase 2 | Phone, TV, sound | Playable from the menu |
+| 5. **Human testing, both games** | Keep, change or drop each one | The owner decides |
+| 6. Phase 3, polish | Only for games that stay | |
 
-**Why this order:** both games run on the same thing: a hidden wait, a signal shown everywhere at once, and the first tap wins. Last Rocket Out is the simpler one to build that with. Playing it before High Moon starts means High Moon gets a core that feels right.
+**Both games get built before anyone tests them** (Dec 23). Don't wait for a playtest between steps 2 and 3.
+
+**Why this order:** both games run on the same thing: a hidden wait, a signal shown everywhere at once, and the first tap wins. Last Rocket Out is the simpler one to build that with. High Moon then reuses it. If testing shows the core feels off, fix it once for both.
 
 ## Rules for the build
 - **Easy to drop.** Not every game may make the final cut (Dec 23). Each game stays in its own files (server mode, client folder, tests) plus its lines in the two game lists. Taking one out never touches another game.

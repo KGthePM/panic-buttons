@@ -6,12 +6,12 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 
 > **Review, Dec 23, before building (this box wins over the text below)**
 >
-> Numbers come from a rough simulation with the reaction times and wifi delays in the server log from the first game night (people react in 262 to 462 ms, taps arrive up to 0.32 s late). **Waiting on the owner** marks what he can still change.
+> Numbers come from a rough simulation with the reaction times and wifi delays in the server log from the first game night (people react in 262 to 462 ms, taps arrive up to 0.32 s late).
 >
 > **Fixed gaps**
 > - **Mashing won the game.** Taps while the lava churned did nothing, so hammering the screen hit a rock the moment it appeared. Now any early tap is a slip, also during the eruption and the final jump, and another tap while you wait for your rocks starts that wait over. Taps in the first second of an eruption are ignored, or people still tapping from the last jump would slip.
 > - **A slip is 0.7 seconds, not 1.** At 1 second a slipper fell in 79% of the time with 6 players and 96% with 3, so a slip simply meant out. At 0.7 it's 35% and 82% (without a slip: 17% and 33%).
-> - **Games are much shorter than 4-7 minutes.** One run takes about 30 s with 3 players, 65 s with 6 and 2 minutes with 10. So a game is **3 runs** (setting: 1, 3 or 5), points add up, and everyone is back in for each run. **Waiting on the owner.**
+> - **Games are much shorter than 4-7 minutes.** One run takes about 30 s with 3 players, 65 s with 6 and 2 minutes with 10. So a game is **3 runs** (setting: 1, 3 or 5), points add up, and everyone is back in for each run (agreed Dec 23).
 > - **Two players on one rock.** The server can't know who was first until slow wifi has had its chance. The jump hides that: the rock greys out at once and you're "in the air" for 0.4 s, then you land or bounce off and can jump again. One jump at a time, so nobody claims two rocks.
 > - **Reaction time is measured on the phone,** from showing the rocks to the tap, like in Sewer Slap. It's fairer than synced timestamps, because clock errors drop out. The 20 ms tie rule stays.
 > - **The jump ends when the last rock is won.** That's after 0.5 to 1 s in the simulation. The 3 seconds only matter if somebody doesn't tap.
