@@ -11,6 +11,10 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 | **Sewer Slap** | **Phase 2 done: playable.** The owner played it Dec 23: hard for a human, so Yanks are off for now. Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
+| **Last Rocket Out** | Spec reviewed Dec 23, not built. **Next: Phase 1** | `SPEC-last-rocket-out.md` (the box at the top wins) |
+| **High Moon** | Spec reviewed Dec 23, not built. After Last Rocket Out has been played | `SPEC-high-moon.md` (the box at the top wins) |
+
+The steps for the two new games are in `PLAN-new-games.md`. Not every game may make the final cut (Dec 23).
 
 ## Prompt for the next chat
 
@@ -21,7 +25,8 @@ section 2 (pack rules) of docs/PLAN-panic-buttons.md.
 The PC can host, and dev mode can be used without a phone.
 The radio has DJs now ("Radio DJs" in the handoff).
 The radio can shuffle too ("Shuffle").
-Next: the rest of the dev controls ("Next up"), bots with personalities first. Also fix what came out of playing on real phones ("Waiting on the owner").
+Next: Last Rocket Out, Phase 1 (docs/PLAN-new-games.md, then docs/SPEC-last-rocket-out.md).
+Later: the rest of the dev controls ("Next up"), bots with personalities first. Also fix what came out of playing on real phones ("Waiting on the owner").
 ```
 
 ## Done Dec 23: the PC can host
@@ -111,7 +116,7 @@ The radio DJs are done: use the same voices and player for more moments. The own
 ## Decided
 - **Keep testing light** (Dec 23). Per fix: `npm test` and one quick look at what changed. The long browser runs (`test/qa-*.mjs`) only when the owner asks, or for the one game whose core was rewritten. Say in one line what wasn't checked.
 - Name Panic Buttons, port 3003, arcade emergency look.
-- Order: Sewer Slap, Don't Move, Mayday.
+- Order: Sewer Slap, Don't Move, Mayday. Then Last Rocket Out and High Moon (Dec 23).
 - Human testing and polish come at the very end, once all the games are built (Dec 22). That includes Phase 3 of Sewer Slap and of every game after it.
 - The host runs everything from their phone. The PC that shows the TV page can host too (Dec 23).
 - The owner wants games kept simple: fix real gaps, don't add mechanics. Mayday's gaps and numbers are settled in the box at the top of its spec.
