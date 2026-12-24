@@ -74,7 +74,25 @@ function Cop() {
   );
 }
 
-const KINDS = { dweller: Dweller, golden: Golden, cop: Cop };
+// Seen from above, like the lid: a long snout with teeth all round.
+function Gator() {
+  const teeth = [-58, -34, -10, 14].flatMap((y) => [`M-50 ${y} L-74 ${y + 10} L-50 ${y + 20} Z`, `M50 ${y} L74 ${y + 10} L50 ${y + 20} Z`]).join(' ');
+  return (
+    <g {...line}>
+      <path d={teeth} fill="#FFFDF5" strokeWidth="5" />
+      <path d="M-30 -96 Q0 -108 30 -96 Q56 -84 54 -40 L58 34 Q98 44 92 96 H-92 Q-98 44 -58 34 L-54 -40 Q-56 -84 -30 -96 Z" fill="#1F9E5A" />
+      <path d="M-26 -30 h52 M-28 -4 h56" stroke="#136B3B" strokeWidth="8" />
+      <circle cx="-17" cy="-80" r="7" fill={INK} stroke="none" /><circle cx="17" cy="-80" r="7" fill={INK} stroke="none" />
+      <circle cx="-46" cy="40" r="25" fill="#FFC61A" /><circle cx="46" cy="40" r="25" fill="#FFC61A" />
+      <path d="M-46 24 v32 M46 24 v32" strokeWidth="11" />
+      <path d="M-74 14 L-24 30 M74 14 L24 30" strokeWidth="11" />
+      <path d="M-24 92 l12 -20 l12 20 l12 -20 l12 20" fill="#136B3B" strokeWidth="5" />
+    </g>
+  );
+}
+
+// A fake out is a dweller too: in the pipes nothing gives it away.
+const KINDS = { dweller: Dweller, golden: Golden, cop: Cop, gator: Gator };
 export function Folk({ kind, look }) {
   const Who = KINDS[kind] ?? Dweller;
   return <Who look={look} />;
@@ -107,6 +125,28 @@ export function King({ beaten = false }) {
     </g>
   );
 }
+
+// A fake out: the lid lifts, and that's all you get.
+export function Peek({ color }) {
+  return (
+    <g>
+      <circle r="100" fill={INK} />
+      <g transform="translate(0 74)">
+        <circle cx="-24" r="19" fill="#fff" /><circle cx="24" r="19" fill="#fff" />
+        <circle cx="-20" cy="4" r="8" fill={INK} /><circle cx="28" cy="4" r="8" fill={INK} />
+      </g>
+      <g transform="translate(0 -48)"><LidTop color={color} /></g>
+    </g>
+  );
+}
+
+// Behind a hot lid.
+export const Flames = () => (
+  <g className="sw-flames" stroke={INK} strokeWidth="7" strokeLinejoin="round">
+    <path d="M-104 20 C-130 -40 -96 -60 -98 -108 C-70 -92 -64 -70 -62 -54 C-54 -90 -40 -110 -14 -146 C0 -116 10 -104 18 -76 C30 -92 38 -104 40 -126 C66 -104 70 -78 70 -58 C82 -70 88 -82 90 -100 C116 -62 124 -30 104 20 Z" fill="#FF5A1F" />
+    <path d="M-70 20 C-86 -18 -64 -34 -60 -58 C-46 -44 -42 -32 -40 -22 C-32 -50 -18 -64 -4 -88 C10 -62 16 -50 20 -28 C30 -38 38 -48 42 -62 C62 -36 78 -10 70 20 Z" fill="#FFC61A" stroke="none" />
+  </g>
+);
 
 // The hand that does the slapping, in a player's color. Fingers point down.
 export function Hand({ color }) {

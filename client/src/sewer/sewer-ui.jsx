@@ -7,10 +7,18 @@ export function roundTitle(st) {
 }
 
 // The rules in three lines, same on every phone.
-export function howToSlap(gentle) {
+export function howToSlap(difficulty) {
+  if (difficulty === 'hard' || difficulty === 'extra') {
+    return [
+      { b: 'Slap what pops out of your phone.', t: 'Never the cop, and not while the lid rattles.' },
+      difficulty === 'hard' ? { b: 'Gators take 3 slaps.', t: 'Stop at 2 and you get nothing.' }
+        : { b: 'Only eyes? Hands off!', t: 'And Gators take 3 slaps.' },
+      { b: '5 in a row: +2 and a hot lid.', t: 'Hot lids bring more trouble, until you miss.' },
+    ];
+  }
   return [
     { b: 'Your phone is a manhole.', t: 'Lay it face up. Everyone in a ring.' },
-    { b: 'Slap what pops out.', t: gentle ? 'Wait for it. Not while the lid rattles.' : 'Never the cop, and not while the lid rattles.' },
+    { b: 'Slap what pops out.', t: difficulty === 'gentle' ? 'Wait for it. Not while the lid rattles.' : 'Never the cop, and not while the lid rattles.' },
     { b: 'Gold is worth 3.', t: 'But it ducks back down fast.' },
   ];
 }

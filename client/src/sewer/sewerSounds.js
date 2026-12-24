@@ -44,10 +44,24 @@ const whistle = (s) => (c, o, v) => {
 export const playChirp = with_(whistle(0.16)); // the cop is up
 export const playWhistle = steps([[0, whistle(0.2)], [270, whistle(0.55)]]); // you slapped him
 // Rubber on a wet head.
-export const playBonk = with_((c, o, v) => {
-  tone(c, o, 'sine', 520, 110, 0.2, 0.65 * v);
-  tone(c, o, 'square', 880, 220, 0.06, 0.22 * v);
+const bonk = (k) => with_((c, o, v) => {
+  tone(c, o, 'sine', 520 * k, 110 * k, 0.2, 0.65 * v);
+  tone(c, o, 'square', 880 * k, 220 * k, 0.06, 0.22 * v);
   hiss(c, o, 'lowpass', 3800, 500, 0.08, 0.5 * v);
+});
+// A streak climbs up a happy scale, one step a hit, and stays at the top.
+const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19];
+export const playBonk = (vol = 1, step = 0) => bonk(2 ** (SCALE[Math.min(step, SCALE.length - 1)] / 12))(vol);
+// The Gator: jaws, two clacks.
+export const playSnap = steps([0, 110].map((ms) => [ms, (c, o, v) => {
+  tone(c, o, 'square', 330, 90, 0.07, 0.3 * v);
+  tone(c, o, 'sawtooth', 150, 70, 0.12, 0.35 * v);
+  hiss(c, o, 'bandpass', 1900, 700, 0.06, 0.6 * v);
+}]));
+// Only a peek: a hinge that needs oil.
+export const playCreak = with_((c, o, v) => {
+  tone(c, o, 'sawtooth', 310, 520, 0.18, 0.14 * v);
+  tone(c, o, 'triangle', 620, 1010, 0.18, 0.2 * v);
 });
 export const playYank = with_((c, o, v) => {
   tone(c, o, 'sawtooth', 210, 1250, 0.2, 0.22 * v);

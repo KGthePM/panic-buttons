@@ -27,12 +27,13 @@ export function underPose(p, now, cols, ring) {
   if (done || now >= p.at) return null;
   const t = now - (p.at - LEAD);
   if (t < 0) return null;
-  const walk = LEAD - RUMBLE;
+  const climb = Math.max(p.rumble ?? RUMBLE, 300); // the rest of a burst has no rumble
+  const walk = LEAD - climb;
   if (t < walk) {
     const from = x < W / 2 ? -MARGIN : W + MARGIN;
     return { x: lerp(from, x, t / walk), y: TUNNEL - Math.abs(Math.sin(t / 75)) * 26, scale: 0.72, tilt: Math.sin(t / 75) * 9 };
   }
-  const k = clamp((t - walk) / RUMBLE);
+  const k = clamp((t - walk) / climb);
   return { x: x + Math.sin(t / 22) * 6, y: lerp(TUNNEL, GROUND + 60, k * k * (3 - 2 * k)), scale: 0.72, tilt: Math.sin(t / 40) * 7 };
 }
 
@@ -57,7 +58,7 @@ function zipPose(p, t, x, cols, ring) {
 export function overPose(p, now) {
   const t = now - p.at;
   const { done } = p;
-  if (t < 0 || done?.why === 'stuck') return null;
+  if (t < 0 || done?.why === 'stuck' || p.kind === 'fake') return null;
   if (done?.why === 'hit' && !done.stolen) {
     const s = now - done.at;
     return s < 420 ? { up: 1, squash: Math.max(0.28, 1 - s / 70) } : null;
@@ -65,5 +66,5 @@ export function overPose(p, now) {
   const end = Math.min(p.window, done?.stolen ? done.at - p.at : Infinity);
   const rise = 1 - (1 - clamp(t / 90)) ** 3;
   const up = t < end ? rise : 1 - (t - end) / 110;
-  return up > 0 ? { up, squash: 1 } : null;
+  return up > 0 ? { up, squash: 1 - 0.22 * (p.slaps ?? 0) } : null;
 }

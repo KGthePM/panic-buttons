@@ -78,7 +78,7 @@ await tv.waitForSelector('.sw-lobby');
 await host.page.tap('text=Settings');
 await wait(300);
 await shot(host.page, '01-host-settings');
-check(await host.page.locator('.seg button >> nth=1').isVisible(), 'Gentle mode is in the settings');
+check(await host.page.locator('.seg button >> nth=1').isVisible(), 'Difficulty is in the settings');
 await host.page.tap('text=Done');
 await shot(tv, '02-tv-lobby');
 const fits = await tv.evaluate(() => { const k = innerHeight / 1080; return document.querySelector('.lobby-side').getBoundingClientRect().bottom < document.querySelector('.lamps').getBoundingClientRect().top + k; });

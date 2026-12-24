@@ -6,12 +6,12 @@ import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
-import { momentsOf, stageOf } from './sewer-state.js';
+import { isHot, momentsOf, stageOf } from './sewer-state.js';
 import { GROUND, H, TUNNEL, W, ZIP, columns, overPose, underPose } from './tv-motion.js';
 import { playBonk, playClang, playFanfare, playGiggle, playKnockout, playRoar, playWhistle, playYank, useRumble } from './sewerSounds.js';
 import { useFrame, useServerTime } from '../useServerTime.js';
 import { fit, listNames, nameIn, seconds, signed } from '../words.js';
-import { Folk, Hand, King, LidTop } from './folk.jsx';
+import { Flames, Folk, Hand, King, LidTop } from './folk.jsx';
 import { placeOf, ranked } from './sewer-ui.jsx';
 
 const VOL = 0.6; // the phones should be the loud ones
@@ -35,7 +35,8 @@ function Street({ st }) {
   const pops = Object.values(sewer.pops).filter((p) => cols.x[p.id] !== undefined);
   const now = useServerTime(momentsOf(sewer.pops));
   const rumbling = live && !paused ? pops.filter((p) => stageOf(p, now) === 'rumble') : [];
-  const upFor = (id) => pops.some((p) => p.id === id && stageOf(p, now) === 'open');
+  const upFor = (id) => pops.some((p) => p.id === id && stageOf(p, now) === 'open' && p.kind !== 'fake');
+  const peeks = (id) => pops.some((p) => p.id === id && stageOf(p, now) === 'open' && p.kind === 'fake');
   const plays = (id) => st.roundType !== 'sudden' || st.contenders.includes(id);
   const king = sewer.king ?? st.king;
   useRumble(rumbling.length > 0, 0.35);
@@ -98,17 +99,20 @@ function Street({ st }) {
         <rect y={GROUND - 50} width={W} height="10" fill="#161310" />
         {slots.map((s) => {
           const up = s.id && upFor(s.id);
+          const peek = s.id && peeks(s.id);
           const { rx, ry } = cols;
           const color = s.id ? colorOf(st, s.id) : '#39415A';
           const stuck = s.id && !setup && playerIn(st, s.id)?.connected === false;
           const shaking = rumbling.some((p) => p.id === s.id);
           return (
             <g key={s.x} opacity={s.id && !plays(s.id) ? 0.35 : 1}>
+              {live && s.id && isHot(sewer, s.id) && <g transform={`translate(${s.x} ${GROUND}) scale(${rx / 98})`}><Flames /></g>}
               {up && <g transform={`translate(${s.x} ${GROUND - rx * 0.92}) scale(${rx / 98})`}><LidTop color={color} /></g>}
               <ellipse cx={s.x} cy={GROUND} rx={rx} ry={ry} fill="#161310" />
+              {peek && <g transform={`translate(${s.x} ${GROUND - ry * 0.55}) scale(${rx / 118})`}><Eyes x={0} y={0} /></g>}
               {!up && (
                 <g className={shaking ? 'sw-lid-shake' : s.next && setup ? 'sw-lid-next' : ''}>
-                  <g transform={`translate(${s.x} ${GROUND - 3}) scale(${rx / 98} ${ry / 98})`}><LidTop color={color} /></g>
+                  <g transform={`translate(${s.x} ${GROUND - 3 - (peek ? ry * 2 : 0)}) scale(${rx / 98} ${ry / 98})`}><LidTop color={color} /></g>
                 </g>
               )}
               {stuck && <g transform={`translate(${s.x} ${GROUND - 40})`}><path d="M-92 26 L92 -2 M-92 -2 L92 26" stroke="#161310" strokeWidth="34" /><path d="M-90 26 L90 -2 M-90 -2 L90 26" stroke="#B98046" strokeWidth="22" /><rect x="-92" y="-24" width="184" height="54" rx="8" fill="#FFC61A" stroke="#161310" strokeWidth="6" /><text className="sw-stuck" y="14">Lid stuck</text></g>}
@@ -132,8 +136,9 @@ function Street({ st }) {
         </div>
       ))}
       {live && pops.filter((p) => p.done?.why === 'hit').map((p) => <Moment key={p.n} pop={p} st={st} cols={cols} />)}
+      {live && pops.filter((p) => p.done?.why === 'fooled').map((p) => <b key={p.n} className="sw-word cop" style={{ left: wordAt(cols.x[p.id]) }}>Fooled!</b>)}
       {live && <Moon timer={st.timer} />}
-      {rumbling.length > 0 && <p className="sw-banner">Rumble under {listNames(rumbling.map((p) => nameIn(st, p.id)))}</p>}
+      {rumbling.length > 0 && rumbling.length < 3 && <p className="sw-banner">Rumble under {listNames(rumbling.map((p) => nameIn(st, p.id)))}</p>}
       {king && live && <Health king={king} />}
       {live && sewer.knockout && <div className="sw-ko"><b>Knockout!</b><span>{nameIn(st, sewer.knockout.by)} gets +3</span></div>}
       {setup && <Setup st={st} total={total} />}
@@ -168,23 +173,24 @@ function Moon({ timer }) {
 
 function Health({ king }) {
   return (
-    <div className="sw-health" role="img" aria-label={`Sewer King, ${king.health} of ${king.max} health`}>
+    <div className="sw-health" role="img" aria-label={`Sewer King, ${king.health} of ${king.max} health`} style={{ '--pip': `${Math.min(26, 700 / king.max - 6)}px` }}>
       {Array.from({ length: king.max }, (_, i) => <i key={i} className={i < king.health ? 'on' : ''} />)}
     </div>
   );
 }
 
-// STOLEN, BUSTED and the points, where they happened.
+const wordAt = (x) => Math.min(W - 270, Math.max(270, x));
+// STOLEN, BUSTED, a streak and the points, where they happened.
 function Moment({ pop, st, cols }) {
   const { done, kind } = pop;
   const winner = cols.x[done.by];
   if (winner === undefined) return null;
-  const word = kind === 'cop' ? 'Busted!' : done.stolen ? 'Stolen!' : null;
+  const word = kind === 'cop' ? 'Busted!' : done.stolen ? 'Stolen!' : done.bonus ? `${done.streak} in a row!` : null;
   const delay = done.stolen ? ZIP.drop + ZIP.run + ZIP.climb : 0;
   return (
     <>
-      <b className={`sw-points ${kind}`} style={{ left: winner, animationDelay: `${delay}ms` }}>{signed(done.points)}</b>
-      {word && <b className={`sw-word ${kind === 'cop' ? 'cop' : ''}`} style={{ left: Math.min(W - 270, Math.max(270, winner)), '--pc': colorOf(st, done.by) }}>{word}</b>}
+      <b className={`sw-points ${kind}`} style={{ left: winner, animationDelay: `${delay}ms` }}>{signed(done.points + done.bonus)}</b>
+      {word && <b className={`sw-word ${kind === 'cop' ? 'cop' : ''}`} style={{ left: wordAt(winner), '--pc': colorOf(st, done.by) }}>{word}</b>}
     </>
   );
 }
@@ -194,9 +200,9 @@ function useStreetSounds(st, sewer) {
   useEffect(() => {
     if (!last || st.phase !== 'LIVE') return;
     const { why, stolen } = last.done;
-    if (why === 'escaped' && last.kind !== 'cop') playGiggle(VOL);
+    if (why === 'fooled' || (why === 'escaped' && !['cop', 'fake'].includes(last.kind))) playGiggle(VOL);
     if (why !== 'hit') return;
-    if (stolen) playYank(VOL); else playBonk(VOL);
+    if (stolen) playYank(VOL); else playBonk(VOL, Math.max(0, last.done.streak - 1));
     if (last.kind === 'cop') playWhistle(VOL);
   }, [last]);
   useEffect(() => { if (knockout) playKnockout(0.9); }, [knockout]);
@@ -237,8 +243,12 @@ function Ready({ st }) {
   useEffect(() => { if (mayhem) playRoar(0.9); else playClang(0.6); }, []);
   useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3) playTick(0.8); }, [secondsLeft]);
   const title = mayhem ? 'Manhole Mayhem' : st.roundType === 'sudden' ? 'Sudden death' : `Round ${st.round} of ${st.rounds}`;
+  const tips = {
+    hard: ['Gators take 3 slaps.', '5 in a row: +2, and your lid gets hot.'],
+    extra: ['Only eyes? Hands off!', 'Gators take 3 slaps.', '5 in a row: +2, and your lid gets hot.'],
+  }[st.settings?.difficulty] ?? ['Slap what pops out of your phone.'];
   const sub = {
-    normal: st.round === 1 ? 'Slap what pops out of your phone.' : 'Hands ready.',
+    normal: tips[st.round - 1] ?? 'Hands ready.',
     mayhem: 'Double points. Land the last hit on the King for +3.',
     sudden: `${listNames(st.contenders?.map((id) => nameIn(st, id)) ?? [])}. Most gold wins.`,
   }[st.roundType];
@@ -306,6 +316,7 @@ function awardsOf(st) {
   return [
     { label: 'Most steals', ...top((s) => s.steals, more) },
     { label: 'Most cops slapped', ...top((s) => s.cops, more) },
+    { label: 'Longest streak', ...top((s) => (s.streak >= 3 ? s.streak : 0), more) },
     { label: 'Fastest slap', ...top((s) => s.fastest, (a, b) => a < b), show: seconds },
   ].filter((a) => a.ids);
 }

@@ -10,8 +10,10 @@
 // - The first tap to ARRIVE isn't always the first tap MADE. The server waits
 //   GRACE ms for a quicker one still on its way, then the smallest `r` wins.
 //
-// Taps return SILENT and send small events: sewer:pop, sewer:hit and sewer:gone
-// to the room, sewer:freeze to one phone. Nothing here is secret: the TV shows
+// Hard and Extra hard add Gators, hot lids, bursts and fake outs: see LEVELS.
+//
+// Taps return SILENT and send small events: sewer:pop, sewer:chomp, sewer:hit,
+// sewer:gone and sewer:cool to the room, sewer:freeze to one phone. Nothing here is secret: the TV shows
 // every kind in the tunnels.
 import { leftOf, rightOf, neighborsOf } from '../engine/ring.js';
 
@@ -25,7 +27,7 @@ const MS = {
   freeze: 1_000,
 };
 export const LEAD = 2_200; // tunnels, then...
-export const RUMBLE = 1_200; // ...the lid wobbles this long before the pop
+export const RUMBLE = 1_200; // ...the lid wobbles this long before the pop (less on Hard)
 export const GRACE = 250; // how long a tap may take to reach us
 const CLOCK_SLACK = 150; // a tap "from the future" by more than this is a bad message
 const STALE = 1_000; // a Yank this long after the pop closed is about nothing
@@ -34,10 +36,46 @@ const KINDS = {
   dweller: { points: 1 },
   golden: { points: 3, window: 450 },
   cop: { points: -2, extra: 300 }, // waits a beat longer
+  gator: { points: 3 }, // takes GATOR_SLAPS slaps, or it gets away
+  fake: { points: 0, window: 500 }, // only peeks out: slap it and you freeze
 };
+export const GATOR_SLAPS = 3;
+const SLAP_GAP = 100; // closer together than this is two fingers of one slap
 const ODDS = { golden: 1 / 12, cop: 1 / 8 };
-const GENTLE = 1.3;
 const KING_BONUS = 3;
+
+// deck: every player draws from their own shuffled pile, so everybody gets the
+// same share of Gators, gold and trouble. Normal has none and goes by ODDS.
+// hot: what a plain dweller turns into this often on a hot lid.
+const LEVELS = {
+  gentle: { stretch: 1.3, cops: false },
+  normal: {},
+  hard: {
+    rumble: 650, gap: 0.55, more: 1, king: 1.7, gator: 1_500,
+    window: { normal: [850, 500], mayhem: [700, 500] },
+    deck: { dweller: 9, golden: 1, cop: 2, gator: 2 },
+    hot: { cop: 0.25, fake: 0 },
+  },
+  extra: {
+    rumble: 500, gap: 0.42, more: 2, king: 2.1, gator: 1_300,
+    window: { normal: [780, 480], mayhem: [650, 480] },
+    deck: { dweller: 6, golden: 1, cop: 2, gator: 2, burst: 2, fake: 3 },
+    hot: { cop: 0.2, fake: 0.2 },
+  },
+};
+for (const l of Object.values(LEVELS)) for (const [k, v] of Object.entries({ stretch: 1, cops: true, rumble: RUMBLE, gap: 1, more: 0, king: 1, window: {}, deck: null })) l[k] ??= v;
+const level = (room) => LEVELS[room.settings.difficulty];
+const REST = 150; // Hard: a lid lies still this long before it rumbles again
+// The perk and its price: every STREAK hits in a row pay a bonus, and from then
+// on your own lid is hot until you miss, slap a cop or slap too soon.
+export const STREAK = 5;
+export const STREAK_BONUS = 2; // never doubled, or one hot lid would decide Mayhem
+const HOT_WINDOW = 0.85;
+const HELP_AFTER = 3; // this many misses in a row: an easy one next
+const HELP_WINDOW = 1.3;
+// Several out of one lid, one after another. Never a cop first.
+const BURST = { window: 520, step: 640, cop: 0.4 };
+export const TOO_QUICK = 120; // in a burst, a tap this soon was meant for the one before
 
 // [start of the round, end of the round]. gap: time between pops at 3 players.
 const TYPES = {
@@ -50,7 +88,7 @@ const LATE_MS = 10_000; // liveLate counts for this much of the round's end
 const crowd = (n) => 1 - 0.08 * Math.max(0, n - 3);
 // Tuned with bots: they knock him out about 9 games in 10, with some 3 s left.
 // Without Yanks fewer pops get hit, so he has a little less.
-export const kingHealth = (n) => (sewerSlapMode.yanks ? 6 : 4) + 2 * n;
+export const kingHealth = (n, difficulty = 'normal') => Math.round(((sewerSlapMode.yanks ? 6 : 4) + 2 * n) * LEVELS[difficulty].king);
 
 const SILENT = { silent: true };
 const ignore = () => SILENT; // taps that cross a phase change are normal
@@ -91,37 +129,75 @@ const inPlay = (room, id) => room.roundData.players.includes(id);
 const yankers = (room, id) => (sewerSlapMode.yanks ? neighborsOf(room.ring, id).filter((q) => inPlay(room, q)) : []);
 const endOf = (pop) => pop.at + pop.window;
 
+const isHot = (room, id) => (room.roundData.streaks[id] ?? 0) >= STREAK;
+
 function pickKind(room) {
-  if (room.roundData.type === 'sudden') return 'golden';
   const x = room.rng.next();
   if (x < ODDS.golden) return 'golden';
-  if (x < ODDS.golden + ODDS.cop) return room.settings.gentle ? 'dweller' : 'cop';
+  if (x < ODDS.golden + ODDS.cop) return level(room).cops ? 'cop' : 'dweller';
   return 'dweller';
 }
-function windowFor(room, kind, t) {
+// The next card for this phone, on Hard and up.
+function drawCard(room, id) {
+  const { deck, hot } = level(room);
+  const { decks } = room.gameData;
+  if (!decks[id]?.length) decks[id] = room.rng.shuffle(Object.entries(deck).flatMap(([kind, n]) => Array(n).fill(kind)));
+  const card = decks[id].pop();
+  if (card !== 'dweller' || !isHot(room, id)) return card;
+  const x = room.rng.next();
+  return x < hot.cop ? 'cop' : x < hot.cop + hot.fake ? 'fake' : card;
+}
+function windowFor(room, kind, t, id) {
+  const { type } = room.roundData;
+  const lv = level(room);
   const { window, extra = 0 } = KINDS[kind];
-  const ms = window ?? lerp(TYPES[room.roundData.type].window, t) + extra;
-  return Math.round(ms * (room.settings.gentle ? GENTLE : 1));
+  if (window) return Math.round(window * lv.stretch);
+  const ms = kind === 'gator' ? lv.gator : lerp(lv.window[type] ?? TYPES[type].window, t) + extra;
+  return Math.round(ms * lv.stretch * (isHot(room, id) ? HOT_WINDOW : 1));
+}
+// What comes out of this lid next: [{ kind, window, wait }], nearly always one.
+function nextUp(room, id, t, time) {
+  const rd = room.roundData;
+  const one = (kind) => [{ kind, window: windowFor(room, kind, t, id), wait: 0 }];
+  if (rd.type === 'sudden') return one('golden');
+  if (!level(room).deck) return one(pickKind(room));
+  if ((rd.misses[id] ?? 0) >= HELP_AFTER) {
+    rd.misses[id] = 0;
+    const [{ kind, window }] = one('dweller');
+    return [{ kind, window: Math.round(window * HELP_WINDOW), wait: 0 }];
+  }
+  const card = drawCard(room, id);
+  const { rng } = room;
+  let out;
+  if (card === 'burst') {
+    const many = rng.int(3, 4);
+    const cop = rng.next() < BURST.cop ? rng.int(1, many - 1) : -1;
+    out = Array.from({ length: many }, (_, i) => ({ kind: i === cop ? 'cop' : 'dweller', window: BURST.window, wait: i * BURST.step }));
+  } else out = one(card);
+  const last = out.at(-1);
+  if (last.wait + last.window <= time) return out;
+  room.gameData.decks[id].push(card); // no time left for it: first thing next round
+  return one('dweller');
 }
 
 // Announces the pop due at `at`, then lines up the next one.
 function planPop(room, at) {
   const rd = room.roundData;
   const type = TYPES[rd.type];
+  const lv = level(room);
   const endsAt = room.timer.endsAt;
-  const t = Math.min(1, Math.max(0, 1 - (endsAt - at) / rd.ms));
-  const kind = pickKind(room);
-  const window = windowFor(room, kind, t);
-  if (at + window + GRACE > endsAt) return; // no pop is ever cut off by the bell
+  const time = endsAt - at - GRACE; // no pop is ever cut off by the bell
+  if (time <= 0) return;
 
   // With Yanks, one phone always stays free to do it.
   const most = sewerSlapMode.yanks ? Math.max(1, rd.players.length - 1) : rd.players.length;
-  const cap = Math.min(endsAt - at <= LATE_MS ? type.liveLate : type.live, most);
+  const cap = Math.min((endsAt - at <= LATE_MS ? type.liveLate : type.live) + lv.more, most);
   const pops = [...rd.pops.values()];
-  const live = pops.filter((p) => !p.done && endOf(p) > at).length;
+  const live = new Set(pops.filter((p) => !p.done && endOf(p) > at).map((p) => p.id)).size;
   // A lid finishes one pop before it starts to rumble for the next.
+  const pause = lv.rumble + (lv.deck ? REST : 0);
   const free = rd.players.filter((id) => connected(room, id)
-    && !pops.some((p) => p.id === id && endOf(p) + RUMBLE > at));
+    && !pops.some((p) => p.id === id && endOf(p) + pause > at));
   if (live >= cap || !free.length) {
     lineUp(room, at + 100);
     return;
@@ -129,23 +205,51 @@ function planPop(room, at) {
   // Points come from your own lid, so everybody gets about as many pops.
   const fewest = Math.min(...free.map((id) => rd.count[id] ?? 0));
   const id = room.rng.pick(free.filter((q) => (rd.count[q] ?? 0) === fewest));
+  const t = Math.min(1, Math.max(0, 1 - (endsAt - at) / rd.ms));
+  const next = nextUp(room, id, t, time);
+  if (next[0].window > time) return;
   rd.count[id] = fewest + 1;
 
-  const pop = { n: ++room.gameData.popSeq, id, kind, at, window, claims: [], done: null };
-  rd.pops.set(pop.n, pop);
-  room.emitRoom('sewer:pop', popView(pop));
-  room.after(endOf(pop) + GRACE - Date.now(), () => settle(room, pop));
-  botsPlan(room, pop);
-  const gap = lerp(type.gap, t) * crowd(rd.players.length) * (0.7 + 0.6 * room.rng.next());
+  for (const { kind, window, wait } of next) {
+    const pop = { n: ++room.gameData.popSeq, id, kind, at: at + wait, window, rumble: wait ? 0 : lv.rumble, follows: wait > 0, slaps: [], claims: [], done: null };
+    rd.pops.set(pop.n, pop);
+    room.emitRoom('sewer:pop', popView(pop));
+    room.after(endOf(pop) + GRACE - Date.now(), () => settle(room, pop));
+    botsPlan(room, pop);
+  }
+  const speed = rd.type === 'sudden' ? 1 : lv.gap;
+  const gap = lerp(type.gap, t) * speed * crowd(rd.players.length) * (0.7 + 0.6 * room.rng.next());
   lineUp(room, at + Math.round(gap));
 }
 const lineUp = (room, at) => room.after(at - LEAD - Date.now(), () => planPop(room, at));
-const popView = ({ n, id, kind, at, window }) => ({ n, id, kind, at, window });
+// follows: the second or later one of a burst. It comes without a rumble.
+const popView = ({ n, id, kind, at, window, rumble, follows }) => ({ n, id, kind, at, window, rumble, follows });
 
 function cancelPop(room, pop) {
   if (pop.done) return;
   pop.done = { why: 'stuck' };
   room.emitRoom('sewer:gone', { n: pop.n, id: pop.id, why: 'stuck' });
+}
+
+// ---------- streaks ----------
+// Hits in a row this round. Returns the bonus, if this hit earned one.
+function warmUp(room, id) {
+  const rd = room.roundData;
+  if (!level(room).deck || rd.type === 'sudden') return 0;
+  rd.misses[id] = 0;
+  const streak = (rd.streaks[id] ?? 0) + 1;
+  rd.streaks[id] = streak;
+  const s = statsOf(room.gameData, id);
+  s.streak = Math.max(s.streak, streak);
+  if (streak % STREAK) return 0;
+  award(room, id, STREAK_BONUS);
+  return STREAK_BONUS;
+}
+function coolOff(room, id) {
+  const { streaks } = room.roundData;
+  if (!streaks[id]) return;
+  streaks[id] = 0;
+  room.emitRoom('sewer:cool', { id });
 }
 
 // ---------- slaps and Yanks ----------
@@ -176,10 +280,29 @@ function slap(room, playerId, payload) {
   // Slapping a lid that's still rumbling freezes you. Without this, mashing
   // through the rumble would hit everything the moment it opens.
   if (r < 0) {
-    if (r >= -RUMBLE) freeze(room, playerId, tapAt);
+    if (r >= -pop.rumble) {
+      freeze(room, playerId, tapAt);
+      coolOff(room, playerId);
+    }
     return SILENT;
   }
-  if (r <= pop.window) claim(room, pop, playerId, r);
+  if (r > pop.window || (pop.follows && r < TOO_QUICK)) return SILENT;
+  if (pop.kind === 'fake') {
+    pop.done = { why: 'fooled' };
+    freeze(room, playerId, tapAt);
+    coolOff(room, playerId);
+    room.emitRoom('sewer:gone', { n: pop.n, id: pop.id, why: 'fooled' });
+    return SILENT;
+  }
+  if (pop.kind === 'gator') {
+    if (r - (pop.slaps.at(-1) ?? -Infinity) < SLAP_GAP) return SILENT;
+    pop.slaps.push(r);
+    if (pop.slaps.length < GATOR_SLAPS) {
+      room.emitRoom('sewer:chomp', { n: pop.n, slaps: pop.slaps.length });
+      return SILENT;
+    }
+  }
+  claim(room, pop, playerId, r);
   return SILENT;
 }
 
@@ -187,6 +310,7 @@ function yank(room, playerId, payload) {
   const tap = readTap(room, playerId, payload);
   if (!tap || !yankers(room, tap.pop.id).includes(playerId)) return SILENT;
   const { pop, r } = tap;
+  if (['gator', 'fake'].includes(pop.kind)) return SILENT; // the owner's own business
   if (pop.done?.why === 'stuck' || r > pop.window + STALE) return SILENT;
   if (pop.claims.some((c) => c.id === playerId)) return SILENT;
   if (pop.done) {
@@ -204,7 +328,7 @@ function yank(room, playerId, payload) {
 function claim(room, pop, id, r) {
   if (pop.claims.some((c) => c.id === id)) return;
   pop.claims.push({ id, r });
-  noteTiming(room, id, r, Date.now() - (pop.at + r));
+  if (pop.kind !== 'gator') noteTiming(room, id, r, Date.now() - (pop.at + r));
   // Nobody left who could have been quicker, or wait for one still on its way.
   if (pop.claims.length > yankers(room, pop.id).length) settle(room, pop);
   else room.after(pop.at + r + GRACE - Date.now(), () => settle(room, pop));
@@ -215,6 +339,10 @@ function settle(room, pop) {
   if (!pop.claims.length) {
     pop.done = { why: 'escaped' };
     room.emitRoom('sewer:gone', { n: pop.n, id: pop.id, why: 'escaped' });
+    if (pop.kind !== 'cop' && pop.kind !== 'fake') { // those you should let go
+      coolOff(room, pop.id);
+      room.roundData.misses[pop.id] = (room.roundData.misses[pop.id] ?? 0) + 1;
+    }
     return;
   }
   const rd = room.roundData;
@@ -229,16 +357,22 @@ function settle(room, pop) {
   award(room, win.id, points);
   const s = statsOf(g, win.id);
   if (stolen) s.steals += 1;
-  if (pop.kind === 'cop') s.cops += 1;
-  else {
+  let bonus = 0;
+  if (pop.kind === 'cop') {
+    s.cops += 1;
+    coolOff(room, win.id);
+  } else {
+    bonus = warmUp(room, win.id);
     if (pop.kind === 'golden') s.golden += 1;
     if (rd.type === 'sudden') g.sudden[win.id] = (g.sudden[win.id] ?? 0) + 1;
-    s.fastest = Math.min(s.fastest ?? Infinity, win.r);
-    if (!rd.best || win.r < rd.best.r) rd.best = { ...popView(pop), by: win.id, r: win.r, stolen };
+    if (pop.kind !== 'gator') { // three slaps are no quick one
+      s.fastest = Math.min(s.fastest ?? Infinity, win.r);
+      if (!rd.best || win.r < rd.best.r) rd.best = { ...popView(pop), by: win.id, r: win.r, stolen };
+    }
     hitKing(room, win.id);
   }
   room.emitRoom('sewer:hit', {
-    n: pop.n, id: pop.id, kind: pop.kind, by: win.id, r: Math.round(win.r), stolen, points,
+    n: pop.n, id: pop.id, kind: pop.kind, by: win.id, r: Math.round(win.r), stolen, points, bonus, streak: rd.streaks[win.id] ?? 0,
     king: rd.king && { ...rd.king },
     scores: Object.fromEntries(room.ring.map((id) => [id, room.players.get(id).score])),
   });
@@ -258,7 +392,7 @@ function award(room, id, n) {
   room.players.get(id).score += n;
   deltas[id] = (deltas[id] ?? 0) + n;
 }
-const statsOf = (g, id) => (g.stats[id] ??= { steals: 0, cops: 0, golden: 0, fastest: null });
+const statsOf = (g, id) => (g.stats[id] ??= { steals: 0, cops: 0, golden: 0, fastest: null, streak: 0 });
 
 // ---------- playtest log ----------
 function noteTiming(room, id, r, delay) {
@@ -309,7 +443,12 @@ function botsPlan(room, pop) {
     room.after(pop.at + r - Date.now(), () => { if (!pop.done && room.botPlays(id)) handler(room, id, { n: pop.n, r }); });
   };
   const cop = pop.kind === 'cop';
-  plan(pop.id, cop ? 0.15 : 0.8, slap, rng.int(280, 700));
+  const r = rng.int(280, 700);
+  if (pop.kind === 'gator') {
+    if (rng.next() < 0.8) for (let i = 0; i < GATOR_SLAPS; i++) plan(pop.id, 1, slap, r + i * 180);
+    return;
+  }
+  plan(pop.id, cop || pop.kind === 'fake' ? 0.15 : 0.8, slap, r);
   for (const id of yankers(room, pop.id)) plan(id, cop ? 0.05 : 0.2, yank, rng.int(320, 750));
 }
 
@@ -325,14 +464,19 @@ export const sewerSlapMode = {
   yanks: false,
 
   settings: [
-    // Pops stay up 30% longer and there are no cops.
-    { key: 'gentle', label: 'Gentle mode', default: false, optionLabels: { false: 'Off', true: 'On: slower, no cops' }, validate: (v) => typeof v === 'boolean' },
+    // See LEVELS.
+    {
+      key: 'difficulty', label: 'Difficulty', options: Object.keys(LEVELS), default: 'normal',
+      optionLabels: { gentle: 'Gentle (slower, no cops)', normal: 'Normal', hard: 'Hard (faster, Gators, hot lids)', extra: 'Extra hard (fake outs too)' },
+      validate: (v) => typeof v === 'string' && Object.hasOwn(LEVELS, v),
+    },
   ],
 
   newGame() {
     return {
       popSeq: 0,
-      stats: {}, // playerId -> { steals, cops, golden, fastest }
+      stats: {}, // playerId -> { steals, cops, golden, fastest, streak }
+      decks: {}, // playerId -> what is still to come out of their lid (Hard)
       contenders: null, // tied after Manhole Mayhem: they play sudden death
       sudden: {}, // golden pops won in sudden death
       winners: null,
@@ -393,18 +537,20 @@ export const sewerSlapMode = {
         // Latecomers sit between the last player in the ring and the first.
         for (const p of room.seats()) if (p.connected) addToRing(room, p.id);
         const type = g.contenders ? 'sudden' : room.round > ROUNDS ? 'mayhem' : 'normal';
-        const n = room.ring.length;
+        const health = kingHealth(room.ring.length, room.settings.difficulty);
         room.roundData = {
           type,
           players: type === 'sudden' ? [...g.contenders] : [...room.ring],
           ms: 0, // the round's real length, set when it starts
           pops: new Map(), // n -> pop, every pop of this round
           count: {}, // playerId -> pops so far
+          streaks: {}, // playerId -> hits in a row (Hard)
+          misses: {}, // playerId -> misses in a row (Hard)
           frozen: new Map(),
           timing: new Map(),
           deltas: {},
           best: null, // quickest good slap, for the replay
-          king: type === 'mayhem' ? { health: kingHealth(n), max: kingHealth(n), knockedOutBy: null } : null,
+          king: type === 'mayhem' ? { health, max: health, knockedOutBy: null } : null,
         };
         room.startTimer(type === 'mayhem' ? MS.mayhemReady : MS.ready);
       },
@@ -458,12 +604,13 @@ export const sewerSlapMode = {
   publicView(room) {
     const g = room.gameData;
     const rd = room.roundData;
-    const out = { ring: room.ring, yanks: sewerSlapMode.yanks, ringDone: false, rounds: ROUNDS, roundType: null, contenders: g.contenders, pops: [], king: null, result: null, end: null };
+    const out = { ring: room.ring, yanks: sewerSlapMode.yanks, ringDone: false, rounds: ROUNDS, roundType: null, contenders: g.contenders, pops: [], streaks: {}, king: null, result: null, end: null };
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], stats: g.stats };
     if (!rd) return out;
     if (room.phase === 'RING') { out.ringDone = rd.ringDone; return out; }
     out.roundType = rd.type;
     out.pops = [...rd.pops.values()].filter((p) => !p.done).map(popView); // for a phone that just came back
+    out.streaks = rd.streaks;
     out.king = rd.king;
     if (room.phase === 'BREAK') out.result = { deltas: rd.deltas, best: rd.best };
     return out;

@@ -8,11 +8,11 @@ import { serverNow } from '../server-clock.js';
 import { vibrate } from '../audio/sound.js';
 import { playSmash, playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
-import { TAP_GAP, momentsOf, onTap, phoneView, readTap } from './sewer-state.js';
-import { playBonk, playChirp, playCoins, playFanfare, playFrozen, playGiggle, playPop, playRobbed, playShimmer, playWhistle, playYank, useRumble } from './sewerSounds.js';
+import { GATOR_SLAPS, STREAK, TAP_GAP, isHot, momentsOf, onTap, phoneView, readTap } from './sewer-state.js';
+import { playBonk, playChirp, playCoins, playCreak, playFanfare, playFrozen, playGiggle, playPop, playRobbed, playShimmer, playSnap, playWhistle, playYank, useRumble } from './sewerSounds.js';
 import { useServerTime } from '../useServerTime.js';
 import { fit, listNames, nameIn, seconds, signed } from '../words.js';
-import { Folk, Hand, LidTop } from './folk.jsx';
+import { Folk, Hand, LidTop, Peek } from './folk.jsx';
 import { placeOf } from './sewer-ui.jsx';
 
 export default function PhoneSewerSlap({ st, priv }) {
@@ -158,7 +158,8 @@ function Play({ st, priv }) {
       const r = what === 'early' ? at - pop.at : Math.max(0, at - pop.at - (lag.current[pop.n] ?? 0));
       socket.emit(what === 'yank' ? 'player:yank' : 'player:slap', { n: pop.n, r });
       updateSewer((x) => onTap(x, pop.n, what, at));
-      if (what === 'slap') { playBonk(); vibrate(35); }
+      // Up a step for every hit in a row, and for every slap on a Gator.
+      if (what === 'slap') { playBonk(1, pop.kind === 'cop' ? 0 : (s.streaks[live.current.seat.id] ?? 0) + (s.slaps[pop.n] ?? 0)); vibrate(35); }
       if (what === 'yank') { playYank(0.8); vibrate(20); }
     };
     window.addEventListener('pointerdown', down);
@@ -171,7 +172,7 @@ function Play({ st, priv }) {
   useEffect(() => {
     if (!open || slapped) return;
     setSplat(null);
-    ({ golden: playShimmer, cop: playChirp }[open.kind] ?? playPop)();
+    ({ golden: playShimmer, cop: playChirp, gator: playSnap, fake: playCreak }[open.kind] ?? playPop)();
   }, [open?.n]);
 
   const { last, freeze, knockout } = sewer;
@@ -179,11 +180,12 @@ function Play({ st, priv }) {
     if (!last) return;
     const { done, n } = last;
     if (done.why === 'hit' && done.by === id) {
-      setSplat({ n, text: signed(done.points), tone: last.kind });
-      if (last.kind === 'cop') { playWhistle(); vibrate([80, 50, 160]); } else if (last.kind === 'golden') playCoins();
+      setSplat({ n, text: signed(done.points + done.bonus), tone: done.bonus ? 'golden' : last.kind }); // the TV says why
+      if (done.bonus) playCoins();
+      if (last.kind === 'cop') { playWhistle(); vibrate([80, 50, 160]); } else if (last.kind === 'golden' && !done.bonus) playCoins();
     } else if (last.id !== id) return;
     else if (done.why === 'hit' && last.kind !== 'cop') { setSplat({ n, text: 'Stolen!', tone: 'bad' }); playRobbed(); }
-    else if (done.why === 'escaped' && last.kind !== 'cop') playGiggle();
+    else if (done.why === 'fooled' || (done.why === 'escaped' && !['cop', 'fake'].includes(last.kind))) playGiggle();
   }, [last]);
   useEffect(() => {
     if (knockout?.by === id) { setSplat({ n: 'ko', text: 'Knockout! +3', tone: 'golden' }); playCoins(); }
@@ -192,12 +194,19 @@ function Play({ st, priv }) {
 
   const score = sewer.scores[id] ?? playerIn(st, id)?.score ?? 0;
   const lidUp = open && !slapped;
+  const streak = sewer.streaks[id] ?? 0;
+  const hot = isHot(sewer, id);
+  const slaps = open ? sewer.slaps[open.n] ?? 0 : 0;
   return (
-    <div className={`sw-play ${rumble && !paused ? 'rumbling' : ''} ${frozen ? 'frozen' : ''}`} data-seat={seat.plays ? 'plays' : 'watches'}>
-      <Lid st={st} id={id} score={score} />
-      {open && (
+    <div className={`sw-play ${rumble && !paused ? 'rumbling' : ''} ${frozen ? 'frozen' : ''} ${hot ? 'hot' : ''}`} data-seat={seat.plays ? 'plays' : 'watches'}>
+      <Lid st={st} id={id} score={score}>
+        {streak > 0 && Array.from({ length: STREAK }, (_, i) => <circle key={i} className={`sw-pip ${i < streak % STREAK || (hot && streak % STREAK === 0) ? 'on' : ''}`} cx={(i - 2) * 21} cy="59" r="8" />)}
+      </Lid>
+      {open?.kind === 'fake' && !slapped && <svg className="sw-lid sw-peek-lid" viewBox="-100 -100 200 200" aria-hidden="true"><Peek color={colorOf(st, id)} /></svg>}
+      {open && open.kind !== 'fake' && (
         <div key={open.n} className={`sw-pop ${open.kind} ${slapped ? 'slapped' : ''}`} data-n={open.n} data-kind={open.kind}>
-          <svg viewBox="-116 -116 232 232" aria-hidden="true"><Folk kind={open.kind} look={open.n} /></svg>
+          <svg viewBox="-116 -116 232 232" aria-hidden="true"><g key={slaps} className={slaps && !slapped ? 'sw-chomp' : ''}><Folk kind={open.kind} look={open.n} /></g></svg>
+          {open.kind === 'gator' && !slapped && <b className="sw-left">{GATOR_SLAPS - slaps}</b>}
         </div>
       )}
       {arrows.length > 0 && (
@@ -210,7 +219,7 @@ function Play({ st, priv }) {
         </div>
       )}
       {splat && !lidUp && <div key={splat.n} className={`sw-splat ${splat.tone}`}><Blot /><b style={{ '--len': splat.text.length }}>{splat.text}</b></div>}
-      {frozen && <div className="sw-frozen"><b>{{ early: 'Too soon', late: 'Too late' }[freeze.why] ?? 'Frozen'}</b></div>}
+      {frozen && <div className="sw-frozen"><b>{{ early: 'Too soon', late: 'Too late', fooled: 'Fooled!' }[freeze.why] ?? 'Frozen'}</b></div>}
       {!seat.plays && <p className="sw-watch">Sudden death. Watch {listNames(st.contenders.map((c) => nameIn(st, c)))}!</p>}
       {paused && <div className="sw-frozen"><b>Paused</b></div>}
     </div>

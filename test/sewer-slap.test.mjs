@@ -3,7 +3,7 @@ import { test, mock, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { Room } from '../server/engine/Room.js';
 import { leftOf, rightOf, neighborsOf } from '../server/engine/ring.js';
-import { sewerSlapMode, LEAD, RUMBLE, GRACE, kingHealth } from '../server/modes/sewer-slap.js';
+import { sewerSlapMode, LEAD, RUMBLE, GRACE, STREAK, STREAK_BONUS, kingHealth } from '../server/modes/sewer-slap.js';
 
 let logs;
 beforeEach(() => {
@@ -16,7 +16,7 @@ afterEach(() => { sewerSlapMode.yanks = false; mock.timers.reset(); mock.restore
 const tick = (ms) => mock.timers.tick(ms);
 const NAMES = ['Kai', 'Ana', 'Jo', 'Lee', 'Max', 'Zed', 'Ty', 'Bo', 'Sam', 'Ivy'];
 
-function make(n = 4, { gentle = false, seed = 7 } = {}) {
+function make(n = 4, { difficulty = 'normal', seed = 7 } = {}) {
   const sent = [];
   const listeners = [];
   const sockets = new Map();
@@ -37,7 +37,7 @@ function make(n = 4, { gentle = false, seed = 7 } = {}) {
   };
   const ids = NAMES.slice(0, n).map(join);
   room.pickMode('sewer-slap');
-  room.applySettings({ gentle });
+  room.applySettings({ difficulty });
   const of = (event, to) => sent.filter((m) => m.event === event && (!to || m.to === to)).map((m) => m.payload);
   return { room, ids, join, sent, listeners, of, drop: (id) => room.markDisconnected(room.players.get(id).socketId) };
 }
@@ -52,7 +52,7 @@ function onePop(t, { id = t.ids[0], kind = 'dweller', window = 900, type, king =
   if (room.phase !== 'LIVE') until(room, 'LIVE');
   if (type) Object.assign(room.roundData, { type, king });
   room.clearEvents();
-  const pop = { n: ++room.gameData.popSeq, id, kind, at: Date.now() + RUMBLE, window, claims: [], done: null };
+  const pop = { n: ++room.gameData.popSeq, id, kind, at: Date.now() + RUMBLE, window, rumble: RUMBLE, slaps: [], claims: [], done: null };
   room.roundData.pops.set(pop.n, pop);
   return pop;
 }
@@ -305,7 +305,7 @@ test('ties: golden slaps first, then a sudden death with only golden pops for th
 
 test('the pop plan: enough notice, never too many, no lid too soon, shared out evenly', () => {
   for (const n of [3, 5, 8]) for (const gentle of [false, true]) {
-    const t = make(n, { gentle, seed: n });
+    const t = make(n, { difficulty: gentle ? 'gentle' : 'normal', seed: n });
     toRing(t);
     const kinds = {};
     for (let round = 1; round <= 5; round++) {
@@ -389,6 +389,115 @@ test('bots play a whole game by themselves', () => {
   until(t.room, 'GAME_END');
   assert.ok(t.of('sewer:hit').length > 40);
   assert.ok(t.room.publicSnapshot().end.winners.length >= 1);
+  t.room.destroy();
+});
+
+// ---------- Hard and Extra hard ----------
+const hitOne = (t, over) => { const pop = onePop(t, over); tick(RUMBLE + 300); slap(t, pop, 300); tick(GRACE); };
+test('a Gator: three slaps for 3 points, two fingers are one, two slaps are nothing', () => {
+  const t = make(4, { difficulty: 'hard' });
+  const [a] = t.ids;
+  let pop = onePop(t, { kind: 'gator', window: 1_500 });
+  tick(RUMBLE + 800);
+  slap(t, pop, 300);
+  slap(t, pop, 340); // a second finger
+  slap(t, pop, 520);
+  assert.deepEqual(t.of('sewer:chomp').map((c) => c.slaps), [1, 2]);
+  assert.equal(score(t.room, a), 0);
+  slap(t, pop, 760);
+  assert.equal(score(t.room, a), 3);
+  assert.equal(t.room.roundData.best, null, 'never the quickest slap');
+  pop = onePop(t, { kind: 'gator', window: 1_500 });
+  tick(RUMBLE + 800);
+  slap(t, pop, 300);
+  slap(t, pop, 520);
+  tick(2_000);
+  assert.equal(score(t.room, a), 3);
+});
+
+test('a streak: a bonus every 5 hits that Mayhem does not double, and a cop ends it', () => {
+  const t = make(4, { difficulty: 'hard' });
+  const [a, b] = t.ids;
+  for (let i = 0; i < STREAK; i++) hitOne(t);
+  assert.equal(score(t.room, a), STREAK + STREAK_BONUS);
+  assert.deepEqual(t.room.publicSnapshot().streaks, { [a]: STREAK });
+  assert.equal(t.of('sewer:hit').at(-1).bonus, STREAK_BONUS);
+  const before = score(t.room, a);
+  for (let i = 0; i < STREAK; i++) hitOne(t, { type: 'mayhem' });
+  assert.equal(score(t.room, a) - before, 2 * STREAK + STREAK_BONUS);
+  hitOne(t, { kind: 'cop' });
+  assert.equal(t.of('sewer:cool').at(-1).id, a);
+  assert.equal(t.room.roundData.streaks[a], 0);
+  assert.equal(t.room.gameData.stats[a].streak, 2 * STREAK);
+  assert.equal(t.room.roundData.streaks[b], undefined, 'nobody else noticed');
+});
+
+test('a fake out: slap it and you freeze, let it go and the streak is safe', () => {
+  const t = make(4, { difficulty: 'extra' });
+  const [a] = t.ids;
+  hitOne(t);
+  hitOne(t, { kind: 'fake', window: 500 });
+  assert.equal(score(t.room, a), 1);
+  assert.equal(t.of('sewer:freeze', a).length, 1);
+  assert.equal(t.of('sewer:gone').at(-1).why, 'fooled');
+  assert.equal(t.room.roundData.streaks[a], 0);
+});
+
+test('Normal has none of it', () => {
+  const t = make(4);
+  for (let i = 0; i < STREAK + 1; i++) hitOne(t);
+  assert.equal(score(t.room, t.ids[0]), STREAK + 1);
+  assert.deepEqual(t.room.publicSnapshot().streaks, {});
+});
+
+test('Hard and Extra hard: more pops, everybody the same share, never two at once on a lid', () => {
+  for (const n of [3, 5, 8]) for (const difficulty of ['hard', 'extra']) {
+    const t = make(n, { difficulty, seed: n });
+    toRing(t);
+    let ends = 0;
+    for (let round = 1; round <= 5; round++) {
+      until(t.room, 'LIVE');
+      const from = t.sent.length;
+      const { endsAt } = t.room.timer;
+      while (t.room.phase === 'LIVE') tick(20);
+      const pops = t.sent.slice(from).filter((m) => m.event === 'sewer:pop').map((m) => m.payload).sort((x, y) => x.at - y.at);
+      for (const p of pops) {
+        assert.ok(p.at + p.window + GRACE <= endsAt);
+        const next = pops.find((q) => q.id === p.id && q.at > p.at);
+        assert.ok(!next || next.at - next.rumble >= p.at + p.window);
+        if (p.follows) assert.equal(p.rumble, 0);
+      }
+      ends += pops.length;
+    }
+    assert.ok(ends > 40 * n, `only ${ends} pops for ${n}`);
+    const all = t.of('sewer:pop');
+    const kinds = new Set(all.map((p) => p.kind));
+    assert.equal(kinds.has('gator') && kinds.has('golden') && kinds.has('cop'), true);
+    assert.equal(kinds.has('fake'), difficulty === 'extra');
+    assert.equal(all.some((p) => p.follows), difficulty === 'extra');
+    const gators = t.ids.map((id) => all.filter((p) => p.id === id && p.kind === 'gator').length);
+    assert.ok(Math.max(...gators) - Math.min(...gators) <= 3, `uneven: ${gators}`);
+  }
+});
+
+test('missing three in a row brings an easy one', () => {
+  const t = make(3, { difficulty: 'extra' });
+  toRing(t);
+  until(t.room, 'LIVE');
+  tick(26_000);
+  // Nobody slaps here, so windows longer than any other dweller's turn up.
+  assert.ok(t.of('sewer:pop').some((p) => p.kind === 'dweller' && p.window > 780));
+});
+
+test('bots finish a game of Extra hard', () => {
+  const t = make(1, { difficulty: 'extra' });
+  t.room.dev = true;
+  t.room.setBots(4);
+  t.room.startGame();
+  t.room.act(t.ids[0], 'player:ringTap');
+  until(t.room, 'GAME_END');
+  assert.ok(t.of('sewer:hit').some((h) => h.kind === 'gator'));
+  assert.ok(t.of('sewer:hit').some((h) => h.bonus));
   t.room.destroy();
 });
 

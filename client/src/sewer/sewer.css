@@ -31,6 +31,18 @@
 .sw-pop.golden { background: repeating-conic-gradient(#FFF1B8 0 15deg, #FFFFFF 15deg 30deg); }
 .sw-pop.cop { background: repeating-linear-gradient(45deg, #17307F 0 44px, #6FB6FF 44px 88px); }
 .sw-pop svg { width: min(104vw, 92dvh); animation: sw-up 90ms ease-out; }
+/* a Gator: flatter with every slap, and how many are left */
+.sw-pop.gator { background: repeating-conic-gradient(#FF8A3D 0 15deg, #FFB37A 15deg 30deg); }
+.sw-chomp { animation: sw-chomp 160ms ease-out; }
+@keyframes sw-chomp { from { transform: scale(1.12, 0.45); } }
+.sw-left { position: absolute; right: 6vw; top: max(12px, env(safe-area-inset-top)); font: 400 min(34vw, 24dvh)/1 var(--display); color: #FFFDF5; -webkit-text-stroke: 16px #161310; paint-order: stroke fill; }
+/* a hot lid. The rumble still turns the screen green */
+.sw-play.hot:not(.rumbling) { background: radial-gradient(circle, #FFC61A 0 min(46vw, 40dvh), #FF5A1F min(78vw, 66dvh)); }
+.sw-pip { fill: #FFFDF5; stroke: #161310; stroke-width: 5; }
+.sw-pip.on { fill: #FF5A1F; }
+.sw-play > .sw-peek-lid { position: absolute; }
+.sw-flames { transform-origin: 0 20px; animation: sw-flicker 240ms ease-in-out infinite alternate; }
+@keyframes sw-flicker { from { transform: scale(1, 0.92); } to { transform: scale(1.03, 1.08); } }
 @keyframes sw-up { from { transform: scale(0.55); } }
 .sw-pop.slapped svg { animation: none; transform: scale(1.08, 0.3); }
 /* arrows after a slap must not sit under the squashed one */
@@ -96,7 +108,7 @@
 @keyframes sw-slam { 0% { transform: translateX(-50%) scale(2) rotate(-6deg); opacity: 0; } 22%, 78% { transform: translateX(-50%) rotate(-6deg); opacity: 1; } 100% { transform: translateX(-50%) rotate(-6deg); opacity: 0; } }
 
 .sw-health { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; background: #161310; border-radius: 14px; }
-.sw-health i { width: 26px; height: 32px; border-radius: 5px; background: #4d3f3c; }
+.sw-health i { width: var(--pip, 26px); height: 32px; border-radius: 5px; background: #4d3f3c; }
 .sw-health .on { background: #FF5A45; }
 .sw-king-rise { animation: sw-rise 1900ms cubic-bezier(.3, 0, .3, 1.15) both; }
 @keyframes sw-rise { from { transform: translateY(420px); } }

@@ -1,7 +1,7 @@
 // Sewer Slap on the client: what a phone shows and what a tap means.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LEAD, NO_SEWER, RUMBLE, onFreeze, onGone, onHit, onPop, onSnapshot, onTap, phoneView, readTap } from '../client/src/sewer/sewer-state.js';
+import { GATOR_SLAPS, LEAD, NO_SEWER, RUMBLE, STREAK, TOO_QUICK, isHot, onCool, onFreeze, onGone, onHit, onPop, onSnapshot, onTap, phoneView, readTap } from '../client/src/sewer/sewer-state.js';
 import { columns, overPose, underPose, W } from '../client/src/sewer/tv-motion.js';
 import * as server from '../server/modes/sewer-slap.js';
 
@@ -13,7 +13,7 @@ const tap = (s, now, side = 'left', who = seat) => { const t = readTap(s, who, s
 
 test('phone and server agree on the timing', () => {
   assert.equal(LEAD, server.LEAD);
-  assert.equal(RUMBLE, server.RUMBLE);
+  for (const [k, v] of Object.entries({ RUMBLE, STREAK, GATOR_SLAPS, TOO_QUICK })) assert.equal(v, server[k], k);
 });
 
 test('your own lid: rumble, open, closed', () => {
@@ -32,6 +32,33 @@ test('an early slap does not use up the pop, a real one does', () => {
   s = onTap(s, 1, 'slap', AT + 100);
   assert.equal(tap(s, AT + 400), null);
   assert.equal(phoneView(s, seat, AT + 400).slapped, true);
+});
+
+test('a Gator takes three slaps, a fake out none', () => {
+  let s = withPops(pop(1, 'me', { kind: 'gator', window: 1_500 }));
+  for (const at of [300, 500, 700]) {
+    assert.equal(tap(s, AT + at), 'slap 1');
+    s = onTap(s, 1, 'slap', AT + at);
+  }
+  assert.equal(tap(s, AT + 900), null);
+  assert.equal(tap(withPops(pop(1, 'me', { kind: 'fake', window: 500 })), AT + 300), 'fooled 1');
+});
+
+test('Hard: a shorter rumble, and none inside a burst', () => {
+  const s = withPops(pop(1, 'me', { rumble: 500, window: 520 }), pop(2, 'me', { at: AT + 640, rumble: 0, follows: true, kind: 'cop' }));
+  assert.equal(phoneView(s, seat, AT - 600).rumble, null);
+  assert.equal(phoneView(s, seat, AT - 400).rumble.n, 1);
+  const after = onTap(s, 1, 'slap', AT + 400);
+  assert.equal(phoneView(after, seat, AT + 600).rumble, null);
+  assert.equal(tap(after, AT + 640 + 60), null, 'that was meant for the one before');
+  assert.equal(tap(after, AT + 640 + 200), 'slap 2');
+});
+
+test('a lid gets hot with the hits and cools off again', () => {
+  const hit = { n: 1, id: 'me', kind: 'dweller', by: 'me', r: 1, stolen: false, points: 1, bonus: 2, streak: STREAK, king: null, scores: {} };
+  const s = onHit(withPops(pop(1, 'me')), hit, AT);
+  assert.equal(isHot(s, 'me'), true);
+  assert.equal(isHot(onCool(s, { id: 'me' }), 'me'), false);
 });
 
 test('your own pop beats an arrow', () => {

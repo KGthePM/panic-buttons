@@ -51,7 +51,7 @@ export const GAMES = [
     Tv: TvSewerSlap,
     LobbyArt: SewerLobby,
     listen: listenSewerSlap,
-    howTo: (st) => howToSlap(!!st.settings?.gentle),
+    howTo: (st) => howToSlap(st.settings?.difficulty),
     title: (st) => `Sewer Slap, ${roundTitle(st)}`,
     holdRemote: (st) => st.phase === 'LIVE',
     skipLabel: (st) => (st.phase === 'RING' ? 'Start with this ring' : 'Skip ahead'),

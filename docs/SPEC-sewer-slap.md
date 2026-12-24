@@ -13,6 +13,19 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 > - All phones may have a pop at once with 3 players, since none has to stay free to Yank.
 > - The King has 4 health plus 2 per player (was 6 plus 2), because fewer pops get hit.
 >
+> **Added Dec 24: Hard and Extra hard**
+> - Gentle mode is now one of four **Difficulty** settings. Normal and Gentle play as before. The numbers are in `LEVELS` in `server/modes/sewer-slap.js`.
+> - **Rule for perks:** every perk brings its own trouble, and only to the player who earned it.
+> - **Hard:** about twice the pops, a rumble of 0.65 s, slightly shorter windows.
+>   - **Gator:** 3 slaps for +3. Fewer is nothing, and it counts as a miss.
+>   - **Hot lid:** every 5 hits in a row pay +2 (not doubled in Mayhem). From then on that lid gets shorter pops and more cops, until a miss, a cop or a slap too soon. Streaks start over each round.
+>   - **Even shares:** each player draws from their own shuffled pile of pops.
+>   - **Help:** after 3 misses in a row, the next one is a plain dweller that stays up 30% longer.
+> - **Extra hard:** faster again (rumble 0.5 s), plus:
+>   - **Fake out:** the lid lifts, two eyes, nothing comes out. Slap it and you freeze. The TV's pipes don't give it away.
+>   - **Burst:** 3 or 4 out of one lid after a single rumble, sometimes with a cop, never first.
+> - **Saved for later:** disguises (a cop in gold, a dweller in a cop hat) and two things on one lid.
+>
 > **Fixed gaps, built in Phase 1**
 > - **Mashing:** the rumble tells you when to tap, so mashing your own phone would beat every neighbor. Slapping a lid while it rumbles freezes you for 1 second, same as a bad Yank.
 > - **Slow wifi:** the first tap to arrive isn't always the first tap made. The server waits up to 250 ms for a quicker one. Phones play the bonk at once; the points follow.

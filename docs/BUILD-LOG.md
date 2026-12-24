@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 2026-12-24: Sewer Slap, Hard and Extra hard
+
+**Done**
+- **Difficulty** replaces the Gentle switch: Gentle, Normal, Hard, Extra hard. What each one does is in the box at the top of `SPEC-sewer-slap.md`.
+- **Phone:** the Gator with the slaps left, a lid that lifts for a fake out, a burning screen and five dots for a streak. Bonks climb a scale with every hit in a row.
+- **TV:** flames behind a hot lid, "5 in a row!", "Fooled!", and an award for the longest streak.
+- **New events:** `sewer:chomp` { n, slaps }, `sewer:cool` { id }. `sewer:pop` also has `rumble` and `follows`, `sewer:hit` has `bonus` and `streak`, and `sewer:gone` can say `fooled`.
+- `scripts/sim-sewer-slap.mjs` plays games with made-up people.
+
+**From the simulator** (guessed reactions, 5 players): a phone pops every 4.2 s on Normal, 2.4 s on Hard, 1.6 s on Extra hard. Streaks are about a tenth of the points. Better players win more often than on Normal, because more pops leave less to luck.
+
+**Tested:** `npm test` (291), and one quick look at Extra hard in Chrome with a TV and three phones.
+
+**Not tested:** real phones and people, nobody has listened to the new sounds, and `qa-sewer.mjs` was not repeated.
+
 ## 2026-12-23: Bar mode, and faster reconnects
 
 **Done**
