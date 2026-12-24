@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="Listening page for the recorded host lines of a party game. Play every line, cut the flat ones and copy the list of cuts. Dark blue-green with yellow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;500;700&display=swap">
+<style>
+/* One column: the demo round first, then lines grouped by moment; the cuts bar stays at the bottom. */
+:root{--night:#0F2429;--road:#1D3B42;--paper:#FFFDF5;--dim:#A9C0C4;--lamp:#FFC61A;--red:#FF6A5C;--display:Bungee,Impact,sans-serif;--body:Barlow,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--paper);font:500 17px/1.4 var(--body)}
+main{max-width:760px;margin:0 auto;padding:32px 16px 120px}
+h1{font:400 clamp(30px,8vw,52px)/1.05 var(--display);margin:0 0 12px;text-wrap:balance}
+h2{font:400 21px/1.15 var(--display);margin:0;color:var(--lamp);text-wrap:balance}
+p{margin:0;max-width:62ch}
+.demo{background:var(--road);border-radius:14px;padding:18px;margin:24px 0 0;display:grid;gap:12px}
+audio{width:100%}
+section{margin-top:38px}
+.head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.head p,.note{color:var(--dim);font-size:15px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--road)}
+li.cut .words{text-decoration:line-through;color:var(--dim)}
+.words b{color:var(--lamp);font-weight:700}
+li.cut .words b{color:inherit}
+time{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+button{font:700 15px var(--body);color:var(--paper);background:var(--road);border:2px solid transparent;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.play{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}
+.play svg{width:18px;height:18px;fill:currentColor}
+.on .play{background:var(--lamp);color:var(--night)}
+li.cut .no{color:var(--red);border-color:var(--red)}
+.bar{position:fixed;inset:auto 0 0;background:var(--road);border-top:3px solid var(--lamp)}
+.bar div{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.copy{background:var(--lamp);color:var(--night)}
+textarea{width:100%;min-height:110px;margin-top:20px;background:var(--road);color:var(--paper);border:0;border-radius:10px;padding:12px;font:16px var(--body)}
+</style></head><body>
+<main>
+<h1>{{TITLE}}</h1>
+<p>{{INTRO}}</p>
+<!--DEMO--><div class="demo"><h2>One round, start to finish</h2><p>The game's real sounds, at TV volume.</p><audio id="scene" controls preload="metadata" src="scene.mp3"></audio></div><!--/DEMO-->
+<div id="list"></div>
+<textarea id="fallback" aria-label="Your cuts, to copy" readonly hidden></textarea>
+</main>
+<div class="bar"><div><span id="count" role="status"></span><button class="copy" id="copy">Copy my cuts</button></div></div>
+<script src="clips.js"></script>
+<script>
+const DATA=/*DATA*/;
+const KEY='host-cuts-{{GAME}}';let cuts=new Set();try{cuts=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch{}
+const $=(i)=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg>',STOP='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3z"/></svg>';
+const a=new Audio();let queue=[],now=null;const rows={};
+function mark(id){if(now){rows[now].classList.remove('on');rows[now].querySelector('.play').innerHTML=PLAY}now=id;if(id){rows[id].classList.add('on');rows[id].querySelector('.play').innerHTML=STOP}}
+function next(){const id=queue.shift();mark(id??null);if(!id){a.pause();return}$('scene')?.pause();a.src='data:audio/mpeg;base64,'+CLIPS[id];a.play().catch(()=>mark(null))}
+a.onended=()=>setTimeout(()=>{if(a.ended)next()},350);
+if($('scene'))$('scene').onplay=()=>{queue=[];a.pause();mark(null)};
+function count(){const all=DATA.reduce((n,g)=>n+g.lines.length,0);$('count').textContent=cuts.size?`${cuts.size} cut, ${all-cuts.size} stay`:`${all} lines, none cut`}
+for(const g of DATA){const s=el('section'),h=el('div','head'),t=el('div');t.append(el('h2','',g.title));if(g.when)t.append(el('p','',g.when));
+ const all=el('button','','Play all');all.onclick=()=>{queue=g.lines.filter(l=>!cuts.has(l.id)).map(l=>l.id);next()};h.append(t,all);
+ const ul=el('ul');for(const l of g.lines){const li=el('li');rows[l.id]=li;
+  const p=el('button','play');p.innerHTML=PLAY;p.setAttribute('aria-label','Play: '+l.turns[0][1]);p.onclick=()=>{queue=now===l.id?[]:[l.id];next()};
+  const w=el('div','words');for(const [who,x] of l.turns){const r=el('div');if(l.turns.length>1||who!=='{{HOST}}')r.append(el('b','',who.split(' ')[0]+': '));r.append(x);w.append(r)}w.append(el('time','',l.s.toFixed(1)+' s'));
+  const c=el('button','no');const paint=()=>{const k=cuts.has(l.id);li.classList.toggle('cut',k);c.textContent=k?'Keep':'Cut';c.setAttribute('aria-label',(k?'Keep: ':'Cut: ')+l.turns[0][1])};
+  c.onclick=()=>{cuts.has(l.id)?cuts.delete(l.id):cuts.add(l.id);try{localStorage.setItem(KEY,JSON.stringify([...cuts]))}catch{}paint();count()};paint();li.append(p,w,c);ul.append(li)}
+ s.append(h,ul);$('list').append(s)}
+count();
+$('copy').onclick=async()=>{const text=cuts.size?"{{TITLE}}, cut these: "+[...cuts].join(', '):"{{TITLE}}: keep them all.";
+ try{await navigator.clipboard.writeText(text);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy my cuts',1500)}catch{const f=$('fallback');f.hidden=false;f.value=text;f.focus();f.select()}};
+</script></body></html>

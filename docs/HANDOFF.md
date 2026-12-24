@@ -16,8 +16,19 @@ Updated Dec 24, 2026. Start here in a new chat. Update this file at the end of e
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built; **next, people test them** (Dec 23). Not every game may make the final cut.
 
-## Prompt for the next chat
+## Prompt for the next chat: Hot Wire's hosts
 
+```
+We're continuing Panic Buttons in this repo. Nell hosts Don't Move and it was a
+hit. Next: hosts for Hot Wire. Read docs/HANDOFF.md, docs/GAME-HOSTS.md (the
+recipe, with a proposal for Hot Wire at the end) and the decisions in section 10 of
+docs/SPEC-hot-wire.md. How Don't Move went with people: [notes here].
+Tell me briefly what you'd do and who the cast is, then write the lines, record
+them and make the audition page with a demo round. Stop there and let me listen.
+After my cuts: wire it in, update the build log and this handoff, and commit.
+```
+
+**The one after that:** what people said about the other games.
 ```
 We're continuing Panic Buttons in this repo. All six games and the music
 radio are built and playable. Read docs/HANDOFF.md and docs/PLAN-new-games.md.
@@ -128,7 +139,7 @@ A DJ introduces the game and comments on what happens, on the TV only, with capt
 - **No hints:** the TV hears of a turn half a second before it starts, so a line only stops when the siren does. Keep it that way.
 - **The game waits** for the punchline in the phases in `hostWaits`. The host's Skip cuts the line off. "Turn DJs off" turns the hosts off too, and the intro.
 - **Add or change lines:** `games` in `scripts/dj_script.json`, then `python3 scripts/render_djs.py --game dont-move`, build, commit the mp3s.
-- **Another game:** its lines in the script, `INTRO` and `hostWaits` in its server mode (`server/engine/host.js`), an intro on the TV and phones, `<HostCaption>` on its TV screen, and its own version of `dontmove/host.js` (what a moment is worth) and `useHost.js` (when). Planned hosts: Hot Wire the two Leftys, Sewer Slap Kiki, Mayday Miles, Last Rocket Out Sunny, High Moon Tank. Only for games that make the final cut.
+- **Another game:** the recipe is in `GAME-HOSTS.md`, with a proposal for Hot Wire.
 
 ## What Sewer Slap added to the engine
 - **Ring order:** `room.ring` and `server/engine/ring.js`.

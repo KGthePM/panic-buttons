@@ -8,6 +8,7 @@ Newest first.
 
 **Done:** 134 lines, about 30 throwaways out and 20 new ones that react to the game. An intro phase, lines during looks and breaks, captions on the TV. How it works is under "Game hosts" in the handoff.
 - **New:** phase `INTRO` (only with a TV and the DJs on), `intro` { again } in the room state, and `tv:hostTalks` { phase, round, ms } from the TV, which makes a phase in `hostWaits` last that long.
+- `GAME-HOSTS.md`: how we did it, for the next game. `scripts/host-audition/` makes the page to listen and cut.
 - The renderer saves the captions' timing in `client/src/audio/host-clips.json`.
 
 **Tested:** `npm test` (298), and two games with bots in Chrome on Normal, one of them skipping ahead: lines, captions, waiting, skipping, Sudden Death, the end.
