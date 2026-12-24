@@ -12,7 +12,7 @@ import { RedButton, colorOf, playerIn } from '../ui.jsx';
 import { listNames, nameIn, seconds, signed } from '../words.js';
 import { momentsOf, onAim, phoneStage, readTap, replayAt, replayMoments, shownAt, storyOf, streetStage, tilesOf } from './moon-state.js';
 import { bountyTitle, placeOf, rideTitle, winnersOf } from './moon-ui.js';
-import { Face, Jar, Outlaw } from './figures.jsx';
+import { Face, Jar, Outlaw, Riders } from './figures.jsx';
 import { playBell, playBlocked, playFake, playGun, playHit, playJar, playRattle, playSheriff, playShield, playSlow, playWon, useClockTicks } from './moonSounds.js';
 
 export default function PhoneHighMoon({ st, priv }) {
@@ -226,7 +226,7 @@ function Ride({ st, id }) {
   return (
     <Still className={won ? 'mine' : ''}>
       <h1>{won ? (winnersOf(st).length > 1 ? 'You share the cow!' : 'The cow is yours!') : rideTitle(st)}</h1>
-      <Me st={st} id={id} pose="up" jar={!won} />
+      {won ? <svg className="hm-me" viewBox="-115 -215 245 220" aria-hidden="true"><Riders colors={[id, ...winnersOf(st).filter((w) => w !== id)].map((w) => colorOf(st, w))} /></svg> : <Me st={st} id={id} jar />}
       {mine && <b className="hm-gain">{signed(mine.points)}</b>}
       {mine && !won && <p>Place {mine.place} of {st.order.length} in this bounty</p>}
       <p>In all, with zaps: {playerIn(st, id)?.score ?? 0}</p>

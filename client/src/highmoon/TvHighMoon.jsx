@@ -10,7 +10,7 @@ import { colorOf, playerIn } from '../ui.jsx';
 import { fit, listNames, nameIn, seconds, signed } from '../words.js';
 import { HIT, momentsOf, placeOnCircle, replayAt, replayMoments, shownAt, streetStage, sunGap } from './moon-state.js';
 import { bountyTitle, placeOf, ranked, rideTitle, tagName, winnersOf } from './moon-ui.js';
-import { Bubble, Cow, Critter, Jar, Moon, Outlaw, REACH, SHOULDER, STAR, Sheriff, Stars, Town, Tumbleweed } from './figures.jsx';
+import { Bubble, Cow, Critter, Jar, Moon, Outlaw, REACH, Riders, SHOULDER, STAR, Sheriff, Stars, Town, Tumbleweed } from './figures.jsx';
 import { playBell, playBlocked, playDuel, playFake, playGun, playHit, playJar, playMoo, playRattle, playSheriff, playShield, playShot, playSlow, playSundown, playWon, useClockTicks, useWind } from './moonSounds.js';
 
 const W = 1920;
@@ -267,9 +267,6 @@ function Ready({ st }) {
 }
 
 // ---------- off into the suns ----------
-function Riders({ st, ids }) {
-  return <Cow>{ids.slice(0, 2).map((id, i, all) => <g key={id} transform={`translate(${all.length > 1 ? 14 - i * 52 : -8} -62) scale(.9)`}><Outlaw color={colorOf(st, id)} pose="up" /></g>)}</Cow>;
-}
 function Ride({ st }) {
   useEffect(() => { playMoo(0.9); const t = setTimeout(() => playWon(0.8), 1_100); return () => clearTimeout(t); }, []);
   const winners = winnersOf(st);
@@ -281,7 +278,7 @@ function Ride({ st }) {
         <circle className="hm-glow" cx="410" cy="560" r="330" /><circle className="hm-sun" cx="410" cy="560" r="250" /><circle className="hm-sun two" cx="410" cy="560" r="160" />
         <path className="hm-mesa" d="M-10 625 V520 L70 500 H170 L215 610 L640 606 L700 540 H900 L950 600 L1400 590 L1460 500 H1700 L1760 580 L1930 570 V625 Z" />
         <rect className="hm-sand" y="618" width={W} height={H - 618} />
-        <g className="hm-leave"><g className="hm-trot"><Riders st={st} ids={winners} /></g></g>
+        <g className="hm-leave"><g className="hm-trot"><Riders colors={winners.map((id) => colorOf(st, id))} /></g></g>
       </svg>
       <div className="hm-board">
         <h1 style={{ fontSize: fit(title, 104, 1080), color: winners.length === 1 ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
@@ -347,7 +344,7 @@ function End({ st }) {
             </div>
           ))}
         </div>
-        <svg viewBox="-115 -215 260 230" aria-hidden="true"><Riders st={st} ids={winners} /></svg>
+        <svg viewBox="-115 -215 260 230" aria-hidden="true"><Riders colors={winners.map((id) => colorOf(st, id))} /></svg>
       </section>
     </div>
   );
