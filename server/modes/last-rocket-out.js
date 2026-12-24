@@ -15,6 +15,7 @@
 import {
   SLIP, WIFI, canForce, earlyTap, firstTap, forceFake, noteTap, reaction, signalNow, startWait, timingText,
 } from '../engine/quick-tap.js';
+import { INTRO } from '../engine/host.js';
 
 const MS = {
   ready: 3_500, // on the shore
@@ -241,6 +242,7 @@ function endJump(room) {
     rocks: Object.fromEntries([...j.rocks].map(([letter, k]) => [letter, k.owner])),
     fastest: { id: quick.owner, ms: Math.round(quick.t) },
     closest: j.closest ?? null,
+    fooled: j.early.filter((e) => e.fake).map((e) => e.id), // by a burp
   };
   return landed.length > 1 ? 'SPLASH' : launch(room, landed);
 }
@@ -325,6 +327,7 @@ export const lastRocketOutMode = {
   name: 'Last Rocket Out',
   music: 'sunburn',
   quietIn: ['JUMP'], // the rumble and the sudden quiet are the game
+  hostWaits: ['INTRO', 'READY', 'SPLASH', 'LAUNCH'], // Sunny gets to finish, unless it's a jump
   minPlayers: 3,
   maxPlayers: 10,
 
@@ -349,6 +352,10 @@ export const lastRocketOutMode = {
   firstPhase: 'READY',
 
   onPlayerKicked(room, id) {
+    if (room.phase === 'INTRO') { // no run yet
+      if (room.activePlayers().length < 2) room.setPhase('GAME_END');
+      return;
+    }
     const g = room.gameData;
     const rd = room.roundData;
     delete g.stats[id];
@@ -369,6 +376,8 @@ export const lastRocketOutMode = {
   },
 
   phases: {
+    INTRO,
+
     // On the shore, before the first jump of a run.
     READY: {
       onEnter(room) {
@@ -461,7 +470,7 @@ export const lastRocketOutMode = {
       from: null, burp: null, calm: null, slipped: [], result: null, order: null, end: null,
     };
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], stats: g.stats, closest: g.closest, order: g.order };
-    if (!rd) return out;
+    if (!rd?.jump) return out; // nor during the intro
     const j = rd.jump;
     const lastBurp = j.wait?.fakes.at(-1);
     Object.assign(out, {
@@ -478,7 +487,7 @@ export const lastRocketOutMode = {
 
   privateView(room, id) {
     const rd = room.roundData;
-    if (!rd) return { spectator: false, canBurp: false, late: 0, spots: null };
+    if (!rd?.jump) return { spectator: false, canBurp: false, late: 0, spots: null };
     const j = rd.jump;
     return {
       spectator: isOut(room, id),

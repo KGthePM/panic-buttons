@@ -7066,5 +7066,2296 @@
     ]
    }
   ]
+ },
+ "last-rocket-out": {
+  "intro": [
+   {
+    "file": "last-rocket-out-intro-1.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 16.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Welcome to the beach! Behind me is Gary. Gary's a volcano! While he's erupting, hands off! When the lava goes calm, tap a rock! There's always one too few!"
+     },
+     {
+      "at": 8.95,
+      "who": "Miles Overdue",
+      "text": "And then there's a rocket?"
+     },
+     {
+      "at": 10.7,
+      "who": "Sunny Burns",
+      "text": "One rocket, one seat!"
+     },
+     {
+      "at": 12.23,
+      "who": "Miles Overdue",
+      "text": "Lovely. I'll get the next one."
+     },
+     {
+      "at": 14.72,
+      "who": "Sunny Burns",
+      "text": "Miles. It's called the last rocket."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-2.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 12.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Good evening. I'll be your lifeguard."
+     },
+     {
+      "at": 2.56,
+      "who": "Sunny Burns",
+      "text": "When the lava goes calm, tap a rock! Too early, and you slip! No rock, and you fall in!"
+     },
+     {
+      "at": 7.48,
+      "who": "Sebastian Smooth",
+      "text": "And then I save them?"
+     },
+     {
+      "at": 9.2,
+      "who": "Sunny Burns",
+      "text": "Do you?"
+     },
+     {
+      "at": 9.88,
+      "who": "Sebastian Smooth",
+      "text": "I just had this robe cleaned."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-3.mp3",
+    "dj": "Sunny Burns",
+    "s": 12.7,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Beach rules! One! Wait until the lava goes calm! Two! Tap a rock, because there's always one too few! Three! Last one standing gets the rocket! And four! Sunscreen! The planet's exploding, but that's no excuse!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-4.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 10.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "There's one rocket off this planet, and it has one seat. Wait for the lava to go calm, then tap a rock. And be quick."
+     },
+     {
+      "at": 6.79,
+      "who": "Sunny Burns",
+      "text": "You're telling them to be quick?"
+     },
+     {
+      "at": 8.28,
+      "who": "Miles Overdue",
+      "text": "Well, somebody should be."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-5.mp3",
+    "dj": "Sunny Burns and Sebastian Smooth",
+    "s": 10.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "It's two thousand degrees, and not a cloud in the sky! Wait till the lava goes calm, then tap a rock! One of you won't get one!"
+     },
+     {
+      "at": 6.81,
+      "who": "Sebastian Smooth",
+      "text": "And what happens to that one?"
+     },
+     {
+      "at": 8.95,
+      "who": "Sunny Burns",
+      "text": "They get a really even tan!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-6.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 14.52,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "One rocket. One seat. I've never needed more than one seat."
+     },
+     {
+      "at": 4.35,
+      "who": "Sunny Burns",
+      "text": "Wait for the lava to go calm, then tap a rock! No rock, no rocket!"
+     },
+     {
+      "at": 8.27,
+      "who": "Sebastian Smooth",
+      "text": "Somebody could sit on my lap."
+     },
+     {
+      "at": 10.54,
+      "who": "Sunny Burns",
+      "text": "Sebastian, you're not even playing!"
+     },
+     {
+      "at": 12.33,
+      "who": "Sebastian Smooth",
+      "text": "Darling, I'm always playing."
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "last-rocket-out-intro-again-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 4.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "You came back! Gary, look who it is! He's so happy, he's melting the parking lot!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-again-2.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 5.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Am I late?"
+     },
+     {
+      "at": 1.19,
+      "who": "Sunny Burns",
+      "text": "The last planet blew up without you!"
+     },
+     {
+      "at": 2.96,
+      "who": "Miles Overdue",
+      "text": "Then I'm early for this one."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-again-3.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.77,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "New planet, same volcano! He travels with us!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-again-4.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 5.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Back for more mouth to mouth?"
+     },
+     {
+      "at": 2.12,
+      "who": "Sunny Burns",
+      "text": "Nobody got any mouth to mouth!"
+     },
+     {
+      "at": 3.89,
+      "who": "Sebastian Smooth",
+      "text": "The shift isn't over."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-again-5.mp3",
+    "dj": "Sunny Burns",
+    "s": 4.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "You know the rules! Calm lava, tap a rock, and no crying on the beach! It's salty enough!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-intro-again-6.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 7.13,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I've packed for the rocket this time."
+     },
+     {
+      "at": 2.63,
+      "who": "Sunny Burns",
+      "text": "That's a snorkel."
+     },
+     {
+      "at": 3.75,
+      "who": "Miles Overdue",
+      "text": "I packed in a hurry."
+     },
+     {
+      "at": 5.7,
+      "who": "Sunny Burns",
+      "text": "You've never been in a hurry!"
+     }
+    ]
+   }
+  ],
+  "burp": [
+   {
+    "file": "last-rocket-out-burp-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Excuse you, Gary!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-2.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Gary had the chili!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-3.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "That's just gas!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-4.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Gary! Manners!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-5.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Aww, he's embarrassed!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-6.mp3",
+    "dj": "Sunny Burns",
+    "s": 0.81,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Bless you!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-7.mp3",
+    "dj": "Miles Overdue",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "False alarm."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-8.mp3",
+    "dj": "Miles Overdue",
+    "s": 1.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Oh, I felt that."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-9.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 1.02,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Charming."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-10.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 1.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "That was not me."
+     }
+    ]
+   }
+  ],
+  "burp-sent": [
+   {
+    "file": "last-rocket-out-burp-sent-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "That wasn't Gary!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-sent-2.mp3",
+    "dj": "Sunny Burns",
+    "s": 0.97,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Who fed him?"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-sent-3.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Somebody tickled him!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-sent-4.mp3",
+    "dj": "Miles Overdue",
+    "s": 1.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "That's just petty."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burp-sent-5.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 1.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "How bitter."
+     }
+    ]
+   }
+  ],
+  "first-splash": [
+   {
+    "file": "last-rocket-out-first-splash-1.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 3.92,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "And we have our first swimmer!"
+     },
+     {
+      "at": 1.41,
+      "who": "Miles Overdue",
+      "text": "Are they coming back up?"
+     },
+     {
+      "at": 3.09,
+      "who": "Sunny Burns",
+      "text": "In a way!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-first-splash-2.mp3",
+    "dj": "Sunny Burns and Sebastian Smooth",
+    "s": 5.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Lifeguard! Somebody fell in!"
+     },
+     {
+      "at": 1.66,
+      "who": "Sebastian Smooth",
+      "text": "I saw."
+     },
+     {
+      "at": 2.75,
+      "who": "Sunny Burns",
+      "text": "And?"
+     },
+     {
+      "at": 3.38,
+      "who": "Sebastian Smooth",
+      "text": "Terrible dive. Four out of ten."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-first-splash-3.mp3",
+    "dj": "Sunny Burns",
+    "s": 3.92,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "First one in! How's the water? Oh! It's not water! I keep forgetting!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-first-splash-4.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Somebody's gone in already. And people say I have bad timing."
+     }
+    ]
+   }
+  ],
+  "first-spectator": [
+   {
+    "file": "last-rocket-out-first-spectator-1.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 6.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "If you fell in, you can poke Gary! He burps, and your friends slip!"
+     },
+     {
+      "at": 3.4,
+      "who": "Miles Overdue",
+      "text": "And people call me inconsiderate."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-first-spectator-2.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 7.97,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "From down there, they can still make the volcano burp."
+     },
+     {
+      "at": 3.64,
+      "who": "Sunny Burns",
+      "text": "And ruin it for everybody else!"
+     },
+     {
+      "at": 5.29,
+      "who": "Sebastian Smooth",
+      "text": "Finally. A career for the bitter."
+     }
+    ]
+   }
+  ],
+  "splash": [
+   {
+    "file": "last-rocket-out-splash-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 0.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Cannonball!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-2.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "No diving! There's a sign!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-3.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "That's a tan that lasts!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-4.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "They went in like a marshmallow!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-5.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.27,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "And you didn't even wait an hour after eating!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-6.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Come on in, it's lovely! It's also lava!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-7.mp3",
+    "dj": "Miles Overdue",
+    "s": 2.35,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "They're going to be late for dinner."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-8.mp3",
+    "dj": "Miles Overdue",
+    "s": 2.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Missed it by one rock. I know the feeling."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-9.mp3",
+    "dj": "Miles Overdue",
+    "s": 2.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'd have been standing there for another hour."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-10.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 3.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I'd go in after them, but this is velvet."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-11.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I blew the whistle. In my heart."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-12.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.82,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Somebody should do something. Not me."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-13.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I'm on my break."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-14.mp3",
+    "dj": "Sunny Burns and Sebastian Smooth",
+    "s": 5.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Sebastian! Rescue them!"
+     },
+     {
+      "at": 1.54,
+      "who": "Sebastian Smooth",
+      "text": "I winked at them."
+     },
+     {
+      "at": 3.06,
+      "who": "Sunny Burns",
+      "text": "And?"
+     },
+     {
+      "at": 3.68,
+      "who": "Sebastian Smooth",
+      "text": "They went down smiling."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-15.mp3",
+    "dj": "Sunny Burns and Sebastian Smooth",
+    "s": 3.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Throw them something!"
+     },
+     {
+      "at": 1.2,
+      "who": "Sebastian Smooth",
+      "text": "I threw them a compliment."
+     }
+    ]
+   }
+  ],
+  "splash-many": [
+   {
+    "file": "last-rocket-out-splash-many-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 0.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Group swim!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-many-2.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Pool party! We just don't have a pool!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-many-3.mp3",
+    "dj": "Miles Overdue",
+    "s": 3.76,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "They all just stood there and waited. My kind of people."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-splash-many-4.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.95,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I can only ignore one of them at a time."
+     }
+    ]
+   }
+  ],
+  "slipped-in": [
+   {
+    "file": "last-rocket-out-slipped-in-1.mp3",
+    "dj": "Miles Overdue",
+    "s": 2.72,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Too early. That's why I never am."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-slipped-in-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 3.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Early, and still too late. That takes talent."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-slipped-in-3.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.99,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "First they slipped! Then they sizzled!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-slipped-in-4.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.7,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "The early bird gets the lava!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-slipped-in-5.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.66,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Too eager. It ruins everything."
+     }
+    ]
+   }
+  ],
+  "burped-in": [
+   {
+    "file": "last-rocket-out-burped-in-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 3.37,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Out, because of a burp! We'll put something nicer on the gravestone!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burped-in-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 3.5,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Defeated by indigestion. What a way to go."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-burped-in-3.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 3.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I, too, have chased something hot, and it was only gas."
+     }
+    ]
+   }
+  ],
+  "slipped-safe": [
+   {
+    "file": "last-rocket-out-slipped-safe-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.95,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "They slipped, and they still made it! That's the drinks working!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-slipped-safe-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 3.84,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Late, and they still got a rock? Finally. A role model."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-slipped-safe-3.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 3.81,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Slipped, and landed on their feet. I call that a Tuesday."
+     }
+    ]
+   }
+  ],
+  "bounced": [
+   {
+    "file": "last-rocket-out-bounced-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 3.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Two people, one rock! And one very bad roommate!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-bounced-2.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "They touched the rock! The rock said no!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-bounced-3.mp3",
+    "dj": "Miles Overdue",
+    "s": 3.06,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "That seat was taken. I hear that a lot."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-bounced-4.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 4.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Rejected by a rock. It happens to everybody. I'm told."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-bounced-5.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 6.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Their eyes met, they flew toward each other, and one of them got burned. That's every summer I've ever had."
+     }
+    ]
+   }
+  ],
+  "photo-finish": [
+   {
+    "file": "last-rocket-out-photo-finish-1.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Beaten by a few milliseconds. I didn't know time came in that size."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-photo-finish-2.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.8,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "By a fingernail! Somebody buy that finger a drink!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-photo-finish-3.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.72,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "So close, I felt it in the robe."
+     }
+    ]
+   }
+  ],
+  "fastest": [
+   {
+    "file": "last-rocket-out-fastest-1.mp3",
+    "dj": "Miles Overdue",
+    "s": 2.3,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "That was quick. What's it like?"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-fastest-2.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "So fast! They left their shadow behind!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-fastest-3.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 4.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Slow down, darling. We have all evening."
+     },
+     {
+      "at": 2.98,
+      "who": "Sunny Burns",
+      "text": "The planet's melting, Sebastian!"
+     }
+    ]
+   }
+  ],
+  "slowpokes": [
+   {
+    "file": "last-rocket-out-slowpokes-1.mp3",
+    "dj": "Miles Overdue",
+    "s": 2.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Now that's a sensible pace."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-slowpokes-2.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Take your time, everybody! It's only lava!"
+     }
+    ]
+   }
+  ],
+  "same-first": [
+   {
+    "file": "last-rocket-out-same-first-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.38,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "First one in, again! Do you want a locker?"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-same-first-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.1,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "The same one goes first, again. I've never been first at anything."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-same-first-3.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 3.45,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "You again? If you want to see me, you can just call."
+     }
+    ]
+   }
+  ],
+  "color": [
+   {
+    "file": "last-rocket-out-color-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.9,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Gold! Melts at a thousand degrees! I looked it up!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-color-2.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Mint. Best served chilled. Too late."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-color-3.mp3",
+    "dj": "Sunny Burns",
+    "s": 1.99,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Purple! Like my nose, last summer!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-color-4.mp3",
+    "dj": "Miles Overdue",
+    "s": 2.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Blue. At last, somebody warmed them up."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-color-5.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Coral. Back to the sea. The wrong sea."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-color-6.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.77,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Lime! That goes in the drink, not in the volcano!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-color-7.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Pink! So that's what happens without sunscreen!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-color-8.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Teal. I was going to look up what that is. I never got round to it."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-color-9.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.22,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Sand! Of course! It gets everywhere!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-color-10.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 3.06,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "White. Not any more. Now it's golden brown."
+     }
+    ]
+   }
+  ],
+  "two-left": [
+   {
+    "file": "last-rocket-out-two-left-1.mp3",
+    "dj": "Sunny Burns and Sebastian Smooth",
+    "s": 7.0,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Two left! One seat!"
+     },
+     {
+      "at": 1.38,
+      "who": "Sebastian Smooth",
+      "text": "Somebody could sit on somebody."
+     },
+     {
+      "at": 3.58,
+      "who": "Sunny Burns",
+      "text": "That's not how rockets work!"
+     },
+     {
+      "at": 5.2,
+      "who": "Sebastian Smooth",
+      "text": "That's how I got here."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-two-left-2.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 6.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Only two left. I've still got time to pack."
+     },
+     {
+      "at": 3.26,
+      "who": "Sunny Burns",
+      "text": "Miles, it's about to leave!"
+     },
+     {
+      "at": 4.85,
+      "who": "Miles Overdue",
+      "text": "Then I'll shower first."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-two-left-3.mp3",
+    "dj": "Sunny Burns",
+    "s": 4.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Two people! One seat! Look each other in the eyes! Say something nice! Now ruin their life!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-two-left-4.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 6.82,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Two left. One gets the stars. The other one gets me."
+     },
+     {
+      "at": 3.88,
+      "who": "Sunny Burns",
+      "text": "That's not a prize!"
+     },
+     {
+      "at": 5.08,
+      "who": "Sebastian Smooth",
+      "text": "No. It's a lifestyle."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-two-left-5.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 5.17,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "One seat, and the tickets are non-refundable!"
+     },
+     {
+      "at": 2.51,
+      "who": "Miles Overdue",
+      "text": "I know. I've got eleven of them."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-two-left-6.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Two left, and one seat. I'd flip a coin, but I still owe somebody that coin."
+     }
+    ]
+   }
+  ],
+  "launch": [
+   {
+    "file": "last-rocket-out-launch-1.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Wait! Hold the door!"
+     },
+     {
+      "at": 1.94,
+      "who": "Sunny Burns",
+      "text": "It's gone, Miles!"
+     },
+     {
+      "at": 3.07,
+      "who": "Miles Overdue",
+      "text": "I'll wave. They might turn around."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-2.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 5.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'm here! I made it! Where's the rocket?"
+     },
+     {
+      "at": 2.63,
+      "who": "Sunny Burns",
+      "text": "Look up!"
+     },
+     {
+      "at": 3.4,
+      "who": "Miles Overdue",
+      "text": "Oh. It's smaller than I thought."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-3.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 6.06,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Excuse me. When's the next one?"
+     },
+     {
+      "at": 2.52,
+      "who": "Sunny Burns",
+      "text": "That was the last rocket, Miles!"
+     },
+     {
+      "at": 4.22,
+      "who": "Miles Overdue",
+      "text": "They always say that."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-4.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 6.03,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I had a ticket for that one."
+     },
+     {
+      "at": 2.28,
+      "who": "Sunny Burns",
+      "text": "Then why weren't you on it?"
+     },
+     {
+      "at": 3.59,
+      "who": "Miles Overdue",
+      "text": "I stopped to read the ticket."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-5.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 5.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Gary blew up the whole planet!"
+     },
+     {
+      "at": 1.6,
+      "who": "Miles Overdue",
+      "text": "Goodness. Is he all right?"
+     },
+     {
+      "at": 3.67,
+      "who": "Sunny Burns",
+      "text": "He says he feels so much better!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-6.mp3",
+    "dj": "Sunny Burns and Sebastian Smooth",
+    "s": 4.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "The planet's gone! So what are we standing on?"
+     },
+     {
+      "at": 2.38,
+      "who": "Sebastian Smooth",
+      "text": "Don't look down, darling."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-7.mp3",
+    "dj": "Sunny Burns",
+    "s": 3.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "And there goes the planet! We are not getting that deposit back!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-8.mp3",
+    "dj": "Sunny Burns",
+    "s": 3.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Goodbye! Send us a postcard! Not here! Here is gone!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-9.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 6.06,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "They left without a goodbye kiss. I stood there, with my eyes closed, for quite some time."
+     }
+    ]
+   }
+  ],
+  "launch-again": [
+   {
+    "file": "last-rocket-out-launch-again-1.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 6.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "The same one, again! They must have so many miles!"
+     },
+     {
+      "at": 2.68,
+      "who": "Miles Overdue",
+      "text": "Did somebody say Miles?"
+     },
+     {
+      "at": 4.88,
+      "who": "Sunny Burns",
+      "text": "Not you! You've never flown!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-again-2.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 4.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Twice in a row. Somebody's been leaving their towel on that seat."
+     }
+    ]
+   }
+  ],
+  "launch-comeback": [
+   {
+    "file": "last-rocket-out-launch-comeback-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 3.13,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Last time, first in the lava! This time, first class!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-comeback-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 5.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Last time they were the first to go, and now look at them. So there's hope for me. I'll sleep on it."
+     }
+    ]
+   }
+  ],
+  "launch-gift": [
+   {
+    "file": "last-rocket-out-launch-gift-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 2.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "They slipped! In the final! In front of the whole beach!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-gift-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 6.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "One seat, one big moment, and they went too early. I've always said it. Punctuality is dangerous."
+     }
+    ]
+   }
+  ],
+  "launch-shared": [
+   {
+    "file": "last-rocket-out-launch-shared-1.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 6.5,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "All of them, in one seat. I told you."
+     },
+     {
+      "at": 2.9,
+      "who": "Sunny Burns",
+      "text": "But nobody even moved!"
+     },
+     {
+      "at": 4.32,
+      "who": "Sebastian Smooth",
+      "text": "That's what makes it romantic."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-launch-shared-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 5.17,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "They did nothing at all, and they got the rocket. That's my plan! That's been my plan for years!"
+     }
+    ]
+   }
+  ],
+  "launch-free": [
+   {
+    "file": "last-rocket-out-launch-free-1.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 5.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Everybody else forgot to jump! So the seat's free!"
+     },
+     {
+      "at": 2.71,
+      "who": "Miles Overdue",
+      "text": "They forgot? That's my excuse!"
+     }
+    ]
+   }
+  ],
+  "between": [
+   {
+    "file": "last-rocket-out-between-1.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 7.52,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "New planet, everybody! I rented it for the weekend!"
+     },
+     {
+      "at": 2.97,
+      "who": "Miles Overdue",
+      "text": "Did they ask about the last one?"
+     },
+     {
+      "at": 5.53,
+      "who": "Sunny Burns",
+      "text": "I said it was like that when we got here!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-2.mp3",
+    "dj": "Sunny Burns and Sebastian Smooth",
+    "s": 6.48,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Sebastian, how many people have you saved today?"
+     },
+     {
+      "at": 2.53,
+      "who": "Sebastian Smooth",
+      "text": "Define saved."
+     },
+     {
+      "at": 4.05,
+      "who": "Sunny Burns",
+      "text": "Alive!"
+     },
+     {
+      "at": 4.79,
+      "who": "Sebastian Smooth",
+      "text": "Define today."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-3.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 6.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I've set an alarm for the rocket."
+     },
+     {
+      "at": 2.53,
+      "who": "Sunny Burns",
+      "text": "Great! When does it go off?"
+     },
+     {
+      "at": 4.0,
+      "who": "Miles Overdue",
+      "text": "It's been going off since Thursday."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-4.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 4.7,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "I put sunscreen on Gary!"
+     },
+     {
+      "at": 1.44,
+      "who": "Miles Overdue",
+      "text": "On a volcano? How?"
+     },
+     {
+      "at": 3.65,
+      "who": "Sunny Burns",
+      "text": "Very quickly!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-5.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 9.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "The volcano is jealous of me."
+     },
+     {
+      "at": 2.58,
+      "who": "Sunny Burns",
+      "text": "Why?"
+     },
+     {
+      "at": 3.2,
+      "who": "Sebastian Smooth",
+      "text": "We're both dangerously hot. But people run toward me."
+     },
+     {
+      "at": 7.15,
+      "who": "Sunny Burns",
+      "text": "They're running from the volcano, Sebastian."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-6.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 7.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Miles, have you ever been on time for a beach date?"
+     },
+     {
+      "at": 2.54,
+      "who": "Miles Overdue",
+      "text": "I've turned up to every single one."
+     },
+     {
+      "at": 5.33,
+      "who": "Sunny Burns",
+      "text": "When?"
+     },
+     {
+      "at": 5.96,
+      "who": "Miles Overdue",
+      "text": "Autumn, mostly."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-7.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 4.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Would you care for a swimming lesson?"
+     },
+     {
+      "at": 2.48,
+      "who": "Sunny Burns",
+      "text": "It's lava!"
+     },
+     {
+      "at": 3.34,
+      "who": "Sebastian Smooth",
+      "text": "It's a short lesson."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-8.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 7.78,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Miles! The rocket's right there! Just get in!"
+     },
+     {
+      "at": 2.36,
+      "who": "Miles Overdue",
+      "text": "There's nobody else in it."
+     },
+     {
+      "at": 4.5,
+      "who": "Sunny Burns",
+      "text": "That's the whole point!"
+     },
+     {
+      "at": 5.71,
+      "who": "Miles Overdue",
+      "text": "I don't want to look keen."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-9.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 6.37,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I've written the survivors a poem."
+     },
+     {
+      "at": 2.63,
+      "who": "Sunny Burns",
+      "text": "There's only one survivor!"
+     },
+     {
+      "at": 4.1,
+      "who": "Sebastian Smooth",
+      "text": "It's a very personal poem."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-10.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 3.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Who ordered the lava smoothie?"
+     },
+     {
+      "at": 1.52,
+      "who": "Miles Overdue",
+      "text": "What's in it?"
+     },
+     {
+      "at": 2.69,
+      "who": "Sunny Burns",
+      "text": "The cup, now!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-11.mp3",
+    "dj": "Sunny Burns",
+    "s": 5.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Gary isn't angry! He's just expressive! I dated a guy like that! He also ruined my car!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-12.mp3",
+    "dj": "Sunny Burns",
+    "s": 4.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Weather update! It's hot, with a chance of rocks! And tonight... there is no tonight!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-13.mp3",
+    "dj": "Miles Overdue",
+    "s": 5.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I was on time once. It was awful. There was nobody there, and I had to help with the chairs."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-14.mp3",
+    "dj": "Miles Overdue",
+    "s": 6.48,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "You'd throw your best friend into a volcano for a chair with a seat belt. And I think that's rather beautiful."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-15.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 5.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "A word from your lifeguard. If you're in trouble, wave. If you're attractive, wave anyway."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-between-16.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "People ask if I can swim. Nobody's ever asked twice. They're usually busy."
+     }
+    ]
+   }
+  ],
+  "last-run": [
+   {
+    "file": "last-rocket-out-last-run-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 3.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Last planet of the day! They've stopped taking my credit card!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-last-run-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.81,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "The last run. This time I'm catching that rocket. I've already got one shoe on."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-last-run-3.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 6.3,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "The last run. My final chance to save somebody."
+     },
+     {
+      "at": 3.53,
+      "who": "Sunny Burns",
+      "text": "And will you?"
+     },
+     {
+      "at": 4.38,
+      "who": "Sebastian Smooth",
+      "text": "Let's not put pressure on it."
+     }
+    ]
+   }
+  ],
+  "winner": [
+   {
+    "file": "last-rocket-out-winner-1.mp3",
+    "dj": "Miles Overdue and Sunny Burns",
+    "s": 7.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I made it! I'm in the rocket! I'm finally in the rocket!"
+     },
+     {
+      "at": 3.62,
+      "who": "Sunny Burns",
+      "text": "Miles. That's the restroom."
+     },
+     {
+      "at": 5.22,
+      "who": "Miles Overdue",
+      "text": "Well. It does have one seat."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-winner-2.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 8.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Congratulations to the winner. As your lifeguard, I take full credit."
+     },
+     {
+      "at": 5.02,
+      "who": "Sunny Burns",
+      "text": "You slept through it!"
+     },
+     {
+      "at": 6.14,
+      "who": "Sebastian Smooth",
+      "text": "And look how well it went."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-winner-3.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 5.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "You won! What are you going to do up there, all alone?"
+     },
+     {
+      "at": 2.44,
+      "who": "Miles Overdue",
+      "text": "Be on time. There's nobody to check."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-winner-4.mp3",
+    "dj": "Sebastian Smooth and Sunny Burns",
+    "s": 7.71,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "The winner has a rocket. I have a robe. I think we all know where this evening is going."
+     },
+     {
+      "at": 5.47,
+      "who": "Sunny Burns",
+      "text": "Space!"
+     },
+     {
+      "at": 6.22,
+      "who": "Sebastian Smooth",
+      "text": "Fine. Space."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-winner-5.mp3",
+    "dj": "Sunny Burns",
+    "s": 4.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Drinks for the winner! The ice melted! And then the glasses melted! Just open your mouth!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-winner-6.mp3",
+    "dj": "Sunny Burns",
+    "s": 4.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Everybody, say goodbye to the winner! And the rest of you, say hello to Gary!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-winner-7.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Enjoy it up there. And if you see eleven o'clock, tell it I'm on my way."
+     }
+    ]
+   }
+  ],
+  "winner-all": [
+   {
+    "file": "last-rocket-out-winner-all-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 3.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "They got every single rocket! Leave some sky for the rest of us!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-winner-all-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 5.17,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Every rocket. Every single one. And nobody thought to hold the door. No, no. I'm fine."
+     }
+    ]
+   }
+  ],
+  "winner-no-rocket": [
+   {
+    "file": "last-rocket-out-winner-no-rocket-1.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "They won, and they never once caught the rocket. I have never felt so understood."
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-winner-no-rocket-2.mp3",
+    "dj": "Sunny Burns and Miles Overdue",
+    "s": 6.35,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "No rocket, and they still won! They missed every flight, and got the most miles!"
+     },
+     {
+      "at": 4.2,
+      "who": "Miles Overdue",
+      "text": "That's my name, you know."
+     }
+    ]
+   }
+  ],
+  "winner-burper": [
+   {
+    "file": "last-rocket-out-winner-burper-1.mp3",
+    "dj": "Sunny Burns",
+    "s": 5.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "Somebody kept on poking Gary, just to make their friends slip! It's up on the screen! And I love them!"
+     }
+    ]
+   },
+   {
+    "file": "last-rocket-out-winner-burper-2.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 4.0,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "There's an award for burping. My mother warned me about this place."
+     }
+    ]
+   }
+  ],
+  "tie": [
+   {
+    "file": "last-rocket-out-tie-1.mp3",
+    "dj": "Sunny Burns and Sebastian Smooth",
+    "s": 4.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns",
+      "text": "It's a tie! You'll have to share the seat!"
+     },
+     {
+      "at": 2.03,
+      "who": "Sebastian Smooth",
+      "text": "I've been saying that all evening."
+     }
+    ]
+   }
+  ]
  }
 }

@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-24: Sunny hosts Last Rocket Out
+
+**Feedback:** after an audition of 146 lines: all funny, keep them. The rumble was too loud in the game too. Miles on screen: yes.
+
+**Done:** all 146 lines, an intro, reactions, captions, Miles missing every rocket, a quieter rumble on the TV. How it works is under "Game hosts" in the handoff.
+- **New:** phase `INTRO` and `hostWaits` in Last Rocket Out, and `result.fooled`: who fell for a burp in that jump.
+- The standings and the end screen leave room for captions at the bottom.
+
+**Tested:** `npm test` (324). In Chrome with bots: a full game with 6, and most of one with 10.
+
+**Not tested:** real people, the phone's intro screen, pausing in the middle of a line, Gentle mode, and the rumble in a real room.
+
 ## 2026-12-24: Camping mode
 
 **Done:** the laptop makes its own wifi (Linux), with two codes on the TV. The address on the TV follows the network while the game runs. How it works is under "Camping mode" in the handoff.

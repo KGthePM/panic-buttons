@@ -56,5 +56,11 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **Kokoro grades its voices** (VOICES.md on its page). A low grade is no reason to recast somebody who sounds good. Compare by ear first.
 - **A replay can wait for a punchline too:** `onHostTalks` in the mode keeps the replay where it was.
 
+## What Last Rocket Out added (done Dec 24)
+- **Measure the demo round.** Loudness per second, and the whole mix turned back into text. That's how we found that the rumble clipped and buried the burp lines. The fix was the moment: inside the burp's own short quiet, not after it.
+- **Someone the players never see can be a character.** Gary the volcano has no lines, and most jokes are about him.
+- **A host can be on screen** as part of the joke: Miles comes running as the rocket leaves, then floats where the planet was.
+- `client/src/rocket/host.js` and `useHost.js` are the shortest example to copy from.
+
 ## Next
-Sewer Slap with Kiki Pop, Mayday with Miles Overdue, Last Rocket Out with Sunny Burns. Only for games that make the final cut.
+Sewer Slap with Kiki Pop, then perhaps Mayday with Miles Overdue. Only for games that make the final cut.

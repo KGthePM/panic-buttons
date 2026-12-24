@@ -14,6 +14,8 @@ const CLIPS = read('../client/src/audio/host-clips.json');
 const SCRIPT = read('../scripts/dj_script.json').games;
 import * as wire from '../client/src/hotwire/host.js';
 import * as moon from '../client/src/highmoon/host.js';
+import * as rocket from '../client/src/rocket/host.js';
+import { CHURN, FAKE_MS } from '../server/engine/quick-tap.js';
 import { replayAt } from '../client/src/highmoon/moon-state.js';
 import { pieces } from '../client/src/audio/captions.js';
 
@@ -355,4 +357,93 @@ test('High Moon: some fake outs are the hosts, but not without a TV or with the 
   assert.ok(share > 0.15 && share < 0.6, `${share}`);
   assert.equal(kinds({ tv: false }), 0);
   assert.equal(kinds({ djs: false }), 0);
+});
+
+// ---------- Last Rocket Out ----------
+const LRO = CLIPS['last-rocket-out'];
+
+test('Last Rocket Out: the lines fit the game', () => {
+  assert.equal(LRO.color.length, PLAYER_COLORS_ORDER.length);
+  LRO.color.forEach((c, i) => assert.ok(c.turns[0].text.startsWith(PLAYER_COLORS_ORDER[i])));
+  // A word about a burp is over before the lava can go calm, and sounds like no instruction.
+  for (const c of [...LRO.burp, ...LRO['burp-sent']]) {
+    assert.ok(rocket.BURP_AT + c.s * 1000 < FAKE_MS + CHURN, c.file);
+    assert.doesNotMatch(c.turns[0].text, /\b(jump|tap|go|now|calm|rock)\b/i);
+  }
+});
+
+test('Last Rocket Out: one reaction to a splash, the best one', () => {
+  const result = { final: false, landed: ['a', 'b', 'c', 'd'], fallen: ['e'], fastest: { id: 'a', ms: 450 }, closest: null, fooled: [] };
+  const about = (r, more, mem, rnd = 0.1) => rocket.splashMoment({ round: 2, jumps: 1, alive: ['a', 'b', 'c', 'd'], result: { ...result, ...r }, ...more }, mem, () => rnd);
+  assert.equal(rocket.splashMoment({ result: null, alive: [] }), null, 'somebody left');
+  assert.equal(about(), 'color');
+  assert.equal(about({}, {}, {}, 0.9), null);
+  assert.equal(about({}, {}, { streak: 2 }), null);
+  assert.equal(about({}, { round: 1 }, {}, 0.9), 'first-splash');
+  assert.equal(about({}, { alive: ['a', 'b'] }, { streak: 2 }, 0.9), 'two-left', 'the first time always');
+  assert.equal(about({}, { alive: ['a', 'b'] }, { streak: 2, said: ['two-left'] }, 0.9), null);
+  assert.equal(about({}, { last: { first: 'e' } }), 'same-first');
+  assert.equal(about({ fooled: ['e'] }, { slipped: ['e'] }), 'burped-in');
+  assert.equal(about({}, { slipped: ['e'] }), 'slipped-in');
+  assert.equal(about({}, { slipped: ['e'] }, { said: ['slipped-in'] }), 'color');
+  assert.equal(about({}, { slipped: ['a'] }), 'slipped-safe');
+  assert.equal(about({ fallen: ['e', 'f'] }), 'splash-many');
+  assert.equal(about({ fallen: ['e', 'f'] }, {}, { said: ['splash-many'] }), null, 'color and splash are about one');
+  assert.equal(about({}, { jumps: 2 }), 'first-spectator');
+  assert.equal(about({}, { jumps: 2, alive: ['a', 'b', 'c'] }), 'color');
+  assert.equal(about({ closest: { ms: 12 } }), 'photo-finish');
+  assert.equal(about({}, { bounced: ['e'] }), 'bounced');
+  assert.equal(about({ fastest: { ms: 300 } }), 'fastest');
+  assert.equal(about({ fastest: { ms: 1_200 } }), 'slowpokes');
+});
+
+test('Last Rocket Out: the shore, the launch and the end', () => {
+  const order = [{ id: 'a', place: 1 }, { id: 'b', place: 2 }];
+  const result = { final: true, landed: ['a'], fallen: ['b'] };
+  const launch = (more, mem) => rocket.launchMoment({ order, result, ...more }, mem, () => 0.1);
+  assert.equal(launch(), 'launch');
+  assert.equal(launch({ order: [] }), null);
+  assert.equal(launch({ order: [order[0], { id: 'b', place: 1 }], result: null }), 'launch-shared');
+  assert.equal(launch({ result: { ...result, final: false } }), 'launch-free');
+  assert.equal(launch({ result: null }), 'launch', 'the others left');
+  assert.equal(launch({ slipped: ['b'] }), 'launch-gift');
+  assert.equal(launch({ last: { winner: 'a' } }), 'launch-again');
+  assert.equal(launch({ last: { winner: 'a' } }, { said: ['launch-again'] }), 'launch');
+  assert.equal(launch({ last: { winner: 'b', first: 'a' } }), 'launch-comeback');
+  assert.equal(rocket.shoreMoment({ round: 1, runs: 1 }, () => 0), null);
+  assert.equal(rocket.shoreMoment({ round: 3, runs: 3 }, () => 0.1), 'last-run');
+  assert.equal(rocket.shoreMoment({ round: 2, runs: 3 }, () => 0.1), 'between');
+  const end = (e, won, runs = 3) => rocket.endMoment(e, { runs, runsWon: won }, () => 0.1);
+  assert.equal(end({}), null);
+  assert.equal(end({ winners: ['a', 'b'] }), 'tie');
+  assert.equal(end({ winners: ['a'] }, { a: 1 }), 'winner');
+  assert.equal(end({ winners: ['a'] }, { b: 3 }), 'winner-no-rocket');
+  assert.equal(end({ winners: ['a'] }, { a: 3 }), 'winner-all');
+  assert.equal(end({ winners: ['a'] }, { a: 1 }, 1), 'winner');
+  assert.equal(end({ winners: ['a'], stats: { b: { burped: 2 } } }, { a: 1 }), 'winner-burper');
+});
+
+test('Last Rocket Out: the intro, a splash that waits, and a jump that never does', () => {
+  const room = make({ game: 'last-rocket-out' });
+  room.startGame();
+  assert.equal(room.phase, 'INTRO');
+  assert.doesNotThrow(() => { room.publicSnapshot(); room.mode.privateView(room, room.seats()[0].id); });
+  room.removePlayer(room.seats()[3].id);
+  assert.equal(room.phase, 'INTRO');
+  room.hostSkip();
+  assert.equal(room.phase, 'READY');
+  mock.timers.tick(3_600);
+  assert.equal(room.phase, 'JUMP');
+  const { endsAt } = room.timer;
+  hostTalks(room, { phase: 'JUMP', round: 1, ms: 24_000 });
+  assert.equal(room.timer.endsAt, endsAt);
+  for (let i = 0; i < 9_000 && room.phase === 'JUMP'; i++) mock.timers.tick(10);
+  assert.equal(room.phase, 'SPLASH');
+  assert.ok(Array.isArray(room.publicSnapshot().result.fooled));
+  hostTalks(room, { phase: 'SPLASH', round: 1, ms: 7_000 });
+  assert.equal(left(room), 7_000);
+  const small = make({ game: 'last-rocket-out' });
+  small.startGame();
+  for (const p of small.seats().slice(1)) small.removePlayer(p.id);
+  assert.equal(small.phase, 'GAME_END');
 });

@@ -27,6 +27,21 @@ export function Astronaut({ color }) {
   );
 }
 
+// Miles Overdue, always late for the rocket: tweed, a bow tie, a suitcase, one shoe.
+export const Miles = () => (
+  <g>
+    <Astronaut color="#BF9068" />
+    <g {...line} strokeWidth="5">
+      <path d="M2 -54 L-11 -61 V-46 Z M2 -54 L15 -61 V-46 Z" fill="#E8434B" />
+      <path d="M4 -8 H20 Q26 -4 25 2 H4 Z" fill="#E8434B" />
+      <path d="M-46 -30 V-39 H-28 V-30" fill="none" />
+      <rect x="-62" y="-30" width="50" height="34" rx="6" fill="#4FA39A" />
+      <path d="M-52 -30 V4 M-22 -30 V4" />
+      <circle cx="-37" cy="-13" r="7" fill="#FFC61A" strokeWidth="4" />
+    </g>
+  </g>
+);
+
 // A slab of basalt, its top at 0,0, 170 wide.
 export function Rock({ letter, taken = false }) {
   return (

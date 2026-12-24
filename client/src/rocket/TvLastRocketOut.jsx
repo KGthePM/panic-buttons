@@ -7,11 +7,14 @@ import { useClock } from '../useClock.js';
 import { useFrame, useServerTime } from '../useServerTime.js';
 import { serverNow } from '../server-clock.js';
 import { playTick } from '../audio/uiSounds.js';
+import { hostBusy } from '../audio/host.js';
+import HostCaption from '../tv/HostCaption.jsx';
 import { colorOf, playerIn } from '../ui.jsx';
 import { fit, listNames, nameIn, seconds, signed } from '../words.js';
 import { DRIFT, hopOf, isTaken, lavaStage, momentsOf } from './rocket-state.js';
 import { launchTitle, placeOf, ranked, runTitle, tagName, winnersOf } from './rocket-ui.js';
-import { Astronaut, Planet, Rock, Rocket, Stars, Volcano } from './figures.jsx';
+import { useHost } from './useHost.js';
+import { Astronaut, Miles, Planet, Rock, Rocket, Stars, Volcano } from './figures.jsx';
 import { playBounce, playBurp, playFinal, playLand, playLeap, playPlanet, playRocket, playSlip, playSplash, playWhoomp, playWon, useRumble, useSpits } from './rocketSounds.js';
 
 const W = 1920;
@@ -24,9 +27,17 @@ const VOL = 0.6;
 const lerp = (a, b, p) => a + (b - a) * p;
 
 export default function TvLastRocketOut({ st }) {
-  if (st.phase === 'GAME_END') return <End st={st} />;
-  return <Lake key={st.round} st={st} />;
+  useHost(st);
+  const screen = {
+    INTRO: () => <Intro />,
+    GAME_END: () => <End st={st} />,
+  }[st.phase]?.() ?? <Lake key={st.round} st={st} />;
+  return <>{screen}<HostCaption className={`rk-host ${st.phase.toLowerCase()}`} /></>;
 }
+
+// The hosts talk. Then READY flies in from here.
+const Space = ({ still }) => <svg className={`rk-space rk-arrive ${still ? 'still' : ''}`} viewBox="0 0 1920 968" aria-hidden="true"><Stars /><g transform="translate(960 500) scale(1.5)"><Planet /></g></svg>;
+const Intro = () => <div className="rk-tv"><Space still /><div className="rk-ready"><h1>Last Rocket Out</h1></div></div>;
 
 // ---------- the lake ----------
 function Lake({ st }) {
@@ -139,6 +150,7 @@ function Lake({ st }) {
           );
         })}
         {!(launching && final) && sunk.map((f) => <g key={f.id} transform={`translate(${f.x} ${NEAR + 30}) scale(${k})`}><path className="rk-crown" d="M-92 6 L-74 -50 L-52 -18 L-34 -96 L-12 -34 L8 -118 L26 -32 L50 -88 L58 -16 L82 -44 L94 6 Q0 34 -92 6 Z" /></g>)}
+        {launching && final && st.radio.djs && <LateMiles />}
       </svg>
       {word && <b key={word} className="rk-shout">{word}</b>}
       {stage === 'burp' && <b className="rk-shout rk-ask">?</b>}
@@ -149,6 +161,14 @@ function Lake({ st }) {
     </div>
   );
 }
+
+// He comes running along a ledge in front, just as it leaves.
+const LateMiles = () => (
+  <g className="rk-ledge">
+    <path className="rk-ground" d={`M-10 ${H + 10} V${H - 66} L210 ${H - 78} L470 ${H - 64} L690 ${H - 74} L742 ${H + 10} Z`} />
+    <g className="rk-dash"><g transform={`translate(0 ${H - 66}) scale(1.9)`}><g className="rk-run"><Miles /></g></g></g>
+  </g>
+);
 
 const WAVES = [[356, 0.5, 0], [410, 0.65, 1], [480, 0.8, 0], [566, 0.95, 1], [668, 1.15, 0], [790, 1.35, 1], [920, 1.55, 0]];
 const swell = Array.from({ length: 50 }, (_, i) => `q55 ${i % 2 ? 22 : -22} 110 0`).join(' ');
@@ -173,7 +193,7 @@ const BigBubble = ({ sent }) => (
 );
 
 function useLakeSounds({ st, s, stage, jumping }) {
-  useRumble(jumping && stage === 'churn', 0.9, st.final ? 12_000 : 0);
+  useRumble(jumping && stage === 'churn', 0.3, st.final ? 12_000 : 0);
   useSpits(jumping && stage === 'churn', 0.5);
   useEffect(() => {
     if (!jumping) return;
@@ -196,10 +216,10 @@ function useLakeSounds({ st, s, stage, jumping }) {
 // ---------- before and after a jump ----------
 function Ready({ st }) {
   const { secondsLeft } = useClock(st.timer);
-  useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3) playTick(0.6); }, [secondsLeft]);
+  useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3 && !hostBusy()) playTick(0.6); }, [secondsLeft]);
   return (
     <>
-      {st.round === 1 && <svg className="rk-space rk-arrive" viewBox="0 0 1920 968" aria-hidden="true"><Stars /><g transform="translate(960 500) scale(1.5)"><Planet /></g></svg>}
+      {st.round === 1 && <Space />}
       <div className="rk-ready"><h1>{runTitle(st).replace(/^r/, 'R')}</h1><p>{st.round === 1 ? 'Wait until the lava goes calm. Then tap a rock!' : 'Everybody is back in.'}</p></div>
     </>
   );
@@ -236,6 +256,7 @@ function Launch({ st, late }) {
           <g className="rk-planet"><Planet /></g>
           <g className="rk-boom"><path d="M0 -330 L64 -150 L230 -250 L160 -70 L350 -20 L170 60 L250 240 L70 160 L0 340 L-70 160 L-240 240 L-170 60 L-350 -10 L-160 -70 L-230 -250 L-64 -150 Z" fill="#FFC61A" stroke="#161310" strokeWidth="14" strokeLinejoin="round" /><circle r="110" fill="#FFFDF5" /></g>
         </g>
+        {st.radio.djs && <g className="rk-adrift"><g transform="translate(350 650) scale(1.9)"><g className="rk-float"><g transform="scale(.7)"><Rock /></g><g className="rk-wave" transform="translate(0 -4)"><Miles /></g></g></g><g className="rk-tag" transform="translate(350 760)"><rect x="-70" width="140" height="46" rx="12" /><text y="23" fontSize="34" fill="#9FE0CF">Miles</text></g></g>}
         <g className="rk-away"><g transform="rotate(52) scale(.6)"><Rocket seat={winners[0] && colorOf(st, winners[0])} open={false} flame /></g></g>
       </svg>
       <div className="rk-board">

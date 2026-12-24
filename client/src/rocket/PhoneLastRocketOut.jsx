@@ -18,7 +18,9 @@ import { playBounce, playBurp, playLeap, playSafe, playSlip, playSplash, playWho
 export default function PhoneLastRocketOut({ st, priv }) {
   const id = priv.playerId;
   let screen;
-  if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
+  // The TV is talking. The host may have heard it before.
+  if (st.phase === 'INTRO') screen = <Still><h1>Listen to Sunny</h1><Me st={st} id={id} pose="rk-stand" /><p>She’s on the TV, with Sebastian. Miles is on his way.</p>{st.hostId === id && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}</Still>;
+  else if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
   else if (st.phase === 'READY') screen = <Ready st={st} id={id} />;
   else if (st.phase === 'LAUNCH') screen = <Launch st={st} id={id} />;
   else if (st.phase === 'SPLASH') screen = <Splash st={st} id={id} />;

@@ -1077,6 +1077,401 @@
           "Tank: Shared custody! I get weekends!"
         ]
       ]
+    },
+    "last-rocket-out": {
+      "intro": [
+        [
+          "Sunny Burns: Welcome to the beach! Behind me is Gary. Gary's a volcano! While he's erupting, hands off! When the lava goes calm, tap a rock! There's always one too few!",
+          "Miles Overdue: And then there's a rocket?",
+          "Sunny Burns: One rocket, one seat!",
+          "Miles Overdue: Lovely. I'll get the next one.",
+          "Sunny Burns: Miles. It's called the last rocket."
+        ],
+        [
+          "Sebastian Smooth: Good evening. I'll be your lifeguard.",
+          "Sunny Burns: When the lava goes calm, tap a rock! Too early, and you slip! No rock, and you fall in!",
+          "Sebastian Smooth: And then I save them?",
+          "Sunny Burns: Do you?",
+          "Sebastian Smooth: I just had this robe cleaned."
+        ],
+        "Sunny Burns: Beach rules! One! Wait until the lava goes calm! Two! Tap a rock, because there's always one too few! Three! Last one standing gets the rocket! And four! Sunscreen! The planet's exploding, but that's no excuse!",
+        [
+          "Miles Overdue: There's one rocket off this planet, and it has one seat. Wait for the lava to go calm, then tap a rock. And be quick.",
+          "Sunny Burns: You're telling them to be quick?",
+          "Miles Overdue: Well, somebody should be."
+        ],
+        [
+          "Sunny Burns: It's two thousand degrees, and not a cloud in the sky! Wait till the lava goes calm, then tap a rock! One of you won't get one!",
+          "Sebastian Smooth: And what happens to that one?",
+          "Sunny Burns: They get a really even tan!"
+        ],
+        [
+          "Sebastian Smooth: One rocket. One seat. I've never needed more than one seat.",
+          "Sunny Burns: Wait for the lava to go calm, then tap a rock! No rock, no rocket!",
+          "Sebastian Smooth: Somebody could sit on my lap.",
+          "Sunny Burns: Sebastian, you're not even playing!",
+          "Sebastian Smooth: Darling, I'm always playing."
+        ]
+      ],
+      "intro-again": [
+        "Sunny Burns: You came back! Gary, look who it is! He's so happy, he's melting the parking lot!",
+        [
+          "Miles Overdue: Am I late?",
+          "Sunny Burns: The last planet blew up without you!",
+          "Miles Overdue: Then I'm early for this one."
+        ],
+        "Sunny Burns: New planet, same volcano! He travels with us!",
+        [
+          "Sebastian Smooth: Back for more mouth to mouth?",
+          "Sunny Burns: Nobody got any mouth to mouth!",
+          "Sebastian Smooth: The shift isn't over."
+        ],
+        "Sunny Burns: You know the rules! Calm lava, tap a rock, and no crying on the beach! It's salty enough!",
+        [
+          "Miles Overdue: I've packed for the rocket this time.",
+          "Sunny Burns: That's a snorkel.",
+          "Miles Overdue: I packed in a hurry.",
+          "Sunny Burns: You've never been in a hurry!"
+        ]
+      ],
+      "burp": [
+        "Sunny Burns: Excuse you, Gary!",
+        "Sunny Burns: Gary had the chili!",
+        "Sunny Burns: That's just gas!",
+        "Sunny Burns: Gary! Manners!",
+        "Sunny Burns: Aww, he's embarrassed!",
+        "Sunny Burns: Bless you!",
+        "Miles Overdue: False alarm.",
+        "Miles Overdue: Oh, I felt that.",
+        "Sebastian Smooth: Charming.",
+        "Sebastian Smooth: That was not me."
+      ],
+      "burp-sent": [
+        "Sunny Burns: That wasn't Gary!",
+        "Sunny Burns: Who fed him?",
+        "Sunny Burns: Somebody tickled him!",
+        "Miles Overdue: That's just petty.",
+        "Sebastian Smooth: How bitter."
+      ],
+      "first-splash": [
+        [
+          "Sunny Burns: And we have our first swimmer!",
+          "Miles Overdue: Are they coming back up?",
+          "Sunny Burns: In a way!"
+        ],
+        [
+          "Sunny Burns: Lifeguard! Somebody fell in!",
+          "Sebastian Smooth: I saw.",
+          "Sunny Burns: And?",
+          "Sebastian Smooth: Terrible dive. Four out of ten."
+        ],
+        "Sunny Burns: First one in! How's the water? Oh! It's not water! I keep forgetting!",
+        "Miles Overdue: Somebody's gone in already. And people say I have bad timing."
+      ],
+      "first-spectator": [
+        [
+          "Sunny Burns: If you fell in, you can poke Gary! He burps, and your friends slip!",
+          "Miles Overdue: And people call me inconsiderate."
+        ],
+        [
+          "Sebastian Smooth: From down there, they can still make the volcano burp.",
+          "Sunny Burns: And ruin it for everybody else!",
+          "Sebastian Smooth: Finally. A career for the bitter."
+        ]
+      ],
+      "splash": [
+        "Sunny Burns: Cannonball!",
+        "Sunny Burns: No diving! There's a sign!",
+        "Sunny Burns: That's a tan that lasts!",
+        "Sunny Burns: They went in like a marshmallow!",
+        "Sunny Burns: And you didn't even wait an hour after eating!",
+        "Sunny Burns: Come on in, it's lovely! It's also lava!",
+        "Miles Overdue: They're going to be late for dinner.",
+        "Miles Overdue: Missed it by one rock. I know the feeling.",
+        "Miles Overdue: I'd have been standing there for another hour.",
+        "Sebastian Smooth: I'd go in after them, but this is velvet.",
+        "Sebastian Smooth: I blew the whistle. In my heart.",
+        "Sebastian Smooth: Somebody should do something. Not me.",
+        "Sebastian Smooth: I'm on my break.",
+        [
+          "Sunny Burns: Sebastian! Rescue them!",
+          "Sebastian Smooth: I winked at them.",
+          "Sunny Burns: And?",
+          "Sebastian Smooth: They went down smiling."
+        ],
+        [
+          "Sunny Burns: Throw them something!",
+          "Sebastian Smooth: I threw them a compliment."
+        ]
+      ],
+      "splash-many": [
+        "Sunny Burns: Group swim!",
+        "Sunny Burns: Pool party! We just don't have a pool!",
+        "Miles Overdue: They all just stood there and waited. My kind of people.",
+        "Sebastian Smooth: I can only ignore one of them at a time."
+      ],
+      "slipped-in": [
+        "Miles Overdue: Too early. That's why I never am.",
+        "Miles Overdue: Early, and still too late. That takes talent.",
+        "Sunny Burns: First they slipped! Then they sizzled!",
+        "Sunny Burns: The early bird gets the lava!",
+        "Sebastian Smooth: Too eager. It ruins everything."
+      ],
+      "burped-in": [
+        "Sunny Burns: Out, because of a burp! We'll put something nicer on the gravestone!",
+        "Miles Overdue: Defeated by indigestion. What a way to go.",
+        "Sebastian Smooth: I, too, have chased something hot, and it was only gas."
+      ],
+      "slipped-safe": [
+        "Sunny Burns: They slipped, and they still made it! That's the drinks working!",
+        "Miles Overdue: Late, and they still got a rock? Finally. A role model.",
+        "Sebastian Smooth: Slipped, and landed on their feet. I call that a Tuesday."
+      ],
+      "bounced": [
+        "Sunny Burns: Two people, one rock! And one very bad roommate!",
+        "Sunny Burns: They touched the rock! The rock said no!",
+        "Miles Overdue: That seat was taken. I hear that a lot.",
+        "Sebastian Smooth: Rejected by a rock. It happens to everybody. I'm told.",
+        "Sebastian Smooth: Their eyes met, they flew toward each other, and one of them got burned. That's every summer I've ever had."
+      ],
+      "photo-finish": [
+        "Miles Overdue: Beaten by a few milliseconds. I didn't know time came in that size.",
+        "Sunny Burns: By a fingernail! Somebody buy that finger a drink!",
+        "Sebastian Smooth: So close, I felt it in the robe."
+      ],
+      "fastest": [
+        "Miles Overdue: That was quick. What's it like?",
+        "Sunny Burns: So fast! They left their shadow behind!",
+        [
+          "Sebastian Smooth: Slow down, darling. We have all evening.",
+          "Sunny Burns: The planet's melting, Sebastian!"
+        ]
+      ],
+      "slowpokes": [
+        "Miles Overdue: Now that's a sensible pace.",
+        "Sunny Burns: Take your time, everybody! It's only lava!"
+      ],
+      "same-first": [
+        "Sunny Burns: First one in, again! Do you want a locker?",
+        "Miles Overdue: The same one goes first, again. I've never been first at anything.",
+        "Sebastian Smooth: You again? If you want to see me, you can just call."
+      ],
+      "color": [
+        "Sunny Burns: Gold! Melts at a thousand degrees! I looked it up!",
+        "Sebastian Smooth: Mint. Best served chilled. Too late.",
+        "Sunny Burns: Purple! Like my nose, last summer!",
+        "Miles Overdue: Blue. At last, somebody warmed them up.",
+        "Sebastian Smooth: Coral. Back to the sea. The wrong sea.",
+        "Sunny Burns: Lime! That goes in the drink, not in the volcano!",
+        "Sunny Burns: Pink! So that's what happens without sunscreen!",
+        "Miles Overdue: Teal. I was going to look up what that is. I never got round to it.",
+        "Sunny Burns: Sand! Of course! It gets everywhere!",
+        "Sebastian Smooth: White. Not any more. Now it's golden brown."
+      ],
+      "two-left": [
+        [
+          "Sunny Burns: Two left! One seat!",
+          "Sebastian Smooth: Somebody could sit on somebody.",
+          "Sunny Burns: That's not how rockets work!",
+          "Sebastian Smooth: That's how I got here."
+        ],
+        [
+          "Miles Overdue: Only two left. I've still got time to pack.",
+          "Sunny Burns: Miles, it's about to leave!",
+          "Miles Overdue: Then I'll shower first."
+        ],
+        "Sunny Burns: Two people! One seat! Look each other in the eyes! Say something nice! Now ruin their life!",
+        [
+          "Sebastian Smooth: Two left. One gets the stars. The other one gets me.",
+          "Sunny Burns: That's not a prize!",
+          "Sebastian Smooth: No. It's a lifestyle."
+        ],
+        [
+          "Sunny Burns: One seat, and the tickets are non-refundable!",
+          "Miles Overdue: I know. I've got eleven of them."
+        ],
+        "Miles Overdue: Two left, and one seat. I'd flip a coin, but I still owe somebody that coin."
+      ],
+      "launch": [
+        [
+          "Miles Overdue: Wait! Hold the door!",
+          "Sunny Burns: It's gone, Miles!",
+          "Miles Overdue: I'll wave. They might turn around."
+        ],
+        [
+          "Miles Overdue: I'm here! I made it! Where's the rocket?",
+          "Sunny Burns: Look up!",
+          "Miles Overdue: Oh. It's smaller than I thought."
+        ],
+        [
+          "Miles Overdue: Excuse me. When's the next one?",
+          "Sunny Burns: That was the last rocket, Miles!",
+          "Miles Overdue: They always say that."
+        ],
+        [
+          "Miles Overdue: I had a ticket for that one.",
+          "Sunny Burns: Then why weren't you on it?",
+          "Miles Overdue: I stopped to read the ticket."
+        ],
+        [
+          "Sunny Burns: Gary blew up the whole planet!",
+          "Miles Overdue: Goodness. Is he all right?",
+          "Sunny Burns: He says he feels so much better!"
+        ],
+        [
+          "Sunny Burns: The planet's gone! So what are we standing on?",
+          "Sebastian Smooth: Don't look down, darling."
+        ],
+        "Sunny Burns: And there goes the planet! We are not getting that deposit back!",
+        "Sunny Burns: Goodbye! Send us a postcard! Not here! Here is gone!",
+        "Sebastian Smooth: They left without a goodbye kiss. I stood there, with my eyes closed, for quite some time."
+      ],
+      "launch-again": [
+        [
+          "Sunny Burns: The same one, again! They must have so many miles!",
+          "Miles Overdue: Did somebody say Miles?",
+          "Sunny Burns: Not you! You've never flown!"
+        ],
+        "Sebastian Smooth: Twice in a row. Somebody's been leaving their towel on that seat."
+      ],
+      "launch-comeback": [
+        "Sunny Burns: Last time, first in the lava! This time, first class!",
+        "Miles Overdue: Last time they were the first to go, and now look at them. So there's hope for me. I'll sleep on it."
+      ],
+      "launch-gift": [
+        "Sunny Burns: They slipped! In the final! In front of the whole beach!",
+        "Miles Overdue: One seat, one big moment, and they went too early. I've always said it. Punctuality is dangerous."
+      ],
+      "launch-shared": [
+        [
+          "Sebastian Smooth: All of them, in one seat. I told you.",
+          "Sunny Burns: But nobody even moved!",
+          "Sebastian Smooth: That's what makes it romantic."
+        ],
+        "Miles Overdue: They did nothing at all, and they got the rocket. That's my plan! That's been my plan for years!"
+      ],
+      "launch-free": [
+        [
+          "Sunny Burns: Everybody else forgot to jump! So the seat's free!",
+          "Miles Overdue: They forgot? That's my excuse!"
+        ]
+      ],
+      "between": [
+        [
+          "Sunny Burns: New planet, everybody! I rented it for the weekend!",
+          "Miles Overdue: Did they ask about the last one?",
+          "Sunny Burns: I said it was like that when we got here!"
+        ],
+        [
+          "Sunny Burns: Sebastian, how many people have you saved today?",
+          "Sebastian Smooth: Define saved.",
+          "Sunny Burns: Alive!",
+          "Sebastian Smooth: Define today."
+        ],
+        [
+          "Miles Overdue: I've set an alarm for the rocket.",
+          "Sunny Burns: Great! When does it go off?",
+          "Miles Overdue: It's been going off since Thursday."
+        ],
+        [
+          "Sunny Burns: I put sunscreen on Gary!",
+          "Miles Overdue: On a volcano? How?",
+          "Sunny Burns: Very quickly!"
+        ],
+        [
+          "Sebastian Smooth: The volcano is jealous of me.",
+          "Sunny Burns: Why?",
+          "Sebastian Smooth: We're both dangerously hot. But people run toward me.",
+          "Sunny Burns: They're running from the volcano, Sebastian."
+        ],
+        [
+          "Sunny Burns: Miles, have you ever been on time for a beach date?",
+          "Miles Overdue: I've turned up to every single one.",
+          "Sunny Burns: When?",
+          "Miles Overdue: Autumn, mostly."
+        ],
+        [
+          "Sebastian Smooth: Would you care for a swimming lesson?",
+          "Sunny Burns: It's lava!",
+          "Sebastian Smooth: It's a short lesson."
+        ],
+        [
+          "Sunny Burns: Miles! The rocket's right there! Just get in!",
+          "Miles Overdue: There's nobody else in it.",
+          "Sunny Burns: That's the whole point!",
+          "Miles Overdue: I don't want to look keen."
+        ],
+        [
+          "Sebastian Smooth: I've written the survivors a poem.",
+          "Sunny Burns: There's only one survivor!",
+          "Sebastian Smooth: It's a very personal poem."
+        ],
+        [
+          "Sunny Burns: Who ordered the lava smoothie?",
+          "Miles Overdue: What's in it?",
+          "Sunny Burns: The cup, now!"
+        ],
+        "Sunny Burns: Gary isn't angry! He's just expressive! I dated a guy like that! He also ruined my car!",
+        "Sunny Burns: Weather update! It's hot, with a chance of rocks! And tonight... there is no tonight!",
+        "Miles Overdue: I was on time once. It was awful. There was nobody there, and I had to help with the chairs.",
+        "Miles Overdue: You'd throw your best friend into a volcano for a chair with a seat belt. And I think that's rather beautiful.",
+        "Sebastian Smooth: A word from your lifeguard. If you're in trouble, wave. If you're attractive, wave anyway.",
+        "Sebastian Smooth: People ask if I can swim. Nobody's ever asked twice. They're usually busy."
+      ],
+      "last-run": [
+        "Sunny Burns: Last planet of the day! They've stopped taking my credit card!",
+        "Miles Overdue: The last run. This time I'm catching that rocket. I've already got one shoe on.",
+        [
+          "Sebastian Smooth: The last run. My final chance to save somebody.",
+          "Sunny Burns: And will you?",
+          "Sebastian Smooth: Let's not put pressure on it."
+        ]
+      ],
+      "winner": [
+        [
+          "Miles Overdue: I made it! I'm in the rocket! I'm finally in the rocket!",
+          "Sunny Burns: Miles. That's the restroom.",
+          "Miles Overdue: Well. It does have one seat."
+        ],
+        [
+          "Sebastian Smooth: Congratulations to the winner. As your lifeguard, I take full credit.",
+          "Sunny Burns: You slept through it!",
+          "Sebastian Smooth: And look how well it went."
+        ],
+        [
+          "Sunny Burns: You won! What are you going to do up there, all alone?",
+          "Miles Overdue: Be on time. There's nobody to check."
+        ],
+        [
+          "Sebastian Smooth: The winner has a rocket. I have a robe. I think we all know where this evening is going.",
+          "Sunny Burns: Space!",
+          "Sebastian Smooth: Fine. Space."
+        ],
+        "Sunny Burns: Drinks for the winner! The ice melted! And then the glasses melted! Just open your mouth!",
+        "Sunny Burns: Everybody, say goodbye to the winner! And the rest of you, say hello to Gary!",
+        "Miles Overdue: Enjoy it up there. And if you see eleven o'clock, tell it I'm on my way."
+      ],
+      "winner-all": [
+        "Sunny Burns: They got every single rocket! Leave some sky for the rest of us!",
+        "Miles Overdue: Every rocket. Every single one. And nobody thought to hold the door. No, no. I'm fine."
+      ],
+      "winner-no-rocket": [
+        "Miles Overdue: They won, and they never once caught the rocket. I have never felt so understood.",
+        [
+          "Sunny Burns: No rocket, and they still won! They missed every flight, and got the most miles!",
+          "Miles Overdue: That's my name, you know."
+        ]
+      ],
+      "winner-burper": [
+        "Sunny Burns: Somebody kept on poking Gary, just to make their friends slip! It's up on the screen! And I love them!",
+        "Sebastian Smooth: There's an award for burping. My mother warned me about this place."
+      ],
+      "tie": [
+        [
+          "Sunny Burns: It's a tie! You'll have to share the seat!",
+          "Sebastian Smooth: I've been saying that all evening."
+        ]
+      ]
     }
   }
 }

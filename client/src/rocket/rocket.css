@@ -118,6 +118,10 @@
 .rk-shout.rk-ask { font-size: 330px; top: 4px; color: #FFC61A; animation: slam 160ms ease-out; }
 .rk-line { position: absolute; left: 50%; transform: translateX(-50%); top: 226px; white-space: nowrap; font: 700 40px/1 var(--body); background: #161310; padding: 16px 30px; border-radius: 16px; }
 .rk-line.low { top: auto; bottom: 26px; }
+/* Clear of the name tags: over the lava while they stand on this side. */
+.rk-host:is(.ready, .jump) { bottom: auto; top: 372px; }
+/* A host says something instead. */
+.rk-tv:has(+ .rk-host) .rk-line.low { visibility: hidden; }
 .rk-splash { position: absolute; left: 0; right: 0; top: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; animation: slam 280ms cubic-bezier(.2, 1.4, .4, 1); }
 .rk-splash b { font: 400 165px/1 var(--display); text-transform: uppercase; color: #FF7A1F; -webkit-text-stroke: 28px #161310; paint-order: stroke fill; }
 .rk-splash span { font-family: var(--display); line-height: 1.1; background: #161310; padding: 6px 34px 10px; border-radius: 20px; white-space: nowrap; }
@@ -129,6 +133,7 @@
 .rk-space { position: absolute; inset: 0; background: #1C1518; }
 svg.rk-space, .rk-space > svg { width: 1920px; height: 968px; }
 .rk-arrive { transform-origin: 960px 700px; animation: rk-arrive 1500ms 300ms ease-in both; }
+.rk-arrive.still { animation: none; }
 @keyframes rk-arrive { 0% { transform: none; opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(5); opacity: 0; visibility: hidden; } }
 .rk-leave { animation: rk-in 200ms var(--in) both; }
 @keyframes rk-in { from { opacity: 0; } }
@@ -138,18 +143,30 @@ svg.rk-space, .rk-space > svg { width: 1920px; height: 968px; }
 @keyframes rk-boom { 0% { transform: scale(0); opacity: 1; } 18% { transform: scale(1.25) rotate(8deg); opacity: 1; } 60% { opacity: 1; } 100% { transform: scale(1.5) rotate(24deg); opacity: 0; } }
 .rk-away { transform: translate(560px, 180px); animation: rk-away 3s var(--in) cubic-bezier(.2, .6, .4, 1) both; }
 @keyframes rk-away { from { transform: translate(420px, 520px) scale(0.4); } }
+/* Miles misses the rocket, and then he's adrift where the planet was. */
+.rk-ledge { animation: rk-ledge 200ms ease-out both; }
+@keyframes rk-ledge { from { transform: translateY(120px); } }
+.rk-dash { transform: translateX(630px); animation: rk-dash 1250ms 100ms linear both; }
+@keyframes rk-dash { from { transform: translateX(-110px); } }
+.rk-run .rk-leg-f { animation: rk-stride 130ms ease-in-out 11 alternate; }
+.rk-run .rk-leg-b { animation: rk-stride 130ms ease-in-out 11 alternate-reverse; }
+@keyframes rk-stride { from { transform: rotate(-48deg); } to { transform: rotate(48deg); } }
+.rk-run .rk-arm-b { transform: rotate(-125deg); }
+.rk-adrift { animation: rk-in 300ms calc(var(--boom) + 700ms) both; }
+.rk-float { animation: rk-float 2.4s ease-in-out infinite alternate; }
+@keyframes rk-float { from { transform: translateY(-9px) rotate(-7deg); } to { transform: translateY(9px) rotate(6deg); } }
 .rk-flame { animation: rk-flame 90ms linear infinite alternate; transform-origin: 0 -46px; }
 @keyframes rk-flame { to { transform: scale(0.88, 0.8); } }
-.rk-board { position: absolute; right: 70px; top: 0; bottom: 0; width: 1090px; display: flex; flex-direction: column; justify-content: center; gap: 22px; text-align: center; animation: land 260ms calc(var(--boom) + 500ms) ease-out both; }
+.rk-board { position: absolute; right: 70px; top: 20px; bottom: 106px; width: 1090px; display: flex; flex-direction: column; justify-content: center; gap: 22px; text-align: center; animation: land 260ms calc(var(--boom) + 500ms) ease-out both; }
 .rk-board h1 { font-family: var(--display); font-weight: 400; line-height: 1.05; white-space: nowrap; }
-.rk-rows { --h: min(84px, calc((740px - 9px * var(--n)) / var(--n))); position: relative; display: flex; flex-direction: column; justify-content: center; gap: 9px; min-height: 0; text-align: left; }
+.rk-rows { --h: min(84px, calc((690px - 9px * var(--n)) / var(--n))); position: relative; display: flex; flex-direction: column; justify-content: center; gap: 9px; min-height: 0; text-align: left; }
 .rk-rows li { display: grid; grid-template-columns: 56px 1fr 100px 120px; align-items: center; gap: 16px; height: var(--h); flex: none; padding: 0 28px; background: #3A2E33; border-radius: 18px; color: var(--pc); }
 .rk-rows b { font-family: var(--display); font-weight: 400; line-height: 1.1; white-space: nowrap; overflow: hidden; }
 .rk-place { font: 400 42px/1 var(--display); color: #FFFDF5; }
 .rk-plus { font: 700 40px/1 var(--body); color: #FFFDF5; text-align: right; }
 .rk-total { font: 400 58px/1 var(--display); text-align: right; }
 
-.rk-end-tv { display: grid; grid-template-columns: 960px 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 6px 70px; padding: 14px 70px 24px; background: #1C1518; }
+.rk-end-tv { display: grid; grid-template-columns: 960px 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 6px 70px; padding: 14px 70px 106px; background: #1C1518; }
 .rk-end-tv h1 { position: relative; grid-column: 1 / -1; font-family: var(--display); font-weight: 400; line-height: 1.05; min-height: 150px; display: grid; place-items: center; white-space: nowrap; }
 .rk-awards { position: relative; display: grid; grid-template-columns: 1fr 230px; align-items: center; gap: 20px; min-height: 0; }
 .rk-awards > div { display: flex; flex-direction: column; gap: 30px; }
@@ -163,6 +180,6 @@ svg.rk-space, .rk-space > svg { width: 1920px; height: 968px; }
 .rk-joins { animation: land 260ms ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rk-cracks, .rk-shake, .rk-hot, .rk-bomb, .rk-bob, .rk-shout, .rk-splash, .rk-flame, .rk-wave .rk-arm-b, .rk-joins { animation: none !important; }
+  .rk-cracks, .rk-shake, .rk-hot, .rk-bomb, .rk-bob, .rk-shout, .rk-splash, .rk-flame, .rk-wave .rk-arm-b, .rk-joins, .rk-float, .rk-dash { animation: none !important; }
   .rk-arrive { animation: rk-in 300ms 900ms reverse both; }
 }

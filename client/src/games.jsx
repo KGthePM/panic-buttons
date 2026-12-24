@@ -94,7 +94,7 @@ export const GAMES = [
     LobbyArt: PlanetLobby,
     listen: listenLastRocketOut,
     howTo: howToJump,
-    title: (st) => `Last Rocket Out, ${runTitle(st)}`,
+    title: (st) => (st.phase === 'INTRO' ? 'Last Rocket Out' : `Last Rocket Out, ${runTitle(st)}`),
     // Every tap on the screen is a jump or a slip, so the crown takes a hold.
     holdRemote: (st) => ['READY', 'JUMP', 'SPLASH'].includes(st.phase),
     skipLabel: (st) => (st.phase === 'JUMP' ? 'End the wait' : 'Skip ahead'),

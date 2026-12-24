@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.3.0 (2026-12-24)
+- Last Rocket Out has hosts: Sunny Burns, with Sebastian the lifeguard. Miles Overdue has a ticket for the rocket. Watch him try to catch it.
+- High Moon has hosts too: Tank, Ruby Nightcap and Dante Sparks.
+- The volcano's rumble on the TV is a lot quieter.
+
 ## 0.2.1 (2026-12-24)
 - The host's crown button now says when to press and hold, in the games where a tap doesn't open it.
 - Camping mode on Linux: the computer makes its own wifi, so you can play with no internet. It's brand new, so try it at home first.
