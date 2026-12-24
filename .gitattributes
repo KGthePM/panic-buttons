@@ -1,0 +1,4 @@
+# Windows needs its own line endings here, also in the zip from GitHub.
+*.bat text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf

@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-24: A launcher, updates and version numbers
+
+**Done:** start files for Windows, Mac and Linux, a check for a new version that asks first, and `CHANGELOG.md`. Now 0.2.0. How it works is under "Versions and the launcher" in the handoff.
+- `install-all` uses `npm ci`: older npm versions rewrote `client/package-lock.json`, which looks like a change of your own.
+
+**Not tested:** Windows and Mac.
+
 ## 2026-12-24: The Leftys host Hot Wire
 
 **Feedback:** the same treatment as Don't Move. After an audition of 146 lines: love them all, but people should crave the next one rather than wish it stopped.

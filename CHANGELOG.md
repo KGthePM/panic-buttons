@@ -1,0 +1,12 @@
+# What's new
+
+For players, newest first. The launcher shows these lines when it offers an update.
+
+## 0.2.0 (2026-12-24)
+- Start the game with a double-click: Start-Windows, Start-Mac or Start-Linux.
+- The game checks for a new version when it starts, and asks before updating.
+
+## 0.1.0 (2026-12-23)
+- Six games: Hot Wire, Sewer Slap, Mayday, Don't Move, Last Rocket Out and High Moon.
+- Hosts in Hot Wire and Don't Move, and a radio with eight stations and its own DJs.
+- Bots, hosting from the PC, and bar mode for playing away from home.
