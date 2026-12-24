@@ -4,7 +4,7 @@ Dec 23, 2026. Last Rocket Out first, then High Moon. One phase per chat, as with
 
 | Step | What | Done when |
 |---|---|---|
-| 1. Last Rocket Out, Phase 1 | Rules on the server, bots, simulator. Shown as "coming soon" | Full games with fake players pass, `npm test` passes |
+| 1. Last Rocket Out, Phase 1 | Rules on the server, bots, simulator. Not on the menu yet: a fifth card breaks it | Full games with fake players pass, `npm test` passes |
 | 2. Last Rocket Out, Phase 2 | Phone, TV, sound. The menu gets room for six games | Playable from the menu |
 | 3. High Moon, Phase 1 | Rules on the server, bots, simulator | As in step 1 |
 | 4. High Moon, Phase 2 | Phone, TV, sound | Playable from the menu |

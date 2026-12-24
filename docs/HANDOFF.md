@@ -28,7 +28,7 @@ The PC can host, and dev mode can be used without a phone.
 The radio has DJs now ("Radio DJs" in the handoff).
 The radio can shuffle too ("Shuffle").
 This chat: Last Rocket Out, Phase 1 only. The rules on the server with bots, tests and a
-simulator, shown as "coming soon". No screens. Then update the build log and this handoff,
+simulator. No screens, and not on the menu yet (a fifth card breaks it). Then update the build log and this handoff,
 commit, merge into main, and stop.
 Later: the rest of the dev controls ("Next up"), and what came out of playing on real
 phones ("Waiting on the owner").
