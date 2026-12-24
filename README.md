@@ -36,13 +36,9 @@ Set `PORT` to use another port. If phones can't connect, check that your firewal
 
 Players join on their own cell data, with no shared wifi. The computer needs internet (venue wifi or a phone hotspot) and [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/), Cloudflare's free tunnel program. No account needed.
 
-```
-npm run bar
-```
+Start the game as usual and click **Bar mode** on the TV page. The code on the TV points at the public address once it's ready. Click it again to close the address; stopping the game closes it too. `npm run bar` starts the game with it already on.
 
-Open `http://localhost:3003/tv` as usual. The code on the TV points at the public address once it's ready. Ctrl+C closes both the game and the address.
-
-The free address is new each time you start. To keep one address, make a named tunnel in Cloudflare (needs your own domain) that points at `http://localhost:3003`, then set `TUNNEL_TOKEN` and `PUBLIC_URL=https://your.address` before `npm run bar`.
+The free address is new each time you start. To keep one address, make a named tunnel in Cloudflare (needs your own domain) that points at `http://localhost:3003`, then set `TUNNEL_TOKEN` and `PUBLIC_URL=https://your.address` before you start the game.
 
 Anyone with the link can try to join while it runs. They can't open rooms of their own: the TV page only works on your own network. The server itself is plain HTTP, so don't open its port to the internet any other way.
 

@@ -12,7 +12,7 @@ import { stationOf } from '../audio/stations.js';
 import { playRadio } from '../audio/music.js';
 import { setDj } from '../audio/djs.js';
 import Radio from './Radio.jsx';
-import PcHost, { useMouse } from './PcHost.jsx';
+import PcHost, { BarSwitch, useMouse } from './PcHost.jsx';
 import { Arrow, BackToGames, Bots } from '../play/HostRemote.jsx';
 import { GAMES, gameOf } from '../games.jsx';
 import { Credit, DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
@@ -158,7 +158,7 @@ function SoundHint() {
 }
 
 function JoinCard({ tv }) {
-  if (tv.opening) return <section className="join"><div className="join-qr waiting">Opening the public address…</div><div className="join-code">{tv.roomCode}</div></section>;
+  if (tv.bar === 'opening') return <section className="join"><div className="join-qr waiting">Opening the public address…</div><div className="join-code">{tv.roomCode}</div></section>;
   const origin = joinOrigin(tv);
   return (
     <section className="join">
@@ -186,6 +186,7 @@ function Picker({ st, tv, offer, onRadio }) {
         {offer && <button className="old-room" onClick={() => socket.emit('tv:resume', offer.saved)}>Go back to room {offer.roomCode} ({offer.players} {offer.players === 1 ? 'player' : 'players'})</button>}
       </section>
       <Radio radio={st.radio} onOpen={onRadio} />
+      <BarSwitch />
       <ul className="games">
         {GAMES.map((g) => (
           <li key={g.id} className={g.soon ? 'soon' : ''}>
@@ -258,7 +259,7 @@ function TopBar({ st, tv, game, onRadio }) {
     <header className="tv-top">
       <div className="tv-left"><div className="tv-home">{st.phase !== 'GAME_END' && <span className="tv-pack">Panic Buttons</span>}<StopToGames over={st.phase === 'GAME_END'} /></div><Radio radio={st.radio} onOpen={onRadio} small /></div>
       <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one.` : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
-      <span className="tv-join"><span className={tv.publicOrigin ? 'far' : ''}>{tv.opening ? 'Connecting…' : joinOrigin(tv).replace(/^https?:\/\//, '')}</span><b>{st.roomCode}</b></span>
+      <span className="tv-join"><span className={tv.publicOrigin ? 'far' : ''}>{tv.bar === 'opening' ? 'Connecting…' : joinOrigin(tv).replace(/^https?:\/\//, '')}</span><b>{st.roomCode}</b></span>
     </header>
   );
 }

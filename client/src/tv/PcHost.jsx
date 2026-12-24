@@ -31,6 +31,26 @@ export function useMouse() {
   return awake;
 }
 
+// Bar mode: phones join over the internet, on their own cell data. Turning it off
+// drops everyone who came in that way, so that takes a second click.
+export function BarSwitch() {
+  const bar = useGame((s) => s.tv?.bar) ?? 'off';
+  const [sure, setSure] = useState(false);
+  useEffect(() => { setSure(false); }, [bar]);
+  useEffect(() => { if (!sure) return undefined; const t = setTimeout(() => setSure(false), 4000); return () => clearTimeout(t); }, [sure]);
+  const click = () => {
+    if (bar === 'off') socket.emit('host:bar', { on: true });
+    else if (bar === 'opening' || sure) socket.emit('host:bar', { on: false });
+    else setSure(true);
+  };
+  return (
+    <button className={`btn bar-switch ${bar === 'on' ? (sure ? 'danger' : 'go') : ''}`} onClick={click}>
+      <b>{sure ? 'Turn it off?' : { off: 'Bar mode', opening: 'Opening…', on: 'Bar mode is on' }[bar]}</b>
+      <span>{sure ? 'Phones on cell data drop out' : { off: 'Let phones join without wifi', opening: 'Click to cancel', on: 'Phones can join from anywhere' }[bar]}</span>
+    </button>
+  );
+}
+
 // open: null, 'crown' or 'radio'.
 export default function PcHost({ st, game, open, setOpen }) {
   const seats = useGame((s) => s.devSeats);
@@ -64,6 +84,7 @@ export default function PcHost({ st, game, open, setOpen }) {
           {ended && <EndTools className="row" />}
           {extras.length > 0 && <div className="row">{extras.map((x) => <button key={x.type} className="btn" onClick={() => { socket.emit(x.type); close(); }}>{x.label}</button>)}</div>}
           <Controls st={st} me={null} game={game} playing={playing} seats={st.dev ? seats : null} onClose={close} onRadio={() => setOpen('radio')} />
+          <BarSwitch />
           {st.phase === 'PICK' && <button className="btn" onClick={send('host:dev', { on: !st.dev })}>{st.dev ? 'Turn dev mode off' : 'Dev mode: test with bots'}</button>}
         </Sheet>
       )}

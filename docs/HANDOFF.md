@@ -43,10 +43,10 @@ The host adds them before any game, on the phone or the PC: with the mouse in us
 **Add soon (Dec 23): bot personalities.** Now that bots play in normal games, they all play about the same. The full idea is under "bots that play like people" in the dev controls. New for Don't Move since then: a brave one lets go late, a nervous one stops at every fake, and one with a grudge saves its tire for whoever hit it (a tire hits whoever is just ahead, so it has to wait for the right moment). In the server log the bots' reaction times are mixed in with the people's: leave them out when tuning.
 
 ## Next up: camping mode
-The owner's name and idea (Dec 23): the PC or laptop hosts its own wifi, so people can play where there is no internet and no signal. Bar mode (`npm run bar`, done) covers places that do have signal. Nothing is built yet.
+The owner's name and idea (Dec 23): the PC or laptop hosts its own wifi, so people can play where there is no internet and no signal. Bar mode (a button on the TV page, done) covers places that do have signal. Nothing is built yet.
 
 **The plan, to check with the owner**
-- One command, `npm run camp`, next to `npm run bar`: it starts the hotspot and the game, and Ctrl+C stops both and puts the old wifi back.
+- The TV page turns it on, next to the Bar mode button (the owner wants the TV to start these modes). Turning it off, or stopping the game, puts the old wifi back.
 - Two codes on the TV: "1. Join the wifi" (a `WIFI:T:WPA;S:name;P:password;;` code), then "2. Join the game". Show the name and password as text too.
 - On Linux with NetworkManager: `nmcli device wifi hotspot ifname <wifi> ssid PanicButtons password <password>`. The owner's PC reports that its card can host. Mac and Windows would need their own way, or a travel router.
 
@@ -152,7 +152,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 - [ ] Play Hot Wire again: do the longer patterns from rounds 3 and 5 on Normal feel right? iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
 - [ ] Hear the DJs on the TV with people in the room. Do they talk too often, or too loud over the music? Which lines fall flat?
 - [ ] Leave Shuffle on for an evening. Does any station not fit a game, now that they can land anywhere?
-- [ ] Try bar mode (`npm run bar`) with phones on cell data. Lock a phone mid-game, unlock it, switch it between wifi and cell. Are the fast games still fair?
+- [ ] Try bar mode (the button on the TV) with phones on cell data. Lock a phone mid-game, unlock it, switch it between wifi and cell. Are the fast games still fair?
 
 ## Loose ends
 - When the PC is very busy, the Hot Wire test "400 passes raced against the boom" can fail: it uses real timers. Run it alone to check.
@@ -164,8 +164,8 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm run bar                              # builds, then the game + a Cloudflare tunnel (needs cloudflared)
-npm test                                 # 280 pass, needs Node 20+ (18 fails 160 of them)
+npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
+npm test                                 # 281 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

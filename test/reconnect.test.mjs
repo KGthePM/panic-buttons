@@ -1,23 +1,31 @@
 // Phones on a tunnel: a dead connection is noticed, and strangers can't open rooms.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { fork } from 'node:child_process';
+import { spawn } from 'node:child_process';
+import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { io } from 'socket.io-client';
 import { checkAlive } from '../client/src/wake.js';
 
 const PORT = 3392;
 const URL = `http://127.0.0.1:${PORT}`;
 const TUNNEL = { 'cf-connecting-ip': '203.0.113.9' };
+const dir = mkdtempSync(join(tmpdir(), 'pb-'));
+const fake = join(dir, 'cloudflared.cjs');
 let server;
 const open = [];
 before(async () => {
-  server = fork('server/index.js', { env: { ...process.env, PORT, BAR: '1' }, silent: true });
+  // Stands in for cloudflared: says it's connected, then stays.
+  writeFileSync(fake, `#!${process.execPath}\nconsole.error('Registered tunnel connection'); setInterval(() => {}, 1000);\n`);
+  chmodSync(fake, 0o755);
+  server = spawn(process.execPath, ['server/index.js'], { env: { ...process.env, PORT, CLOUDFLARED: fake, TUNNEL_TOKEN: 'x', PUBLIC_URL: URL }, stdio: ['ignore', 'pipe', 'inherit'] });
   await new Promise((resolve, reject) => {
     server.stdout.on('data', (d) => { if (String(d).includes('Panic Buttons')) resolve(); });
     server.on('exit', () => reject(new Error('the server stopped')));
   });
 });
-after(() => { for (const s of open) s.close(); server.kill(); });
+after(() => { for (const s of open) s.close(); server.kill(); rmSync(dir, { recursive: true }); });
 
 const connect = async (extraHeaders) => {
   const s = io(URL, { transports: ['websocket'], forceNew: true, extraHeaders });
@@ -31,17 +39,23 @@ const next = (s, event) => new Promise((resolve, reject) => {
 });
 const ask = (s, event, payload, answer) => { const p = next(s, answer); s.emit(event, payload); return p; };
 
-test('the TV waits for the public address, then gets it, and hears when it goes', async () => {
+test('the TV turns bar mode on and off, and its code follows', async () => {
   const tv = await connect();
-  const first = await ask(tv, 'tv:create', {}, 'tv:room');
-  assert.equal(first.opening, true);
-  let heard = next(tv, 'tv:room');
-  server.send({ publicOrigin: 'https://some-words.trycloudflare.com' });
-  const up = await heard;
-  assert.deepEqual([up.publicOrigin, up.opening, up.roomCode], ['https://some-words.trycloudflare.com', false, first.roomCode]);
-  heard = next(tv, 'tv:room');
-  server.send({ publicOrigin: null });
-  assert.equal((await heard).opening, true);
+  const seen = [];
+  tv.on('tv:room', (r) => seen.push([r.bar, r.publicOrigin]));
+  await ask(tv, 'tv:create', {}, 'tv:room');
+  await ask(tv, 'host:bar', { on: true }, 'tv:room');
+  if (seen.at(-1)[0] !== 'on') await next(tv, 'tv:room');
+  await ask(tv, 'host:bar', { on: false }, 'tv:room');
+  assert.deepEqual(seen, [['off', null], ['opening', null], ['on', URL], ['off', null]]);
+});
+
+test('a phone cannot switch bar mode, not even the host', async () => {
+  const tv = await connect();
+  const { roomCode } = await ask(tv, 'tv:create', {}, 'tv:room');
+  const phone = await connect();
+  await ask(phone, 'player:join', { roomCode, name: 'Alex' }, 'player:joined');
+  assert.equal((await ask(phone, 'host:bar', { on: true }, 'oops')).code, 'NOT_ALLOWED');
 });
 
 test('through the tunnel you can play, but not open a room', async () => {

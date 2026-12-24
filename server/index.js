@@ -1,6 +1,6 @@
 // Panic Buttons server: the TV page, the phone page and the game sockets.
 // Plain HTTP on the home network, port 3003 (PORT overrides). For a public
-// address, `npm run bar` puts a Cloudflare tunnel in front (scripts/bar.mjs).
+// address, bar mode puts a Cloudflare tunnel in front (tunnel.js).
 import express from 'express';
 import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
@@ -11,6 +11,7 @@ import { Server } from 'socket.io';
 import { createRoom, getRooms, startSweep } from './engine/Room.js';
 import { songOver, startShuffled, tuneRadio } from './engine/radio.js';
 import { modes } from './modes/index.js';
+import { makeTunnel } from './tunnel.js';
 
 const PORT = Number(process.env.PORT ?? 3003);
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'client', 'dist');
@@ -49,19 +50,17 @@ function lanOrigin() {
   return `http://${ip}:${PORT}`;
 }
 
-// Bar mode: the address phones anywhere can reach. scripts/bar.mjs sends it once
-// the tunnel is up, and null when it goes down; every TV then redraws its code.
-const BAR = process.env.BAR === '1';
-let publicOrigin = null;
-const tvRoom = (room) => ({ roomCode: room.roomCode, tvToken: room.tvToken, lanOrigin: lanOrigin(), publicOrigin, opening: BAR && !publicOrigin });
-if (BAR) {
-  process.on('message', (m) => {
-    if (m?.publicOrigin === undefined) return;
-    publicOrigin = m.publicOrigin;
-    for (const room of getRooms().values()) for (const id of room.tvSockets) io.to(id).emit('tv:room', tvRoom(room));
-  });
-  process.on('disconnect', () => process.exit(0)); // bar.mjs is gone: so is the tunnel
-}
+// Bar mode: every TV redraws its code when the public address comes or goes.
+const everyTv = (event, make) => { for (const room of getRooms().values()) for (const id of room.tvSockets) io.to(id).emit(event, make(room)); };
+const tunnel = makeTunnel({
+  port: PORT,
+  onChange: () => everyTv('tv:room', tvRoom),
+  onProblem: (message) => everyTv('oops', () => ({ code: 'BAR', message })),
+});
+const tvRoom = (room) => ({ roomCode: room.roomCode, tvToken: room.tvToken, lanOrigin: lanOrigin(), publicOrigin: tunnel.origin, bar: tunnel.state });
+// The tunnel must never outlive the game.
+process.on('exit', () => tunnel.stop());
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => process.exit(0));
 
 // ---------- sockets ----------
 // Every action any game listens to, so a new game needs no change here.
@@ -209,6 +208,12 @@ io.on('connection', (socket) => {
   // Testing. The room itself refuses all of it outside dev mode, and only the PC
   // can turn that on.
   onHost('host:dev', (room, { on: dev }, me) => (me ? { error: FAIL.host } : room.setDev(dev === true)));
+  // Only the PC, and only from this network: it opens the game to the internet.
+  onHost('host:bar', (_room, { on: bar }, me) => {
+    if (me || viaTunnel(socket.handshake)) return { error: FAIL.host };
+    if (bar === true) tunnel.start(); else tunnel.stop();
+    return {};
+  });
   onHost('host:botsPause', (room, { on: pause }) => room.pauseBots(pause === true));
   onHost('host:devFast', (room, { on: fast }) => (room.dev ? room.setDevFast(fast === true) : { error: FAIL.host }));
 
@@ -225,4 +230,7 @@ process.on('uncaughtException', (e) => {
 process.on('unhandledRejection', (e) => console.error('💥 unhandled rejection:', e));
 
 startSweep(io);
-http.listen(PORT, '0.0.0.0', () => console.log(`🔴 Panic Buttons\n   TV:     ${lanOrigin()}/tv\n   Phones: ${lanOrigin()}`));
+http.listen(PORT, '0.0.0.0', () => {
+  console.log(`🔴 Panic Buttons\n   TV:     ${lanOrigin()}/tv\n   Phones: ${lanOrigin()}`);
+  if (process.argv.includes('--bar')) tunnel.start();
+});
