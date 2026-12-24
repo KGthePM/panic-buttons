@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-24: Kiki hosts Sewer Slap
+
+**Feedback:** after an audition of 170 lines: maybe the best one yet, like a little soap opera. Keep them all.
+
+**Done:** all 170 lines, an intro, quips during a round, captions, and Tank stuck in the street. How it works is under "Game hosts" in the handoff.
+- **New:** phase `INTRO` and `hostWaits` in Sewer Slap.
+- The scoreboard and the end screen leave room for captions at the bottom.
+
+**Tested:** `npm test` (327). In Chrome with bots: full games with 6 (Hard) and 8 (Extra hard), a shortened one with 4, and the intro on a phone screen.
+
+**Not tested:** real people and real phones, a second game in a row (`intro-again`), pausing in the middle of a line, and Gentle.
+
 ## 2026-12-24: Sunny hosts Last Rocket Out
 
 **Feedback:** after an audition of 146 lines: all funny, keep them. The rumble was too loud in the game too. Miles on screen: yes.

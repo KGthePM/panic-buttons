@@ -15,6 +15,7 @@
 // Taps return SILENT and send small events: sewer:pop, sewer:chomp, sewer:hit,
 // sewer:gone and sewer:cool to the room, sewer:freeze to one phone. Nothing here is secret: the TV shows
 // every kind in the tunnels.
+import { INTRO } from '../engine/host.js';
 import { leftOf, rightOf, neighborsOf } from '../engine/ring.js';
 
 const ROUNDS = 4;
@@ -457,6 +458,7 @@ export const sewerSlapMode = {
   id: 'sewer-slap',
   name: 'Sewer Slap',
   music: 'sugar-rush',
+  hostWaits: ['INTRO', 'READY', 'BREAK'], // Kiki and the others get to finish, unless it's a round
   minPlayers: 3,
   maxPlayers: MAX_PLAYERS,
   // Stealing from the phones beside you. Off since Dec 23: too much to watch at
@@ -491,6 +493,10 @@ export const sewerSlapMode = {
   },
   // The ring closes behind them (the engine already took them out of it).
   onPlayerKicked(room, playerId) {
+    if (room.phase === 'INTRO') { // no ring yet
+      if (room.activePlayers().length < 2) room.setPhase('GAME_END');
+      return;
+    }
     const g = room.gameData;
     const rd = room.roundData;
     g.contenders = g.contenders?.filter((id) => id !== playerId) ?? null;
@@ -513,6 +519,8 @@ export const sewerSlapMode = {
   },
 
   phases: {
+    INTRO,
+
     // Everyone taps in seating order, clockwise. The same people as last game
     // keep their ring and just see the badges.
     RING: {
@@ -606,7 +614,7 @@ export const sewerSlapMode = {
     const rd = room.roundData;
     const out = { ring: room.ring, yanks: sewerSlapMode.yanks, ringDone: false, rounds: ROUNDS, roundType: null, contenders: g.contenders, pops: [], streaks: {}, king: null, result: null, end: null };
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], stats: g.stats };
-    if (!rd) return out;
+    if (!rd || room.phase === 'INTRO') return out;
     if (room.phase === 'RING') { out.ringDone = rd.ringDone; return out; }
     out.roundType = rd.type;
     out.pops = [...rd.pops.values()].filter((p) => !p.done).map(popView); // for a phone that just came back

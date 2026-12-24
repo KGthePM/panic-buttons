@@ -9357,5 +9357,2638 @@
     ]
    }
   ]
+ },
+ "sewer-slap": {
+  "intro": [
+   {
+    "file": "sewer-slap-intro-1.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 10.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Phones on the table, face up! If something pops out of yours, slap it! But never the cop! I slapped a cop once!"
+     },
+     {
+      "at": 6.3,
+      "who": "Nell",
+      "text": "And what did you get?"
+     },
+     {
+      "at": 7.74,
+      "who": "Kiki Pop",
+      "text": "Community service! This is it! You're my service!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-2.mp3",
+    "dj": "Kiki Pop and Tank",
+    "s": 9.82,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Your phone's a manhole! Something pops out, you slap it! Unless it's a cop!"
+     },
+     {
+      "at": 4.01,
+      "who": "Tank",
+      "text": "Hey, Kiki?"
+     },
+     {
+      "at": 5.02,
+      "who": "Kiki Pop",
+      "text": "Tank! Why are you in a manhole?"
+     },
+     {
+      "at": 6.74,
+      "who": "Tank",
+      "text": "I brought them soup. Then I ate the soup. Now I don't fit."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-3.mp3",
+    "dj": "Nell and Kiki Pop",
+    "s": 15.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Good evening. Under your phone, there is a sewer. Things will come out of it. Slap them. Unless it's the policeman."
+     },
+     {
+      "at": 9.94,
+      "who": "Kiki Pop",
+      "text": "Nell, you live down there, right?"
+     },
+     {
+      "at": 11.46,
+      "who": "Nell",
+      "text": "The rent is low. The ceiling is lower."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-4.mp3",
+    "dj": "Kiki Pop",
+    "s": 9.61,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Rules! One! The lid rumbles! Don't touch it yet! Two! Something pops out! Slap it! Three! It's a cop! Don't slap it! And four! I don't know four! I was busy slapping things!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-5.mp3",
+    "dj": "Kiki Pop and Tank",
+    "s": 10.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Something pops out of your phone, you slap it! Not the cop! Everybody else!"
+     },
+     {
+      "at": 3.88,
+      "who": "Tank",
+      "text": "They have names, you know. That one's called Pickles."
+     },
+     {
+      "at": 6.43,
+      "who": "Kiki Pop",
+      "text": "Great! When Pickles pops out, slap Pickles!"
+     },
+     {
+      "at": 8.93,
+      "who": "Tank",
+      "text": "Pickles, stay inside."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-6.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 9.35,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "When the lid rumbles, hands up! When something pops out, hands down! Hard!"
+     },
+     {
+      "at": 4.16,
+      "who": "Nell",
+      "text": "And the policeman?"
+     },
+     {
+      "at": 5.38,
+      "who": "Kiki Pop",
+      "text": "We don't slap the policeman! We wave!"
+     },
+     {
+      "at": 7.45,
+      "who": "Nell",
+      "text": "She learned that in court."
+     }
+    ]
+   }
+  ],
+  "intro-gentle": [
+   {
+    "file": "sewer-slap-intro-gentle-1.mp3",
+    "dj": "Kiki Pop and Tank",
+    "s": 7.47,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "If it pops out of your phone, slap it! And no cops tonight!"
+     },
+     {
+      "at": 3.15,
+      "who": "Tank",
+      "text": "Could we also not slap the other ones?"
+     },
+     {
+      "at": 5.31,
+      "who": "Kiki Pop",
+      "text": "Then what's the game, Tank?"
+     },
+     {
+      "at": 6.59,
+      "who": "Tank",
+      "text": "Waving."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-gentle-2.mp3",
+    "dj": "Nell and Kiki Pop",
+    "s": 10.95,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Wait for the lid to open. Then slap whatever comes out. There are no police tonight."
+     },
+     {
+      "at": 7.69,
+      "who": "Kiki Pop",
+      "text": "No police? Nell, what did you do?"
+     },
+     {
+      "at": 9.73,
+      "who": "Nell",
+      "text": "He's resting."
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "sewer-slap-intro-again-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 5.17,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "You came back! I never left! I've been slapping the table this whole time! The table's winning!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-again-2.mp3",
+    "dj": "Kiki Pop and Tank",
+    "s": 5.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Tank! You're still in there?"
+     },
+     {
+      "at": 1.34,
+      "who": "Tank",
+      "text": "People keep stepping on me and saying sorry. It's been a really nice day."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-again-3.mp3",
+    "dj": "Nell and Kiki Pop",
+    "s": 3.76,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "They've had a little time to rest."
+     },
+     {
+      "at": 2.1,
+      "who": "Kiki Pop",
+      "text": "The players?"
+     },
+     {
+      "at": 2.94,
+      "who": "Nell",
+      "text": "No."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-again-4.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 5.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Good news! They gave me more community service!"
+     },
+     {
+      "at": 2.59,
+      "who": "Nell",
+      "text": "What did you do?"
+     },
+     {
+      "at": 3.78,
+      "who": "Kiki Pop",
+      "text": "I high-fived the judge! In the face!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-again-5.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 4.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I told them you were coming back. They've all put on tiny helmets."
+     },
+     {
+      "at": 3.69,
+      "who": "Kiki Pop",
+      "text": "Aww! That won't help!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-intro-again-6.mp3",
+    "dj": "Kiki Pop",
+    "s": 5.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Same street! Same sewer! Fresh hands! Shake them out! Kiss them! They're about to do terrible things!"
+     }
+    ]
+   }
+  ],
+  "gator-tip": [
+   {
+    "file": "sewer-slap-gator-tip-1.mp3",
+    "dj": "Kiki Pop and Tank",
+    "s": 4.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "There's a gator down there! He takes three slaps!"
+     },
+     {
+      "at": 2.52,
+      "who": "Tank",
+      "text": "Or one hug."
+     },
+     {
+      "at": 3.57,
+      "who": "Kiki Pop",
+      "text": "Three slaps, Tank!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-gator-tip-2.mp3",
+    "dj": "Nell and Kiki Pop",
+    "s": 4.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "The alligator needs three slaps."
+     },
+     {
+      "at": 2.71,
+      "who": "Kiki Pop",
+      "text": "How do you know?"
+     },
+     {
+      "at": 3.55,
+      "who": "Nell",
+      "text": "He was my pet."
+     }
+    ]
+   }
+  ],
+  "fake-tip": [
+   {
+    "file": "sewer-slap-fake-tip-1.mp3",
+    "dj": "Nell and Kiki Pop",
+    "s": 6.84,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "If you only see eyes, leave them alone."
+     },
+     {
+      "at": 3.25,
+      "who": "Kiki Pop",
+      "text": "Why? Is it a gremlin?"
+     },
+     {
+      "at": 4.76,
+      "who": "Nell",
+      "text": "It's me. I like to look."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-fake-tip-2.mp3",
+    "dj": "Kiki Pop and Tank",
+    "s": 3.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "If it's just eyeballs, don't touch it! It's a trick!"
+     },
+     {
+      "at": 2.37,
+      "who": "Tank",
+      "text": "It's not a trick. He's shy."
+     }
+    ]
+   }
+  ],
+  "live": [
+   {
+    "file": "sewer-slap-live-1.mp3",
+    "dj": "Tank",
+    "s": 1.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Something's on my foot."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-2.mp3",
+    "dj": "Tank",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "They tied my shoes together."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-3.mp3",
+    "dj": "Tank",
+    "s": 1.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Hi, Pickles! Bye, Pickles!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-4.mp3",
+    "dj": "Tank",
+    "s": 1.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "That one had a tiny bow tie."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-5.mp3",
+    "dj": "Tank",
+    "s": 1.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "They're using me as a ladder."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-6.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "I love this! I love everything!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-7.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.52,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "I just had eleven sodas!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-8.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "I can't feel my teeth!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-9.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "This is better than therapy!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-10.mp3",
+    "dj": "Nell",
+    "s": 1.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "They can smell you."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-11.mp3",
+    "dj": "Nell",
+    "s": 2.14,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "So many lovely fingers."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-live-12.mp3",
+    "dj": "Nell",
+    "s": 2.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "It's getting crowded down here."
+     }
+    ]
+   }
+  ],
+  "cop": [
+   {
+    "file": "sewer-slap-cop-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "You slapped Kevin!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.02,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "That's a felony!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-3.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Welcome to my world!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-4.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "I'll see you in court!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-5.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "I know a great lawyer!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-6.mp3",
+    "dj": "Tank",
+    "s": 1.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Oh no! Sorry, officer!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-7.mp3",
+    "dj": "Tank",
+    "s": 1.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "He was only saying hello."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-8.mp3",
+    "dj": "Nell",
+    "s": 1.8,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "He'll remember your face."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-9.mp3",
+    "dj": "Nell",
+    "s": 2.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Assaulting an officer. Lovely."
+     }
+    ]
+   }
+  ],
+  "golden": [
+   {
+    "file": "sewer-slap-golden-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Ooh, a shiny one!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-golden-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Right in the sunglasses!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-golden-3.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "That one had a mortgage!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-golden-4.mp3",
+    "dj": "Nell",
+    "s": 1.52,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "He owed me money."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-golden-5.mp3",
+    "dj": "Tank",
+    "s": 1.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I think that was the mayor."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-golden-6.mp3",
+    "dj": "Tank",
+    "s": 1.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "He looked so confident."
+     }
+    ]
+   }
+  ],
+  "gator": [
+   {
+    "file": "sewer-slap-gator-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "See you later, alligator!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-gator-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "That's going to be a handbag!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-gator-3.mp3",
+    "dj": "Tank",
+    "s": 1.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "He only wanted a hug."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-gator-4.mp3",
+    "dj": "Nell",
+    "s": 1.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "My poor baby."
+     }
+    ]
+   }
+  ],
+  "gator-away": [
+   {
+    "file": "sewer-slap-gator-away-1.mp3",
+    "dj": "Tank",
+    "s": 1.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Good boy. Good boy."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-gator-away-2.mp3",
+    "dj": "Tank",
+    "s": 1.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "He's got my other shoe."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-gator-away-3.mp3",
+    "dj": "Nell",
+    "s": 1.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "That's my boy."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-gator-away-4.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.07,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "He's still hungry!"
+     }
+    ]
+   }
+  ],
+  "fooled": [
+   {
+    "file": "sewer-slap-fooled-1.mp3",
+    "dj": "Nell",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "That was my eye."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-fooled-2.mp3",
+    "dj": "Nell",
+    "s": 1.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "It's rude to poke."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-fooled-3.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "It was only eyeballs!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-fooled-4.mp3",
+    "dj": "Tank",
+    "s": 1.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "You scared him. He's shy."
+     }
+    ]
+   }
+  ],
+  "streak": [
+   {
+    "file": "sewer-slap-streak-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 2.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "You're on fire! Actually on fire!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-streak-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Look at those hands go!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-streak-3.mp3",
+    "dj": "Tank",
+    "s": 1.7,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Is anyone else getting warm?"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-streak-4.mp3",
+    "dj": "Nell",
+    "s": 2.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "So violent. Please, go on."
+     }
+    ]
+   }
+  ],
+  "escaped": [
+   {
+    "file": "sewer-slap-escaped-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "It waved at you!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-escaped-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 2.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "It was right there! It had time for lunch!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-escaped-3.mp3",
+    "dj": "Nell",
+    "s": 1.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "He's laughing at you."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-escaped-4.mp3",
+    "dj": "Nell",
+    "s": 2.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Slow hands. I don't mind."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-escaped-5.mp3",
+    "dj": "Tank",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Thank you for your kindness."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-escaped-6.mp3",
+    "dj": "Tank",
+    "s": 1.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "That's it, Pickles! Go home!"
+     }
+    ]
+   }
+  ],
+  "first-break": [
+   {
+    "file": "sewer-slap-first-break-1.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 5.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "That was only round one! My heart's doing the thing again!"
+     },
+     {
+      "at": 3.01,
+      "who": "Nell",
+      "text": "Beating?"
+     },
+     {
+      "at": 3.94,
+      "who": "Kiki Pop",
+      "text": "Is that what that is?"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-first-break-2.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 5.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Is it over?"
+     },
+     {
+      "at": 0.92,
+      "who": "Kiki Pop",
+      "text": "That was round one!"
+     },
+     {
+      "at": 2.0,
+      "who": "Tank",
+      "text": "I'll tell the others. Oh. Pickles just said a bad word."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-first-break-3.mp3",
+    "dj": "Nell",
+    "s": 4.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "A lovely start. They're already whispering about you down there."
+     }
+    ]
+   }
+  ],
+  "between": [
+   {
+    "file": "sewer-slap-between-1.mp3",
+    "dj": "Kiki Pop and Tank",
+    "s": 4.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Tank, did you try to climb out?"
+     },
+     {
+      "at": 1.62,
+      "who": "Tank",
+      "text": "Yes."
+     },
+     {
+      "at": 2.35,
+      "who": "Kiki Pop",
+      "text": "And?"
+     },
+     {
+      "at": 2.93,
+      "who": "Tank",
+      "text": "I'm in deeper now."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-2.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 6.06,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "The gremlins made me one of them. There was a ceremony."
+     },
+     {
+      "at": 2.98,
+      "who": "Kiki Pop",
+      "text": "What did you get?"
+     },
+     {
+      "at": 3.88,
+      "who": "Tank",
+      "text": "A toilet brush. For my hair. I cried."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-3.mp3",
+    "dj": "Nell and Kiki Pop",
+    "s": 9.38,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "I used to date the Sewer King."
+     },
+     {
+      "at": 1.96,
+      "who": "Kiki Pop",
+      "text": "What was he like?"
+     },
+     {
+      "at": 2.87,
+      "who": "Nell",
+      "text": "He wrote me poems on toilet paper. Two ply. He was a gentleman."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-4.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 7.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Nell, does your place in the sewer have a view?"
+     },
+     {
+      "at": 2.15,
+      "who": "Nell",
+      "text": "I can see your bedroom."
+     },
+     {
+      "at": 3.72,
+      "who": "Kiki Pop",
+      "text": "But I never sleep!"
+     },
+     {
+      "at": 4.8,
+      "who": "Nell",
+      "text": "I know. I've been waiting for years."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-5.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 6.69,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "My doctor said no more sugar! I said, you're not my real doctor!"
+     },
+     {
+      "at": 3.86,
+      "who": "Nell",
+      "text": "Who's your real doctor?"
+     },
+     {
+      "at": 5.56,
+      "who": "Kiki Pop",
+      "text": "The vending machine!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-6.mp3",
+    "dj": "Tank and Kiki Pop and Nell",
+    "s": 6.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Can somebody feed my cat while I'm stuck here?"
+     },
+     {
+      "at": 2.41,
+      "who": "Kiki Pop",
+      "text": "Tank, you don't have a cat!"
+     },
+     {
+      "at": 3.83,
+      "who": "Tank",
+      "text": "Then who's been sleeping on my bed?"
+     },
+     {
+      "at": 5.61,
+      "who": "Nell",
+      "text": "Meow."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-7.mp3",
+    "dj": "Kiki Pop and Nell and Tank",
+    "s": 4.99,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Nell, what do the gremlins eat?"
+     },
+     {
+      "at": 1.67,
+      "who": "Nell",
+      "text": "Whatever falls in."
+     },
+     {
+      "at": 3.14,
+      "who": "Tank",
+      "text": "I fell in."
+     },
+     {
+      "at": 4.09,
+      "who": "Nell",
+      "text": "Yes."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-8.mp3",
+    "dj": "Kiki Pop and Nell and Tank",
+    "s": 5.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "I pulled on Tank's arms for an hour!"
+     },
+     {
+      "at": 1.78,
+      "who": "Nell",
+      "text": "Did it help?"
+     },
+     {
+      "at": 2.79,
+      "who": "Tank",
+      "text": "My arms are longer now. I can reach the snacks."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-9.mp3",
+    "dj": "Kiki Pop and Nell and Tank",
+    "s": 4.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "I put butter all over Tank!"
+     },
+     {
+      "at": 1.41,
+      "who": "Nell",
+      "text": "Did he slide out?"
+     },
+     {
+      "at": 2.77,
+      "who": "Tank",
+      "text": "No. But the gremlins brought bread."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-10.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 4.26,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Nell! Truth or dare!"
+     },
+     {
+      "at": 1.27,
+      "who": "Nell",
+      "text": "Truth."
+     },
+     {
+      "at": 2.14,
+      "who": "Kiki Pop",
+      "text": "What's standing behind me?"
+     },
+     {
+      "at": 3.42,
+      "who": "Nell",
+      "text": "Dare."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-11.mp3",
+    "dj": "Tank and Nell",
+    "s": 7.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Nell, is there really something living in the pipes?"
+     },
+     {
+      "at": 2.49,
+      "who": "Nell",
+      "text": "Yes."
+     },
+     {
+      "at": 3.35,
+      "who": "Tank",
+      "text": "Is it nice?"
+     },
+     {
+      "at": 4.28,
+      "who": "Nell",
+      "text": "It asked me the same thing about you."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-12.mp3",
+    "dj": "Kiki Pop",
+    "s": 6.01,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Fun fact! Clapping is just slapping yourself! And you only do it when you're happy! Think about it! I can't stop!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-13.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Somebody asked me if I ever calm down! I did, once! They called an ambulance!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-14.mp3",
+    "dj": "Nell",
+    "s": 9.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You're all sitting so close together. Your hands keep touching. Nobody has said a word about it. I noticed."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-15.mp3",
+    "dj": "Nell",
+    "s": 9.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Look at the hands next to yours. Fast. Rough. No manners at all. You should ask what they're doing later."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-16.mp3",
+    "dj": "Tank",
+    "s": 6.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "My mom thinks I went to the store. That was on Tuesday. If she's watching, hi, Mom. They're out of milk."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-between-17.mp3",
+    "dj": "Tank",
+    "s": 7.52,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Their names are Pickles, Barbara, and Little Steve. Little Steve is the big one. He says he forgives you. Barbara doesn't."
+     }
+    ]
+   }
+  ],
+  "kevin": [
+   {
+    "file": "sewer-slap-kevin-1.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 5.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "I sent Officer Kevin a card to say sorry!"
+     },
+     {
+      "at": 2.25,
+      "who": "Nell",
+      "text": "That was thoughtful."
+     },
+     {
+      "at": 3.69,
+      "who": "Kiki Pop",
+      "text": "It was a pop-up card! He screamed!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-kevin-2.mp3",
+    "dj": "Nell and Tank",
+    "s": 6.5,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Why does the policeman always come up with one hand in the air?"
+     },
+     {
+      "at": 5.03,
+      "who": "Tank",
+      "text": "I think he has a question."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-kevin-3.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 4.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Officer Kevin gave me his number!"
+     },
+     {
+      "at": 1.88,
+      "who": "Nell",
+      "text": "Kiki. That's your case number."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-kevin-4.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 4.05,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Officer Kevin tried to pull me out."
+     },
+     {
+      "at": 2.0,
+      "who": "Kiki Pop",
+      "text": "What happened?"
+     },
+     {
+      "at": 2.83,
+      "who": "Tank",
+      "text": "He lives here now."
+     }
+    ]
+   }
+  ],
+  "tank-bonked": [
+   {
+    "file": "sewer-slap-tank-bonked-1.mp3",
+    "dj": "Kiki Pop and Tank",
+    "s": 3.92,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Got one!"
+     },
+     {
+      "at": 0.7,
+      "who": "Tank",
+      "text": "Ow! That was me, Kiki."
+     },
+     {
+      "at": 2.05,
+      "who": "Kiki Pop",
+      "text": "You popped out! Rules are rules!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-tank-bonked-2.mp3",
+    "dj": "Tank and Kiki Pop and Nell",
+    "s": 4.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Ow."
+     },
+     {
+      "at": 0.67,
+      "who": "Kiki Pop",
+      "text": "One point for me!"
+     },
+     {
+      "at": 1.69,
+      "who": "Nell",
+      "text": "You're not even playing."
+     },
+     {
+      "at": 3.39,
+      "who": "Kiki Pop",
+      "text": "I am now!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-tank-bonked-3.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 4.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Kiki! That's my head!"
+     },
+     {
+      "at": 1.38,
+      "who": "Kiki Pop",
+      "text": "Sorry! I saw something round, and I believed in myself!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-tank-bonked-4.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 5.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Ow. Again?"
+     },
+     {
+      "at": 0.9,
+      "who": "Kiki Pop",
+      "text": "You're the only one who doesn't duck!"
+     },
+     {
+      "at": 2.46,
+      "who": "Tank",
+      "text": "I can't duck. I'm stuck."
+     },
+     {
+      "at": 3.88,
+      "who": "Kiki Pop",
+      "text": "I know! It's perfect!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-tank-bonked-5.mp3",
+    "dj": "Tank and Nell",
+    "s": 4.47,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Ow. Can somebody please take away her soda?"
+     },
+     {
+      "at": 2.25,
+      "who": "Nell",
+      "text": "I tried. She hissed at me."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-tank-bonked-6.mp3",
+    "dj": "Tank and Nell",
+    "s": 3.45,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Ow! Who did that?"
+     },
+     {
+      "at": 1.09,
+      "who": "Nell",
+      "text": "That one was me."
+     },
+     {
+      "at": 2.43,
+      "who": "Tank",
+      "text": "Oh. Okay."
+     }
+    ]
+   }
+  ],
+  "cop-many": [
+   {
+    "file": "sewer-slap-cop-many-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 3.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Somebody keeps on slapping Kevin! I have never felt so represented!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-many-2.mp3",
+    "dj": "Nell",
+    "s": 5.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "The same policeman, again and again. Just ask him out."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-many-3.mp3",
+    "dj": "Tank",
+    "s": 4.0,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Officer Kevin is making a list. He asked me how to spell your name."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-cop-many-4.mp3",
+    "dj": "Kiki Pop and Tank",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Every time you slap a cop, my lawyer buys a boat!"
+     },
+     {
+      "at": 2.82,
+      "who": "Tank",
+      "text": "Can I come on the boat?"
+     },
+     {
+      "at": 4.08,
+      "who": "Kiki Pop",
+      "text": "You can't even come out of the hole!"
+     }
+    ]
+   }
+  ],
+  "minus": [
+   {
+    "file": "sewer-slap-minus-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.13,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Somebody lost points! In a game where you just slap stuff! I'm so proud of you!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-minus-2.mp3",
+    "dj": "Nell",
+    "s": 4.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "One of you would have done better asleep. I can arrange that."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-minus-3.mp3",
+    "dj": "Tank",
+    "s": 3.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Somebody went backwards. That's okay. I did that once, with a truck."
+     }
+    ]
+   }
+  ],
+  "nobody": [
+   {
+    "file": "sewer-slap-nobody-1.mp3",
+    "dj": "Tank",
+    "s": 3.47,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Nobody got slapped. That's the nicest thing I've ever seen."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-nobody-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 3.24,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Nobody hit anything! I've been to weddings with more slapping!"
+     }
+    ]
+   }
+  ],
+  "fastest": [
+   {
+    "file": "sewer-slap-fastest-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 2.95,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Did you see that hand? No! Nobody did! It's a myth!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-fastest-2.mp3",
+    "dj": "Nell",
+    "s": 4.81,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Such a quick hand. I do hope it knows how to slow down."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-fastest-3.mp3",
+    "dj": "Tank",
+    "s": 3.58,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "That was so fast. Little Steve was in the middle of a sentence."
+     }
+    ]
+   }
+  ],
+  "runaway": [
+   {
+    "file": "sewer-slap-runaway-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.05,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Somebody's way out in front! Quick! Tell them they're pretty! Break their focus!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-runaway-2.mp3",
+    "dj": "Nell",
+    "s": 8.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "The leader looks so sure of themselves. Somebody should hold their hand. Tightly. Until it's over."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-runaway-3.mp3",
+    "dj": "Tank",
+    "s": 5.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Somebody's winning by a lot. The gremlins have a picture of you on the wall. They throw soup at it."
+     }
+    ]
+   }
+  ],
+  "close": [
+   {
+    "file": "sewer-slap-close-1.mp3",
+    "dj": "Nell",
+    "s": 4.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "There's hardly a point between you. Hardly an inch, either."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-close-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 2.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "It's so close! I'm going to throw up! In a fun way!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-close-3.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 6.22,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "It's basically a tie. We could just hug."
+     },
+     {
+      "at": 2.3,
+      "who": "Kiki Pop",
+      "text": "Nobody's hugging, Tank!"
+     },
+     {
+      "at": 3.54,
+      "who": "Tank",
+      "text": "But my arms are the only part that still works."
+     }
+    ]
+   }
+  ],
+  "comeback": [
+   {
+    "file": "sewer-slap-comeback-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.39,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "From last place to first place! Who gave them soda? Was it me? It was me!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-comeback-2.mp3",
+    "dj": "Nell",
+    "s": 6.58,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "I like somebody who climbs up from the bottom. It's where I meet most people."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-comeback-3.mp3",
+    "dj": "Tank",
+    "s": 3.76,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "They were last, and now they're first! I'd jump for joy, but, you know."
+     }
+    ]
+   }
+  ],
+  "same-hand": [
+   {
+    "file": "sewer-slap-same-hand-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 3.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The same hand was fastest again! Somebody check it for batteries!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-same-hand-2.mp3",
+    "dj": "Nell",
+    "s": 5.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Those hands again. I'd love a pair like that. For my shelf."
+     }
+    ]
+   }
+  ],
+  "color": [
+   {
+    "file": "sewer-slap-color-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Gold was the quickest! Gold! Just like the shiny ones! Wait! Should we be slapping Gold?"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-color-2.mp3",
+    "dj": "Nell",
+    "s": 7.76,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Mint was the quickest. Cool, fresh, and a little sharp. I like that in a person."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-color-3.mp3",
+    "dj": "Kiki Pop",
+    "s": 5.17,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Purple was the fastest! That's the color I go when I forget to breathe! It happens a lot!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-color-4.mp3",
+    "dj": "Tank",
+    "s": 4.39,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Blue was the quickest. That's also the color of my legs by now, I think."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-color-5.mp3",
+    "dj": "Nell",
+    "s": 5.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Coral had the quickest hand. It looks so soft. They always do."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-color-6.mp3",
+    "dj": "Kiki Pop",
+    "s": 5.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Lime was the fastest! Lime! The same color as a gremlin! I'm just asking questions!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-color-7.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.47,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Pink was the fastest! I love pink! It's the best flavor! Yes, it's a flavor!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-color-8.mp3",
+    "dj": "Tank",
+    "s": 4.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Teal was the quickest. Barbara is teal. She says hi. She also says ow."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-color-9.mp3",
+    "dj": "Nell",
+    "s": 8.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Sand had the quickest hand. Sand usually slips through your fingers. This one leaves a mark."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-color-10.mp3",
+    "dj": "Tank",
+    "s": 3.76,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "White was the quickest. That's really brave, wearing white to a sewer."
+     }
+    ]
+   }
+  ],
+  "mayhem": [
+   {
+    "file": "sewer-slap-mayhem-1.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 6.82,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "It's the Sewer King! He's huge! Get him!"
+     },
+     {
+      "at": 2.44,
+      "who": "Nell",
+      "text": "Hello, Leonard."
+     },
+     {
+      "at": 3.79,
+      "who": "Kiki Pop",
+      "text": "You know him?"
+     },
+     {
+      "at": 4.54,
+      "who": "Nell",
+      "text": "He still has my toothbrush."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-mayhem-2.mp3",
+    "dj": "Nell",
+    "s": 5.69,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Everybody, this is Leonard. He's my ex. Please don't hold back."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-mayhem-3.mp3",
+    "dj": "Kiki Pop",
+    "s": 5.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The Sewer King! The last slap gets the bonus! Slap your phone! Not the TV! I've done that! Twice!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-mayhem-4.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 6.3,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Something really big just climbed over me."
+     },
+     {
+      "at": 2.19,
+      "who": "Kiki Pop",
+      "text": "That's the Sewer King!"
+     },
+     {
+      "at": 3.37,
+      "who": "Tank",
+      "text": "He said excuse me. His mom did a good job."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-mayhem-5.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 6.69,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The King's here! And he's got a plunger!"
+     },
+     {
+      "at": 2.03,
+      "who": "Nell",
+      "text": "I know. I gave it to him. It was our anniversary."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-mayhem-6.mp3",
+    "dj": "Kiki Pop",
+    "s": 6.95,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The King's out! Double points! I've had fourteen sodas! This is the best day of my life, and I'm not allowed to touch anything!"
+     }
+    ]
+   }
+  ],
+  "king-hit": [
+   {
+    "file": "sewer-slap-king-hit-1.mp3",
+    "dj": "Nell",
+    "s": 1.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "That's for the toothbrush."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-king-hit-2.mp3",
+    "dj": "Nell",
+    "s": 1.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "That's for my birthday."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-king-hit-3.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.2,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Right in the mustache!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-king-hit-4.mp3",
+    "dj": "Tank",
+    "s": 1.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Sorry, Your Majesty!"
+     }
+    ]
+   }
+  ],
+  "knockout": [
+   {
+    "file": "sewer-slap-knockout-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.1,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Down goes the King!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-knockout-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 1.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "He's down! Who wants a plunger?"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-knockout-3.mp3",
+    "dj": "Nell",
+    "s": 1.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Good night, Leonard."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-knockout-4.mp3",
+    "dj": "Tank",
+    "s": 1.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "He's just sleeping. Right?"
+     }
+    ]
+   }
+  ],
+  "king-lives": [
+   {
+    "file": "sewer-slap-king-lives-1.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The King got away!"
+     },
+     {
+      "at": 1.04,
+      "who": "Nell",
+      "text": "He always does. Usually just before breakfast."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-king-lives-2.mp3",
+    "dj": "Nell",
+    "s": 6.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Leonard survived. Now he's going to call me tonight, and he'll be unbearable."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-king-lives-3.mp3",
+    "dj": "Tank",
+    "s": 4.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "The King's still standing! He's taking a bow. Oh, and he's stepping on my head again."
+     }
+    ]
+   }
+  ],
+  "king-down": [
+   {
+    "file": "sewer-slap-king-down-1.mp3",
+    "dj": "Nell",
+    "s": 8.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You beat up my ex, in front of everybody. That's the nicest thing anyone has ever done for me."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-king-down-2.mp3",
+    "dj": "Tank",
+    "s": 4.02,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "The King's got little birds flying around his head. Can I keep one?"
+     }
+    ]
+   }
+  ],
+  "sudden": [
+   {
+    "file": "sewer-slap-sudden-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "It's a tie! Only gold ones now! Most gold wins! I can't look! I'm looking!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-sudden-2.mp3",
+    "dj": "Kiki Pop and Tank and Nell",
+    "s": 3.16,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Sudden death!"
+     },
+     {
+      "at": 0.88,
+      "who": "Tank",
+      "text": "Do we have to call it that?"
+     },
+     {
+      "at": 2.27,
+      "who": "Nell",
+      "text": "Yes."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-sudden-3.mp3",
+    "dj": "Nell",
+    "s": 6.06,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Sudden death. My favorite kind. The slow ones do go on a bit."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-sudden-4.mp3",
+    "dj": "Tank",
+    "s": 4.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Only the tied ones play this one. Everybody else, find somebody to hold."
+     }
+    ]
+   }
+  ],
+  "winner": [
+   {
+    "file": "sewer-slap-winner-1.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 4.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I'm out! I'm finally out!"
+     },
+     {
+      "at": 1.49,
+      "who": "Kiki Pop",
+      "text": "Tank! You took the manhole with you!"
+     },
+     {
+      "at": 3.37,
+      "who": "Tank",
+      "text": "We've been through a lot together."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-winner-2.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 6.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The winner gets a crown!"
+     },
+     {
+      "at": 1.23,
+      "who": "Nell",
+      "text": "Kiki, where did you get a crown?"
+     },
+     {
+      "at": 3.29,
+      "who": "Kiki Pop",
+      "text": "Don't worry about it!"
+     },
+     {
+      "at": 4.4,
+      "who": "Nell",
+      "text": "It has a faucet on it."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-winner-3.mp3",
+    "dj": "Tank and Kiki Pop",
+    "s": 4.39,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "The gremlins want to shake the winner's hand."
+     },
+     {
+      "at": 2.19,
+      "who": "Kiki Pop",
+      "text": "Aww!"
+     },
+     {
+      "at": 2.73,
+      "who": "Tank",
+      "text": "They want to see if it comes off."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-winner-4.mp3",
+    "dj": "Kiki Pop",
+    "s": 6.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "That's it! My community service is done! I'm a free woman! I'm going to walk out that door, and... oh no. I slapped somebody."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-winner-5.mp3",
+    "dj": "Nell",
+    "s": 8.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Congratulations. My neighbors would love to meet the winner. Leave a window open tonight."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-winner-6.mp3",
+    "dj": "Nell",
+    "s": 7.99,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Well played. Now go and wash those hands. Slowly. Between the fingers. I'll watch."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-winner-7.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "You won! High five! Come on! Up high! ... Why is nobody high-fiving the TV?"
+     }
+    ]
+   }
+  ],
+  "winner-cops": [
+   {
+    "file": "sewer-slap-winner-cops-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.39,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The winner slapped the most cops! So there's no lesson here! There's no lesson at all!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-winner-cops-2.mp3",
+    "dj": "Nell",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You won, and you're wanted by the police. Do you have any plans tonight?"
+     }
+    ]
+   }
+  ],
+  "winner-clean": [
+   {
+    "file": "sewer-slap-winner-clean-1.mp3",
+    "dj": "Tank",
+    "s": 5.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "The winner never slapped a cop. Not even once. Officer Kevin is crying. I'm crying too."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-winner-clean-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 4.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The winner didn't slap a single cop! Which is weird! Because it feels amazing!"
+     }
+    ]
+   }
+  ],
+  "winner-golden": [
+   {
+    "file": "sewer-slap-winner-golden-1.mp3",
+    "dj": "Nell",
+    "s": 5.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "All that gold. You'll need somebody to share it with. Somebody pale."
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-winner-golden-2.mp3",
+    "dj": "Kiki Pop",
+    "s": 5.02,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The winner grabbed all the shiny ones! Like a raccoon! A beautiful, beautiful raccoon!"
+     }
+    ]
+   }
+  ],
+  "last-minus": [
+   {
+    "file": "sewer-slap-last-minus-1.mp3",
+    "dj": "Kiki Pop",
+    "s": 3.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "Somebody finished with nothing! They had a phone, and a hand, and a dream!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-last-minus-2.mp3",
+    "dj": "Tank",
+    "s": 5.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Somebody didn't get any points. So Little Steve made you a medal. It's a bottle cap. He licked it first."
+     }
+    ]
+   }
+  ],
+  "tie": [
+   {
+    "file": "sewer-slap-tie-1.mp3",
+    "dj": "Kiki Pop and Nell",
+    "s": 5.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "It's still a tie! You all win! Now slap each other!"
+     },
+     {
+      "at": 2.79,
+      "who": "Nell",
+      "text": "Kiki."
+     },
+     {
+      "at": 3.65,
+      "who": "Kiki Pop",
+      "text": "High five! I meant high five!"
+     }
+    ]
+   },
+   {
+    "file": "sewer-slap-tie-2.mp3",
+    "dj": "Nell",
+    "s": 5.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You'll have to share the crown. It fits, if you press your cheeks together."
+     }
+    ]
+   }
+  ]
  }
 }

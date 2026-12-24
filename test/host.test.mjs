@@ -15,6 +15,7 @@ const SCRIPT = read('../scripts/dj_script.json').games;
 import * as wire from '../client/src/hotwire/host.js';
 import * as moon from '../client/src/highmoon/host.js';
 import * as rocket from '../client/src/rocket/host.js';
+import * as sewer from '../client/src/sewer/host.js';
 import { CHURN, FAKE_MS } from '../server/engine/quick-tap.js';
 import { replayAt } from '../client/src/highmoon/moon-state.js';
 import { pieces } from '../client/src/audio/captions.js';
@@ -446,4 +447,107 @@ test('Last Rocket Out: the intro, a splash that waits, and a jump that never doe
   small.startGame();
   for (const p of small.seats().slice(1)) small.removePlayer(p.id);
   assert.equal(small.phase, 'GAME_END');
+});
+
+test('Sewer Slap: short words during a round, none that sound like an instruction', () => {
+  const lines = CLIPS['sewer-slap'];
+  for (const moment of ['live', 'king-hit', 'knockout', ...Object.keys(sewer.DELAY)]) {
+    assert.ok(lines[moment].length >= 4, moment);
+    for (const c of lines[moment]) {
+      assert.ok(c.s < 3.2 && c.turns.length === 1, c.file);
+      assert.doesNotMatch(c.turns[0].text, /\b(slap|tap|hit|now|wait|stop|hands off)\b/i);
+    }
+  }
+  assert.equal(lines.color.length, PLAYER_COLORS_ORDER.length);
+  lines.color.forEach((c, i) => assert.match(c.turns[0].text, new RegExp(`^${PLAYER_COLORS_ORDER[i]}\\b`)));
+  // Tank stays stuck until this very line (useHost.js)
+  assert.deepEqual(Object.values(lines).flat().filter((c) => c.turns.some((t) => t.text.startsWith('I\'m out!'))).map((c) => c.file), ['sewer-slap-winner-1.mp3']);
+  for (const c of lines['intro-gentle']) assert.doesNotMatch(c.turns.map((t) => t.text).join(' '), /never the cop/i);
+});
+
+test('Sewer Slap: what a pop, a round and a game are worth', () => {
+  const pop = (kind, why, more) => ({ kind, done: { why, ...more } });
+  const about = (p, mem, rnd = 0.1) => sewer.popMoment(p, mem, () => rnd);
+  assert.equal(about(pop('dweller', 'hit')), null);
+  assert.equal(about(pop('cop', 'hit')), 'cop');
+  assert.equal(about(pop('cop', 'hit'), {}, 0.9), null);
+  assert.equal(about(pop('golden', 'hit')), 'golden');
+  assert.equal(about(pop('golden', 'hit', { bonus: 2 })), 'streak');
+  assert.equal(about(pop('dweller', 'hit'), { king: { health: 3 } }), 'king-hit');
+  assert.equal(about(pop('dweller', 'hit'), { king: { health: 0 } }), null);
+  assert.equal(about(pop('gator', 'escaped')), 'gator-away');
+  assert.equal(about(pop('dweller', 'escaped'), { misses: 1 }), null);
+  assert.equal(about(pop('dweller', 'escaped'), { misses: 2 }), 'escaped');
+  assert.equal(about(pop('cop', 'escaped'), { misses: 5 }), null, 'that was right');
+  assert.equal(about(pop('dweller', 'stuck'), { misses: 5 }), null);
+  assert.equal(sewer.quipsIn({ roundType: 'normal', round: 1 }), 1);
+  assert.equal(sewer.quipsIn({ roundType: 'sudden', round: 6 }), 0);
+
+  assert.equal(sewer.introMoment({ settings: { difficulty: 'gentle' } }), 'intro-gentle');
+  assert.equal(sewer.introMoment({ settings: { difficulty: 'hard' } }), 'intro');
+  const ready = (difficulty, more) => sewer.readyMoment({ roundType: 'normal', round: 1, settings: { difficulty }, ...more }, () => 0.1);
+  assert.equal(ready('normal'), null);
+  assert.equal(ready('hard'), 'gator-tip');
+  assert.equal(ready('extra'), 'fake-tip');
+  assert.equal(ready('hard', { round: 2 }), null);
+  assert.equal(ready('normal', { roundType: 'mayhem', round: 5 }), 'mayhem');
+
+  const best = { by: 'a', r: 400 };
+  const pause = (more, mem, rnd = 0.1) => sewer.breakMoment({ round: 2, difficulty: 'normal', players: [{ id: 'a', score: 10 }, { id: 'b', score: 8 }, { id: 'c', score: 7 }], result: { best, deltas: { a: 3, b: 3, c: 3 } }, ...more }, mem, () => rnd);
+  assert.equal(pause(), 'tank-bonked');
+  assert.equal(pause({}, { said: ['tank-bonked'] }), 'color');
+  assert.equal(pause({}, {}, 0.9), 'between');
+  assert.equal(pause({}, { streak: 2 }), null);
+  assert.equal(pause({ round: 1 }), 'first-break');
+  assert.equal(pause({ result: { best: null, deltas: { a: -2 } } }, { streak: 2 }), 'nobody');
+  assert.equal(pause({ result: { best, deltas: { a: 9, b: 1, c: 1 } } }), 'comeback');
+  assert.equal(pause({ result: { best, deltas: { a: 3, b: -1, c: 3 } } }), 'minus');
+  assert.equal(pause({ cops: { b: 2 } }), 'cop-many');
+  assert.equal(pause({ lastBest: 'a' }), 'same-hand');
+  assert.equal(pause({ lastBest: 'a' }, { said: ['same-hand'] }), 'tank-bonked');
+  assert.equal(pause({ players: [{ id: 'a', score: 20 }, { id: 'b', score: 8 }] }), 'runaway');
+  assert.equal(pause({ round: 3, players: [{ id: 'a', score: 9 }, { id: 'b', score: 8 }] }), 'close');
+  assert.equal(pause({ result: { best: { by: 'a', r: 240 }, deltas: { a: 3, b: 3, c: 3 } } }), 'fastest');
+
+  const players = [{ id: 'a', score: 9 }, { id: 'b', score: 4 }];
+  const end = (e, rnd = 0) => sewer.endMoment({ winners: ['a'], players, difficulty: 'normal', ...e }, () => rnd);
+  assert.equal(end({ winners: [] }), null);
+  assert.equal(end({ winners: ['a', 'b'] }), 'tie');
+  assert.equal(end(), 'winner');
+  assert.equal(end({ stats: { a: { cops: 2 }, b: { cops: 1 } } }), 'winner-cops');
+  assert.equal(end({ stats: { b: { cops: 1 } } }), 'winner-clean');
+  assert.equal(end({ stats: { a: { golden: 3 } } }), 'winner-golden');
+  assert.equal(end({ king: { health: 2 } }), 'king-lives');
+  assert.equal(end({ king: { health: 0 } }), 'king-down');
+  assert.equal(end({ king: { health: 0 } }, 0.9), 'winner');
+  assert.equal(end({ players: [players[0], { id: 'b', score: -1 }] }), 'last-minus');
+});
+
+test('Sewer Slap: the intro, a break that waits, and a round that never does', () => {
+  const room = make({ game: 'sewer-slap' });
+  room.startGame();
+  assert.equal(room.phase, 'INTRO');
+  assert.doesNotThrow(() => { room.publicSnapshot(); room.mode.privateView(room, room.seats()[0].id); });
+  room.removePlayer(room.seats()[3].id);
+  assert.equal(room.phase, 'INTRO');
+  room.hostSkip();
+  assert.equal(room.phase, 'RING');
+  room.hostSkip();
+  assert.equal(room.phase, 'READY');
+  hostTalks(room, { phase: 'READY', round: 1, ms: 6_000 });
+  assert.equal(left(room), 6_000);
+  room.hostSkip();
+  assert.equal(room.phase, 'LIVE');
+  const { endsAt } = room.timer;
+  hostTalks(room, { phase: 'LIVE', round: 1, ms: 24_000 });
+  assert.equal(room.timer.endsAt, endsAt);
+  room.hostSkip();
+  assert.equal(room.phase, 'BREAK');
+  hostTalks(room, { phase: 'BREAK', round: 1, ms: 9_000 });
+  assert.equal(left(room), 9_000);
+  const small = make({ game: 'sewer-slap' });
+  small.startGame();
+  for (const p of small.seats().slice(1)) small.removePlayer(p.id);
+  assert.equal(small.phase, 'GAME_END');
+  assert.doesNotThrow(() => small.publicSnapshot());
 });

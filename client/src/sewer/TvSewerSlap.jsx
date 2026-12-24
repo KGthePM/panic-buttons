@@ -1,33 +1,52 @@
 // Sewer Slap on the TV: the street cut open, manholes on top and pipes below.
-// The street stays mounted from ring setup to the end of a round. React says
+// The street stays mounted from the intro to the end of a round. React says
 // what exists; useFrame moves it.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
 import { playTick } from '../audio/uiSounds.js';
+import { hostBusy, listenHost } from '../audio/host.js';
+import HostCaption from '../tv/HostCaption.jsx';
 import { colorOf, playerIn } from '../ui.jsx';
 import { isHot, momentsOf, stageOf } from './sewer-state.js';
 import { GROUND, H, TUNNEL, W, ZIP, columns, overPose, underPose } from './tv-motion.js';
 import { playBonk, playClang, playFanfare, playGiggle, playKnockout, playRoar, playWhistle, playYank, useRumble } from './sewerSounds.js';
 import { useFrame, useServerTime } from '../useServerTime.js';
 import { fit, listNames, nameIn, seconds, signed } from '../words.js';
-import { Flames, Folk, Hand, King, LidTop } from './folk.jsx';
+import { Flames, Folk, Hand, King, LidTop, Tank } from './folk.jsx';
+import { useHost } from './useHost.js';
 import { placeOf, ranked } from './sewer-ui.jsx';
 
 const VOL = 0.6; // the phones should be the loud ones
 
 export default function TvSewerSlap({ st }) {
-  if (st.phase === 'GAME_END') return <End st={st} />;
-  if (st.phase === 'BREAK') return <Break key={st.round} st={st} />;
-  return <Street st={st} />;
+  const tank = useHost(st);
+  const screen = {
+    GAME_END: () => <End st={st} tank={tank} />,
+    BREAK: () => <Break key={st.round} st={st} tank={tank} />,
+  }[st.phase]?.() ?? <Street st={st} />;
+  return <>{screen}<HostCaption className={`sw-host ${st.phase.toLowerCase()} ${st.roundType ?? ''}`} /></>;
+}
+
+const useTalking = (who) => {
+  const [talking, setTalking] = useState(false);
+  useEffect(() => listenHost((line) => setTalking(line?.who === who)), []);
+  return talking;
+};
+// He's stuck on the far side of the street, all game long, between two lids.
+function StuckTank({ x, big }) {
+  const talking = useTalking('Tank');
+  return <g className="sw-tank" style={{ transform: `translate(${x}px, 356px) scale(${big ? 1.6 : 0.95})` }}><g className={talking ? 'sw-tank-talks' : ''}><Tank /></g></g>;
 }
 
 // ---------- the street ----------
 function Street({ st }) {
   const sewer = useGame((s) => s.sewer);
-  const { ring, phase } = st;
+  const { phase } = st;
+  const intro = phase === 'INTRO';
+  const ring = intro ? [] : st.ring; // the last game's
   const live = phase === 'LIVE';
-  const setup = phase === 'RING';
+  const setup = phase === 'RING' || intro;
   const paused = st.timer.paused;
   const here = st.players.filter((p) => p.connected || ring.includes(p.id));
   const total = setup ? Math.max(3, ring.length, Math.min(st.maxPlayers, here.length)) : ring.length;
@@ -64,6 +83,9 @@ function Street({ st }) {
   });
 
   const slots = Array.from({ length: total }, (_, i) => ({ id: ring[i] ?? null, x: ring[i] ? cols.x[ring[i]] : (total - i - 0.5) * cols.w, next: i === ring.length }));
+  // The gap nearest to the left of the King. Nothing pops out during the setup.
+  const gaps = Array.from({ length: total - 1 }, (_, i) => (i + 1) * cols.w);
+  const tankAt = intro ? 960 : setup ? 170 : gaps.reduce((a, b) => (Math.abs(b - 500) < Math.abs(a - 500) ? b : a), gaps[0] ?? 500);
   const plate = (id) => fit(nameIn(st, id), 46, cols.w - 20);
   const scoreOf = (id) => sewer.scores[id] ?? playerIn(st, id)?.score ?? 0;
   const best = Math.max(1, ...ring.map(scoreOf));
@@ -97,6 +119,7 @@ function Street({ st }) {
         <rect y={GROUND - 42} width={W} height="118" fill="#454E68" />
         <rect y={GROUND + 64} width={W} height="16" fill="#161310" />
         <rect y={GROUND - 50} width={W} height="10" fill="#161310" />
+        {st.radio.djs && <StuckTank x={tankAt} big={intro} />}
         {slots.map((s) => {
           const up = s.id && upFor(s.id);
           const peek = s.id && peeks(s.id);
@@ -111,7 +134,7 @@ function Street({ st }) {
               <ellipse cx={s.x} cy={GROUND} rx={rx} ry={ry} fill="#161310" />
               {peek && <g transform={`translate(${s.x} ${GROUND - ry * 0.55}) scale(${rx / 118})`}><Eyes x={0} y={0} /></g>}
               {!up && (
-                <g className={shaking ? 'sw-lid-shake' : s.next && setup ? 'sw-lid-next' : ''}>
+                <g className={shaking ? 'sw-lid-shake' : s.next && setup && !intro ? 'sw-lid-next' : ''}>
                   <g transform={`translate(${s.x} ${GROUND - 3 - (peek ? ry * 2 : 0)}) scale(${rx / 98} ${ry / 98})`}><LidTop color={color} /></g>
                 </g>
               )}
@@ -141,7 +164,8 @@ function Street({ st }) {
       {rumbling.length > 0 && rumbling.length < 3 && <p className="sw-banner">Rumble under {listNames(rumbling.map((p) => nameIn(st, p.id)))}</p>}
       {king && live && <Health king={king} />}
       {live && sewer.knockout && <div className="sw-ko"><b>Knockout!</b><span>{nameIn(st, sewer.knockout.by)} gets +3</span></div>}
-      {setup && <Setup st={st} total={total} />}
+      {intro && <div className="sw-ready mayhem"><h1>Sewer Slap</h1></div>}
+      {setup && !intro && <Setup st={st} total={total} />}
       {phase === 'READY' && <Ready key={st.round} st={st} />}
     </div>
   );
@@ -241,7 +265,7 @@ function Ready({ st }) {
   const n = Math.min(3, Math.max(1, secondsLeft ?? 3));
   const mayhem = st.roundType === 'mayhem';
   useEffect(() => { if (mayhem) playRoar(0.9); else playClang(0.6); }, []);
-  useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3) playTick(0.8); }, [secondsLeft]);
+  useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3 && !hostBusy()) playTick(0.8); }, [secondsLeft]);
   const title = mayhem ? 'Manhole Mayhem' : st.roundType === 'sudden' ? 'Sudden death' : `Round ${st.round} of ${st.rounds}`;
   const tips = {
     hard: ['Gators take 3 slaps.', '5 in a row: +2, and your lid gets hot.'],
@@ -262,13 +286,13 @@ function Ready({ st }) {
 }
 
 // ---------- the break ----------
-function Break({ st }) {
+function Break({ st, tank }) {
   const { deltas = {}, best } = st.result ?? {};
   const rows = ranked(st);
   return (
     <div className="sw-tv sw-break">
       <section className="sw-replay">
-        {best ? <Replay st={st} best={best} /> : <p className="sw-none">Nobody hit a thing.</p>}
+        {tank ? <TankPanel bonk={tank === 'bonk'} /> : best ? <Replay st={st} best={best} /> : <p className="sw-none">Nobody hit a thing.</p>}
       </section>
       <ol className="sw-rows">
         {rows.map((p) => (
@@ -281,6 +305,17 @@ function Break({ st }) {
         ))}
       </ol>
     </div>
+  );
+}
+
+// After the replay, when Tank has something to say. Or when Kiki slaps the wrong head.
+function TankPanel({ bonk }) {
+  const talking = useTalking('Tank');
+  return (
+    <svg className="sw-slowmo" viewBox="-300 -290 600 420" aria-hidden="true">
+      <g transform="translate(0 70) scale(1.5)"><g className={bonk ? 'sw-tank-bonk' : ''}><g className={talking ? 'sw-tank-talks' : ''}><Tank ouch={bonk} /></g></g></g>
+      {bonk && <g className="sw-kiki-hand"><g transform="translate(0 -262) scale(1.3)"><Hand color="#FF7FD0" /></g></g>}
+    </svg>
   );
 }
 
@@ -320,7 +355,9 @@ function awardsOf(st) {
     { label: 'Fastest slap', ...top((s) => s.fastest, (a, b) => a < b), show: seconds },
   ].filter((a) => a.ids);
 }
-function End({ st }) {
+function End({ st, tank }) {
+  const talking = useTalking('Tank');
+  const out = tank === 'out';
   const winners = st.end?.winners ?? [];
   useEffect(() => { if (winners.length) playFanfare(0.9); }, []);
   const names = listNames(winners.map((id) => nameIn(st, id)));
@@ -328,7 +365,7 @@ function End({ st }) {
   const rows = ranked(st);
   const awards = awardsOf(st);
   return (
-    <div className="sw-tv sw-end-tv">
+    <div className="sw-tv sw-end-tv" style={{ '--n': rows.length }}>
       <h1 style={{ fontSize: fit(title, 170, 1700), color: winners.length === 1 ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
       <ol className="sw-rows">
         {rows.map((p) => (
@@ -349,7 +386,9 @@ function End({ st }) {
             <i>{(a.show ?? String)(a.value)}</i>
           </div>
         ))}
-        <svg viewBox="-150 -125 300 235" aria-hidden="true"><King /></svg>
+        {/* Once he's out, a piece of the street comes along */}
+        {st.radio.djs ? <svg viewBox="-300 -125 600 235" aria-hidden="true"><g transform="translate(-150 0)"><King /></g><g transform="translate(150 50) scale(.86)"><g className={out ? 'sw-tank-out' : talking ? 'sw-tank-talks' : ''}><Tank out={out} /></g></g></svg>
+          : <svg viewBox="-150 -125 300 235" aria-hidden="true"><King /></svg>}
       </section>
     </div>
   );

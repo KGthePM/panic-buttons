@@ -19,7 +19,9 @@ export default function PhoneSewerSlap({ st, priv }) {
   const id = priv.playerId;
   const seated = st.ring.includes(id);
   let screen;
-  if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
+  // The TV is talking. The host may have heard it before.
+  if (st.phase === 'INTRO') screen = <div className="sw-still"><h1>Listen to Kiki</h1><Lid st={st} id={id} /><p>She’s on the TV. Tank is stuck in a manhole.</p>{st.hostId === id && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}</div>;
+  else if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
   else if (st.phase === 'RING') screen = <Ring st={st} priv={priv} />;
   else if (!seated) screen = <Late st={st} />;
   else if (st.phase === 'READY') screen = <Ready st={st} priv={priv} />;

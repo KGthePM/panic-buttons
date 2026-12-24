@@ -62,5 +62,13 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **A host can be on screen** as part of the joke: Miles comes running as the rocket leaves, then floats where the planet was.
 - `client/src/rocket/host.js` and `useHost.js` are the shortest example to copy from.
 
+## What Sewer Slap added (done Dec 24)
+- **A little soap opera.** The hosts have history: Nell used to date the Sewer King, Kiki is doing community service for slapping Officer Kevin, Tank is stuck in a manhole. Each line works alone, and together they tell a story. The owner: "straight up hilarious", "addicted".
+- **A host who lives in the scene all game long.** Tank sits between the lids and moves his mouth when he talks. The bonk on his head gets the break screen to himself, after the replay.
+- **The screen must fit the line.** Tank is stuck until the one line where he gets out; standing there free made the other lines wrong.
+- **Rules that differ per setting get their own intro:** Gentle has no cops.
+- **"Ow. Kiki" came out as "how kicky".** Put something else after a cry, and turn every clip back into text.
+- `client/src/sewer/host.js` and `useHost.js` are the example for quips on what happens during a round.
+
 ## Next
-Sewer Slap with Kiki Pop, then perhaps Mayday with Miles Overdue. Only for games that make the final cut.
+Perhaps Mayday with Miles Overdue. Only for games that make the final cut.

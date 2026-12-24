@@ -1472,6 +1472,254 @@
           "Sebastian Smooth: I've been saying that all evening."
         ]
       ]
+    },
+    "sewer-slap": {
+      "intro": [
+        ["Kiki Pop: Phones on the table, face up! If something pops out of yours, slap it! But never the cop! I slapped a cop once!", "Nell: And what did you get?", "Kiki Pop: Community service! This is it! You're my service!"],
+        ["Kiki Pop: Your phone's a manhole! Something pops out, you slap it! Unless it's a cop!", "Tank: Hey, Kiki?", "Kiki Pop: Tank! Why are you in a manhole?", "Tank: I brought them soup. Then I ate the soup. Now I don't fit."],
+        ["Nell: Good evening. Under your phone, there is a sewer. Things will come out of it. Slap them. Unless it's the policeman.", "Kiki Pop: Nell, you live down there, right?", "Nell: The rent is low. The ceiling is lower."],
+        "Kiki Pop: Rules! One! The lid rumbles! Don't touch it yet! Two! Something pops out! Slap it! Three! It's a cop! Don't slap it! And four! I don't know four! I was busy slapping things!",
+        ["Kiki Pop: Something pops out of your phone, you slap it! Not the cop! Everybody else!", "Tank: They have names, you know. That one's called Pickles.", "Kiki Pop: Great! When Pickles pops out, slap Pickles!", "Tank: Pickles, stay inside."],
+        ["Kiki Pop: When the lid rumbles, hands up! When something pops out, hands down! Hard!", "Nell: And the policeman?", "Kiki Pop: We don't slap the policeman! We wave!", "Nell: She learned that in court."]
+      ],
+      "intro-gentle": [
+        ["Kiki Pop: If it pops out of your phone, slap it! And no cops tonight!", "Tank: Could we also not slap the other ones?", "Kiki Pop: Then what's the game, Tank?", "Tank: Waving."],
+        ["Nell: Wait for the lid to open. Then slap whatever comes out. There are no police tonight.", "Kiki Pop: No police? Nell, what did you do?", "Nell: He's resting."]
+      ],
+      "intro-again": [
+        "Kiki Pop: You came back! I never left! I've been slapping the table this whole time! The table's winning!",
+        ["Kiki Pop: Tank! You're still in there?", "Tank: People keep stepping on me and saying sorry. It's been a really nice day."],
+        ["Nell: They've had a little time to rest.", "Kiki Pop: The players?", "Nell: No."],
+        ["Kiki Pop: Good news! They gave me more community service!", "Nell: What did you do?", "Kiki Pop: I high-fived the judge! In the face!"],
+        ["Tank: I told them you were coming back. They've all put on tiny helmets.", "Kiki Pop: Aww! That won't help!"],
+        "Kiki Pop: Same street! Same sewer! Fresh hands! Shake them out! Kiss them! They're about to do terrible things!"
+      ],
+      "gator-tip": [
+        ["Kiki Pop: There's a gator down there! He takes three slaps!", "Tank: Or one hug.", "Kiki Pop: Three slaps, Tank!"],
+        ["Nell: The alligator needs three slaps.", "Kiki Pop: How do you know?", "Nell: He was my pet."]
+      ],
+      "fake-tip": [
+        ["Nell: If you only see eyes, leave them alone.", "Kiki Pop: Why? Is it a gremlin?", "Nell: It's me. I like to look."],
+        ["Kiki Pop: If it's just eyeballs, don't touch it! It's a trick!", "Tank: It's not a trick. He's shy."]
+      ],
+      "live": [
+        "Tank: Something's on my foot.",
+        "Tank: They tied my shoes together.",
+        "Tank: Hi, Pickles! Bye, Pickles!",
+        "Tank: That one had a tiny bow tie.",
+        "Tank: They're using me as a ladder.",
+        "Kiki Pop: I love this! I love everything!",
+        "Kiki Pop: I just had eleven sodas!",
+        "Kiki Pop: I can't feel my teeth!",
+        "Kiki Pop: This is better than therapy!",
+        "Nell: They can smell you.",
+        "Nell: So many lovely fingers.",
+        "Nell: It's getting crowded down here."
+      ],
+      "cop": [
+        "Kiki Pop: You slapped Kevin!",
+        "Kiki Pop: That's a felony!",
+        "Kiki Pop: Welcome to my world!",
+        "Kiki Pop: I'll see you in court!",
+        "Kiki Pop: I know a great lawyer!",
+        "Tank: Oh no! Sorry, officer!",
+        "Tank: He was only saying hello.",
+        "Nell: He'll remember your face.",
+        "Nell: Assaulting an officer. Lovely."
+      ],
+      "golden": [
+        "Kiki Pop: Ooh, a shiny one!",
+        "Kiki Pop: Right in the sunglasses!",
+        "Kiki Pop: That one had a mortgage!",
+        "Nell: He owed me money.",
+        "Tank: I think that was the mayor.",
+        "Tank: He looked so confident."
+      ],
+      "gator": [
+        "Kiki Pop: See you later, alligator!",
+        "Kiki Pop: That's going to be a handbag!",
+        "Tank: He only wanted a hug.",
+        "Nell: My poor baby."
+      ],
+      "gator-away": [
+        "Tank: Good boy. Good boy.",
+        "Tank: He's got my other shoe.",
+        "Nell: That's my boy.",
+        "Kiki Pop: He's still hungry!"
+      ],
+      "fooled": [
+        "Nell: That was my eye.",
+        "Nell: It's rude to poke.",
+        "Kiki Pop: It was only eyeballs!",
+        "Tank: You scared him. He's shy."
+      ],
+      "streak": [
+        "Kiki Pop: You're on fire! Actually on fire!",
+        "Kiki Pop: Look at those hands go!",
+        "Tank: Is anyone else getting warm?",
+        "Nell: So violent. Please, go on."
+      ],
+      "escaped": [
+        "Kiki Pop: It waved at you!",
+        "Kiki Pop: It was right there! It had time for lunch!",
+        "Nell: He's laughing at you.",
+        "Nell: Slow hands. I don't mind.",
+        "Tank: Thank you for your kindness.",
+        "Tank: That's it, Pickles! Go home!"
+      ],
+      "first-break": [
+        ["Kiki Pop: That was only round one! My heart's doing the thing again!", "Nell: Beating?", "Kiki Pop: Is that what that is?"],
+        ["Tank: Is it over?", "Kiki Pop: That was round one!", "Tank: I'll tell the others. Oh. Pickles just said a bad word."],
+        "Nell: A lovely start. They're already whispering about you down there."
+      ],
+      "between": [
+        ["Kiki Pop: Tank, did you try to climb out?", "Tank: Yes.", "Kiki Pop: And?", "Tank: I'm in deeper now."],
+        ["Tank: The gremlins made me one of them. There was a ceremony.", "Kiki Pop: What did you get?", "Tank: A toilet brush. For my hair. I cried."],
+        ["Nell: I used to date the Sewer King.", "Kiki Pop: What was he like?", "Nell: He wrote me poems on toilet paper. Two ply. He was a gentleman."],
+        ["Kiki Pop: Nell, does your place in the sewer have a view?", "Nell: I can see your bedroom.", "Kiki Pop: But I never sleep!", "Nell: I know. I've been waiting for years."],
+        ["Kiki Pop: My doctor said no more sugar! I said, you're not my real doctor!", "Nell: Who's your real doctor?", "Kiki Pop: The vending machine!"],
+        ["Tank: Can somebody feed my cat while I'm stuck here?", "Kiki Pop: Tank, you don't have a cat!", "Tank: Then who's been sleeping on my bed?", "Nell: Meow."],
+        ["Kiki Pop: Nell, what do the gremlins eat?", "Nell: Whatever falls in.", "Tank: I fell in.", "Nell: Yes."],
+        ["Kiki Pop: I pulled on Tank's arms for an hour!", "Nell: Did it help?", "Tank: My arms are longer now. I can reach the snacks."],
+        ["Kiki Pop: I put butter all over Tank!", "Nell: Did he slide out?", "Tank: No. But the gremlins brought bread."],
+        ["Kiki Pop: Nell! Truth or dare!", "Nell: Truth.", "Kiki Pop: What's standing behind me?", "Nell: Dare."],
+        ["Tank: Nell, is there really something living in the pipes?", "Nell: Yes.", "Tank: Is it nice?", "Nell: It asked me the same thing about you."],
+        "Kiki Pop: Fun fact! Clapping is just slapping yourself! And you only do it when you're happy! Think about it! I can't stop!",
+        "Kiki Pop: Somebody asked me if I ever calm down! I did, once! They called an ambulance!",
+        "Nell: You're all sitting so close together. Your hands keep touching. Nobody has said a word about it. I noticed.",
+        "Nell: Look at the hands next to yours. Fast. Rough. No manners at all. You should ask what they're doing later.",
+        "Tank: My mom thinks I went to the store. That was on Tuesday. If she's watching, hi, Mom. They're out of milk.",
+        "Tank: Their names are Pickles, Barbara, and Little Steve. Little Steve is the big one. He says he forgives you. Barbara doesn't."
+      ],
+      "kevin": [
+        ["Kiki Pop: I sent Officer Kevin a card to say sorry!", "Nell: That was thoughtful.", "Kiki Pop: It was a pop-up card! He screamed!"],
+        ["Nell: Why does the policeman always come up with one hand in the air?", "Tank: I think he has a question."],
+        ["Kiki Pop: Officer Kevin gave me his number!", "Nell: Kiki. That's your case number."],
+        ["Tank: Officer Kevin tried to pull me out.", "Kiki Pop: What happened?", "Tank: He lives here now."]
+      ],
+      "tank-bonked": [
+        ["Kiki Pop: Got one!", "Tank: Ow! That was me, Kiki.", "Kiki Pop: You popped out! Rules are rules!"],
+        ["Tank: Ow.", "Kiki Pop: One point for me!", "Nell: You're not even playing.", "Kiki Pop: I am now!"],
+        ["Tank: Kiki! That's my head!", "Kiki Pop: Sorry! I saw something round, and I believed in myself!"],
+        ["Tank: Ow. Again?", "Kiki Pop: You're the only one who doesn't duck!", "Tank: I can't duck. I'm stuck.", "Kiki Pop: I know! It's perfect!"],
+        ["Tank: Ow. Can somebody please take away her soda?", "Nell: I tried. She hissed at me."],
+        ["Tank: Ow! Who did that?", "Nell: That one was me.", "Tank: Oh. Okay."]
+      ],
+      "cop-many": [
+        "Kiki Pop: Somebody keeps on slapping Kevin! I have never felt so represented!",
+        "Nell: The same policeman, again and again. Just ask him out.",
+        "Tank: Officer Kevin is making a list. He asked me how to spell your name.",
+        ["Kiki Pop: Every time you slap a cop, my lawyer buys a boat!", "Tank: Can I come on the boat?", "Kiki Pop: You can't even come out of the hole!"]
+      ],
+      "minus": [
+        "Kiki Pop: Somebody lost points! In a game where you just slap stuff! I'm so proud of you!",
+        "Nell: One of you would have done better asleep. I can arrange that.",
+        "Tank: Somebody went backwards. That's okay. I did that once, with a truck."
+      ],
+      "nobody": [
+        "Tank: Nobody got slapped. That's the nicest thing I've ever seen.",
+        "Kiki Pop: Nobody hit anything! I've been to weddings with more slapping!"
+      ],
+      "fastest": [
+        "Kiki Pop: Did you see that hand? No! Nobody did! It's a myth!",
+        "Nell: Such a quick hand. I do hope it knows how to slow down.",
+        "Tank: That was so fast. Little Steve was in the middle of a sentence."
+      ],
+      "runaway": [
+        "Kiki Pop: Somebody's way out in front! Quick! Tell them they're pretty! Break their focus!",
+        "Nell: The leader looks so sure of themselves. Somebody should hold their hand. Tightly. Until it's over.",
+        "Tank: Somebody's winning by a lot. The gremlins have a picture of you on the wall. They throw soup at it."
+      ],
+      "close": [
+        "Nell: There's hardly a point between you. Hardly an inch, either.",
+        "Kiki Pop: It's so close! I'm going to throw up! In a fun way!",
+        ["Tank: It's basically a tie. We could just hug.", "Kiki Pop: Nobody's hugging, Tank!", "Tank: But my arms are the only part that still works."]
+      ],
+      "comeback": [
+        "Kiki Pop: From last place to first place! Who gave them soda? Was it me? It was me!",
+        "Nell: I like somebody who climbs up from the bottom. It's where I meet most people.",
+        "Tank: They were last, and now they're first! I'd jump for joy, but, you know."
+      ],
+      "same-hand": [
+        "Kiki Pop: The same hand was fastest again! Somebody check it for batteries!",
+        "Nell: Those hands again. I'd love a pair like that. For my shelf."
+      ],
+      "color": [
+        "Kiki Pop: Gold was the quickest! Gold! Just like the shiny ones! Wait! Should we be slapping Gold?",
+        "Nell: Mint was the quickest. Cool, fresh, and a little sharp. I like that in a person.",
+        "Kiki Pop: Purple was the fastest! That's the color I go when I forget to breathe! It happens a lot!",
+        "Tank: Blue was the quickest. That's also the color of my legs by now, I think.",
+        "Nell: Coral had the quickest hand. It looks so soft. They always do.",
+        "Kiki Pop: Lime was the fastest! Lime! The same color as a gremlin! I'm just asking questions!",
+        "Kiki Pop: Pink was the fastest! I love pink! It's the best flavor! Yes, it's a flavor!",
+        "Tank: Teal was the quickest. Barbara is teal. She says hi. She also says ow.",
+        "Nell: Sand had the quickest hand. Sand usually slips through your fingers. This one leaves a mark.",
+        "Tank: White was the quickest. That's really brave, wearing white to a sewer."
+      ],
+      "mayhem": [
+        ["Kiki Pop: It's the Sewer King! He's huge! Get him!", "Nell: Hello, Leonard.", "Kiki Pop: You know him?", "Nell: He still has my toothbrush."],
+        "Nell: Everybody, this is Leonard. He's my ex. Please don't hold back.",
+        "Kiki Pop: The Sewer King! The last slap gets the bonus! Slap your phone! Not the TV! I've done that! Twice!",
+        ["Tank: Something really big just climbed over me.", "Kiki Pop: That's the Sewer King!", "Tank: He said excuse me. His mom did a good job."],
+        ["Kiki Pop: The King's here! And he's got a plunger!", "Nell: I know. I gave it to him. It was our anniversary."],
+        "Kiki Pop: The King's out! Double points! I've had fourteen sodas! This is the best day of my life, and I'm not allowed to touch anything!"
+      ],
+      "king-hit": [
+        "Nell: That's for the toothbrush.",
+        "Nell: That's for my birthday.",
+        "Kiki Pop: Right in the mustache!",
+        "Tank: Sorry, Your Majesty!"
+      ],
+      "knockout": [
+        "Kiki Pop: Down goes the King!",
+        "Kiki Pop: He's down! Who wants a plunger?",
+        "Nell: Good night, Leonard.",
+        "Tank: He's just sleeping. Right?"
+      ],
+      "king-lives": [
+        ["Kiki Pop: The King got away!", "Nell: He always does. Usually just before breakfast."],
+        "Nell: Leonard survived. Now he's going to call me tonight, and he'll be unbearable.",
+        "Tank: The King's still standing! He's taking a bow. Oh, and he's stepping on my head again."
+      ],
+      "king-down": [
+        "Nell: You beat up my ex, in front of everybody. That's the nicest thing anyone has ever done for me.",
+        "Tank: The King's got little birds flying around his head. Can I keep one?"
+      ],
+      "sudden": [
+        "Kiki Pop: It's a tie! Only gold ones now! Most gold wins! I can't look! I'm looking!",
+        ["Kiki Pop: Sudden death!", "Tank: Do we have to call it that?", "Nell: Yes."],
+        "Nell: Sudden death. My favorite kind. The slow ones do go on a bit.",
+        "Tank: Only the tied ones play this one. Everybody else, find somebody to hold."
+      ],
+      "winner": [
+        ["Tank: I'm out! I'm finally out!", "Kiki Pop: Tank! You took the manhole with you!", "Tank: We've been through a lot together."],
+        ["Kiki Pop: The winner gets a crown!", "Nell: Kiki, where did you get a crown?", "Kiki Pop: Don't worry about it!", "Nell: It has a faucet on it."],
+        ["Tank: The gremlins want to shake the winner's hand.", "Kiki Pop: Aww!", "Tank: They want to see if it comes off."],
+        "Kiki Pop: That's it! My community service is done! I'm a free woman! I'm going to walk out that door, and... oh no. I slapped somebody.",
+        "Nell: Congratulations. My neighbors would love to meet the winner. Leave a window open tonight.",
+        "Nell: Well played. Now go and wash those hands. Slowly. Between the fingers. I'll watch.",
+        "Kiki Pop: You won! High five! Come on! Up high! ... Why is nobody high-fiving the TV?"
+      ],
+      "winner-cops": [
+        "Kiki Pop: The winner slapped the most cops! So there's no lesson here! There's no lesson at all!",
+        "Nell: You won, and you're wanted by the police. Do you have any plans tonight?"
+      ],
+      "winner-clean": [
+        "Tank: The winner never slapped a cop. Not even once. Officer Kevin is crying. I'm crying too.",
+        "Kiki Pop: The winner didn't slap a single cop! Which is weird! Because it feels amazing!"
+      ],
+      "winner-golden": [
+        "Nell: All that gold. You'll need somebody to share it with. Somebody pale.",
+        "Kiki Pop: The winner grabbed all the shiny ones! Like a raccoon! A beautiful, beautiful raccoon!"
+      ],
+      "last-minus": [
+        "Kiki Pop: Somebody finished with nothing! They had a phone, and a hand, and a dream!",
+        "Tank: Somebody didn't get any points. So Little Steve made you a medal. It's a bottle cap. He licked it first."
+      ],
+      "tie": [
+        ["Kiki Pop: It's still a tie! You all win! Now slap each other!", "Nell: Kiki.", "Kiki Pop: High five! I meant high five!"],
+        "Nell: You'll have to share the crown. It fits, if you press your cheeks together."
+      ]
     }
   }
 }

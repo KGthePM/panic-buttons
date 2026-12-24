@@ -126,6 +126,38 @@ export function King({ beaten = false }) {
   );
 }
 
+// The radio's Tank, stuck in a manhole up to his belt: he ate the soup. 0,0 is the
+// middle of the hole. out: he got loose, and took the manhole with him.
+export function Tank({ ouch = false, out = false }) {
+  return (
+    <g {...line}>
+      {out && <path d="M-46 0 V62 H-6 V34 H6 V62 H46 V0 Z" fill="#3E5AA8" />}
+      <ellipse rx="132" ry="31" fill="#8E97B5" />
+      <ellipse rx="100" ry="19" fill={INK} />
+      {/* shoulders and shirt */}
+      <path d="M-72 8 C-82 -44 -70 -78 -34 -82 H34 C70 -78 82 -44 72 8 Q0 26 -72 8 Z" fill="#C98A5E" />
+      <path d="M-50 12 V-40 Q-46 -70 -30 -82 Q0 -52 30 -82 Q46 -70 50 -40 V12 Q0 22 -50 12 Z" fill="#FF6A4D" />
+      {/* the head, with a flat top */}
+      <path d="M-42 -146 Q-44 -178 0 -178 Q44 -178 42 -146 V-108 Q40 -70 0 -70 Q-40 -70 -42 -108 Z" fill="#C98A5E" />
+      <path d="M-45 -144 L-43 -186 H43 L45 -144 Q0 -162 -45 -144 Z" fill="#3A2A20" />
+      <path d="M-42 -112 Q-22 -100 0 -106 Q22 -100 42 -112 Q46 -66 0 -64 Q-46 -66 -42 -112 Z" fill="#3A2A20" />
+      {ouch ? <path d="M-28 -138 l16 9 l-16 9 M28 -138 l-16 9 l16 9" strokeWidth="6" fill="none" /> : (
+        <>
+          <circle cx="-17" cy="-128" r="11" fill="#fff" strokeWidth="5" /><circle cx="17" cy="-128" r="11" fill="#fff" strokeWidth="5" />
+          <circle cx="-15" cy="-126" r="5" fill={INK} stroke="none" /><circle cx="19" cy="-126" r="5" fill={INK} stroke="none" />
+          <path d="M-29 -146 L-10 -150 M29 -146 L10 -150" strokeWidth="6" />
+        </>
+      )}
+      <path className="sw-tank-mouth" d={ouch ? 'M-10 -86 a10 8 0 1 1 20 0 a10 8 0 1 1 -20 0 Z' : 'M-15 -92 Q0 -78 15 -92 Z'} fill="#FFFDF5" strokeWidth="5" />
+      {/* arms on the rim, and the soup bowl, empty */}
+      <path d="M-70 -46 C-112 -40 -118 -2 -88 10 L-52 14 L-54 -6 L-80 -10 C-84 -22 -76 -26 -62 -26 Z" fill="#C98A5E" />
+      <path d="M70 -46 C112 -40 118 -2 88 10 L52 14 L54 -6 L80 -10 C84 -22 76 -26 62 -26 Z" fill="#C98A5E" />
+      <path d="M-132 0 A132 31 0 0 0 132 0 L100 0 A100 19 0 0 1 -100 0 Z" fill="#C3C9DC" />
+      {!out && <path d="M-34 -8 H34 Q30 24 0 24 Q-30 24 -34 -8 Z M20 -10 L46 -38" fill="#FFFDF5" />}
+    </g>
+  );
+}
+
 // A fake out: the lid lifts, and that's all you get.
 export function Peek({ color }) {
   return (

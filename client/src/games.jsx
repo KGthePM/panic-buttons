@@ -53,7 +53,7 @@ export const GAMES = [
     LobbyArt: SewerLobby,
     listen: listenSewerSlap,
     howTo: (st) => howToSlap(st.settings?.difficulty),
-    title: (st) => `Sewer Slap, ${roundTitle(st)}`,
+    title: (st) => (st.phase === 'INTRO' ? 'Sewer Slap' : `Sewer Slap, ${roundTitle(st)}`),
     holdRemote: (st) => st.phase === 'LIVE',
     skipLabel: (st) => (st.phase === 'RING' ? 'Start with this ring' : 'Skip ahead'),
     // The host's own buttons in this game, for the PC (server: host:redoRing).

@@ -2,6 +2,9 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.4.0 (2026-12-24)
+- Sewer Slap has hosts: Kiki Pop, doing her community service, with Tank, who is stuck in a manhole, and Nell, who used to date the Sewer King.
+
 ## 0.3.0 (2026-12-24)
 - Last Rocket Out has hosts: Sunny Burns, with Sebastian the lifeguard. Miles Overdue has a ticket for the rocket. Watch him try to catch it.
 - High Moon has hosts too: Tank, Ruby Nightcap and Dante Sparks.

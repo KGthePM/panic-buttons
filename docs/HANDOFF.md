@@ -32,8 +32,8 @@ The first bar test of bar mode was the night of Dec 23. What happened: [notes he
 
 **Or hosts for another game that stays** (order and cast at the end of `GAME-HOSTS.md`):
 ```
-We're continuing Panic Buttons in this repo. Sunny hosts Last Rocket Out now. Next:
-hosts for Sewer Slap, with Kiki Pop. Read docs/HANDOFF.md and docs/GAME-HOSTS.md (the recipe). How the
+We're continuing Panic Buttons in this repo. Five games have hosts now. Next:
+hosts for Mayday, with Miles Overdue. Read docs/HANDOFF.md and docs/GAME-HOSTS.md (the recipe). How the
 hosts went with people: [notes here]. Tell me briefly who the cast is, then write and
 record the lines and make the audition page with a demo round. Stop and let me listen.
 ```
@@ -139,7 +139,7 @@ Shuffle is at the top of the stations, on the phone and the PC. Off at first, an
 | Don't Move | Night Shift, silent from Ready until the race is over |
 | High Moon | Heavy Boots, silent from the stare down until the replay is over |
 
-## Game hosts (Don't Move, Hot Wire, High Moon and Last Rocket Out done Dec 24)
+## Game hosts (all but Mayday done Dec 24)
 A DJ introduces the game and comments on what happens, on the TV only, with captions. Don't Move has **Nell**, with **Tank** and **Sebastian Smooth** as guests. The owner wants a small cast per game, not every DJ everywhere, and likes the clever lines that react to the game most.
 - **When, in Don't Move:** an intro (9 to 18 s the first time, 3 to 7 s after that), one line in every break, some of the looks, Sudden Death, the end. Never while people run.
 - **What:** the situation first (won after being caught again and again, same winner, laser on a rocket, saved by the mirror, a player's color), a bit if nothing special happened. Nothing repeats until a moment's lines are used up, and the TV remembers across rooms.
@@ -158,6 +158,12 @@ A DJ introduces the game and comments on what happens, on the TV only, with capt
 - **When:** the intro, one reaction to a splash (after two with talking comes a quiet one), before a run, the launch, the end. During a jump only a word right after a burp, inside its own quiet and over before the next calm. A test checks that. The numbers are in `client/src/rocket/host.js`.
 - **Miles on screen:** `LateMiles` and `.rk-adrift` in `TvLastRocketOut.jsx`, at every launch. Gone when the DJs are off.
 - **The rumble on the TV** went from 0.9 to 0.3 (`useLakeSounds`): it distorted and was far louder than everything else. The phones' own rumble is unchanged (0.55).
+
+**Sewer Slap** has **Kiki Pop**, whose hosting is community service for slapping a cop (Officer Kevin), **Tank**, stuck in a manhole and friends with everything you slap, and **Nell**, who lives down there and used to date the Sewer King (Leonard). The owner kept all 170 lines and calls it a little soap opera.
+- **When:** the intro, one or two quips a round about what just happened (none in sudden death, none in the last 4.5 s), the break after the replay, the King, the end. After two breaks with talking comes a quiet one. The numbers are in `client/src/sewer/host.js`.
+- **Tank on screen:** `Tank` in `folk.jsx`. Between two lids all game, on the break screen when he talks, and a pink hand bonks him there (`TankPanel`). At the end he's still stuck, unless his "I'm out!" line comes up. Gone when the DJs are off.
+- **Gentle has no cops,** so it has its own intros, and the lines about Kevin stay out.
+- **The approved recordings** are the ones in the game. `render_djs.py --game sewer-slap` makes slightly different ones.
 
 ## What Sewer Slap added to the engine
 - **Ring order:** `room.ring` and `server/engine/ring.js`.
@@ -188,6 +194,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 - [ ] Play Don't Move with Nell hosting. Does she talk too much or too little, which lines fall flat, is the intro too long, do the breaks drag when they wait for a joke? On Hard and Extra hard, does the siren cut her off too often?
 - [ ] Play Hot Wire with the Leftys. Do they talk too much or too little, does the boom cut them off often enough, do they distract whoever is drawing, which lines fall flat?
 - [ ] Play Last Rocket Out with Sunny hosting. Too much or too little talk, which lines fall flat, do the splashes drag when they wait for a joke? Is the quieter rumble still loud enough for the sudden quiet to work? Do people notice Miles?
+- [ ] Play Sewer Slap with Kiki hosting. Can you hear the quips while you watch your own phone, or are they in the way? Is Nell loud enough at the table? Do the breaks drag when they wait for a joke?
 - [ ] Hear the DJs on the TV with people in the room. Do they talk too often, or too loud over the music? Which lines fall flat?
 - [ ] Leave Shuffle on for an evening. Does any station not fit a game, now that they can land anywhere?
 - [ ] Try bar mode (the button on the TV) with phones on cell data. Lock a phone mid-game, unlock it, switch it between wifi and cell. Are the fast games still fair?
@@ -203,7 +210,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 324 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 327 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

@@ -134,7 +134,7 @@
 .sw-ready.mayhem .sw-count { font-size: 124px; }
 .sw-tv.ready .sw-score { display: none; }
 
-.sw-break { display: grid; grid-template-columns: 860px 1fr; align-items: center; gap: 60px; padding: 30px 90px; }
+.sw-break { display: grid; grid-template-columns: 860px 1fr; align-items: center; gap: 60px; padding: 30px 90px 106px; }
 .sw-replay { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .sw-replay h1 { font: 400 116px/1 var(--display); }
 .sw-replay p { font: 400 58px/1.1 var(--display); }
@@ -158,15 +158,35 @@
 .sw-gain { font: 700 42px/1 var(--body); color: #FFFDF5; text-align: right; }
 .sw-total { font: 400 62px/1 var(--display); text-align: right; }
 
-.sw-end-tv { display: grid; grid-template-columns: 1fr 760px; grid-template-rows: auto minmax(0, 1fr); gap: 18px 70px; padding: 20px 90px 20px; }
+.sw-end-tv { display: grid; grid-template-columns: 1fr 760px; grid-template-rows: auto minmax(0, 1fr); gap: 18px 70px; padding: 20px 90px 106px; }
 .sw-end-tv h1 { grid-column: 1 / -1; font-family: var(--display); font-weight: 400; line-height: 1.05; min-height: 120px; text-align: center; white-space: nowrap; }
 .sw-end-tv .sw-rows { justify-content: center; gap: 8px; }
-.sw-end-tv .sw-rows li { height: 84px; }
-.sw-awards { display: flex; flex-direction: column; justify-content: center; gap: 26px; min-height: 0; }
-.sw-awards div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 24px; border-bottom: 5px solid #454E68; padding-bottom: 14px; }
+.sw-end-tv .sw-rows li { height: min(84px, calc((700px - 8px * var(--n)) / var(--n))); }
+.sw-awards { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 0; }
+.sw-awards div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 24px; border-bottom: 5px solid #454E68; padding-bottom: 8px; }
 .sw-awards span { grid-column: 1 / -1; font-size: 32px; font-weight: 700; }
 .sw-awards b, .sw-awards i { font: 400 54px/1.1 var(--display); }
-.sw-awards svg { height: 270px; align-self: center; overflow: visible; }
+.sw-awards svg { flex: 0 1 250px; min-height: 0; max-width: 100%; align-self: center; overflow: visible; }
+
+/* ---------- the hosts ---------- */
+/* Between the banner and the timer, or below the King. */
+.sw-host.live { bottom: auto; top: 34px; left: 1195px; max-width: 990px; }
+.sw-host.live.mayhem { top: 546px; left: 50%; }
+.sw-tv:has(.sw-ko) + .sw-host.live.mayhem { top: 22px; left: 1195px; }
+.sw-host.ready { bottom: auto; top: 414px; }
+.sw-tank { transition: transform 700ms cubic-bezier(.4, 0, .2, 1); }
+.sw-tank-talks { animation: sw-tank-talks 260ms ease-in-out infinite alternate; }
+@keyframes sw-tank-talks { to { transform: translateY(-5px) rotate(1.5deg); } }
+.sw-tank-talks .sw-tank-mouth { transform-origin: 0 -90px; animation: sw-tank-mouth 170ms ease-in-out infinite alternate; }
+@keyframes sw-tank-mouth { to { transform: scaleY(1.7); } }
+/* free, and still wearing it */
+.sw-tank-out { animation: sw-tank-out 520ms ease-in-out 9 alternate; }
+@keyframes sw-tank-out { from { transform: none; } to { transform: translateY(-34px) rotate(6deg); } }
+/* 600 ms down: HAND in useHost.js */
+.sw-kiki-hand { animation: sw-kiki-hand 1500ms linear both; }
+@keyframes sw-kiki-hand { 0%, 20% { transform: translateY(-330px); } 40%, 60% { transform: none; } 100% { transform: translateY(-420px); } }
+.sw-tank-bonk { animation: sw-tank-bonk 420ms 580ms ease-out; }
+@keyframes sw-tank-bonk { 0% { transform: none; } 20% { transform: scale(1.14, 0.7); } 60% { transform: scale(0.95, 1.06); } 100% { transform: none; } }
 
 .sw-lobby { width: 100%; margin-top: 30px; }
 .sw-peek { transform-origin: 340px 146px; animation: sw-peek 5s ease-in-out infinite; }
@@ -174,7 +194,7 @@
 .sw-rattle { animation: sw-tvshake 110ms linear 5; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sw-lid.you, .sw-yank .sw-arrow, .sw-pop svg, .sw-end-hand, .sw-king-hit, .sw-king-rise, .sw-ready.mayhem h1, .sw-count, .sw-rattle, .sw-lid-next *, .sw-eyes .pupil { animation: none; }
+  .sw-lid.you, .sw-yank .sw-arrow, .sw-pop svg, .sw-end-hand, .sw-king-hit, .sw-king-rise, .sw-ready.mayhem h1, .sw-count, .sw-rattle, .sw-lid-next *, .sw-eyes .pupil, .sw-tank-talks, .sw-tank-talks .sw-tank-mouth, .sw-tank-bonk, .sw-tank-out { animation: none; }
   .sw-play.rumbling > .sw-lid, .sw-lid-shake { animation-duration: 600ms; }
   .sw-peek { animation: none; transform: translate(0, -34px) rotate(9deg); }
 }

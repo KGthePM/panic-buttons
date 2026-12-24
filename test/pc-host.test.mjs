@@ -99,6 +99,8 @@ test('the PC presses Redo ring in the host\'s name', async () => {
   pc.emit('host:pick', { mode: 'sewer-slap' });
   await phaseIs(pc, 'LOBBY');
   pc.emit('host:start');
+  await phaseIs(pc, 'INTRO');
+  pc.emit('host:skip');
   await phaseIs(pc, 'RING');
   crew[0].emit('player:ringTap');
   await until(() => pc.last['room:state'].ring.length === 1, 'a tap');
