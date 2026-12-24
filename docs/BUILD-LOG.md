@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-24: The Leftys host Hot Wire
+
+**Feedback:** the same treatment as Don't Move. After an audition of 146 lines: love them all, but people should crave the next one rather than wish it stopped.
+
+**Done:** all 146 lines (two reworded because they were mumbled), an intro, talking while the wire is live that the boom cuts off, reactions on the scoreboard, the end, captions. How it works is under "Game hosts" in the handoff.
+- **New:** phase `INTRO` and `hostWaits` in Hot Wire. `sayHost` takes `split` (captions in pieces) and a list in `only`. `hostNow()` says who is talking.
+- The scoreboard moved up a little to make room for the captions.
+- **The audition page** can say when a group of lines plays (`when.json`), and shows full names.
+
+**Tested:** `npm test` (303). In Chrome with bots: games of 3 and 6 to the end, long parts of games with 4, 5, 8 and 10, a boom cutting off a story, and the intro on a phone.
+
+**Not tested:** real people, how loud the hosts are over the wire in a real room, pausing in the middle of a line, Easy and Extra hard, and `qa-browser.mjs` (the intro now comes first, so it may need a skip).
+
 ## 2026-12-24: Nell hosts Don't Move
 
 **Feedback:** an intro and quips by the DJs, Don't Move first. After an audition of 142 lines: great, fewer throwaways, more of the clever ones that play into the game.

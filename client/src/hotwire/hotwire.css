@@ -173,6 +173,8 @@
 .hw-arena.s1 { --heat: 0.16; }
 .hw-arena.s2 { --heat: 0.32; }
 .hw-canvas { position: absolute; inset: 0; width: 1920px; height: 968px; }
+/* The hosts' captions sit on the ring like a name plate, clear of the seats at any table size. */
+.hw-host.intro, .hw-host.arm, .hw-host.live, .hw-host.boom { top: 614px; bottom: auto; max-width: 1040px; padding: 6px 24px 6px 8px; gap: 16px; font-size: 34px; white-space: nowrap; }
 .hw-center { position: absolute; left: 50%; top: 50%; width: 760px; transform: translate(-50%, -50%); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .hw-c-big { font: 400 110px/1 var(--display); }
 .hw-c-name { font: 400 calc(min(118px, 700px / (var(--len) * 0.78)))/1.05 var(--display); white-space: nowrap; }
@@ -216,9 +218,9 @@
 @keyframes hw-crackdraw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
 
 /* scoreboard */
-.hw-board { height: 100%; padding: 44px 90px; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+.hw-board { height: 100%; padding: 16px 90px 100px; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
 /* five rows a side: keep clear of the radio in the corner */
-.hw-board.tall { padding-bottom: 96px; gap: 30px; }
+.hw-board.tall { gap: 30px; }
 .hw-board.tall .hw-shout b { font-size: 130px; }
 .hw-board.tall .hw-shout.plain b { font-size: 92px; }
 .hw-shout { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }

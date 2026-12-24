@@ -12,16 +12,18 @@ const PLAYER_COLORS_ORDER = ['Gold', 'Mint', 'Purple', 'Blue', 'Coral', 'Lime', 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const CLIPS = read('../client/src/audio/host-clips.json');
 const SCRIPT = read('../scripts/dj_script.json').games;
+import * as wire from '../client/src/hotwire/host.js';
+import { pieces } from '../client/src/audio/captions.js';
 
 beforeEach(() => mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: 1_800_000_000_000 }));
 afterEach(() => mock.timers.reset());
 
-function make({ tv = true, djs = true } = {}) {
+function make({ tv = true, djs = true, game = 'dont-move' } = {}) {
   const io = { sockets: { sockets: new Map() }, to: () => ({ emit() {} }) };
   const room = new Room({ io, modes, roomCode: 'HOST', seed: 3 });
   if (tv) room.tvSockets.add('tv');
   room.radio.djs = djs;
-  room.pickMode('dont-move');
+  room.pickMode(game);
   room.addBots(4);
   return room;
 }
@@ -145,4 +147,100 @@ test('between races and at the end: what really happened, else a bit', () => {
   assert.equal(endMoment({ winners: ['a', 'b'] }), 'tie');
   assert.equal(endMoment({ winners: ['a'], stats: { a: { caught: 4 }, b: { caught: 2 } } }), 'winner-worst');
   assert.equal(endMoment({ winners: ['a'], stats: { a: { caught: 2 }, b: { caught: 2 } } }), 'winner');
+});
+
+// ---------- Hot Wire ----------
+const HW = CLIPS['hot-wire'];
+
+test('Hot Wire: while the wire is live nobody says a number, a direction or an order', () => {
+  for (const moment of ['live', 'bicker', 'speech', 'static']) {
+    for (const c of HW[moment]) for (const t of c.turns) assert.doesNotMatch(t.text, /\b(left|right|up|dots?|pattern|two|three|four|five|six|seven|eight|nine|pass it)\b/i);
+  }
+  assert.equal(HW.color.length, PLAYER_COLORS_ORDER.length);
+  HW.color.forEach((c, i) => assert.ok(c.turns[0].text.startsWith(PLAYER_COLORS_ORDER[i])));
+  // Whoever was cut off complains, or it's a line that fits everybody.
+  for (const who of ['Lefty', 'The Other Lefty', 'Roxy Fuse']) for (const i of wire.complaint(who)) assert.ok(HW.interrupted[i]);
+  for (const i of [0, 1, 2, 3]) assert.equal(HW.interrupted[i].turns[0].who, 'The Other Lefty');
+});
+
+test('Hot Wire: the first round is quiet, and so is the one after two with talking', () => {
+  assert.equal(wire.liveTalk({ round: 1 }, () => 0), null);
+  assert.equal(wire.liveTalk({ round: 5, streak: 2 }, () => 0), null);
+  assert.equal(wire.liveTalk({ round: 2 }, () => 0.9), null);
+  assert.deepEqual(wire.liveTalk({ round: 2 }, () => 0), { moment: 'speech', at: 18_000 });
+  assert.equal(wire.liveTalk({ round: 5 }, () => 0).at, 18_000 * 1.35);
+  assert.equal(wire.liveTalk({ round: 5, difficulty: 'easy' }, () => 0).at, 18_000);
+  assert.equal(wire.nextStreak({ streak: 1, spoke: false }), 0);
+  assert.equal(wire.nextStreak({ streak: 0, spoke: true }, () => 0.9), 1);
+  assert.equal(wire.nextStreak({ streak: 0, spoke: true }, () => 0.1), 2);
+  assert.equal(wire.worthStatic({ planned: true }, () => 0), false);
+  assert.equal(wire.worthStatic({ spoke: true }, () => 0), false);
+  assert.equal(wire.worthStatic({ streak: 2 }, () => 0), false);
+});
+
+test('Hot Wire: one reaction to a boom, the best one', () => {
+  const boom = { id: 'a', livesLeft: 2, out: false };
+  const p = (from, to) => ({ from, to });
+  const base = { round: 4, boom, left: 4, maxLives: 3, passes: [p('b', 'c'), p('c', 'a')] };
+  const after = (more, rnd = () => 0.9) => wire.afterBoom({ ...base, ...more }, rnd)?.moment ?? null;
+  assert.equal(after(), null, 'mostly nothing');
+  assert.equal(after({}, () => 0.5), 'between');
+  assert.equal(after({}, () => 0.1), 'color');
+  assert.equal(after({ spoke: true }, () => 0.1), null);
+  assert.equal(after({ round: 1 }), 'first-boom');
+  assert.equal(after({ round: 1, streak: 2 }), null);
+  assert.equal(after({ clutch: ['b'] }), 'clutch');
+  assert.equal(after({ clutch: ['b'], said: ['clutch'] }), null);
+  assert.equal(after({ passes: [p('a', 'b'), p('b', 'a')] }), 'boomerang');
+  assert.equal(after({ passes: [p('a', 'b'), p('b', 'a')], left: 2 }), null, 'with two it always comes back');
+  assert.equal(after({ passes: [] }), 'never-moved');
+  assert.equal(after({ passes: null }), null, 'a TV that came late knows nothing');
+  assert.equal(after({ jammed: ['a'] }), 'haunted');
+  assert.equal(after({ before: 'a' }), 'same-victim');
+  assert.equal(after({ boom: { ...boom, livesLeft: 1 } }), 'last-life');
+  const out = { id: 'a', livesLeft: 0, out: true };
+  assert.equal(after({ boom: out }), 'first-spark');
+  assert.equal(after({ boom: out, left: 2, cut: true, streak: 2 }), 'two-left');
+  assert.equal(after({ boom: out, left: 1, cut: true }), null, 'the winner is next');
+  assert.equal(after({ cut: true, spoke: true, clutch: ['b'] }), 'interrupted');
+  assert.equal(wire.endMoment({}), null);
+  assert.equal(wire.endMoment({ winner: 'a', booms: [{ id: 'b' }] }), 'winner-clean');
+  assert.equal(wire.endMoment({ winner: 'a', booms: [{ id: 'a' }] }, { lives: { a: 1 }, maxLives: 3 }), 'winner-last-life');
+  assert.equal(wire.endMoment({ winner: 'a', booms: [{ id: 'a' }] }, { lives: { a: 2 }, maxLives: 3 }), 'winner');
+});
+
+test('Hot Wire: the intro, and somebody leaving during it', () => {
+  const room = make({ game: 'hot-wire' });
+  room.startGame();
+  assert.equal(room.phase, 'INTRO');
+  assert.doesNotThrow(() => room.publicSnapshot());
+  room.removePlayer(room.seats()[3].id);
+  assert.equal(room.phase, 'INTRO', 'three are enough to go on');
+  hostTalks(room, { phase: 'INTRO', round: 0, ms: 9_000 });
+  mock.timers.tick(9_100);
+  assert.equal(room.phase, 'ARM');
+  room.hostSkip();
+  assert.equal(room.phase, 'LIVE');
+  const fuse = room.timer.endsAt;
+  hostTalks(room, { phase: 'LIVE', round: 1, ms: 24_000 });
+  assert.equal(room.timer.endsAt, fuse, 'talking never touches the fuse');
+  room.hostSkip();
+  hostTalks(room, { phase: 'BOOM', round: 1, ms: 4_000 });
+  assert.equal(left(room), 4_000);
+  const small = make({ game: 'hot-wire' });
+  small.startGame();
+  for (const p of small.seats().slice(1)) small.removePlayer(p.id);
+  assert.equal(small.phase, 'GAME_END');
+});
+
+test('captions come in pieces that fit, in order, with nothing lost', () => {
+  for (const lines of Object.values(HW)) for (const c of lines) {
+    const all = c.turns.flatMap((t, i) => {
+      const cut = pieces(t, c.turns[i + 1]?.at ?? c.s, 40);
+      assert.equal(cut.map((x) => x.text).join(' '), t.text);
+      return cut;
+    });
+    for (const x of all) assert.ok(x.text.length <= 40, x.text);
+    all.forEach((x, i) => assert.ok(x.at < c.s && (i === 0 || x.at > all[i - 1].at)));
+  }
 });

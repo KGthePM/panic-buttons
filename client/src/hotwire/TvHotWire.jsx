@@ -1,11 +1,13 @@
 // Hot Wire on the TV. ARM, LIVE and BOOM share one arena that stays mounted, so
 // the wire, the players and the boom all happen in the same place; BREAK is the
-// scoreboard and GAME_END the replay. Nothing here may hint at how long the
+// scoreboard and GAME_END the replay. During INTRO the arena waits while the hosts talk. Nothing here may hint at how long the
 // fuse has left beyond wire.stage (0, 1, 2).
 import { useEffect, useRef } from 'react';
 import { useGame } from '../store.js';
 import { colorOf } from '../ui.jsx';
 import { playZap, playBoom, playStatic, useCrackle } from './wireSounds.js';
+import HostCaption from '../tv/HostCaption.jsx';
+import { useHost } from './useHost.js';
 import { Lives, livesLeft, nameIn, reducedMotion } from './hotwire-ui.jsx';
 
 const VOL = 0.7; // a little under the phones: the holder's phone should be the loud one
@@ -16,6 +18,7 @@ export default function TvHotWire({ st }) {
   const paused = !!st.timer?.paused;
   const live = st.phase === 'LIVE';
 
+  useHost(st);
   useCrackle(connected && live && !paused, wire.stage, 0.55);
   const passN = wire.pass?.n;
   useEffect(() => { if (passN) playZap(VOL); }, [passN]);
@@ -31,13 +34,14 @@ export default function TvHotWire({ st }) {
     prevPhase.current = st.phase;
   }, [st.phase]);
 
-  if (st.phase === 'GAME_END') return <EndScreen st={st} />;
+  const caption = <HostCaption className={`hw-host ${st.phase.toLowerCase()}`} />;
+  if (st.phase === 'GAME_END') return <><EndScreen st={st} />{caption}</>;
   return (
-    <div className={`hw-tv ${paused ? 'hw-paused' : ''}`}>
+    <><div className={`hw-tv ${paused ? 'hw-paused' : ''}`}>
       {st.phase === 'BREAK' ? <Board st={st} /> : <Arena key={`arena-${st.round}`} st={st} wire={wire} paused={paused} />}
       {/* outside the arena, so the shake doesn't show its edges */}
       {st.phase === 'BOOM' && <div key={`flash-${st.round}`} className="hw-white" />}
-    </div>
+    </div>{caption}</>
   );
 }
 
@@ -83,6 +87,7 @@ function Arena({ st, wire, paused }) {
         colors={Object.fromEntries(seats.map((p) => [p.id, colorOf(st, p.id)]))}
       />
       <div className="hw-center">
+        {phase === 'INTRO' && <div className="hw-c-big">Hot Wire</div>}
         {phase === 'ARM' && <><div className="hw-c-big">Round {st.round}</div><div className="hw-c-sub">Phones up. The wire is live.</div></>}
         {holder && (
           <>
@@ -224,7 +229,7 @@ function WireCanvas(props) {
       }
       shape.ring[72] = shape.ring[0];
       shape.ringColor = color;
-      if (phase === 'ARM') {
+      if (phase === 'ARM' || phase === 'INTRO') {
         // Nobody holds it yet: it licks at one player after another.
         const a = pos[alive[(Math.random() * alive.length) | 0]];
         const b = pos[alive[(Math.random() * alive.length) | 0]];
@@ -241,7 +246,7 @@ function WireCanvas(props) {
     const draw = (dt) => {
       const { phase, holderId, stage, pos } = now.current;
       sinceShape += dt;
-      if (sinceShape > (phase === 'ARM' ? 130 : REDRAW_MS[stage])) { sinceShape = 0; reshape(); }
+      if (sinceShape > (phase === 'ARM' || phase === 'INTRO' ? 130 : REDRAW_MS[stage])) { sinceShape = 0; reshape(); }
       g.clearRect(0, 0, W, H);
       if (shape.ring.length) drawBolt(g, shape.ring, shape.ringColor, 0.55 + stage * 0.2);
       for (const b of shape.bolts) drawBolt(g, b.pts, b.color, b.scale);

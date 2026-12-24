@@ -38,7 +38,7 @@ textarea{width:100%;min-height:110px;margin-top:20px;background:var(--road);colo
 <main>
 <h1>{{TITLE}}</h1>
 <p>{{INTRO}}</p>
-<!--DEMO--><div class="demo"><h2>One round, start to finish</h2><p>The game's real sounds, at TV volume.</p><audio id="scene" controls preload="metadata" src="scene.mp3"></audio></div><!--/DEMO-->
+<!--DEMO--><div class="demo"><h2>{{DEMOTITLE}}</h2><p>{{DEMO}}</p><audio id="scene" controls preload="metadata" src="scene.mp3"></audio></div><!--/DEMO-->
 <div id="list"></div>
 <textarea id="fallback" aria-label="Your cuts, to copy" readonly hidden></textarea>
 </main>
@@ -59,7 +59,7 @@ for(const g of DATA){const s=el('section'),h=el('div','head'),t=el('div');t.appe
  const all=el('button','','Play all');all.onclick=()=>{queue=g.lines.filter(l=>!cuts.has(l.id)).map(l=>l.id);next()};h.append(t,all);
  const ul=el('ul');for(const l of g.lines){const li=el('li');rows[l.id]=li;
   const p=el('button','play');p.innerHTML=PLAY;p.setAttribute('aria-label','Play: '+l.turns[0][1]);p.onclick=()=>{queue=now===l.id?[]:[l.id];next()};
-  const w=el('div','words');for(const [who,x] of l.turns){const r=el('div');if(l.turns.length>1||who!=='{{HOST}}')r.append(el('b','',who.split(' ')[0]+': '));r.append(x);w.append(r)}w.append(el('time','',l.s.toFixed(1)+' s'));
+  const w=el('div','words');for(const [who,x] of l.turns){const r=el('div');if(l.turns.length>1||who!=='{{HOST}}')r.append(el('b','',who+': '));r.append(x);w.append(r)}w.append(el('time','',l.s.toFixed(1)+' s'));
   const c=el('button','no');const paint=()=>{const k=cuts.has(l.id);li.classList.toggle('cut',k);c.textContent=k?'Keep':'Cut';c.setAttribute('aria-label',(k?'Keep: ':'Cut: ')+l.turns[0][1])};
   c.onclick=()=>{cuts.has(l.id)?cuts.delete(l.id):cuts.add(l.id);try{localStorage.setItem(KEY,JSON.stringify([...cuts]))}catch{}paint();count()};paint();li.append(p,w,c);ul.append(li)}
  s.append(h,ul);$('list').append(s)}

@@ -16,19 +16,8 @@ Updated Dec 24, 2026. Start here in a new chat. Update this file at the end of e
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built; **next, people test them** (Dec 23). Not every game may make the final cut.
 
-## Prompt for the next chat: Hot Wire's hosts
+## Prompt for the next chat
 
-```
-We're continuing Panic Buttons in this repo. Nell hosts Don't Move and it was a
-hit. Next: hosts for Hot Wire. Read docs/HANDOFF.md, docs/GAME-HOSTS.md (the
-recipe, with a proposal for Hot Wire at the end) and the decisions in section 10 of
-docs/SPEC-hot-wire.md. How Don't Move went with people: [notes here].
-Tell me briefly what you'd do and who the cast is, then write the lines, record
-them and make the audition page with a demo round. Stop there and let me listen.
-After my cuts: wire it in, update the build log and this handoff, and commit.
-```
-
-**The one after that:** what people said about the other games.
 ```
 We're continuing Panic Buttons in this repo. All six games and the music
 radio are built and playable. Read docs/HANDOFF.md and docs/PLAN-new-games.md.
@@ -39,6 +28,14 @@ its entries in docs/BUILD-LOG.md before changing it. Then update the build log a
 this handoff, commit, merge into main, and stop.
 Not played yet? Then camping mode ("Next up") is the next job.
 The first bar test of bar mode was the night of Dec 23. What happened: [notes here].
+```
+
+**Or hosts for another game that stays** (order and cast at the end of `GAME-HOSTS.md`):
+```
+We're continuing Panic Buttons in this repo. The Leftys host Hot Wire now. Next:
+hosts for [game]. Read docs/HANDOFF.md and docs/GAME-HOSTS.md (the recipe). How the
+hosts went with people: [notes here]. Tell me briefly who the cast is, then write and
+record the lines and make the audition page with a demo round. Stop and let me listen.
 ```
 
 ## Done Dec 23: the PC can host
@@ -132,14 +129,20 @@ Shuffle is at the top of the stations, on the phone and the PC. Off at first, an
 | Don't Move | Night Shift, silent from Ready until the race is over |
 | High Moon | Heavy Boots, silent from the stare down until the replay is over |
 
-## Game hosts (Don't Move done Dec 24)
+## Game hosts (Don't Move and Hot Wire done Dec 24)
 A DJ introduces the game and comments on what happens, on the TV only, with captions. Don't Move has **Nell**, with **Tank** and **Sebastian Smooth** as guests. The owner wants a small cast per game, not every DJ everywhere, and likes the clever lines that react to the game most.
 - **When, in Don't Move:** an intro (9 to 18 s the first time, 3 to 7 s after that), one line in every break, some of the looks, Sudden Death, the end. Never while people run.
 - **What:** the situation first (won after being caught again and again, same winner, laser on a rocket, saved by the mirror, a player's color), a bit if nothing special happened. Nothing repeats until a moment's lines are used up, and the TV remembers across rooms.
 - **No hints:** the TV hears of a turn half a second before it starts, so a line only stops when the siren does. Keep it that way.
 - **The game waits** for the punchline in the phases in `hostWaits`. The host's Skip cuts the line off. "Turn DJs off" turns the hosts off too, and the intro.
 - **Add or change lines:** `games` in `scripts/dj_script.json`, then `python3 scripts/render_djs.py --game dont-move`, build, commit the mp3s.
-- **Another game:** the recipe is in `GAME-HOSTS.md`, with a proposal for Hot Wire.
+- **Another game:** the recipe is in `GAME-HOSTS.md`.
+
+**Hot Wire** has **Lefty** and **The Other Lefty**, both "the real one", and **Roxy Fuse**, who has a crush on the bomb. The owner loved all 146 lines, with one rule: people should crave the next line, not wish it stopped.
+- **The bomb interrupts them.** Stories and bickering while the wire is live, and the boom cuts them off mid-word. Then they complain on the scoreboard.
+- **How often:** round 1 has no chatter while the wire is live. At most one reaction per boom. After one or two rounds with talking comes a silent one. Simulated: about 40% of rounds are silent, and in a long game (16 rounds) about four talks during the wire, one or two of them cut off. The numbers are at the top of `client/src/hotwire/host.js`.
+- **The fuse stays secret:** when they talk is settled as the round begins, from the level and the round, never from `wire.stage`. Keep it that way.
+- **Captions come in short pieces** (`client/src/audio/captions.js`), so nobody reads the end of a story the boom cuts off.
 
 ## What Sewer Slap added to the engine
 - **Ring order:** `room.ring` and `server/engine/ring.js`.
@@ -168,6 +171,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 - [x] Listen to the radio. The owner: "sounds incredible" (Dec 23). Still open: does each name and game match its music?
 - [ ] Play Hot Wire again: do the longer patterns from rounds 3 and 5 on Normal feel right? iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
 - [ ] Play Don't Move with Nell hosting. Does she talk too much or too little, which lines fall flat, is the intro too long, do the breaks drag when they wait for a joke? On Hard and Extra hard, does the siren cut her off too often?
+- [ ] Play Hot Wire with the Leftys. Do they talk too much or too little, does the boom cut them off often enough, do they distract whoever is drawing, which lines fall flat?
 - [ ] Hear the DJs on the TV with people in the room. Do they talk too often, or too loud over the music? Which lines fall flat?
 - [ ] Leave Shuffle on for an evening. Does any station not fit a game, now that they can land anywhere?
 - [ ] Try bar mode (the button on the TV) with phones on cell data. Lock a phone mid-game, unlock it, switch it between wifi and cell. Are the fast games still fair?
@@ -183,7 +187,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 298 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 303 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

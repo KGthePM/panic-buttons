@@ -9,6 +9,8 @@
 //   (wire:pass, wire:jam to the room; wire:hold to the holder only) instead of
 //   the full room state. The snapshot still has everything a reconnect needs.
 
+import { INTRO } from '../engine/host.js';
+
 const MS = {
   arm: 2_500,
   boom: 2_500,
@@ -365,6 +367,7 @@ export const hotWireMode = {
   id: 'hot-wire',
   name: 'Hot Wire',
   music: 'cold-sweat',
+  hostWaits: ['INTRO', 'BOOM', 'BREAK'], // the Leftys get to finish, unless the wire is live
   minPlayers: 3,
   maxPlayers: 10,
 
@@ -404,6 +407,10 @@ export const hotWireMode = {
   // there is no onPlayerDisconnected. A kicked holder is gone for good: the
   // wire jumps to someone else and nobody loses a life for it.
   onPlayerKicked(room, playerId) {
+    if (room.phase === 'INTRO') { // no lives dealt yet
+      if (room.activePlayers().length < 2) room.setPhase('GAME_END');
+      return;
+    }
     if (gameOver(room)) {
       room.setPhase('GAME_END');
       return;
@@ -436,6 +443,8 @@ export const hotWireMode = {
 
   // ---------- phases ----------
   phases: {
+    INTRO,
+
     // The TV shows the wire sparking; nobody holds it yet.
     ARM: {
       onEnter(room) {

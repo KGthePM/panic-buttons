@@ -38,6 +38,7 @@ export const GAMES = [
     Phone: PhoneHotWire,
     Tv: TvHotWire,
     listen: listenHotWire,
+    title: (st) => (st.phase === 'INTRO' ? 'Hot Wire' : `Hot Wire, round ${st.round}`),
     howTo: (st) => howToWire(st.settings?.difficulty === 'easy'),
     // After a reload the first tap turns sound on. Say so if it's urgent.
     urgent: (priv) => (priv?.hold ? 'You have the wire!' : null),

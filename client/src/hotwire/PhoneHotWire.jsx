@@ -29,6 +29,14 @@ export default function PhoneHotWire({ st, priv }) {
     <div className={`phone mode-hw ${cls} ${paused ? 'hw-paused' : ''}`} style={{ '--me': colorOf(st, myId) }}>{body}</div>
   );
 
+  // The TV is talking. The host may have heard it before.
+  if (phase === 'INTRO') {
+    return shell('', (
+      <Calm st={st} myId={myId} title="Listen to the Leftys" text="They're on the TV. They have no idea what they're doing.">
+        {st.hostId === myId && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}
+      </Calm>
+    ));
+  }
   if (priv?.pending) {
     return shell('', <Calm st={st} myId={myId} title="You're in next round" text="You start with as many lives as whoever has the fewest." />);
   }

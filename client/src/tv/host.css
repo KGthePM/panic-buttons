@@ -3,3 +3,6 @@
 .host-line b { flex: none; padding: 8px 18px; border-radius: 12px; background: #B49CFF; color: #161310; font: 400 34px/1 var(--display); }
 .host-line[data-who="Tank"] b { background: #FF8A6B; }
 .host-line[data-who="Sebastian Smooth"] b { background: #FF8FC8; }
+.host-line[data-who="Lefty"] b { background: #FFC83D; }
+.host-line[data-who="The Other Lefty"] b { background: #6FB6FF; }
+.host-line[data-who="Roxy Fuse"] b { background: #FF8FC8; }

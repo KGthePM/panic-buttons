@@ -3,9 +3,12 @@ import { useEffect, useState } from 'react';
 import { listenHost } from '../audio/host.js';
 import './host.css';
 
+// "Sebastian", but "Other Lefty".
+const short = (who) => (who.startsWith('The ') ? who.slice(4) : who.split(' ')[0]);
+
 export default function HostCaption({ className = '' }) {
   const [line, setLine] = useState(null);
   useEffect(() => listenHost(setLine), []);
   if (!line) return null;
-  return <p className={`host-line ${className}`} data-who={line.who}><b>{line.who.split(' ')[0]}</b><span>{line.text}</span></p>;
+  return <p className={`host-line ${className}`} data-who={line.who}><b>{short(line.who)}</b><span>{line.text}</span></p>;
 }

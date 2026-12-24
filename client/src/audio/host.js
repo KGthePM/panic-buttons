@@ -4,6 +4,7 @@
 import { duckMusic } from './music.js';
 import { playable } from './sound.js';
 import { drawLine } from './dj-bag.js';
+import { pieces } from './captions.js';
 import CLIPS from './host-clips.json';
 
 const VOICE = 0.6; // as loud as the DJs
@@ -28,6 +29,9 @@ const save = (heard) => { try { localStorage.setItem(HEARD, JSON.stringify(heard
 // ms until the host is done, 0 when quiet.
 export const hostBusy = () => (now ? Math.max(1, now.endsAt - Date.now()) : 0);
 
+// { who, text } while somebody can be heard, else null.
+export const hostNow = () => caption;
+
 export function hushHost() {
   if (!now) return;
   const { src, gain, ctx, timers } = now;
@@ -42,20 +46,21 @@ export function hushHost() {
 }
 
 // One line about `moment`, `delay` ms from now, no longer than `max` seconds.
-// only: just this one of its lines. Returns how long it takes in ms, delay included, or 0 if there is nothing to say.
-export function sayHost(game, moment, { delay = 0, max = Infinity, only = null } = {}) {
-  const { clip, heard } = drawLine((CLIPS[game]?.[moment] ?? []).filter((c, i) => c.s <= max && (only === null || i === only)), load());
+// only: just this one of its lines, or a list of them. split: captions in pieces
+// of about this many characters. Returns how long it takes in ms, delay included, or 0 if there is nothing to say.
+export function sayHost(game, moment, { delay = 0, max = Infinity, only = null, split = 0 } = {}) {
+  const { clip, heard } = drawLine((CLIPS[game]?.[moment] ?? []).filter((c, i) => c.s <= max && (only === null || [only].flat().includes(i))), load());
   if (!clip) return 0;
   save(heard);
   hushHost();
   const startsAt = Date.now() + delay;
   const mine = { clip, startsAt, endsAt: startsAt + clip.s * 1000, timers: [] };
   now = mine;
-  play(mine);
+  play(mine, split);
   return mine.endsAt - Date.now();
 }
 
-async function play(mine) {
+async function play(mine, split) {
   const { clip } = mine;
   let buffer = null;
   try {
@@ -79,6 +84,7 @@ async function play(mine) {
     duckMusic(true);
   });
   // One speaker at a time, so nobody reads the punchline before it's told.
-  for (const t of clip.turns) at(t.at * 1000, () => show(t));
+  const turns = split ? clip.turns.flatMap((t, i) => pieces(t, clip.turns[i + 1]?.at ?? clip.s, split)) : clip.turns;
+  for (const t of turns) at(t.at * 1000, () => show(t));
   at(clip.s * 1000 + 150, hushHost);
 }

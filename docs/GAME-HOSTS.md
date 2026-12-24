@@ -22,7 +22,7 @@ The radio DJs also host the games: an intro, quips about what just happened, a l
 ## Steps
 1. Lines in `scripts/dj_script.json`, under `games`, by moment.
 2. `python3 scripts/render_djs.py --game <id> --out DIR/clips`. 5 minutes, up to 20 when the PC is busy: run it in the background.
-3. The demo round: adapt `scripts/host-audition/scene.mjs`, then the page with `scripts/host-audition/build.py`. Publish it as a private artifact.
+3. The demo round: adapt `scripts/host-audition/scene.mjs` (or `scene-hot-wire.mjs`), then the page with `scripts/host-audition/build.py`. Publish it as a private artifact.
 4. The owner cuts lines. Trim, and add lines for situations that turned up.
 5. `python3 scripts/render_djs.py --game <id>`: into the game, with the captions' timing.
 6. Wire it in:
@@ -42,18 +42,12 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **Everything works without sound,** through the captions. "Turn DJs off" turns off the hosts and the intro too.
 - **One voice at a time:** the radio DJs wait for the host.
 
-## Next: Hot Wire (a proposal, to check with the owner)
-**Cast:** Lefty and The Other Lefty, both retired bomb squad, both "the real one", arguing over how to do this. Maybe Roxy Fuse as the guest, who flirts with the bomb. All three are on Hot Wire's own station, Cold Sweat. Dante stays on the radio.
+## What Hot Wire added (done Dec 24)
+- **Let the game be part of the joke.** The boom cuts the hosts off, and they complain about it. Look for what only this game can do to its hosts.
+- **People should crave the next line** (the owner). One reaction per round, and a silent round after one or two with talking. Work out the balance with a quick simulation, then watch a whole game: that's how we saw that the first timing never got anybody cut off.
+- **Turn the recordings back into text** (WhisperX) before the audition. It finds the mumbled ones, mostly very short lines.
+- **Long lines:** pass `split` to `sayHost` for captions in pieces.
+- `client/src/hotwire/host.js` and `useHost.js` are the example for a game with a secret.
 
-**The big idea: the bomb interrupts them.** They bicker now and then while the wire is live, and the boom cuts them off in the middle of a word. Nobody can plan that joke, and it's different every time. So the boom must stop the voice at once (`hushHost`), and a few lines should be long and pompous, begging to be cut off.
-
-**Moments:** the boom (first of the game, last life, somebody out), a clutch pass (the wire handed over just before the boom), the same person blown up again, a wire passed straight back, a jam, Sparks, only two left, the winner, a winner on their last life.
-
-**Watch out for**
-- The fuse is a secret. Whether they talk may depend on passes and on time since the round began, never on `wire.stage` or anything else about the fuse, or silence becomes a warning.
-- Never say who jammed whom, and nothing about a clutch pass before the boom (both are secrets until then, see section 10 of `SPEC-hot-wire.md`).
-- The crackle and the pass sound are the game here. Try the voice over them in the demo round first: it may have to be rare, or only in the first part of a round.
-- People draw patterns from memory: no numbers, dots or directions in any line while the wire is live.
-- Boom is 2.5 s and the break 4 s, so conversations need `hostWaits`.
-
-**After that:** Sewer Slap with Kiki Pop, Mayday with Miles Overdue, Last Rocket Out with Sunny Burns, High Moon with Tank. Only for games that make the final cut.
+## Next
+Sewer Slap with Kiki Pop, Mayday with Miles Overdue, Last Rocket Out with Sunny Burns, High Moon with Tank. Only for games that make the final cut.

@@ -66,6 +66,8 @@ test('the PC runs a whole game next to the host\'s phone, and a guest cannot', a
   pc.emit('host:settings', { difficulty: 'easy' });
   await until(() => pc.last['room:state'].settings.difficulty === 'easy', 'settings');
   pc.emit('host:start');
+  await phaseIs(pc, 'INTRO');
+  pc.emit('host:skip');
   await phaseIs(pc, 'ARM');
   pc.emit('host:pause');
   await until(() => pc.last['room:state'].timer.paused, 'pause');

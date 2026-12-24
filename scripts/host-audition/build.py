@@ -6,6 +6,7 @@
 
 Writes DIR/index.html and DIR/clips.js. A DIR/scene.mp3 (scene.mjs) becomes the demo
 round at the top. Publish those files as a private artifact, or open index.html.
+A DIR/when.json { moment: "when it plays" } puts a line under each heading.
 --host: whose name is left out when they speak alone.
 """
 import argparse
@@ -20,6 +21,8 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument("dir", type=Path)
 for name in ("game", "title", "host", "intro"):
     ap.add_argument(f"--{name}", required=True)
+ap.add_argument("--demotitle", default="One round, start to finish")
+ap.add_argument("--demo", default="The game's real sounds, at TV volume.")
 args = ap.parse_args()
 
 
@@ -29,16 +32,17 @@ def seconds(path):
 
 
 moments = json.loads((HERE.parent / "dj_script.json").read_text())["games"][args.game]
+when = json.loads((args.dir / "when.json").read_text()) if (args.dir / "when.json").exists() else {}
 groups, clips = [], {}
 for moment, lines in moments.items():
-    group = {"id": moment, "title": moment.replace("-", " ").capitalize(), "when": "", "lines": []}
+    group = {"id": moment, "title": moment.replace("-", " ").capitalize(), "when": when.get(moment, ""), "lines": []}
     for n, line in enumerate(lines, 1):
         mp3 = args.dir / "clips" / f"{args.game}-{moment}-{n}.mp3"
         clips[f"{moment}-{n}"] = base64.b64encode(mp3.read_bytes()).decode()
         group["lines"].append({"id": f"{moment}-{n}", "s": seconds(mp3), "turns": [t.split(": ", 1) for t in ([line] if isinstance(line, str) else line)]})
     groups.append(group)
 html = (HERE / "page.html").read_text()
-for key in ("game", "title", "host", "intro"):
+for key in ("game", "title", "host", "intro", "demo", "demotitle"):
     html = html.replace("{{" + key.upper() + "}}", getattr(args, key))
 if not (args.dir / "scene.mp3").exists():
     html = re.sub(r"<!--DEMO-->.*?<!--/DEMO-->", "", html, flags=re.S)

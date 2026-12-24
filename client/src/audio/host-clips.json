@@ -1883,5 +1883,2477 @@
     ]
    }
   ]
+ },
+ "hot-wire": {
+  "intro": [
+   {
+    "file": "hot-wire-intro-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 14.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Welcome to Hot Wire! I'm Lefty, retired bomb squad."
+     },
+     {
+      "at": 2.82,
+      "who": "The Other Lefty",
+      "text": "I'm Lefty. That's a man who found a jacket."
+     },
+     {
+      "at": 5.53,
+      "who": "Lefty",
+      "text": "When the wire lands on your phone, do what it shows you, then pick who gets it next."
+     },
+     {
+      "at": 9.43,
+      "who": "The Other Lefty",
+      "text": "Whoever has it at the boom loses a life. Last one standing wins."
+     },
+     {
+      "at": 13.6,
+      "who": "Lefty",
+      "text": "It's a really nice jacket."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-2.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 11.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Good evening. When the wire lands on you, do what your phone shows you, then give it to somebody you dislike. Whoever has it at the boom loses a life."
+     },
+     {
+      "at": 8.88,
+      "who": "Lefty",
+      "text": "What if I like everybody?"
+     },
+     {
+      "at": 10.14,
+      "who": "The Other Lefty",
+      "text": "Then you'll be out first."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-3.mp3",
+    "dj": "Lefty",
+    "s": 10.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "In the bomb squad, we had three rules. One. When the wire lands on you, do what your phone shows you. Two. Give it to somebody else before the boom. And three... no. It's gone. Last one standing wins!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-4.mp3",
+    "dj": "Roxy Fuse and Lefty and The Other Lefty",
+    "s": 12.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Mmm. Who's this?"
+     },
+     {
+      "at": 1.02,
+      "who": "Lefty",
+      "text": "That's the bomb, Roxy."
+     },
+     {
+      "at": 2.26,
+      "who": "Roxy Fuse",
+      "text": "Is he single?"
+     },
+     {
+      "at": 3.23,
+      "who": "The Other Lefty",
+      "text": "He's live, madam. Do what your phone shows you, then pass him on. Whoever has him at the boom loses a life."
+     },
+     {
+      "at": 9.8,
+      "who": "Roxy Fuse",
+      "text": "Hot, unstable, and gone in a minute. I know the type."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-5.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 8.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Do what your phone shows you, pass the wire on, and don't have it when it blows!"
+     },
+     {
+      "at": 3.66,
+      "who": "The Other Lefty",
+      "text": "When does it blow?"
+     },
+     {
+      "at": 4.87,
+      "who": "Lefty",
+      "text": "I thought you knew."
+     },
+     {
+      "at": 5.8,
+      "who": "The Other Lefty",
+      "text": "I thought you knew!"
+     },
+     {
+      "at": 7.03,
+      "who": "Lefty",
+      "text": "Good luck, everybody!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-6.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 10.95,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "A live wire. A secret fuse. If it lands on you, do what your phone shows you, and pass it on. Last one standing wins."
+     },
+     {
+      "at": 7.69,
+      "who": "Lefty",
+      "text": "Is it safe?"
+     },
+     {
+      "at": 8.57,
+      "who": "The Other Lefty",
+      "text": "For us? Perfectly. We're recorded."
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "hot-wire-intro-again-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "They came back!"
+     },
+     {
+      "at": 0.91,
+      "who": "The Other Lefty",
+      "text": "Nobody comes back to a bomb."
+     },
+     {
+      "at": 2.79,
+      "who": "Lefty",
+      "text": "I went back once. I forgot my sandwich."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-again-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 3.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Again? I admire the courage. I question everything else."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-again-3.mp3",
+    "dj": "Lefty",
+    "s": 3.63,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Same wire, same rules, brand new bomb! We couldn't reuse the old one."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-again-4.mp3",
+    "dj": "Roxy Fuse",
+    "s": 2.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Back for more? He was just asking about you."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-again-5.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 4.7,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "You know the rules."
+     },
+     {
+      "at": 1.24,
+      "who": "Lefty",
+      "text": "I don't."
+     },
+     {
+      "at": 1.98,
+      "who": "The Other Lefty",
+      "text": "You explained them last time."
+     },
+     {
+      "at": 3.67,
+      "who": "Lefty",
+      "text": "And I was great!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-intro-again-6.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.1,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Has anybody seen my eyebrows?"
+     },
+     {
+      "at": 1.54,
+      "who": "The Other Lefty",
+      "text": "Last game. Over there. And over there."
+     }
+    ]
+   }
+  ],
+  "live": [
+   {
+    "file": "hot-wire-live-1.mp3",
+    "dj": "Lefty",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Is it supposed to smell like that?"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-2.mp3",
+    "dj": "Lefty",
+    "s": 1.62,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Nobody panic. That's my job."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-3.mp3",
+    "dj": "Lefty",
+    "s": 1.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "I'd help, but I'm on a break."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-4.mp3",
+    "dj": "Lefty",
+    "s": 1.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Did somebody order toast?"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-5.mp3",
+    "dj": "Lefty",
+    "s": 1.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Ooh, that's a spicy one."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-6.mp3",
+    "dj": "The Other Lefty",
+    "s": 2.22,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "I've seen better hands on a clock."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-7.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Do try not to sweat on it."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-8.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "This is painful. Carry on."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-9.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "In my day, we had a queue."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-10.mp3",
+    "dj": "The Other Lefty",
+    "s": 2.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "That's not how I'd do it. I'd leave."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-11.mp3",
+    "dj": "Roxy Fuse",
+    "s": 1.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Careful, baby. He's sensitive."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-12.mp3",
+    "dj": "Roxy Fuse",
+    "s": 1.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Mmm. Listen to him purr."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-live-13.mp3",
+    "dj": "Roxy Fuse",
+    "s": 1.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Don't be shy. He isn't."
+     }
+    ]
+   }
+  ],
+  "bicker": [
+   {
+    "file": "hot-wire-bicker-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 7.37,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Plenty of time."
+     },
+     {
+      "at": 1.02,
+      "who": "The Other Lefty",
+      "text": "No time at all."
+     },
+     {
+      "at": 2.29,
+      "who": "Lefty",
+      "text": "Loads of time."
+     },
+     {
+      "at": 3.29,
+      "who": "The Other Lefty",
+      "text": "Any moment now."
+     },
+     {
+      "at": 4.48,
+      "who": "Lefty",
+      "text": "You don't know either, do you?"
+     },
+     {
+      "at": 5.71,
+      "who": "The Other Lefty",
+      "text": "Not the faintest idea."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-bicker-2.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Cut the red wire!"
+     },
+     {
+      "at": 1.08,
+      "who": "The Other Lefty",
+      "text": "There is no red wire."
+     },
+     {
+      "at": 2.7,
+      "who": "Lefty",
+      "text": "Then what did I cut?"
+     },
+     {
+      "at": 3.82,
+      "who": "The Other Lefty",
+      "text": "... The lights in the hallway."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-bicker-3.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 4.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Do you even have a badge?"
+     },
+     {
+      "at": 1.56,
+      "who": "Lefty",
+      "text": "Sure I do."
+     },
+     {
+      "at": 2.39,
+      "who": "The Other Lefty",
+      "text": "That's a coaster."
+     },
+     {
+      "at": 3.58,
+      "who": "Lefty",
+      "text": "It's a badge for drinks."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-bicker-4.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 6.9,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "I've got a good feeling about this one."
+     },
+     {
+      "at": 1.67,
+      "who": "The Other Lefty",
+      "text": "You said that about the cruise ship."
+     },
+     {
+      "at": 3.63,
+      "who": "Lefty",
+      "text": "I liked that cruise ship."
+     },
+     {
+      "at": 4.92,
+      "who": "The Other Lefty",
+      "text": "Everybody liked that cruise ship."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-bicker-5.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 6.03,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "What was your record, in the squad?"
+     },
+     {
+      "at": 2.04,
+      "who": "Lefty",
+      "text": "I never lost a bomb."
+     },
+     {
+      "at": 3.29,
+      "who": "The Other Lefty",
+      "text": "Really?"
+     },
+     {
+      "at": 4.03,
+      "who": "Lefty",
+      "text": "I always knew exactly where they went off."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-bicker-6.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 6.37,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Quick question. What does it mean when it hums?"
+     },
+     {
+      "at": 2.06,
+      "who": "The Other Lefty",
+      "text": "It's happy."
+     },
+     {
+      "at": 3.02,
+      "who": "Lefty",
+      "text": "And when it stops humming?"
+     },
+     {
+      "at": 4.27,
+      "who": "The Other Lefty",
+      "text": "Then you won't have any more questions."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-bicker-7.mp3",
+    "dj": "Roxy Fuse and The Other Lefty",
+    "s": 5.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "I think he likes me."
+     },
+     {
+      "at": 1.22,
+      "who": "The Other Lefty",
+      "text": "It's a bomb, madam."
+     },
+     {
+      "at": 2.64,
+      "who": "Roxy Fuse",
+      "text": "He gets hot when I'm near."
+     },
+     {
+      "at": 4.04,
+      "who": "The Other Lefty",
+      "text": "It's a bomb, madam!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-bicker-8.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.47,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "I talk to my bombs. It calms them down."
+     },
+     {
+      "at": 1.96,
+      "who": "The Other Lefty",
+      "text": "What do they say?"
+     },
+     {
+      "at": 3.07,
+      "who": "Lefty",
+      "text": "Mostly just the one word."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-bicker-9.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Can I hold it?"
+     },
+     {
+      "at": 0.99,
+      "who": "The Other Lefty",
+      "text": "No."
+     },
+     {
+      "at": 1.65,
+      "who": "Lefty",
+      "text": "Just for a second?"
+     },
+     {
+      "at": 2.7,
+      "who": "The Other Lefty",
+      "text": "That's what you said about the baby."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-bicker-10.mp3",
+    "dj": "The Other Lefty and Lefty and Roxy Fuse",
+    "s": 5.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Stop breathing on it."
+     },
+     {
+      "at": 1.47,
+      "who": "Lefty",
+      "text": "I'm not breathing on it."
+     },
+     {
+      "at": 2.7,
+      "who": "The Other Lefty",
+      "text": "Then who is breathing on it?"
+     },
+     {
+      "at": 4.36,
+      "who": "Roxy Fuse",
+      "text": "Sorry."
+     }
+    ]
+   }
+  ],
+  "speech": [
+   {
+    "file": "hot-wire-speech-1.mp3",
+    "dj": "The Other Lefty",
+    "s": 15.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Allow me to demonstrate a technique I invented myself. It is elegant. It is fearless. It has saved countless lives, mostly mine. You simply take the wire, very gently, between the finger and the thumb, and then, with absolute confidence, you hand it to a colleague."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-speech-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 14.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "I'm reminded of Vienna. It was winter. The bomb was under the piano, the ambassador was on top of it, and I had nothing but a butter knife and my good looks. So I turned to the ambassador, and I said, madam, whatever happens next, please keep playing."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-speech-3.mp3",
+    "dj": "The Other Lefty",
+    "s": 14.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "The secret to bomb disposal is timing. A true professional can feel it. He senses the moment. He knows, deep in his bones, precisely when it is about to happen, and I can tell you, with complete certainty, that we are all perfectly safe."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-speech-4.mp3",
+    "dj": "The Other Lefty",
+    "s": 14.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Chapter one of my memoirs. I was born on a dark and stormy night, to a mother who was already disappointed. Even as a child, I was magnificent. The other children called me names. Magnificent was one of them. I made them say it again."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-speech-5.mp3",
+    "dj": "The Other Lefty",
+    "s": 13.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "There are those who say I've never finished a story. Slander. I finish all of them. I have a gift for endings. And the ending to this one, which I promise you is extraordinary, begins with a goat, a bishop, and a very small canoe."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-speech-6.mp3",
+    "dj": "Lefty",
+    "s": 12.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Oh! Oh! I remember it! The last rule! The really important one! Okay, everybody listen, because this is the one that saves your life. Whatever you do, and I mean whatever you do, never, ever... hang on. No. That was a recipe for soup."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-speech-7.mp3",
+    "dj": "Lefty",
+    "s": 12.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "So this one time, I'm lying under a bus, and I'm holding a wire, and my boss is yelling, Lefty, don't pull it! And I'm yelling, what? And he's yelling, don't pull it! And I'm yelling, okay, I'll pull it! Anyway, that's how I got into radio."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-speech-8.mp3",
+    "dj": "Lefty",
+    "s": 10.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "You know what I love about this job? The quiet. Just you, and the wire, and your own heartbeat. No boss. No phone calls. No loud noises. Just peace, and calm, and nothing bad ever happening to anybody."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-speech-9.mp3",
+    "dj": "Roxy Fuse",
+    "s": 10.89,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "I dated a bomb technician once. Slow hands. Very focused. He'd look at me, for hours, without blinking, and whisper, don't move. I thought it was romance. Turns out I was sitting on something."
+     }
+    ]
+   }
+  ],
+  "static": [
+   {
+    "file": "hot-wire-static-1.mp3",
+    "dj": "The Other Lefty",
+    "s": 2.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "A touch of static. How very petty."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-static-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Somebody's holding a grudge."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-static-3.mp3",
+    "dj": "Lefty",
+    "s": 1.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "The dead are messing with the wiring!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-static-4.mp3",
+    "dj": "Lefty",
+    "s": 1.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Oh, that's just mean. I love it."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-static-5.mp3",
+    "dj": "Roxy Fuse",
+    "s": 1.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Mmm. That's an ex. I can always tell."
+     }
+    ]
+   }
+  ],
+  "boom": [
+   {
+    "file": "hot-wire-boom-1.mp3",
+    "dj": "Lefty",
+    "s": 0.97,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Was that us?"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-2.mp3",
+    "dj": "Lefty",
+    "s": 0.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "I'm okay!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-3.mp3",
+    "dj": "Lefty",
+    "s": 0.81,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Found it!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-4.mp3",
+    "dj": "Lefty",
+    "s": 1.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "That's the noise! That's the one!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-5.mp3",
+    "dj": "Lefty",
+    "s": 1.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Has anybody seen my hat?"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-6.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Textbook. Wrong textbook."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-7.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "And that's why I stand back here."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-8.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "I did say."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-9.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Somebody open a window."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-10.mp3",
+    "dj": "Roxy Fuse",
+    "s": 1.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Was it good for you, too?"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boom-11.mp3",
+    "dj": "Roxy Fuse",
+    "s": 1.2,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Always so quick."
+     }
+    ]
+   }
+  ],
+  "color": [
+   {
+    "file": "hot-wire-color-1.mp3",
+    "dj": "Lefty",
+    "s": 1.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Gold. Melts beautifully!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-color-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 2.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Mint. After dinner, and after dark."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-color-3.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Purple. Mostly bruise now."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-color-4.mp3",
+    "dj": "Lefty",
+    "s": 1.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Blue! It's never the blue one!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-color-5.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Coral. Extinct."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-color-6.mp3",
+    "dj": "Lefty",
+    "s": 1.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Lime! With a twist!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-color-7.mp3",
+    "dj": "Roxy Fuse",
+    "s": 1.7,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Pink. And now, extra crispy."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-color-8.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Teal. Now charcoal."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-color-9.mp3",
+    "dj": "Lefty",
+    "s": 1.62,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Sand? Not any more. That's a window!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-color-10.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "White. Well. It was."
+     }
+    ]
+   }
+  ],
+  "out": [
+   {
+    "file": "hot-wire-out-1.mp3",
+    "dj": "Lefty",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "They're everywhere! I mean, literally."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-out-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 2.3,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Gone. But so much louder than before."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-out-3.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "I'll write to the family."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-out-4.mp3",
+    "dj": "Lefty",
+    "s": 1.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Can I have their chair?"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-out-5.mp3",
+    "dj": "Roxy Fuse",
+    "s": 1.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "He finally got them all to himself."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-out-6.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Out. Medium rare."
+     }
+    ]
+   }
+  ],
+  "interrupted": [
+   {
+    "file": "hot-wire-interrupted-1.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.2,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "As I was saying."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-interrupted-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 1.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "I hadn't finished!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-interrupted-3.mp3",
+    "dj": "The Other Lefty",
+    "s": 3.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "It interrupted me. It knew I was getting to the good part."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-interrupted-4.mp3",
+    "dj": "The Other Lefty",
+    "s": 6.01,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Every time. Every single time. Thirty years, and nobody has ever heard the end of a story."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-interrupted-5.mp3",
+    "dj": "Lefty",
+    "s": 2.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Sorry, what? I can't hear you. I can't hear anybody."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-interrupted-6.mp3",
+    "dj": "Lefty",
+    "s": 2.17,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "And that... is what I was trying to warn you about."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-interrupted-7.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 2.61,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Where was I?"
+     },
+     {
+      "at": 0.98,
+      "who": "Lefty",
+      "text": "By the window. Now you're by the door."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-interrupted-8.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 4.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "May I please finish one sentence?"
+     },
+     {
+      "at": 2.09,
+      "who": "Lefty",
+      "text": "You just did!"
+     },
+     {
+      "at": 2.99,
+      "who": "The Other Lefty",
+      "text": "... I wasn't ready."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-interrupted-9.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 2.98,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "What were you going to say?"
+     },
+     {
+      "at": 1.09,
+      "who": "The Other Lefty",
+      "text": "I was going to say, get down."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-interrupted-10.mp3",
+    "dj": "The Other Lefty and Roxy Fuse",
+    "s": 2.95,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "That bomb has no manners."
+     },
+     {
+      "at": 1.72,
+      "who": "Roxy Fuse",
+      "text": "No. But what a voice."
+     }
+    ]
+   }
+  ],
+  "first-boom": [
+   {
+    "file": "hot-wire-first-boom-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 3.76,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "And that's a boom! One down!"
+     },
+     {
+      "at": 1.43,
+      "who": "The Other Lefty",
+      "text": "One down what?"
+     },
+     {
+      "at": 2.67,
+      "who": "Lefty",
+      "text": "I don't know. Lunch?"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-first-boom-2.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 3.58,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "So that's what it does!"
+     },
+     {
+      "at": 1.15,
+      "who": "The Other Lefty",
+      "text": "You were in the bomb squad."
+     },
+     {
+      "at": 2.52,
+      "who": "Lefty",
+      "text": "I was in the van."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-first-boom-3.mp3",
+    "dj": "The Other Lefty",
+    "s": 4.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "The first bang of the evening. Remember it fondly. It was the gentle one."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-first-boom-4.mp3",
+    "dj": "Roxy Fuse and The Other Lefty",
+    "s": 4.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "He's a screamer."
+     },
+     {
+      "at": 0.99,
+      "who": "The Other Lefty",
+      "text": "Madam, please."
+     },
+     {
+      "at": 2.24,
+      "who": "Roxy Fuse",
+      "text": "I'm just saying what everybody heard."
+     }
+    ]
+   }
+  ],
+  "last-life": [
+   {
+    "file": "hot-wire-last-life-1.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 4.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Down to the last life. Any final words?"
+     },
+     {
+      "at": 2.8,
+      "who": "Lefty",
+      "text": "Final words? Um. Soup!"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-last-life-2.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 3.81,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "One life left. That's all I ever had!"
+     },
+     {
+      "at": 1.99,
+      "who": "The Other Lefty",
+      "text": "And look what you did with it."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-last-life-3.mp3",
+    "dj": "Roxy Fuse",
+    "s": 2.66,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "One life left. That's when people get interesting."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-last-life-4.mp3",
+    "dj": "The Other Lefty",
+    "s": 3.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "One life left. I'd stop making enemies. Too late, of course."
+     }
+    ]
+   }
+  ],
+  "same-victim": [
+   {
+    "file": "hot-wire-same-victim-1.mp3",
+    "dj": "The Other Lefty",
+    "s": 5.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "The same person again. The wire isn't chasing you. It's just very good at reading a room."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-same-victim-2.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Same person! Twice in a row!"
+     },
+     {
+      "at": 1.54,
+      "who": "The Other Lefty",
+      "text": "Lightning never strikes twice."
+     },
+     {
+      "at": 3.26,
+      "who": "Lefty",
+      "text": "This isn't lightning. This is their friends."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-same-victim-3.mp3",
+    "dj": "Roxy Fuse and Lefty",
+    "s": 4.13,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Him again? With you again?"
+     },
+     {
+      "at": 1.39,
+      "who": "Lefty",
+      "text": "Are you jealous of a bomb, Roxy?"
+     },
+     {
+      "at": 2.97,
+      "who": "Roxy Fuse",
+      "text": "I saw him first."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-same-victim-4.mp3",
+    "dj": "Lefty",
+    "s": 5.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Boomed again! Hey, if you do it one more time, you get a free coffee! ... I'm being told there's no coffee."
+     }
+    ]
+   }
+  ],
+  "clutch": [
+   {
+    "file": "hot-wire-clutch-1.mp3",
+    "dj": "The Other Lefty",
+    "s": 5.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Handed over at the very last second. That's not luck. That's cruelty, with excellent timing."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-clutch-2.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Did you see that? They got rid of it just in time!"
+     },
+     {
+      "at": 2.38,
+      "who": "The Other Lefty",
+      "text": "The other one didn't."
+     },
+     {
+      "at": 3.83,
+      "who": "Lefty",
+      "text": "No. The other one saw it very well."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-clutch-3.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 3.84,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "That was so close!"
+     },
+     {
+      "at": 1.11,
+      "who": "The Other Lefty",
+      "text": "In the squad, we called that a farewell gift."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-clutch-4.mp3",
+    "dj": "Roxy Fuse",
+    "s": 2.69,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Gone right before the big finish. I've dated that."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-clutch-5.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 5.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "The perfect handover. I taught that move."
+     },
+     {
+      "at": 2.66,
+      "who": "Lefty",
+      "text": "You did that move. To me!"
+     },
+     {
+      "at": 3.94,
+      "who": "The Other Lefty",
+      "text": "And you learned so much."
+     }
+    ]
+   }
+  ],
+  "boomerang": [
+   {
+    "file": "hot-wire-boomerang-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "They passed it, and it came straight back!"
+     },
+     {
+      "at": 1.77,
+      "who": "The Other Lefty",
+      "text": "That's called karma."
+     },
+     {
+      "at": 3.16,
+      "who": "Lefty",
+      "text": "I call it returns and exchanges."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boomerang-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 5.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "You gave it away, and they gave it right back. That's not a bomb any more. That's a relationship."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-boomerang-3.mp3",
+    "dj": "Roxy Fuse and Lefty and The Other Lefty",
+    "s": 3.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Return to sender."
+     },
+     {
+      "at": 1.16,
+      "who": "Lefty",
+      "text": "Signed, sealed..."
+     },
+     {
+      "at": 2.13,
+      "who": "The Other Lefty",
+      "text": "Distributed."
+     }
+    ]
+   }
+  ],
+  "haunted": [
+   {
+    "file": "hot-wire-haunted-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Jammed, and then boomed! Who would do that?"
+     },
+     {
+      "at": 1.82,
+      "who": "The Other Lefty",
+      "text": "Somebody dead."
+     },
+     {
+      "at": 2.9,
+      "who": "Lefty",
+      "text": "Ooh. That narrows it down."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-haunted-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 4.68,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Sabotaged from beyond the grave. And people say the dead have no ambition."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-haunted-3.mp3",
+    "dj": "Roxy Fuse",
+    "s": 2.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Jammed at the worst moment. Somebody up there has a type."
+     }
+    ]
+   }
+  ],
+  "never-moved": [
+   {
+    "file": "hot-wire-never-moved-1.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 6.01,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "It never moved. They just held it until it went off."
+     },
+     {
+      "at": 3.13,
+      "who": "Lefty",
+      "text": "I know how that feels. I don't like to let go of things, either."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-never-moved-2.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "You're supposed to give it to somebody!"
+     },
+     {
+      "at": 1.6,
+      "who": "The Other Lefty",
+      "text": "Perhaps they were raised to finish what they started."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-never-moved-3.mp3",
+    "dj": "Roxy Fuse",
+    "s": 3.63,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Held on to him the whole time. Honey, that's how I lost my couch."
+     }
+    ]
+   }
+  ],
+  "marathon": [
+   {
+    "file": "hot-wire-marathon-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "That went around forever! Everybody touched it!"
+     },
+     {
+      "at": 2.25,
+      "who": "The Other Lefty",
+      "text": "I'll be washing my hands. Both of them. Unlike some."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-marathon-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 5.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "All the way around, everybody's fingerprints on it, and not one witness. I'm so proud."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-marathon-3.mp3",
+    "dj": "Roxy Fuse",
+    "s": 3.5,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Look at that. Passed around the whole room, and still the hottest thing in it."
+     }
+    ]
+   }
+  ],
+  "first-spark": [
+   {
+    "file": "hot-wire-first-spark-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "What happens when you're out?"
+     },
+     {
+      "at": 1.22,
+      "who": "The Other Lefty",
+      "text": "You come back as a Spark, and ruin somebody's evening."
+     },
+     {
+      "at": 4.67,
+      "who": "Lefty",
+      "text": "So... same as before?"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-first-spark-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 4.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "We have our first Spark. They're dead, they're bored, and they know who did it. Sleep well."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-first-spark-3.mp3",
+    "dj": "Roxy Fuse and Lefty",
+    "s": 3.81,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Out of the game, and they can still mess with everybody."
+     },
+     {
+      "at": 2.76,
+      "who": "Lefty",
+      "text": "That's my uncle!"
+     }
+    ]
+   }
+  ],
+  "two-left": [
+   {
+    "file": "hot-wire-two-left-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 6.95,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Only two left! Who's it going to?"
+     },
+     {
+      "at": 1.76,
+      "who": "The Other Lefty",
+      "text": "There are two of them, Lefty."
+     },
+     {
+      "at": 3.41,
+      "who": "Lefty",
+      "text": "Don't spoil it!"
+     },
+     {
+      "at": 4.33,
+      "who": "The Other Lefty",
+      "text": "... I called you Lefty. Nobody heard that."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-two-left-2.mp3",
+    "dj": "The Other Lefty",
+    "s": 6.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Two left. No alliances, no hiding, nobody else to blame. In my line of work, we call that a marriage."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-two-left-3.mp3",
+    "dj": "Roxy Fuse and The Other Lefty",
+    "s": 3.89,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Just the two of them now. And him."
+     },
+     {
+      "at": 1.77,
+      "who": "The Other Lefty",
+      "text": "Who?"
+     },
+     {
+      "at": 2.46,
+      "who": "Roxy Fuse",
+      "text": "The bomb. I give it a week."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-two-left-4.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Look, there's only two of them! Just like us!"
+     },
+     {
+      "at": 1.96,
+      "who": "The Other Lefty",
+      "text": "Only one of them survives."
+     },
+     {
+      "at": 3.8,
+      "who": "Lefty",
+      "text": "... Why are you looking at me?"
+     }
+    ]
+   }
+  ],
+  "between": [
+   {
+    "file": "hot-wire-between-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "I'm the real Lefty."
+     },
+     {
+      "at": 1.08,
+      "who": "The Other Lefty",
+      "text": "Name one bomb you've defused."
+     },
+     {
+      "at": 3.06,
+      "who": "Lefty",
+      "text": "Kevin."
+     },
+     {
+      "at": 3.75,
+      "who": "The Other Lefty",
+      "text": "... You named it?"
+     },
+     {
+      "at": 4.79,
+      "who": "Lefty",
+      "text": "You didn't?"
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-2.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.7,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "I failed the bomb squad exam."
+     },
+     {
+      "at": 1.48,
+      "who": "The Other Lefty",
+      "text": "What was the question?"
+     },
+     {
+      "at": 2.93,
+      "who": "Lefty",
+      "text": "It wasn't a question. It was a bomb."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-3.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Hold up your hand. How many fingers?"
+     },
+     {
+      "at": 2.54,
+      "who": "Lefty",
+      "text": "Enough."
+     },
+     {
+      "at": 3.25,
+      "who": "The Other Lefty",
+      "text": "That's not a number."
+     },
+     {
+      "at": 4.65,
+      "who": "Lefty",
+      "text": "It is to me."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-4.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.2,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "What's the third rule? It's on the tip of my tongue."
+     },
+     {
+      "at": 2.24,
+      "who": "The Other Lefty",
+      "text": "Don't put it on your tongue."
+     },
+     {
+      "at": 3.76,
+      "who": "Lefty",
+      "text": "No... that was the fourth one."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-5.mp3",
+    "dj": "Roxy Fuse and Lefty",
+    "s": 4.99,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "I've been texting the bomb."
+     },
+     {
+      "at": 1.41,
+      "who": "Lefty",
+      "text": "What does he say?"
+     },
+     {
+      "at": 2.36,
+      "who": "Roxy Fuse",
+      "text": "He says he's busy tonight, but he's free in pieces."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-6.mp3",
+    "dj": "Roxy Fuse and Lefty and The Other Lefty",
+    "s": 5.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Will the real Lefty please kiss me?"
+     },
+     {
+      "at": 1.76,
+      "who": "Lefty",
+      "text": "That's me!"
+     },
+     {
+      "at": 2.57,
+      "who": "The Other Lefty",
+      "text": "That is unquestionably me."
+     },
+     {
+      "at": 4.36,
+      "who": "Roxy Fuse",
+      "text": "Mm-mm. The real one would have run."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-7.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "I sent my bomb squad jacket to the cleaners."
+     },
+     {
+      "at": 2.25,
+      "who": "The Other Lefty",
+      "text": "And?"
+     },
+     {
+      "at": 2.95,
+      "who": "Lefty",
+      "text": "They evacuated the block."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-8.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 5.3,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "How did you survive that long in the squad?"
+     },
+     {
+      "at": 2.35,
+      "who": "Lefty",
+      "text": "I called in sick a lot."
+     },
+     {
+      "at": 3.65,
+      "who": "The Other Lefty",
+      "text": "With what?"
+     },
+     {
+      "at": 4.58,
+      "who": "Lefty",
+      "text": "Bombs."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-9.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 6.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "My mom says I'm the real Lefty."
+     },
+     {
+      "at": 1.65,
+      "who": "The Other Lefty",
+      "text": "My mother says the same thing."
+     },
+     {
+      "at": 3.42,
+      "who": "Lefty",
+      "text": "... Is your mom's name Doris?"
+     },
+     {
+      "at": 4.83,
+      "who": "The Other Lefty",
+      "text": "... We are not doing this on the air."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-10.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Do you want to hear a bomb joke?"
+     },
+     {
+      "at": 1.45,
+      "who": "The Other Lefty",
+      "text": "No."
+     },
+     {
+      "at": 2.11,
+      "who": "Lefty",
+      "text": "It kills."
+     },
+     {
+      "at": 2.89,
+      "who": "The Other Lefty",
+      "text": "I said no."
+     },
+     {
+      "at": 3.84,
+      "who": "Lefty",
+      "text": "The delivery is dangerous."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-11.mp3",
+    "dj": "The Other Lefty",
+    "s": 6.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "People ask what I miss about the squad. The danger. The glory. Several colleagues. Most of a garage."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-12.mp3",
+    "dj": "Lefty",
+    "s": 4.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "I still do bomb squad stuff at home. Last week I got the toaster to surrender."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-13.mp3",
+    "dj": "The Other Lefty",
+    "s": 6.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Look at whoever's in front. Now look at the wire. I'm not telling you what to do. I'm just telling you where to look."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-between-14.mp3",
+    "dj": "Roxy Fuse",
+    "s": 5.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Somebody here passes the wire to their crush every time. You think nobody noticed. They noticed."
+     }
+    ]
+   }
+  ],
+  "winner": [
+   {
+    "file": "hot-wire-winner-1.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 7.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "We have a survivor. Steady hands, cold heart. You'd have done well in the squad."
+     },
+     {
+      "at": 4.85,
+      "who": "Lefty",
+      "text": "Do they get my job?"
+     },
+     {
+      "at": 5.93,
+      "who": "The Other Lefty",
+      "text": "They've had your job since Tuesday."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-winner-2.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 5.62,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "You won! I remembered the third rule!"
+     },
+     {
+      "at": 1.67,
+      "who": "The Other Lefty",
+      "text": "At last. What is it?"
+     },
+     {
+      "at": 3.25,
+      "who": "Lefty",
+      "text": "Have fun!"
+     },
+     {
+      "at": 4.04,
+      "who": "The Other Lefty",
+      "text": "... People died, Lefty."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-winner-3.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 3.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "The winner! Still got all your fingers?"
+     },
+     {
+      "at": 1.7,
+      "who": "The Other Lefty",
+      "text": "Count them. Then count his."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-winner-4.mp3",
+    "dj": "Roxy Fuse and Lefty",
+    "s": 5.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Congratulations. You survived him. Nobody survives him."
+     },
+     {
+      "at": 3.44,
+      "who": "Lefty",
+      "text": "I survived him!"
+     },
+     {
+      "at": 4.49,
+      "who": "Roxy Fuse",
+      "text": "You were in the van, sweetie."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-winner-5.mp3",
+    "dj": "The Other Lefty",
+    "s": 3.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Last one standing. Everybody else is a smell."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-winner-6.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 3.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "A fine performance. I'd shake your hand."
+     },
+     {
+      "at": 2.65,
+      "who": "Lefty",
+      "text": "He can't. It's in Vienna."
+     }
+    ]
+   }
+  ],
+  "winner-last-life": [
+   {
+    "file": "hot-wire-winner-last-life-1.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 6.48,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "One life left, and still they won."
+     },
+     {
+      "at": 2.19,
+      "who": "Lefty",
+      "text": "That's the most dangerous person in the room!"
+     },
+     {
+      "at": 4.11,
+      "who": "The Other Lefty",
+      "text": "No. That's everybody they passed it to."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-winner-last-life-2.mp3",
+    "dj": "Lefty",
+    "s": 4.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "Down to the last life, and they won it! I'm crying! Or it's the smoke! It's mostly the smoke!"
+     }
+    ]
+   }
+  ],
+  "winner-clean": [
+   {
+    "file": "hot-wire-winner-clean-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 4.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "They never blew up! Not once!"
+     },
+     {
+      "at": 1.44,
+      "who": "The Other Lefty",
+      "text": "Not a scorch mark. Search their pockets."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-winner-clean-2.mp3",
+    "dj": "Roxy Fuse",
+    "s": 3.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Never got burned once. Beautiful. Now I don't trust you at all."
+     }
+    ]
+   }
+  ]
  }
 }
