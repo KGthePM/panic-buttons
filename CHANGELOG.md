@@ -2,6 +2,10 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.2.1 (2026-12-24)
+- The host's crown button now says when to press and hold, in the games where a tap doesn't open it.
+- Camping mode on Linux: the computer makes its own wifi, so you can play with no internet. It's brand new, so try it at home first.
+
 ## 0.2.0 (2026-12-24)
 - Start the game with a double-click: Start-Windows, Start-Mac or Start-Linux.
 - The game checks for a new version when it starts, and asks before updating.
