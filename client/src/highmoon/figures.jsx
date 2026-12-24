@@ -6,15 +6,17 @@ export const REACH = 58; // from there to the end of the gun
 
 // Feet at 0,0, about 135 tall with the hat, facing right. pose: still (hand near
 // the holster), up (gun drawn, nobody knows for whom), aim, zapped, slow, jar
-// (banging on the glass), face (for buttons: no legs, no arm).
+// (banging on the glass), ride (sitting, one leg down the near side, gun in the
+// air), face (for buttons: no legs, no arm).
 // aim: degrees, 0 is straight ahead, 90 is down.
 export function Outlaw({ color, pose = 'still', aim = 0 }) {
-  const gun = pose === 'up' || pose === 'aim';
-  const arm = { up: -38, aim, zapped: -120, slow: 50, jar: -30 }[pose] ?? 74;
+  const gun = ['up', 'aim', 'ride'].includes(pose);
+  const arm = { up: -38, ride: -16, aim, zapped: -120, slow: 50, jar: -30 }[pose] ?? 74;
   const limb = (d) => <><path d={d} stroke={INK} strokeWidth="13" fill="none" /></>;
   return (
     <g className={`hm-fig ${pose}`} {...line}>
-      {pose !== 'face' && <>{limb('M-8 -34 L-10 0 H0')}{limb('M11 -34 L13 0 H23')}</>}
+      {pose === 'ride' && limb('M2 -30 Q20 -14 10 26 H23')}
+      {!['face', 'ride'].includes(pose) && <>{limb('M-8 -34 L-10 0 H0')}{limb('M11 -34 L13 0 H23')}</>}
       <g className="hm-body">
         <path d="M-13 -100 Q-24 -122 -21 -134 M19 -100 Q32 -120 30 -132" fill="none" />
         <circle cx="-21" cy="-136" r="6" fill={color} /><circle cx="30" cy="-134" r="6" fill={color} />
@@ -71,21 +73,35 @@ export function Sheriff({ mood = 'still', broom = false }) {
 export const STAR = { x: 34, y: -42 }; // where the sheriff's zap comes from
 
 // The prize: feet at 0,0, 190 wide and 150 tall, facing right, in a bubble helmet.
+// children: whatever is on its back, over the body but behind the head.
 export function Cow({ children }) {
   return (
     <g className="hm-cow" {...line}>
       <path d="M-52 -40 V-2 M-26 -36 V-2 M26 -36 V-2 M50 -40 V-2" stroke={INK} strokeWidth="19" /><path d="M-52 -40 V-8 M-26 -36 V-8 M26 -36 V-8 M50 -40 V-8" stroke="#FFFDF5" strokeWidth="8" />
       <path className="hm-tail" d="M-70 -84 Q-98 -78 -94 -46" fill="none" /><circle cx="-94" cy="-42" r="7" fill="#7B4C8C" />
-      {children}
       <path d="M-74 -62 Q-78 -100 -40 -102 H36 Q68 -100 66 -64 Q64 -28 30 -30 H-40 Q-72 -28 -74 -62 Z" fill="#FFFDF5" />
       <path d="M-44 -101 Q-52 -74 -28 -70 Q-6 -72 -10 -101 Z M8 -31 Q4 -56 26 -56 Q46 -52 38 -31 Z M-73 -58 Q-56 -58 -54 -44 Q-56 -34 -64 -36 Q-74 -44 -73 -58 Z" fill="#7B4C8C" strokeWidth="4" />
       <path d="M-20 -30 Q-18 -16 -8 -16 Q2 -16 4 -30 Z" fill="#FF9FB6" strokeWidth="4" />
+      {children}
       <path d="M64 -128 L58 -146 M92 -128 L98 -146" /><circle cx="57" cy="-149" r="6" fill="#6CF5B0" strokeWidth="4" /><circle cx="99" cy="-149" r="6" fill="#6CF5B0" strokeWidth="4" />
       <path d="M56 -118 Q56 -132 78 -132 Q100 -132 100 -118 L104 -92 Q102 -76 80 -76 Q56 -76 54 -92 Z" fill="#FFFDF5" />
       <path d="M56 -96 Q80 -106 104 -96 Q106 -76 80 -76 Q54 -76 56 -96 Z" fill="#FF9FB6" strokeWidth="4" />
       <g fill={INK} stroke="none"><circle cx="70" cy="-113" r="5" /><circle cx="90" cy="-113" r="5" /><circle cx="73" cy="-88" r="3" /><circle cx="88" cy="-88" r="3" /></g>
       <circle cx="79" cy="-104" r="43" fill="#BFF1FF" fillOpacity="0.28" stroke="#FFFDF5" strokeWidth="5" />
     </g>
+  );
+}
+
+// The space cow with one or two outlaws (their colors) in the saddle, the first
+// one in front. About 210 tall.
+export function Riders({ colors }) {
+  const two = colors.length > 1;
+  const seats = two ? [-4, -48] : [-20];
+  return (
+    <Cow>
+      {colors.length > 0 && <path d={two ? 'M-76 -100 Q-28 -112 26 -100 L22 -65 H-70 Z' : 'M-56 -100 Q-18 -112 20 -100 L16 -65 H-50 Z'} fill="#B4623A" />}
+      {colors.slice(0, 2).map((color, i) => <g key={i} transform={`translate(${seats[i]} ${two ? -84 : -80}) scale(${two ? 0.8 : 0.9})`}><Outlaw color={color} pose="ride" /></g>).reverse()}
+    </Cow>
   );
 }
 
