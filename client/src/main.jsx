@@ -9,6 +9,7 @@ import './sewer/sewer.css';
 import './dontmove/dontmove.css';
 import './mayday/mayday.css';
 import './rocket/rocket.css';
+import './highmoon/highmoon.css';
 import TvApp from './tv/TvApp.jsx';
 import PhoneApp from './play/PhoneApp.jsx';
 

@@ -21,6 +21,10 @@ import PhoneLastRocketOut from './rocket/PhoneLastRocketOut.jsx';
 import TvLastRocketOut, { PlanetLobby } from './rocket/TvLastRocketOut.jsx';
 import { listenLastRocketOut } from './rocket/events.js';
 import { howToJump, runTitle } from './rocket/rocket-ui.js';
+import PhoneHighMoon from './highmoon/PhoneHighMoon.jsx';
+import TvHighMoon, { TownLobby } from './highmoon/TvHighMoon.jsx';
+import { listenHighMoon } from './highmoon/events.js';
+import { bountyTitle, howToDraw } from './highmoon/moon-ui.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -93,6 +97,20 @@ export const GAMES = [
     // Every tap on the screen is a jump or a slip, so the crown takes a hold.
     holdRemote: (st) => ['READY', 'JUMP', 'SPLASH'].includes(st.phase),
     skipLabel: (st) => (st.phase === 'JUMP' ? 'End the wait' : 'Skip ahead'),
+  },
+  {
+    id: 'high-moon', name: 'High Moon', range: '3 to 10 players',
+    tag: 'Wait for the bell, then zap a friend before they zap you.',
+    icon: icon('M38 4 A28 28 0 1 0 60 44 A25 25 0 0 1 38 4 Z M49 10 L52 19 L61 22 L52 25 L49 34 L46 25 L37 22 L46 19 Z'),
+    Phone: PhoneHighMoon,
+    Tv: TvHighMoon,
+    LobbyArt: TownLobby,
+    listen: listenHighMoon,
+    howTo: howToDraw,
+    title: (st) => `High Moon, ${bountyTitle(st)}`,
+    // Reaching for a target mustn't open the host's menu, so the crown takes a hold.
+    holdRemote: (st) => ['READY', 'DRAW', 'REPLAY'].includes(st.phase),
+    skipLabel: (st) => (st.phase === 'DRAW' ? 'End the wait' : 'Skip ahead'),
   },
 ];
 export const gameOf = (st) => GAMES.find((g) => g.id === st?.mode) ?? null;

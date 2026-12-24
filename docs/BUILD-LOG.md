@@ -2,6 +2,34 @@
 
 Newest first.
 
+## 2026-12-23: High Moon Phase 2, screens and sound
+
+**Done**
+- **Playable from the menu**, with Bounties and Gentle mode in the settings. Screens and sounds are in `client/src/highmoon/`. All six games can now be played.
+- **Phone:** the same circle as on the TV, dark with "Hands off", then lit at the bell. "You fired at Ben", who zapped you (in their color), the jar with its Rattle button, and the big red ZAP in the duel.
+- **TV:** main street at dusk, the outlaws around the space cow, two suns that creep together, and the sheriff, who is the bell. Then the replay: numbered shots, one line of text for each, shields, TOO SLOW, and jars along the top. The duel up close, the ride into the suns, points and awards.
+- **Sound:** all synthesized, no files. Wind and a clock that ticks on every phone at once, then the bell.
+- What the screens work out themselves is in `moon-state.js`, with tests.
+
+**Decided while building**
+- **You are the shield button.** Your own place in the circle says Shield, so there is no separate button to find.
+- **The buttons keep their place for the whole bounty.** Whoever is gone leaves an empty spot.
+- **The suns never quite meet until the bell,** so they give nothing away.
+- **A rattle shakes all the jars,** or the TV would show who did it. The jar's +1 is only on their own phone until the points come up.
+- **Grudges:** a button says "Got you last time", and the TV says "Payback!" when you get them back. A phone or TV that reloads forgets them.
+- **Firing early shows once the server says so,** not at once like a slip in Last Rocket Out: on slow wifi it may not count.
+- **The only change on the server:** `REPLAY` is exported, so a test can compare the timing.
+
+**Tested in Chrome:** full games with 3 (Gentle), 6 and 10 players, two of them phones that tap by themselves and the rest bots, on a normal and a 320 px phone. With early shots, fake outs, rattles, shields, a pause, and the host's crown (a hold opens it). No errors in the last version. `npm test` (277).
+
+**Not tested:** real phones and people, and nobody has listened to the sounds. Not seen on screen: Sundown, a tie in the duel, the sheriff getting everybody, a shared cow, "Payback!", a slip in a Gentle duel, a phone that drops, and somebody leaving halfway. The other games' browser runs were not repeated.
+
+**How to test:** build, start, open `/tv`, pick High Moon, add bots.
+
+**To take it out:** `client/src/highmoon/`, `server/modes/high-moon.js`, its two tests and the simulator, plus its lines in `games.jsx`, `store.js`, `main.jsx`, `server/modes/index.js` and `package.json`.
+
+**Next:** people play both new games.
+
 ## 2026-12-23: High Moon Phase 1, the game on the server
 
 **Done**

@@ -12,25 +12,21 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
-| **High Moon** | **Phase 1 done:** rules, bots, tests, simulator. Not on the menu yet. **Next: Phase 2,** screens and sound | `SPEC-high-moon.md` (the box at the top wins) |
+| **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 
-The steps for the two new games are in `PLAN-new-games.md`. Both get built first, then people test them (Dec 23). Not every game may make the final cut.
+The steps for the two new games are in `PLAN-new-games.md`. Both are built; **next, people test them** (Dec 23). Not every game may make the final cut.
 
 ## Prompt for the next chat
 
 ```
-We're continuing Panic Buttons in this repo. The first five games and
-the music radio are built and playable. High Moon has its rules on the server.
-Read docs/HANDOFF.md, docs/PLAN-new-games.md, docs/SPEC-high-moon.md (the box at the
-top wins), the High Moon Phase 1 and Last Rocket Out Phase 2 entries in
-docs/BUILD-LOG.md, and section 2 (pack rules) of docs/PLAN-panic-buttons.md.
-This chat: High Moon, Phase 2 only. Phone, TV and sound, and its line in
-client/src/games.jsx. The build log entry lists every message. client/src/rocket/
-shows how a game is put together; High Moon must look and feel different: it's about
-who you pick and who picked you. Then update the build log and this handoff, commit,
-merge into main, and stop.
-Later: people test both new games, the rest of the dev controls ("Next up"), and what
-came out of playing on real phones ("Waiting on the owner").
+We're continuing Panic Buttons in this repo. All six games and the music
+radio are built and playable. Read docs/HANDOFF.md and docs/PLAN-new-games.md.
+People have played Last Rocket Out and High Moon. What they said: [notes here].
+Read the ⏱ lines in the server log, then tell me per game: keep, change or drop, and
+what you'd fix first. For a game that stays, read the box at the top of its spec and
+its entries in docs/BUILD-LOG.md before changing it. Then update the build log and
+this handoff, commit, merge into main, and stop.
+Not played yet? Then the rest of the dev controls ("Next up") is the next job.
 ```
 
 ## Done Dec 23: the PC can host
@@ -107,6 +103,7 @@ Shuffle is at the top of the stations, on the phone and the PC. Off at first, an
 | Sewer Slap | Sugar Rush |
 | Mayday | Tick Tock FM |
 | Don't Move | Night Shift, silent from Ready until the race is over |
+| High Moon | Heavy Boots, silent from the stare down until the replay is over |
 
 ## Later: a show host
 The radio DJs are done: use the same voices and player for more moments. The owner wants a voice that introduces the games, with random interludes tied to what players do (Dec 22). `duckMusic(true)` in `client/src/audio/music.js` already turns the music down while somebody talks; the DJs use it.
@@ -127,7 +124,9 @@ The radio DJs are done: use the same voices and player for more moments. The own
 
 ## Waiting on the owner
 - [ ] Try hosting from the PC. Is the crown easy to find, and does it go away soon enough (3 seconds)?
-All the games but High Moon's screens are built. Last Rocket Out gets its real test together with High Moon, but playing it sooner is fine:
+All six games are built. Last Rocket Out and High Moon get their real test together:
+- [ ] Play High Moon. Does everybody get that they are their own shield? Can you find your victim in time with 8 or more? Is the replay fun or too long, is out for firing early too harsh, are there enough fake outs? Is the bell loud enough on the phones, and does it ring everywhere at once? Read the ⏱ lines afterwards.
+- [ ] Do High Moon and Last Rocket Out feel too much alike? Then keep the better one.
 - [ ] Play Last Rocket Out. Does the sudden quiet work as a signal, on the TV and on the phones? Is a slip too harsh, are there too many burps once there are Spectators, is 3 runs the right length? Are nine rocks big enough on a small phone? Read the ⏱ lines afterwards.
 - [ ] Play Sewer Slap again without Yanks. Is it easier now, or are the pops still too quick? Is there enough to do with only your own phone? Do big slaps register, are the rumble and bonk loud enough, is 3 minutes long enough, and is the golden one too fast?
 - [ ] Play Don't Move on Hard, and get caught on purpose. Is Hard hard enough now, is the whistle fun, is the boost for the closest call too much, does the laser sound right? Is Extra hard fun or too much? Items: which one is best, do they come too often, can you tap one while holding? Try the Handicap: is 3 seconds long enough, and 10 to pick?
@@ -148,7 +147,7 @@ All the games but High Moon's screens are built. Last Rocket Out gets its real t
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 266 pass
+npm test                                 # 277 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

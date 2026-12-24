@@ -46,7 +46,7 @@ const QUIET = { sundown: 2, share: 3, duel: 2 };
 //   stopped  only two were left, so it didn't count
 //   miss     a tie in the duel
 const STEP = { zap: 1_000, blocked: 800, miss: 800, shield: 400, slow: 500, gone: 500, stopped: 400 };
-const REPLAY = { intro: 700, steps: 7_000, jars: 1_800, nothing: 1_000, sundown: 2_500 };
+export const REPLAY = { intro: 700, steps: 7_000, jars: 1_800, nothing: 1_000, sundown: 2_500 };
 
 const SILENT = { silent: true };
 const ignore = () => SILENT; // taps that cross a phase change are normal
