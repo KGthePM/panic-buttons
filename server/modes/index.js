@@ -5,5 +5,6 @@ import { sewerSlapMode } from './sewer-slap.js';
 import { dontMoveMode } from './dont-move.js';
 import { maydayMode } from './mayday.js';
 import { lastRocketOutMode } from './last-rocket-out.js';
+import { highMoonMode } from './high-moon.js';
 
-export const modes = { [hotWireMode.id]: hotWireMode, [sewerSlapMode.id]: sewerSlapMode, [dontMoveMode.id]: dontMoveMode, [maydayMode.id]: maydayMode, [lastRocketOutMode.id]: lastRocketOutMode };
+export const modes = { [hotWireMode.id]: hotWireMode, [sewerSlapMode.id]: sewerSlapMode, [dontMoveMode.id]: dontMoveMode, [maydayMode.id]: maydayMode, [lastRocketOutMode.id]: lastRocketOutMode, [highMoonMode.id]: highMoonMode };

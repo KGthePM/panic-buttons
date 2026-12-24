@@ -94,6 +94,12 @@ export function signalNow(room, w) {
   w.extra = null;
   setNext(room, w, { at: Math.max(Date.now(), w.fakes.at(-1)?.until ?? 0) + LEAD, fake: false });
 }
+// The round is over before the signal: nothing that was planned comes any more.
+// Early taps made before now can still be judged.
+export function stopWait(w) {
+  w.next = null;
+  w.extra = null;
+}
 
 // ---------- taps ----------
 // A tap while the phone still showed "wait". at: server time of the tap, as the

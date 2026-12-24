@@ -12,7 +12,7 @@ Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of e
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
-| **High Moon** | Spec reviewed Dec 23, not built. **Next: Phase 1.** Reuses `server/engine/quick-tap.js` | `SPEC-high-moon.md` (the box at the top wins) |
+| **High Moon** | **Phase 1 done:** rules, bots, tests, simulator. Not on the menu yet. **Next: Phase 2,** screens and sound | `SPEC-high-moon.md` (the box at the top wins) |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both get built first, then people test them (Dec 23). Not every game may make the final cut.
 
@@ -20,17 +20,17 @@ The steps for the two new games are in `PLAN-new-games.md`. Both get built first
 
 ```
 We're continuing Panic Buttons in this repo. The first five games and
-the music radio are built and playable. Now the last new one: High Moon.
+the music radio are built and playable. High Moon has its rules on the server.
 Read docs/HANDOFF.md, docs/PLAN-new-games.md, docs/SPEC-high-moon.md (the box at the
-top wins), the newest entries in docs/BUILD-LOG.md, and section 2 (pack rules) of
-docs/PLAN-panic-buttons.md.
-This chat: High Moon, Phase 1 only. The rules on the server with bots, tests and a
-simulator, no screens. It uses server/engine/quick-tap.js; Last Rocket Out
-(server/modes/last-rocket-out.js) shows how. Leave it out of client/src/games.jsx until
-Phase 2. The menu already has room for it. Then update the build log and this handoff,
-commit, merge into main, and stop.
-Later: High Moon Phase 2, the rest of the dev controls ("Next up"), and what came out of
-playing on real phones ("Waiting on the owner").
+top wins), the High Moon Phase 1 and Last Rocket Out Phase 2 entries in
+docs/BUILD-LOG.md, and section 2 (pack rules) of docs/PLAN-panic-buttons.md.
+This chat: High Moon, Phase 2 only. Phone, TV and sound, and its line in
+client/src/games.jsx. The build log entry lists every message. client/src/rocket/
+shows how a game is put together; High Moon must look and feel different: it's about
+who you pick and who picked you. Then update the build log and this handoff, commit,
+merge into main, and stop.
+Later: people test both new games, the rest of the dev controls ("Next up"), and what
+came out of playing on real phones ("Waiting on the owner").
 ```
 
 ## Done Dec 23: the PC can host
@@ -127,7 +127,7 @@ The radio DJs are done: use the same voices and player for more moments. The own
 
 ## Waiting on the owner
 - [ ] Try hosting from the PC. Is the crown easy to find, and does it go away soon enough (3 seconds)?
-All the games but High Moon are built. Last Rocket Out gets its real test together with High Moon, but playing it sooner is fine:
+All the games but High Moon's screens are built. Last Rocket Out gets its real test together with High Moon, but playing it sooner is fine:
 - [ ] Play Last Rocket Out. Does the sudden quiet work as a signal, on the TV and on the phones? Is a slip too harsh, are there too many burps once there are Spectators, is 3 runs the right length? Are nine rocks big enough on a small phone? Read the ⏱ lines afterwards.
 - [ ] Play Sewer Slap again without Yanks. Is it easier now, or are the pops still too quick? Is there enough to do with only your own phone? Do big slaps register, are the rumble and bonk loud enough, is 3 minutes long enough, and is the golden one too fast?
 - [ ] Play Don't Move on Hard, and get caught on purpose. Is Hard hard enough now, is the whistle fun, is the boost for the closest call too much, does the laser sound right? Is Extra hard fun or too much? Items: which one is best, do they come too often, can you tap one while holding? Try the Handicap: is 3 seconds long enough, and 10 to pick?
@@ -148,7 +148,7 @@ All the games but High Moon are built. Last Rocket Out gets its real test togeth
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 238 pass
+npm test                                 # 266 pass
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

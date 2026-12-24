@@ -26,6 +26,20 @@ Lines marked **[default]** are choices the owner can change. Open questions are 
 > - **Away when a bounty starts:** in from the next one. Late joiners too. **Pause:** the draw starts over, unharmed.
 > - Level at the end: whoever won more bounties, then they share it.
 >
+> **Settled while building Phase 1**
+> - **The sheriff leaves only two:** the draw is cut short at once and the duel comes next. Early taps that arrive in the next 0.4 s still count, so two people who fall for the same fake out both go.
+> - **A phone that hadn't heard the bell yet can't be early.** On slow wifi you'd hear the TV's bell, tap, and be out for it.
+> - **Within 10 ms counts as the same moment, shields included:** the shield is up in time.
+> - **An action that can't count isn't used up** (the sheriff just got your target, no shield left): the phone is told and you tap again.
+> - **The sheriff got everybody twice in a row** counts as two quiet draws. Otherwise people who keep hammering replay forever.
+> - **Sharing the bounty splits the points** of the places they fill, as in Last Rocket Out: 8 each for two.
+> - **Fake outs, 1 in 3 and never two in a row:** 1 in 2 after a stare down without one, 0 after one with. That is exactly 1 in 3 for every draw. It also means the draw after one is safe, unless a jar rattles.
+> - **A rattle earns one point,** however many it catches. Whoever the sheriff just zapped may rattle in the same draw.
+> - **Gentle mode:** firing early costs the draw whose bell you're waiting for. You can't shield either.
+> - **Points show up after the replay,** or the score gives it away.
+> - **Somebody leaves during a draw:** it starts over, as after a pause.
+> - **Grudge** for the end screen: who shot most often at the same person (at least 3 times).
+>
 > **Look and sound**
 > - **The sheriff must not look like the Night Watchman.** Both are old robots that zap people. The Watchman is tall and thin with one eye, so the sheriff is short and round: a bell on legs with a tin star and a big moustache.
 > - Aliens in the player colors, built like the Don't Move runners (bean, black outline), with a hat and antennae.

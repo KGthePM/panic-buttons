@@ -2,6 +2,50 @@
 
 Newest first.
 
+## 2026-12-23: High Moon Phase 1, the game on the server
+
+**Done**
+- **Rules** (`server/modes/high-moon.js`): bounties, stare downs, fake outs, the bell, shots in tap order, shields, the sheriff, the duel, jars and rattles, Sundown, scoring, Gentle mode, bots with grudges.
+- **Simulator** (`scripts/sim-high-moon.mjs`, add `gentle`).
+- `quick-tap.js` got one small addition, `stopWait`. No changes to `Room.js`.
+- The ⏱ lines leave the bots out here.
+
+**Also fixed, Last Rocket Out:** pausing and then tapping "Skip ahead" froze the game for good.
+
+**Changes from the spec:** "Settled while building Phase 1" in the box at the top of it.
+
+**Simulated,** 200 games each. One bounty takes 33 s with 3 players, 49 s with 6 and 64 s with 10; a game of 3 bounties 2.0, 2.8 and 3.6 minutes. That's 2 to 4 draws per bounty.
+- **Always shielding first** wins 40% with 3 players (fair is 33), 23% with 6 (17) and 14% with 10 (10). As the review said.
+- **What becomes of the taps:** about 4 in 10 zap somebody, 3 in 10 are too slow, 1 in 10 hits somebody who is already gone. Sundown and shared bounties practically never happen.
+- **One person against bots** wins 49% with 3 players, 21% with 6, 13% with 10.
+
+**Tested:** `npm test` (266), with full games of 3, 6 and 10 fake players on slow wifi, and one bounty over real sockets with 3 fake phones and 2 bots.
+
+**Not tested:** real phones and people.
+
+**How to test:** `npm test`, or `node scripts/sim-high-moon.mjs`. It isn't on the menu: the server knows the game, `client/src/games.jsx` doesn't.
+
+**Next, Phase 2 (screens and sound).** What the server sends:
+- Phases: READY (into the circle), DRAW (stare down and bell in one), REPLAY, RIDE (off on the cow, standings), GAME_END.
+- `room:state`: `bounties`, `bountiesWon`, `circle` (ids in the TV's order, the same all bounty), `alive`, `out` [{ id, place, by }] (`by` null: the sheriff), `draws`, `duel`, `sundown`, `from` (the stare down began; taps in the first second don't count), `fake`, `bell` { n, at, until, duel }, `over` (the sheriff ended this draw: ignore taps), `drawn` (who has acted), `jammed` (Gentle), `result`, `next` (REPLAY only: draw, duel or ride), `order` (RIDE: id, place, points), `end` { winners, stats, grudge, order }.
+- `result` (REPLAY, RIDE): `duel`, `before` (who was in at the start of the draw), `sheriff`, `back` (the sheriff got everybody, so they're all back), `steps`, `ms`, `gone`, `fastest`, `deltas`, `sundown` (it starts now). Null if somebody just left.
+- `result.steps`: { id, target, t, what, from }. `target` is an id or 'shield' (in the duel the rival's id), `t` ms after the bell, `from` ms into the replay. `what`: zap, blocked, shield, slow (TOO SLOW), gone (target already in a jar), stopped (only two left), miss (a tie in the duel).
+- **Where the replay is:** `result.ms` minus the time left on the timer. True for the TV and the phones, also after a pause. In REPLAY `alive` and `out` are already the outcome: show `before` and take people out as their step comes.
+- `player:private`: `jarred`, `canRattle`, `shields`, `aimed` (an id, 'shield' or null), `late` (ms, Gentle duel).
+- `moon:bell` { n, at, until, duel }, 0.5 s ahead.
+- `moon:fake` { at, until, kind, rattle }, 0.5 s ahead. `kind`: tumbleweed, hiccup or honk. `rattle`: a jar did it, nobody knows which.
+- `moon:early` { id, out, late }: fired early. `out`: zapped by the sheriff, and they may rattle from now on. Else Gentle: `late` 0 means no action this draw, otherwise their ZAP comes that much later.
+- `moon:drawn` { n, id }: acted, never at whom.
+- `moon:refused` { n } (one phone): didn't count, let them tap again. Also when it came too late.
+- `moon:rattleUsed` { mine } (jars only).
+- A `room:state` in DRAW with `bell: null` and `over: false` means a new stare down: also after a pause or somebody leaving. Everyone in `alive` is unharmed.
+
+What phones send:
+- `player:draw` { n, target, r }. `target` is an id or 'shield', left out in the duel. `r` is ms from when this phone showed ITS buttons to the tap.
+- `player:early` { at: serverNow() } for a press on a button before the bell or during a "?". Not in the first second, and not once `over` is true.
+- `player:early` { n, r } for a tap while waiting for ZAP after firing early (Gentle duel). Here `r` counts from the bell.
+- `player:rattle` {}. No answer means it came too late and isn't used up.
+
 ## 2026-12-23: Last Rocket Out Phase 2, screens and sound
 
 **Done**
