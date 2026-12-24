@@ -136,6 +136,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 - [ ] Play Hot Wire again: do the longer patterns from rounds 3 and 5 on Normal feel right? iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
 - [ ] Hear the DJs on the TV with people in the room. Do they talk too often, or too loud over the music? Which lines fall flat?
 - [ ] Leave Shuffle on for an evening. Does any station not fit a game, now that they can land anywhere?
+- [ ] Try bar mode (`npm run bar`) with phones on cell data. Lock a phone mid-game, unlock it, switch it between wifi and cell. Are the fast games still fair?
 
 ## Loose ends
 - When the PC is very busy, the Hot Wire test "400 passes raced against the boom" can fail: it uses real timers. Run it alone to check.
@@ -147,7 +148,8 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 ```
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
-npm test                                 # 277 pass
+npm run bar                              # builds, then the game + a Cloudflare tunnel (needs cloudflared)
+npm test                                 # 280 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

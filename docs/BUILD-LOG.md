@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 2026-12-23: Bar mode, and faster reconnects
+
+**Done**
+- **`npm run bar`** (`scripts/bar.mjs`): the game plus a Cloudflare tunnel, so phones join on cell data. The TV shows "Opening the public address…", then a code for it, even when it was opened on `localhost`. If the tunnel program quits, it opens a new one and the TVs redraw their code.
+- **Dead connections** are noticed in about 10 seconds, not 45 (`pingInterval`, `pingTimeout`).
+- **On wake** (`client/src/wake.js`): a phone that is unlocked or gets its signal back asks the server something, and reconnects if there is no answer in 2.5 seconds. On any network, not just bar mode.
+- **Through the tunnel, no TV page:** it goes to `/play`, and `tv:create` is refused. Told apart by the `cf-connecting-ip` header.
+
+**Good to know:** a free tunnel has a new address every start, and phones save their seat per address. If it changes mid-game, scan again and type the same name. A named tunnel (`TUNNEL_TOKEN`, `PUBLIC_URL`) keeps its address.
+
+**Tested:** `npm test` (280), and a real quick tunnel in Chrome: joined, went offline and came back to the same seat, reloaded. Round trips of 60 to 100 ms from the PC itself.
+
+**Not tested:** real phones on cell data, a named tunnel, the games' timing over a tunnel, and the tunnel quitting halfway.
+
 ## 2026-12-23: High Moon Phase 2, screens and sound
 
 **Done**

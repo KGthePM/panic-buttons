@@ -1,5 +1,6 @@
 // Panic Buttons server: the TV page, the phone page and the game sockets.
-// Plain HTTP on the home network, port 3003 (PORT overrides).
+// Plain HTTP on the home network, port 3003 (PORT overrides). For a public
+// address, `npm run bar` puts a Cloudflare tunnel in front (scripts/bar.mjs).
 import express from 'express';
 import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
@@ -17,14 +18,21 @@ const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'client', 'dist
 // ---------- pages ----------
 const app = express();
 const http = createServer(app);
-const io = new Server(http);
+// Phones on cell data can go dead without a goodbye. Both sides notice within
+// about 10 seconds (the defaults take 45), so the seat is soon free again.
+const io = new Server(http, { pingInterval: 4000, pingTimeout: 6000 });
+
+// Cloudflare puts this header on everything that comes through its tunnel.
+const viaTunnel = (req) => !!req.headers['cf-connecting-ip'];
 
 app.get('/api/status', (_req, res) => res.json({ status: 'Panic Buttons server running', rooms: getRooms().size, modes: Object.keys(modes) }));
 if (existsSync(DIST)) {
   app.use(express.static(DIST, { index: false }));
   // An old page asking for an old file must get a 404, not HTML posing as JavaScript.
   app.get('/assets/*', (_req, res) => res.status(404).end());
-  app.get('*', (_req, res) => {
+  app.get('*', (req, res) => {
+    // Strangers with the link get the phone page. Only this network opens rooms.
+    if (viaTunnel(req) && !req.path.startsWith('/play')) return res.redirect('/play');
     res.set('Cache-Control', 'no-store');
     res.sendFile(join(DIST, 'index.html'));
   });
@@ -39,6 +47,20 @@ function lanOrigin() {
     .flatMap(([, list]) => list ?? []);
   const ip = all.find((i) => i.family === 'IPv4' && !i.internal)?.address ?? 'localhost';
   return `http://${ip}:${PORT}`;
+}
+
+// Bar mode: the address phones anywhere can reach. scripts/bar.mjs sends it once
+// the tunnel is up, and null when it goes down; every TV then redraws its code.
+const BAR = process.env.BAR === '1';
+let publicOrigin = null;
+const tvRoom = (room) => ({ roomCode: room.roomCode, tvToken: room.tvToken, lanOrigin: lanOrigin(), publicOrigin, opening: BAR && !publicOrigin });
+if (BAR) {
+  process.on('message', (m) => {
+    if (m?.publicOrigin === undefined) return;
+    publicOrigin = m.publicOrigin;
+    for (const room of getRooms().values()) for (const id of room.tvSockets) io.to(id).emit('tv:room', tvRoom(room));
+  });
+  process.on('disconnect', () => process.exit(0)); // bar.mjs is gone: so is the tunnel
 }
 
 // ---------- sockets ----------
@@ -71,7 +93,7 @@ io.on('connection', (socket) => {
     socket.data.tvRoom = room.roomCode;
     room.tvSockets.add(socket.id);
     socket.join(room.roomCode);
-    socket.emit('tv:room', { roomCode: room.roomCode, tvToken: room.tvToken, lanOrigin: lanOrigin() });
+    socket.emit('tv:room', tvRoom(room));
     socket.emit('room:state', room.publicSnapshot());
     room.sendDevSeats();
   };
@@ -87,6 +109,7 @@ io.on('connection', (socket) => {
   };
   // music, djs, shuffle: how this TV had the radio last time.
   on('tv:create', ({ dev, music, djs, shuffle }) => {
+    if (viaTunnel(socket.handshake)) return { error: { code: 'NOT_ALLOWED', message: 'Open the TV page on the computer that runs the game.' } };
     const room = createRoom({ io, modes });
     room.dev = dev === true;
     room.radio.on = music !== false;
@@ -94,6 +117,7 @@ io.on('connection', (socket) => {
     if (shuffle === true) startShuffled(room);
     watch(room);
     console.log(`📺 Room ${room.roomCode} opened${room.dev ? ' (dev)' : ''}`);
+    return {};
   });
   on('tv:resume', (saved) => {
     const room = savedRoom(saved);

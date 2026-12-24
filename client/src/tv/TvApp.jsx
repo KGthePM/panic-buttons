@@ -95,7 +95,8 @@ export default function TvApp() {
 }
 
 const hostName = (st) => playerIn(st, st.hostId)?.name ?? 'The host';
-const joinOrigin = (tv) => (/^(localhost|127\.|\[::1\])/.test(window.location.hostname) ? tv.lanOrigin : window.location.origin);
+// In bar mode phones come in through the tunnel, however this page was opened.
+const joinOrigin = (tv) => tv.publicOrigin ?? (/^(localhost|127\.|\[::1\])/.test(window.location.hostname) ? tv.lanOrigin : window.location.origin);
 
 // A fixed 1920x1080 canvas, scaled to whatever screen this is.
 function Stage({ world, mouse, children }) {
@@ -157,12 +158,13 @@ function SoundHint() {
 }
 
 function JoinCard({ tv }) {
+  if (tv.opening) return <section className="join"><div className="join-qr waiting">Opening the public address…</div><div className="join-code">{tv.roomCode}</div></section>;
   const origin = joinOrigin(tv);
   return (
     <section className="join">
       <div className="join-qr"><QRCodeSVG value={`${origin}/play?room=${tv.roomCode}`} size={300} level="M" bgColor="#ffffff" fgColor="#161310" /></div>
       <div className="join-code" aria-label={`Room code ${tv.roomCode}`}>{tv.roomCode}</div>
-      <div className="join-how">Scan to join, or go to<b>{origin.replace(/^https?:\/\//, '')}</b></div>
+      <div className={`join-how ${tv.publicOrigin ? 'far' : ''}`}>Scan to join, or go to<b>{origin.replace(/^https?:\/\//, '')}</b></div>
     </section>
   );
 }
@@ -256,7 +258,7 @@ function TopBar({ st, tv, game, onRadio }) {
     <header className="tv-top">
       <div className="tv-left"><div className="tv-home">{st.phase !== 'GAME_END' && <span className="tv-pack">Panic Buttons</span>}<StopToGames over={st.phase === 'GAME_END'} /></div><Radio radio={st.radio} onOpen={onRadio} small /></div>
       <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one.` : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
-      <span className="tv-join">{joinOrigin(tv).replace(/^https?:\/\//, '')}<b>{st.roomCode}</b></span>
+      <span className="tv-join"><span className={tv.publicOrigin ? 'far' : ''}>{tv.opening ? 'Connecting…' : joinOrigin(tv).replace(/^https?:\/\//, '')}</span><b>{st.roomCode}</b></span>
     </header>
   );
 }
