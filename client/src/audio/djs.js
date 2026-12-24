@@ -3,6 +3,7 @@
 // Never during play: TvApp says when they may talk.
 import { duckMusic, musicOnAir } from './music.js';
 import { playable } from './sound.js';
+import { hostBusy } from './host.js';
 import { drawLine } from './dj-bag.js';
 import CLIPS from './dj-clips.json';
 
@@ -45,8 +46,9 @@ function hush() {
 
 async function talk() {
   const mine = turn;
-  // Nobody has clicked the page yet, or the song isn't running: wait for it.
-  if (!playable() || !musicOnAir()) { later(RETRY_MS); return; }
+  // Nobody has clicked the page yet, the song isn't running, or a game's host is
+  // still talking: wait for it.
+  if (!playable() || !musicOnAir() || hostBusy()) { later(RETRY_MS); return; }
   const { clip, heard } = drawLine(CLIPS[station] ?? [], load());
   if (!clip) return;
   let buffer;

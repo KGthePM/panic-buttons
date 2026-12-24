@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-24: Nell hosts Don't Move
+
+**Feedback:** an intro and quips by the DJs, Don't Move first. After an audition of 142 lines: great, fewer throwaways, more of the clever ones that play into the game.
+
+**Done:** 134 lines, about 30 throwaways out and 20 new ones that react to the game. An intro phase, lines during looks and breaks, captions on the TV. How it works is under "Game hosts" in the handoff.
+- **New:** phase `INTRO` (only with a TV and the DJs on), `intro` { again } in the room state, and `tv:hostTalks` { phase, round, ms } from the TV, which makes a phase in `hostWaits` last that long.
+- The renderer saves the captions' timing in `client/src/audio/host-clips.json`.
+
+**Tested:** `npm test` (298), and two games with bots in Chrome on Normal, one of them skipping ahead: lines, captions, waiting, skipping, Sudden Death, the end.
+
+**Not tested:** real people and phones, the phone's intro screen, Hard and Extra hard, Handicap, pausing in the middle of a line, and `qa-move.mjs` was not repeated (the intro now comes first, so it may need a skip).
+
 ## 2026-12-24: Sewer Slap, Hard and Extra hard
 
 **Done**

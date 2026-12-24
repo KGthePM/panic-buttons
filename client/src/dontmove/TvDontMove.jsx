@@ -11,6 +11,8 @@ import { fit, listNames, nameIn, signed } from '../words.js';
 import { TRACK, dragAt, guardStage, headTurn, isDown, isLocked, momentsOf, placeAt } from './move-state.js';
 import { closeCall, lockLine, outcome, placeOf, raceTitle, ranked } from './move-ui.js';
 import { EYE_Y, FACING, Item, Runner, Watchman, beamOf, poseRunner, poseWatchman } from './figures.jsx';
+import HostCaption from '../tv/HostCaption.jsx';
+import { useHost } from './useHost.js';
 import { Pea } from './PhoneDontMove.jsx';
 import { playAlarm, playDoom, playDragged, playLook, playPea, playTappedOut, playThunk, playTwitch, playPing, playRocket, playWon, playZap, useFootsteps } from './moveSounds.js';
 
@@ -28,9 +30,43 @@ const VOL = 0.6;
 const WHISTLE_SHOWN = 2_600;
 
 export default function TvDontMove({ st }) {
-  if (st.phase === 'GAME_END') return <End st={st} />;
-  if (st.phase === 'BREAK') return <Break key={st.round} st={st} />;
-  return <Street key={st.round} st={st} />;
+  useHost(st);
+  let screen = <Street key={st.round} st={st} />;
+  if (st.phase === 'INTRO') screen = <Intro st={st} />;
+  if (st.phase === 'GAME_END') screen = <End st={st} />;
+  if (st.phase === 'BREAK') screen = <Break key={st.round} st={st} />;
+  return <>{screen}<HostCaption className={`dm-host ${st.phase.toLowerCase()}`} /></>;
+}
+
+// ---------- the intro ----------
+// Nell talks, everybody lines up, and the Watchman has a look at them now and then.
+function Intro({ st }) {
+  const bot = useRef({});
+  const beam = useRef(null);
+  const began = useRef(null);
+  useFrame((t) => {
+    began.current ??= t;
+    const at = began.current + 3_500 + Math.floor((t - began.current) / 8_000) * 8_000;
+    const turn = headTurn({ kind: 'turn', at, face: at + 900, back: at + 2_900 }, t);
+    poseWatchman(bot.current, turn);
+    const b = beamOf(turn, EYE, { left: -40, top: ROAD, bottom: H });
+    beam.current.style.opacity = b ? b.bright * 0.92 : 0;
+    if (b) beam.current.setAttribute('points', b.points);
+  });
+  const gap = Math.min(150, 1_400 / st.players.length);
+  return (
+    <div className="dm-tv dm-intro">
+      <svg className="dm-scene" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <Houses />
+        <rect y={ROAD} width={W} height={H - ROAD} fill="#1D3B42" />
+        <polygon ref={beam} className="dm-beam" points="0,0" />
+        <rect y={ROAD - 14} width={W} height="16" fill="#161310" />
+        {st.players.map((p, i) => <g key={p.id} transform={`translate(${110 + i * gap} 740) scale(1.5)`}><StillRunner color={colorOf(st, p.id)} /></g>)}
+        <g transform={`translate(${GUARD.x} ${GUARD.y}) scale(${GUARD.k})`}><Watchman parts={bot} /></g>
+      </svg>
+      <h1>Don’t Move</h1>
+    </div>
+  );
 }
 
 // ---------- the street ----------

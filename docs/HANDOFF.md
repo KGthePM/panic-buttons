@@ -1,6 +1,6 @@
 # Panic Buttons: handoff
 
-Updated Dec 23, 2026. Start here in a new chat. Update this file at the end of every session.
+Updated Dec 24, 2026. Start here in a new chat. Update this file at the end of every session.
 
 ## Progress
 
@@ -121,9 +121,14 @@ Shuffle is at the top of the stations, on the phone and the PC. Off at first, an
 | Don't Move | Night Shift, silent from Ready until the race is over |
 | High Moon | Heavy Boots, silent from the stare down until the replay is over |
 
-## Later: a show host
-The radio DJs are done: use the same voices and player for more moments. The owner wants a voice that introduces the games, with random interludes tied to what players do (Dec 22). `duckMusic(true)` in `client/src/audio/music.js` already turns the music down while somebody talks; the DJs use it.
-- The pack has no AI in the games, so these would be recorded lines, picked at random.
+## Game hosts (Don't Move done Dec 24)
+A DJ introduces the game and comments on what happens, on the TV only, with captions. Don't Move has **Nell**, with **Tank** and **Sebastian Smooth** as guests. The owner wants a small cast per game, not every DJ everywhere, and likes the clever lines that react to the game most.
+- **When, in Don't Move:** an intro (9 to 18 s the first time, 3 to 7 s after that), one line in every break, some of the looks, Sudden Death, the end. Never while people run.
+- **What:** the situation first (won after being caught again and again, same winner, laser on a rocket, saved by the mirror, a player's color), a bit if nothing special happened. Nothing repeats until a moment's lines are used up, and the TV remembers across rooms.
+- **No hints:** the TV hears of a turn half a second before it starts, so a line only stops when the siren does. Keep it that way.
+- **The game waits** for the punchline in the phases in `hostWaits`. The host's Skip cuts the line off. "Turn DJs off" turns the hosts off too, and the intro.
+- **Add or change lines:** `games` in `scripts/dj_script.json`, then `python3 scripts/render_djs.py --game dont-move`, build, commit the mp3s.
+- **Another game:** its lines in the script, `INTRO` and `hostWaits` in its server mode (`server/engine/host.js`), an intro on the TV and phones, `<HostCaption>` on its TV screen, and its own version of `dontmove/host.js` (what a moment is worth) and `useHost.js` (when). Planned hosts: Hot Wire the two Leftys, Sewer Slap Kiki, Mayday Miles, Last Rocket Out Sunny, High Moon Tank. Only for games that make the final cut.
 
 ## What Sewer Slap added to the engine
 - **Ring order:** `room.ring` and `server/engine/ring.js`.
@@ -151,6 +156,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 - [ ] Play Mayday on real phones. Is Rough too hard, is storm 1 too quiet, does anyone pump and miss everything? Can people read codes out fast enough, and do the alerts sound right? Read the ⏱ lines afterwards.
 - [x] Listen to the radio. The owner: "sounds incredible" (Dec 23). Still open: does each name and game match its music?
 - [ ] Play Hot Wire again: do the longer patterns from rounds 3 and 5 on Normal feel right? iPhone: does the screen stay on, and is there sound with the silent switch on? Android: does it buzz?
+- [ ] Play Don't Move with Nell hosting. Does she talk too much or too little, which lines fall flat, is the intro too long, do the breaks drag when they wait for a joke? On Hard and Extra hard, does the siren cut her off too often?
 - [ ] Hear the DJs on the TV with people in the room. Do they talk too often, or too loud over the music? Which lines fall flat?
 - [ ] Leave Shuffle on for an evening. Does any station not fit a game, now that they can land anywhere?
 - [ ] Try bar mode (the button on the TV) with phones on cell data. Lock a phone mid-game, unlock it, switch it between wifi and cell. Are the fast games still fair?
@@ -166,7 +172,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 281 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 298 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

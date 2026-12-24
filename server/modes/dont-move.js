@@ -13,6 +13,8 @@
 // learn each one only LEAD ms ahead (move:guard, move:back). A whistle stays
 // secret until the guard looks, and who blew it until the round is over.
 
+import { INTRO } from '../engine/host.js';
+
 const RACES = 4;
 const MS = { ready: 3_000, suddenReady: 4_500, finish: 2_500, break: 5_000, choose: 10_000, chosen: 3_000 };
 const ROUND_MS = 100_000; // then whoever got farthest takes it
@@ -556,6 +558,7 @@ export const dontMoveMode = {
   name: "Don't Move",
   music: 'night-shift',
   quietIn: ['READY', 'LIVE'], // footsteps and the siren are the game
+  hostWaits: ['INTRO', 'READY', 'FINISH', 'BREAK'], // Nell gets to finish her sentence
   minPlayers: 3,
   maxPlayers: 10,
 
@@ -590,6 +593,10 @@ export const dontMoveMode = {
     const rd = room.roundData;
     delete g.stats[id];
     if (g.closest?.id === id) g.closest = null;
+    if (!rd) { // during the intro
+      if (room.activePlayers().length < 2) room.setPhase('GAME_END');
+      return;
+    }
     rd.runners.delete(id);
     rd.goodWhistles.delete(id);
     if (rd.closest?.id === id) rd.closest = null;
@@ -605,6 +612,8 @@ export const dontMoveMode = {
   },
 
   phases: {
+    INTRO,
+
     // On the start line, guard's back turned.
     READY: {
       onEnter(room) {

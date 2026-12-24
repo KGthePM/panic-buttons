@@ -2,14 +2,17 @@
 """Render the radio DJs' lines with Kokoro, with a radio sound on the voice.
 
 scripts/dj_script.json has each DJ's voice, and every station's lines: "Name: what
-they say", or a list of those for a conversation.
+they say", or a list of those for a conversation. "games" has what the hosts say
+during a game, by moment.
 
   python3 scripts/render_djs.py                          # everything, into the game
   python3 scripts/render_djs.py --out DIR --station last-call --mix     # to listen: also over the song
   python3 scripts/render_djs.py --out DIR --station last-call --voices am_onyx,bm_george   # compare voices
+  python3 scripts/render_djs.py --game dont-move         # what a game's hosts say, into the game (--out DIR to listen first)
 
 Into the game: client/public/audio/dj/*.mp3 and the list the TV reads,
-client/src/audio/dj-clips.json. Kokoro is only needed here, never while playing.
+client/src/audio/dj-clips.json. The hosts' lines go to audio/host and host-clips.json,
+with the text for the captions. Kokoro is only needed here, never while playing.
 """
 import argparse
 import json
@@ -21,6 +24,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 GAME = REPO / "client/public/audio/dj"
 LIST = REPO / "client/src/audio/dj-clips.json"
+HOST = REPO / "client/public/audio/host"
+HOST_LIST = REPO / "client/src/audio/host-clips.json"
 KOKORO_PY = Path.home() / "Applications/kokoro-tts/bin/python"
 # Small speaker, hard compression, and one loudness for every DJ.
 RADIO = ("highpass=f=180,lowpass=f=6500,equalizer=f=2500:t=q:w=1:g=3,"
@@ -47,7 +52,9 @@ def say(turn):
     # Everyone in a conversation is equally loud.
     return audio * 0.08 / np.sqrt(np.mean(audio[np.abs(audio) > 0.01 * np.abs(audio).max()] ** 2))
 for job in json.load(open(sys.argv[1])):
-    sf.write(job["wav"], np.concatenate([say(t) for t in job["turns"]]), 24000, subtype="FLOAT")
+    turns = [say(t) for t in job["turns"]]
+    sf.write(job["wav"], np.concatenate(turns), 24000, subtype="FLOAT")
+    json.dump([len(t) / 24000 for t in turns], open(job["wav"] + ".json", "w"))
 """
 
 
@@ -72,21 +79,46 @@ def mix(voice, song, out):
            "-q:a", 3, out)
 
 
+# { game: { moment: [{ file, dj, s: seconds, turns: [{ at, who, text }] }] } }
+def save_host(game, moments, jobs):
+    done = {j["name"]: j for j in jobs}
+    lists = json.loads(HOST_LIST.read_text()) if HOST_LIST.exists() else {}
+    lists[game] = {}
+    for moment, lines in moments.items():
+        lists[game][moment] = []
+        for n, line in enumerate(lines, 1):
+            job = done[f"{game}-{moment}-{n}"]
+            turns, at = [], 0
+            for turn, long in zip([line] if isinstance(line, str) else line, json.loads(Path(job["wav"] + ".json").read_text())):
+                who, text = turn.split(": ", 1)
+                turns.append({"at": round(at, 2), "who": who, "text": text})
+                at += long
+            lists[game][moment].append({"file": f"{job['name']}.mp3", "dj": " and ".join(dict.fromkeys(t["who"] for t in turns)),
+                                        "s": round(job["s"], 2), "turns": turns})
+    HOST_LIST.write_text(json.dumps(lists, indent=1, ensure_ascii=False) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, help="somewhere else than the game")
     ap.add_argument("--station")
+    ap.add_argument("--game")
     ap.add_argument("--voices", help="comma-separated, instead of the DJs' own")
     ap.add_argument("--mix", action="store_true")
     args = ap.parse_args()
     if not args.out and (args.station or args.voices or args.mix):
         ap.error("the game always gets everything: use --out for a part, other voices or a mix")
-    out = args.out or GAME
+    if args.game and (args.station or args.mix):
+        ap.error("--game goes without --station and --mix")
+    out = args.out or (HOST if args.game else GAME)
     out.mkdir(parents=True, exist_ok=True)
 
     script = json.loads((REPO / "scripts/dj_script.json").read_text())
     songs = dict(re.findall(r"id: '([^']+)'.*file: '([^']+)'", (REPO / "client/src/audio/stations.js").read_text()))
     stations = {args.station: script["stations"][args.station]} if args.station else script["stations"]
+
+    if args.game:
+        stations = {f"{args.game}-{moment}": lines for moment, lines in script["games"][args.game].items()}
 
     clips = {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -105,15 +137,18 @@ def main():
         todo.write_text(json.dumps(jobs))
         subprocess.run([str(KOKORO_PY), "-W", "ignore", "-c", KOKORO_SRC, str(todo)], check=True)
         if not args.out:
-            for old in out.glob("*.mp3"):
+            for old in out.glob(f"{args.game}-*.mp3" if args.game else "*.mp3"):
                 old.unlink()
         for job in jobs:
             mp3 = out / f"{job['name']}.mp3"
             ffmpeg("-i", job["wav"], "-af", RADIO, "-ar", 44100, "-ac", 1, "-q:a", 5, mp3)
             if args.mix:
                 mix(mp3, REPO / "client/public/audio/music" / songs[job["station"]], out / f"{job['name']}-mix.mp3")
-            print(f"{job['name']}: {seconds(mp3):.1f}s")
-    if not args.out:
+            job["s"] = seconds(mp3)
+            print(f"{job['name']}: {job['s']:.1f}s")
+        if args.game and not args.out:
+            save_host(args.game, script["games"][args.game], jobs)
+    if not args.out and not args.game:
         LIST.write_text(json.dumps(clips, indent=2) + "\n")
 
 

@@ -1,0 +1,5 @@
+/* The show host's captions. Each game says where they go. */
+.host-line { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: max-content; max-width: 1500px; display: flex; align-items: center; gap: 20px; padding: 10px 30px 10px 12px; border-radius: 20px; background: #161310; color: #FFFDF5; font: 700 40px/1.15 var(--body); text-align: left; }
+.host-line b { flex: none; padding: 8px 18px; border-radius: 12px; background: #B49CFF; color: #161310; font: 400 34px/1 var(--display); }
+.host-line[data-who="Tank"] b { background: #FF8A6B; }
+.host-line[data-who="Sebastian Smooth"] b { background: #FF8FC8; }

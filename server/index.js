@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { Server } from 'socket.io';
 import { createRoom, getRooms, startSweep } from './engine/Room.js';
+import { hostTalks } from './engine/host.js';
 import { songOver, startShuffled, tuneRadio } from './engine/radio.js';
 import { modes } from './modes/index.js';
 import { makeTunnel } from './tunnel.js';
@@ -126,6 +127,10 @@ io.on('connection', (socket) => {
   on('tv:songOver', (song) => {
     const room = getRooms().get(socket.data.tvRoom);
     return room ? songOver(room, song) : {};
+  });
+  on('tv:hostTalks', (talk) => {
+    const room = getRooms().get(socket.data.tvRoom);
+    return room ? hostTalks(room, talk) : {};
   });
   // Is the room this TV had last time still worth going back to?
   on('tv:peek', (saved) => {

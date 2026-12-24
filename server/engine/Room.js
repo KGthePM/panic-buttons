@@ -11,6 +11,7 @@
 import { makeRoomCode, makeToken } from './codes.js';
 import { makeRng } from './rng.js';
 import { newRadio, radioView } from './radio.js';
+import { wantsIntro } from './host.js';
 
 const CLEANUP_MS = 30 * 60 * 1000; // a room with nobody connected for this long is deleted
 const LOBBY_SEAT_MS = 3 * 60 * 1000; // between games, a phone gone for this long loses its seat
@@ -59,6 +60,8 @@ export class Room {
     this.events = new Set(); // small timers inside a phase (see after)
 
     this.radio = newRadio();
+    this.introduced = new Set(); // games the show host has introduced here
+    this.introAgain = false;
 
     this.dev = false; // a room for testing: fast timers, pausing the bots, opening a bot's phone
     this.devFast = false;
@@ -270,7 +273,11 @@ export class Room {
     this.resetGame();
     // A phone that isn't here now is dealt in when it comes back.
     for (const p of this.players.values()) p.pending = !p.connected;
-    this.setPhase(this.mode.firstPhase);
+    if (wantsIntro(this)) {
+      this.introAgain = this.introduced.has(this.mode.id);
+      this.introduced.add(this.mode.id);
+      this.setPhase('INTRO');
+    } else this.setPhase(this.mode.firstPhase);
     return {};
   }
 
@@ -531,6 +538,7 @@ export class Room {
       devFast: this.dev && this.devFast,
       botsPaused: this.dev && this.botsPaused,
       radio: radioView(this),
+      intro: this.phase === 'INTRO' ? { again: this.introAgain } : null,
       players: this.seats().map((p) => ({
         id: p.id, name: p.name, color: p.color, connected: p.connected, score: p.score, ready: p.ready, pending: p.pending, bot: p.bot, driven: p.bot && !!p.socketId,
       })),

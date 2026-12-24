@@ -80,7 +80,7 @@ export const GAMES = [
     LobbyArt: StreetLobby,
     listen: listenDontMove,
     howTo: (st) => howToRun(st.settings),
-    title: (st) => `Don't Move, ${raceTitle(st)}`,
+    title: (st) => (st.phase === 'INTRO' ? "Don't Move" : `Don't Move, ${raceTitle(st)}`),
     holdRemote: (st) => ['READY', 'LIVE'].includes(st.phase),
     skipLabel: (st) => (st.phase === 'LIVE' ? 'End this race' : 'Skip ahead'),
   },

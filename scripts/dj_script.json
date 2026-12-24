@@ -82,5 +82,193 @@
       "Sunny Burns: You're on Sunburn FM! Loser buys the drinks! Winner drinks the drinks! And I'm the judge, so you'd better start flirting now!",
       ["Dante Sparks: Sunny! I brought fireworks to the beach!", "Sunny Burns: Dante, it's two in the afternoon!", "Dante Sparks: So we'll squint!"]
     ]
+  },
+  "games": {
+    "dont-move": {
+      "intro": [
+        "Nell: Shhh. Welcome to my street. That tall, handsome thing at the end is the Night Watchman. Hold your phone to run. When he turns, let go. He only wants to look at you. So do I.",
+        "Nell: He's not asleep. He's just ignoring you. Hold to run. Let go when he turns. First one to touch him wins. I touched him once. We don't talk about it.",
+        "Nell: House rules. Hold to run. Let go when he turns. If he catches you, you go back to the start, and I get to laugh. It's a very good system.",
+        ["Tank: Nell? Why is it so dark?", "Nell: So they can't see you shaking. Hold to run, everyone. Let go when he turns.", "Tank: And if I don't let go?", "Nell: Then he drags you back to the start.", "Tank: ... Is he gentle?"],
+        ["Sebastian Smooth: Nell, who is that tall gentleman?", "Nell: The Night Watchman. Hold to run to him. Let go when he turns around.", "Sebastian Smooth: I've never let go of anyone in my life.", "Nell: We know. We've all read your letters."],
+        ["Tank: Hi, everybody! Tank here! I'm helping!", "Nell: Tank. Whisper.", "Tank: Sorry. Hold to run. Let go when he turns.", "Nell: And if they don't?", "Tank: I can't look. I'm covering my eyes."]
+      ],
+      "intro-again": [
+        "Nell: Back again? He was hoping you would be.",
+        "Nell: You came back. Nobody ever comes back.",
+        "Nell: Again? I like this group. No survival instinct.",
+        "Nell: Hold to run. Let go when he turns. And this time, try to be good at it.",
+        ["Tank: Oh no. Not him again.", "Nell: He missed you, Tank."],
+        ["Sebastian Smooth: They came back for me.", "Nell: They came back for the robot, Sebastian."]
+      ],
+      "caught": [
+        "Nell: Found you.",
+        "Nell: Mmm. Twitchy.",
+        "Nell: Naughty.",
+        "Nell: Bad finger.",
+        "Nell: Was that for me?",
+        "Nell: He says hi.",
+        "Nell: Tragic. Do it again.",
+        "Tank: Not the face!",
+        "Tank: Oof. I felt that.",
+        "Sebastian Smooth: Gorgeous form. Terrible timing.",
+        "Sebastian Smooth: I've been dumped slower."
+      ],
+      "caught-leader": [
+        "Nell: So close. So sad.",
+        "Nell: Long way back, hotshot.",
+        "Nell: Pride. My favorite flavor.",
+        "Nell: That one's going to hurt for years.",
+        "Nell: Winning looked good on you. Briefly.",
+        "Tank: Noooo! They were so close!"
+      ],
+      "caught-many": [
+        "Nell: Ooh. Group discount.",
+        "Nell: Family photo.",
+        "Nell: One laser. So many regrets.",
+        "Nell: He's going to need a bigger street.",
+        "Nell: Matching outfits. Cute."
+      ],
+      "caught-again": [
+        "Nell: You again.",
+        "Nell: He likes you.",
+        "Nell: Get a room, you two.",
+        "Nell: At this point, it's flirting.",
+        "Nell: Just move in with him.",
+        "Nell: Should I be jealous?",
+        "Sebastian Smooth: Persistence. I respect it."
+      ],
+      "rocket": [
+        "Nell: Rockets don't have brakes, sweetie.",
+        "Nell: Fast. Straight into the light.",
+        "Tank: That was so fast! And so bad!",
+        "Sebastian Smooth: I also peak early."
+      ],
+      "color": [
+        "Nell: Gold. More like bronze.",
+        "Nell: Mint. So fresh. So dead.",
+        "Nell: Purple. A royal disaster.",
+        "Nell: Blue. Now you have a reason.",
+        "Nell: Coral. Lightly grilled.",
+        "Nell: Lime. Freshly squeezed.",
+        "Nell: Pink. Pink and proud. And caught.",
+        "Nell: Teal. Nobody even knows what teal is.",
+        "Nell: Sand. Easy to sweep up.",
+        "Nell: White. White as a ghost. Soon."
+      ],
+      "nobody": [
+        "Nell: So still. So pretty.",
+        "Nell: I can hear you breathing.",
+        "Nell: Somebody's leg is shaking.",
+        "Nell: Don't blink.",
+        "Nell: Somebody's sweating. I can smell it.",
+        "Nell: One of you needs to sneeze.",
+        "Tank: I really need to pee."
+      ],
+      "mirror": [
+        "Nell: Ooh. Clever.",
+        "Nell: Vain, and alive.",
+        "Nell: Good hair saves lives.",
+        "Nell: He hates seeing himself.",
+        "Sebastian Smooth: I also carry nine mirrors."
+      ],
+      "whistle": [
+        "Nell: Ooh. Betrayal.",
+        "Nell: Somebody snitched.",
+        "Nell: I know who did that.",
+        "Nell: That was personal.",
+        "Tank: It wasn't me!"
+      ],
+      "out": [
+        "Nell: And then there were fewer.",
+        "Nell: Welcome to my side.",
+        "Nell: Ooh. Fresh ghost.",
+        "Nell: One less mouth to feed.",
+        "Nell: You'll make a lovely ghost.",
+        "Tank: I'll tell their mother."
+      ],
+      "finish": [
+        "Nell: You broke my robot.",
+        "Nell: He never saw you coming.",
+        "Nell: You touched him. How was it?",
+        "Nell: Shhh. He's dreaming about you.",
+        "Tank: Is he okay? Somebody check on him!",
+        "Sebastian Smooth: Swept him off his feet."
+      ],
+      "time-up": [
+        "Nell: Time's up. Nobody made it. He's going to be so smug.",
+        "Nell: A hundred seconds, and nobody got there. I know that feeling.",
+        ["Tank: Can we all just go home?", "Nell: Nobody goes home, Tank."]
+      ],
+      "same-winner": [
+        "Nell: The same winner again. Everybody else, you do have whistles. I'm just saying.",
+        ["Tank: Them again?", "Nell: He's thinking of moving the finish line."]
+      ],
+      "comeback": [
+        "Nell: Dragged back to the start, again and again, and still first. He hates that. I don't.",
+        ["Tank: They got lasered, and they still won!", "Nell: Some people like the laser, Tank."]
+      ],
+      "clean": [
+        "Nell: First, and he never caught you once. What are you hiding?",
+        ["Sebastian Smooth: Not a scratch on them. I'm jealous.", "Nell: You got lasered in the lobby, Sebastian."]
+      ],
+      "grace": [
+        "Nell: You were late. He let it slide. He never lets it slide. What did you do to him?",
+        ["Tank: That was late! That was so late!", "Nell: Shh. He's pretending he didn't see."],
+        "Sebastian Smooth: Late, and forgiven. That's how I've lived my entire life."
+      ],
+      "close-call": [
+        "Nell: Let's watch that again. Slowly. Mmm. That finger has a death wish.",
+        "Nell: That close? I'd call that second base.",
+        "Nell: You let go just in time. My ex never learned how.",
+        "Nell: I felt that one. In places.",
+        ["Tank: I watched that through my fingers.", "Nell: You were driving, Tank."],
+        ["Sebastian Smooth: The secret is knowing when to let go.", "Nell: You're still holding my hand.", "Sebastian Smooth: I said it was a secret."]
+      ],
+      "between": [
+        "Nell: The Watchman and I used to date. He never looked away. It was romantic, until I needed the bathroom.",
+        "Nell: If you feel something breathing on your neck, don't turn around. It's shy.",
+        "Nell: People ask if the robot is broken. No. I checked. You're just bad.",
+        "Nell: Look at the scores. Now look at whoever's last. Not with pity. With hunger.",
+        "Nell: Somebody in this room is cheating. Not at the game.",
+        "Tank: I'm not crying. The laser got in my eye.",
+        ["Tank: Nell! The Watchman waved at me!", "Nell: His arms don't move, Tank.", "Tank: ... Then who waved at me?"],
+        ["Tank: I baked the Watchman some cookies.", "Nell: He doesn't have a mouth, Tank.", "Tank: I know. He just held them. It was beautiful."],
+        ["Sebastian Smooth: I gave the Watchman my number.", "Nell: And?", "Sebastian Smooth: He set it on fire.", "Nell: That's a maybe."],
+        ["Tank: Nell, is this street haunted?", "Nell: No.", "Tank: Oh, good.", "Nell: Just the houses. And the street."],
+        ["Tank: I tried to play. He caught me at the start line.", "Nell: You hadn't started yet.", "Tank: I was breathing really loud."],
+        ["Sebastian Smooth: That robot can't take his eye off me.", "Nell: He's checking if you're litter."],
+        ["Sebastian Smooth: Nell, I'd stand still for you all night.", "Nell: Good. Start now. No talking."],
+        ["Tank: I made the Watchman a friendship bracelet.", "Nell: And?", "Tank: He's wearing it! He just can't look down."]
+      ],
+      "lock": [
+        "Nell: Ooh. Last place holds a grudge.",
+        "Nell: Three seconds in jail. Think about what you did.",
+        ["Tank: That's not very nice.", "Nell: No. Isn't it lovely?"]
+      ],
+      "sudden-death": [
+        "Nell: Sudden Death. My two favorite words.",
+        "Nell: Caught means out. Out means mine.",
+        "Nell: No more second chances. I'm tingling.",
+        "Nell: This is the part where friendships end.",
+        ["Tank: I'm going to wait in the car.", "Nell: You're hosting, Tank."]
+      ],
+      "winner": [
+        "Nell: We have a winner. Come closer. Let me smell the victory.",
+        "Nell: Congratulations. He wants your number. So do I.",
+        "Nell: The winner can go home. The rest of you... stay a while.",
+        "Nell: You survived my street. Nobody does that. I didn't buy a prize.",
+        ["Nell: You win. Your prize is Tank.", "Tank: What?", "Nell: No returns."],
+        ["Tank: You did it! Bring it in! Big hug!", "Nell: And that's how we lost the last winner."],
+        ["Sebastian Smooth: A round of applause for our winner. And for me.", "Nell: You didn't play.", "Sebastian Smooth: And yet, here we are, clapping."]
+      ],
+      "winner-worst": [
+        "Nell: You won, and you got caught the most. You weren't racing. You were dating.",
+        ["Tank: The winner got lasered more than anybody!", "Nell: That isn't losing, Tank. That's foreplay."]
+      ],
+      "tie": [
+        "Nell: A tie. Kiss, or fight. I'm happy either way."
+      ]
+    }
   }
 }

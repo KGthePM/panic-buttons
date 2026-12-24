@@ -1,0 +1,1887 @@
+{
+ "dont-move": {
+  "intro": [
+   {
+    "file": "dont-move-intro-1.mp3",
+    "dj": "Nell",
+    "s": 17.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Shhh. Welcome to my street. That tall, handsome thing at the end is the Night Watchman. Hold your phone to run. When he turns, let go. He only wants to look at you. So do I."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-2.mp3",
+    "dj": "Nell",
+    "s": 14.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "He's not asleep. He's just ignoring you. Hold to run. Let go when he turns. First one to touch him wins. I touched him once. We don't talk about it."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-3.mp3",
+    "dj": "Nell",
+    "s": 13.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "House rules. Hold to run. Let go when he turns. If he catches you, you go back to the start, and I get to laugh. It's a very good system."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-4.mp3",
+    "dj": "Tank and Nell",
+    "s": 13.24,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Nell? Why is it so dark?"
+     },
+     {
+      "at": 1.44,
+      "who": "Nell",
+      "text": "So they can't see you shaking. Hold to run, everyone. Let go when he turns."
+     },
+     {
+      "at": 8.31,
+      "who": "Tank",
+      "text": "And if I don't let go?"
+     },
+     {
+      "at": 9.59,
+      "who": "Nell",
+      "text": "Then he drags you back to the start."
+     },
+     {
+      "at": 12.04,
+      "who": "Tank",
+      "text": "... Is he gentle?"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-5.mp3",
+    "dj": "Sebastian Smooth and Nell",
+    "s": 14.39,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Nell, who is that tall gentleman?"
+     },
+     {
+      "at": 2.33,
+      "who": "Nell",
+      "text": "The Night Watchman. Hold to run to him. Let go when he turns around."
+     },
+     {
+      "at": 8.87,
+      "who": "Sebastian Smooth",
+      "text": "I've never let go of anyone in my life."
+     },
+     {
+      "at": 11.91,
+      "who": "Nell",
+      "text": "We know. We've all read your letters."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-6.mp3",
+    "dj": "Tank and Nell",
+    "s": 9.22,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Hi, everybody! Tank here! I'm helping!"
+     },
+     {
+      "at": 2.06,
+      "who": "Nell",
+      "text": "Tank. Whisper."
+     },
+     {
+      "at": 3.36,
+      "who": "Tank",
+      "text": "Sorry. Hold to run. Let go when he turns."
+     },
+     {
+      "at": 5.84,
+      "who": "Nell",
+      "text": "And if they don't?"
+     },
+     {
+      "at": 7.24,
+      "who": "Tank",
+      "text": "I can't look. I'm covering my eyes."
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "dont-move-intro-again-1.mp3",
+    "dj": "Nell",
+    "s": 3.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Back again? He was hoping you would be."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-again-2.mp3",
+    "dj": "Nell",
+    "s": 3.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You came back. Nobody ever comes back."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-again-3.mp3",
+    "dj": "Nell",
+    "s": 4.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Again? I like this group. No survival instinct."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-again-4.mp3",
+    "dj": "Nell",
+    "s": 6.48,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Hold to run. Let go when he turns. And this time, try to be good at it."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-again-5.mp3",
+    "dj": "Tank and Nell",
+    "s": 2.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Oh no. Not him again."
+     },
+     {
+      "at": 1.29,
+      "who": "Nell",
+      "text": "He missed you, Tank."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-intro-again-6.mp3",
+    "dj": "Sebastian Smooth and Nell",
+    "s": 4.78,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "They came back for me."
+     },
+     {
+      "at": 1.62,
+      "who": "Nell",
+      "text": "They came back for the robot, Sebastian."
+     }
+    ]
+   }
+  ],
+  "caught": [
+   {
+    "file": "dont-move-caught-1.mp3",
+    "dj": "Nell",
+    "s": 1.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Found you."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-2.mp3",
+    "dj": "Nell",
+    "s": 1.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Mmm. Twitchy."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-3.mp3",
+    "dj": "Nell",
+    "s": 0.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Naughty."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-4.mp3",
+    "dj": "Nell",
+    "s": 1.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Bad finger."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-5.mp3",
+    "dj": "Nell",
+    "s": 1.38,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Was that for me?"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-6.mp3",
+    "dj": "Nell",
+    "s": 1.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "He says hi."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-7.mp3",
+    "dj": "Nell",
+    "s": 1.72,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Tragic. Do it again."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-8.mp3",
+    "dj": "Tank",
+    "s": 1.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Not the face!"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-9.mp3",
+    "dj": "Tank",
+    "s": 1.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Oof. I felt that."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-10.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Gorgeous form. Terrible timing."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-11.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 1.8,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I've been dumped slower."
+     }
+    ]
+   }
+  ],
+  "caught-leader": [
+   {
+    "file": "dont-move-caught-leader-1.mp3",
+    "dj": "Nell",
+    "s": 1.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "So close. So sad."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-leader-2.mp3",
+    "dj": "Nell",
+    "s": 1.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Long way back, hotshot."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-leader-3.mp3",
+    "dj": "Nell",
+    "s": 2.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Pride. My favorite flavor."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-leader-4.mp3",
+    "dj": "Nell",
+    "s": 2.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "That one's going to hurt for years."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-leader-5.mp3",
+    "dj": "Nell",
+    "s": 2.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Winning looked good on you. Briefly."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-leader-6.mp3",
+    "dj": "Tank",
+    "s": 1.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Noooo! They were so close!"
+     }
+    ]
+   }
+  ],
+  "caught-many": [
+   {
+    "file": "dont-move-caught-many-1.mp3",
+    "dj": "Nell",
+    "s": 1.62,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Ooh. Group discount."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-many-2.mp3",
+    "dj": "Nell",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Family photo."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-many-3.mp3",
+    "dj": "Nell",
+    "s": 2.82,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "One laser. So many regrets."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-many-4.mp3",
+    "dj": "Nell",
+    "s": 2.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "He's going to need a bigger street."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-many-5.mp3",
+    "dj": "Nell",
+    "s": 2.27,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Matching outfits. Cute."
+     }
+    ]
+   }
+  ],
+  "caught-again": [
+   {
+    "file": "dont-move-caught-again-1.mp3",
+    "dj": "Nell",
+    "s": 1.07,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You again."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-again-2.mp3",
+    "dj": "Nell",
+    "s": 1.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "He likes you."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-again-3.mp3",
+    "dj": "Nell",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Get a room, you two."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-again-4.mp3",
+    "dj": "Nell",
+    "s": 2.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "At this point, it's flirting."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-again-5.mp3",
+    "dj": "Nell",
+    "s": 1.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Just move in with him."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-again-6.mp3",
+    "dj": "Nell",
+    "s": 1.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Should I be jealous?"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-caught-again-7.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.22,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Persistence. I respect it."
+     }
+    ]
+   }
+  ],
+  "rocket": [
+   {
+    "file": "dont-move-rocket-1.mp3",
+    "dj": "Nell",
+    "s": 2.35,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Rockets don't have brakes, sweetie."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-rocket-2.mp3",
+    "dj": "Nell",
+    "s": 2.38,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Fast. Straight into the light."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-rocket-3.mp3",
+    "dj": "Tank",
+    "s": 1.99,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "That was so fast! And so bad!"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-rocket-4.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.01,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I also peak early."
+     }
+    ]
+   }
+  ],
+  "color": [
+   {
+    "file": "dont-move-color-1.mp3",
+    "dj": "Nell",
+    "s": 1.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Gold. More like bronze."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-color-2.mp3",
+    "dj": "Nell",
+    "s": 2.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Mint. So fresh. So dead."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-color-3.mp3",
+    "dj": "Nell",
+    "s": 2.17,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Purple. A royal disaster."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-color-4.mp3",
+    "dj": "Nell",
+    "s": 1.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Blue. Now you have a reason."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-color-5.mp3",
+    "dj": "Nell",
+    "s": 1.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Coral. Lightly grilled."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-color-6.mp3",
+    "dj": "Nell",
+    "s": 1.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Lime. Freshly squeezed."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-color-7.mp3",
+    "dj": "Nell",
+    "s": 3.0,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Pink. Pink and proud. And caught."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-color-8.mp3",
+    "dj": "Nell",
+    "s": 3.24,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Teal. Nobody even knows what teal is."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-color-9.mp3",
+    "dj": "Nell",
+    "s": 2.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Sand. Easy to sweep up."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-color-10.mp3",
+    "dj": "Nell",
+    "s": 2.66,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "White. White as a ghost. Soon."
+     }
+    ]
+   }
+  ],
+  "nobody": [
+   {
+    "file": "dont-move-nobody-1.mp3",
+    "dj": "Nell",
+    "s": 1.99,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "So still. So pretty."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-nobody-2.mp3",
+    "dj": "Nell",
+    "s": 1.62,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "I can hear you breathing."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-nobody-3.mp3",
+    "dj": "Nell",
+    "s": 2.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Somebody's leg is shaking."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-nobody-4.mp3",
+    "dj": "Nell",
+    "s": 1.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Don't blink."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-nobody-5.mp3",
+    "dj": "Nell",
+    "s": 3.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Somebody's sweating. I can smell it."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-nobody-6.mp3",
+    "dj": "Nell",
+    "s": 2.17,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "One of you needs to sneeze."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-nobody-7.mp3",
+    "dj": "Tank",
+    "s": 1.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I really need to pee."
+     }
+    ]
+   }
+  ],
+  "mirror": [
+   {
+    "file": "dont-move-mirror-1.mp3",
+    "dj": "Nell",
+    "s": 1.2,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Ooh. Clever."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-mirror-2.mp3",
+    "dj": "Nell",
+    "s": 1.52,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Vain, and alive."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-mirror-3.mp3",
+    "dj": "Nell",
+    "s": 1.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Good hair saves lives."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-mirror-4.mp3",
+    "dj": "Nell",
+    "s": 1.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "He hates seeing himself."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-mirror-5.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 2.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I also carry nine mirrors."
+     }
+    ]
+   }
+  ],
+  "whistle": [
+   {
+    "file": "dont-move-whistle-1.mp3",
+    "dj": "Nell",
+    "s": 1.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Ooh. Betrayal."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-whistle-2.mp3",
+    "dj": "Nell",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Somebody snitched."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-whistle-3.mp3",
+    "dj": "Nell",
+    "s": 1.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "I know who did that."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-whistle-4.mp3",
+    "dj": "Nell",
+    "s": 1.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "That was personal."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-whistle-5.mp3",
+    "dj": "Tank",
+    "s": 1.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "It wasn't me!"
+     }
+    ]
+   }
+  ],
+  "out": [
+   {
+    "file": "dont-move-out-1.mp3",
+    "dj": "Nell",
+    "s": 1.72,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "And then there were fewer."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-out-2.mp3",
+    "dj": "Nell",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Welcome to my side."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-out-3.mp3",
+    "dj": "Nell",
+    "s": 1.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Ooh. Fresh ghost."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-out-4.mp3",
+    "dj": "Nell",
+    "s": 1.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "One less mouth to feed."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-out-5.mp3",
+    "dj": "Nell",
+    "s": 1.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You'll make a lovely ghost."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-out-6.mp3",
+    "dj": "Tank",
+    "s": 1.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I'll tell their mother."
+     }
+    ]
+   }
+  ],
+  "finish": [
+   {
+    "file": "dont-move-finish-1.mp3",
+    "dj": "Nell",
+    "s": 1.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You broke my robot."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-finish-2.mp3",
+    "dj": "Nell",
+    "s": 1.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "He never saw you coming."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-finish-3.mp3",
+    "dj": "Nell",
+    "s": 2.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You touched him. How was it?"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-finish-4.mp3",
+    "dj": "Nell",
+    "s": 3.37,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Shhh. He's dreaming about you."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-finish-5.mp3",
+    "dj": "Tank",
+    "s": 2.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Is he okay? Somebody check on him!"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-finish-6.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 1.7,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Swept him off his feet."
+     }
+    ]
+   }
+  ],
+  "time-up": [
+   {
+    "file": "dont-move-time-up-1.mp3",
+    "dj": "Nell",
+    "s": 4.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Time's up. Nobody made it. He's going to be so smug."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-time-up-2.mp3",
+    "dj": "Nell",
+    "s": 5.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "A hundred seconds, and nobody got there. I know that feeling."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-time-up-3.mp3",
+    "dj": "Tank and Nell",
+    "s": 3.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Can we all just go home?"
+     },
+     {
+      "at": 1.38,
+      "who": "Nell",
+      "text": "Nobody goes home, Tank."
+     }
+    ]
+   }
+  ],
+  "same-winner": [
+   {
+    "file": "dont-move-same-winner-1.mp3",
+    "dj": "Nell",
+    "s": 6.69,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "The same winner again. Everybody else, you do have whistles. I'm just saying."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-same-winner-2.mp3",
+    "dj": "Tank and Nell",
+    "s": 3.66,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Them again?"
+     },
+     {
+      "at": 0.89,
+      "who": "Nell",
+      "text": "He's thinking of moving the finish line."
+     }
+    ]
+   }
+  ],
+  "comeback": [
+   {
+    "file": "dont-move-comeback-1.mp3",
+    "dj": "Nell",
+    "s": 7.92,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Dragged back to the start, again and again, and still first. He hates that. I don't."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-comeback-2.mp3",
+    "dj": "Tank and Nell",
+    "s": 4.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "They got lasered, and they still won!"
+     },
+     {
+      "at": 1.79,
+      "who": "Nell",
+      "text": "Some people like the laser, Tank."
+     }
+    ]
+   }
+  ],
+  "clean": [
+   {
+    "file": "dont-move-clean-1.mp3",
+    "dj": "Nell",
+    "s": 4.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "First, and he never caught you once. What are you hiding?"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-clean-2.mp3",
+    "dj": "Sebastian Smooth and Nell",
+    "s": 5.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Not a scratch on them. I'm jealous."
+     },
+     {
+      "at": 2.53,
+      "who": "Nell",
+      "text": "You got lasered in the lobby, Sebastian."
+     }
+    ]
+   }
+  ],
+  "grace": [
+   {
+    "file": "dont-move-grace-1.mp3",
+    "dj": "Nell",
+    "s": 6.95,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You were late. He let it slide. He never lets it slide. What did you do to him?"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-grace-2.mp3",
+    "dj": "Tank and Nell",
+    "s": 5.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "That was late! That was so late!"
+     },
+     {
+      "at": 1.75,
+      "who": "Nell",
+      "text": "Shh. He's pretending he didn't see."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-grace-3.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 3.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Late, and forgiven. That's how I've lived my entire life."
+     }
+    ]
+   }
+  ],
+  "close-call": [
+   {
+    "file": "dont-move-close-call-1.mp3",
+    "dj": "Nell",
+    "s": 6.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Let's watch that again. Slowly. Mmm. That finger has a death wish."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-close-call-2.mp3",
+    "dj": "Nell",
+    "s": 3.42,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "That close? I'd call that second base."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-close-call-3.mp3",
+    "dj": "Nell",
+    "s": 4.62,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You let go just in time. My ex never learned how."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-close-call-4.mp3",
+    "dj": "Nell",
+    "s": 2.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "I felt that one. In places."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-close-call-5.mp3",
+    "dj": "Tank and Nell",
+    "s": 3.42,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I watched that through my fingers."
+     },
+     {
+      "at": 1.72,
+      "who": "Nell",
+      "text": "You were driving, Tank."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-close-call-6.mp3",
+    "dj": "Sebastian Smooth and Nell",
+    "s": 6.9,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "The secret is knowing when to let go."
+     },
+     {
+      "at": 2.85,
+      "who": "Nell",
+      "text": "You're still holding my hand."
+     },
+     {
+      "at": 4.98,
+      "who": "Sebastian Smooth",
+      "text": "I said it was a secret."
+     }
+    ]
+   }
+  ],
+  "between": [
+   {
+    "file": "dont-move-between-1.mp3",
+    "dj": "Nell",
+    "s": 9.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "The Watchman and I used to date. He never looked away. It was romantic, until I needed the bathroom."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-2.mp3",
+    "dj": "Nell",
+    "s": 5.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "If you feel something breathing on your neck, don't turn around. It's shy."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-3.mp3",
+    "dj": "Nell",
+    "s": 6.48,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "People ask if the robot is broken. No. I checked. You're just bad."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-4.mp3",
+    "dj": "Nell",
+    "s": 7.05,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Look at the scores. Now look at whoever's last. Not with pity. With hunger."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-5.mp3",
+    "dj": "Nell",
+    "s": 4.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Somebody in this room is cheating. Not at the game."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-6.mp3",
+    "dj": "Tank",
+    "s": 2.35,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I'm not crying. The laser got in my eye."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-7.mp3",
+    "dj": "Tank and Nell",
+    "s": 5.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Nell! The Watchman waved at me!"
+     },
+     {
+      "at": 1.65,
+      "who": "Nell",
+      "text": "His arms don't move, Tank."
+     },
+     {
+      "at": 3.87,
+      "who": "Tank",
+      "text": "... Then who waved at me?"
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-8.mp3",
+    "dj": "Tank and Nell",
+    "s": 6.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I baked the Watchman some cookies."
+     },
+     {
+      "at": 1.85,
+      "who": "Nell",
+      "text": "He doesn't have a mouth, Tank."
+     },
+     {
+      "at": 3.99,
+      "who": "Tank",
+      "text": "I know. He just held them. It was beautiful."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-9.mp3",
+    "dj": "Sebastian Smooth and Nell",
+    "s": 6.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I gave the Watchman my number."
+     },
+     {
+      "at": 2.31,
+      "who": "Nell",
+      "text": "And?"
+     },
+     {
+      "at": 3.12,
+      "who": "Sebastian Smooth",
+      "text": "He set it on fire."
+     },
+     {
+      "at": 4.98,
+      "who": "Nell",
+      "text": "That's a maybe."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-10.mp3",
+    "dj": "Tank and Nell",
+    "s": 5.93,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Nell, is this street haunted?"
+     },
+     {
+      "at": 1.54,
+      "who": "Nell",
+      "text": "No."
+     },
+     {
+      "at": 2.33,
+      "who": "Tank",
+      "text": "Oh, good."
+     },
+     {
+      "at": 3.21,
+      "who": "Nell",
+      "text": "Just the houses. And the street."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-11.mp3",
+    "dj": "Tank and Nell",
+    "s": 5.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I tried to play. He caught me at the start line."
+     },
+     {
+      "at": 2.54,
+      "who": "Nell",
+      "text": "You hadn't started yet."
+     },
+     {
+      "at": 4.22,
+      "who": "Tank",
+      "text": "I was breathing really loud."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-12.mp3",
+    "dj": "Sebastian Smooth and Nell",
+    "s": 4.7,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "That robot can't take his eye off me."
+     },
+     {
+      "at": 2.6,
+      "who": "Nell",
+      "text": "He's checking if you're litter."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-13.mp3",
+    "dj": "Sebastian Smooth and Nell",
+    "s": 5.2,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "Nell, I'd stand still for you all night."
+     },
+     {
+      "at": 2.57,
+      "who": "Nell",
+      "text": "Good. Start now. No talking."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-between-14.mp3",
+    "dj": "Tank and Nell",
+    "s": 5.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I made the Watchman a friendship bracelet."
+     },
+     {
+      "at": 2.13,
+      "who": "Nell",
+      "text": "And?"
+     },
+     {
+      "at": 2.94,
+      "who": "Tank",
+      "text": "He's wearing it! He just can't look down."
+     }
+    ]
+   }
+  ],
+  "lock": [
+   {
+    "file": "dont-move-lock-1.mp3",
+    "dj": "Nell",
+    "s": 2.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Ooh. Last place holds a grudge."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-lock-2.mp3",
+    "dj": "Nell",
+    "s": 4.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Three seconds in jail. Think about what you did."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-lock-3.mp3",
+    "dj": "Tank and Nell",
+    "s": 3.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "That's not very nice."
+     },
+     {
+      "at": 1.36,
+      "who": "Nell",
+      "text": "No. Isn't it lovely?"
+     }
+    ]
+   }
+  ],
+  "sudden-death": [
+   {
+    "file": "dont-move-sudden-death-1.mp3",
+    "dj": "Nell",
+    "s": 3.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Sudden Death. My two favorite words."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-sudden-death-2.mp3",
+    "dj": "Nell",
+    "s": 3.03,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Caught means out. Out means mine."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-sudden-death-3.mp3",
+    "dj": "Nell",
+    "s": 3.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "No more second chances. I'm tingling."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-sudden-death-4.mp3",
+    "dj": "Nell",
+    "s": 3.06,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "This is the part where friendships end."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-sudden-death-5.mp3",
+    "dj": "Tank and Nell",
+    "s": 3.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I'm going to wait in the car."
+     },
+     {
+      "at": 1.46,
+      "who": "Nell",
+      "text": "You're hosting, Tank."
+     }
+    ]
+   }
+  ],
+  "winner": [
+   {
+    "file": "dont-move-winner-1.mp3",
+    "dj": "Nell",
+    "s": 4.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "We have a winner. Come closer. Let me smell the victory."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-winner-2.mp3",
+    "dj": "Nell",
+    "s": 4.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Congratulations. He wants your number. So do I."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-winner-3.mp3",
+    "dj": "Nell",
+    "s": 4.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "The winner can go home. The rest of you... stay a while."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-winner-4.mp3",
+    "dj": "Nell",
+    "s": 6.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You survived my street. Nobody does that. I didn't buy a prize."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-winner-5.mp3",
+    "dj": "Nell and Tank",
+    "s": 4.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You win. Your prize is Tank."
+     },
+     {
+      "at": 2.22,
+      "who": "Tank",
+      "text": "What?"
+     },
+     {
+      "at": 2.93,
+      "who": "Nell",
+      "text": "No returns."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-winner-6.mp3",
+    "dj": "Tank and Nell",
+    "s": 4.73,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "You did it! Bring it in! Big hug!"
+     },
+     {
+      "at": 1.83,
+      "who": "Nell",
+      "text": "And that's how we lost the last winner."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-winner-7.mp3",
+    "dj": "Sebastian Smooth and Nell",
+    "s": 6.9,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "A round of applause for our winner. And for me."
+     },
+     {
+      "at": 3.23,
+      "who": "Nell",
+      "text": "You didn't play."
+     },
+     {
+      "at": 4.51,
+      "who": "Sebastian Smooth",
+      "text": "And yet, here we are, clapping."
+     }
+    ]
+   }
+  ],
+  "winner-worst": [
+   {
+    "file": "dont-move-winner-worst-1.mp3",
+    "dj": "Nell",
+    "s": 5.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "You won, and you got caught the most. You weren't racing. You were dating."
+     }
+    ]
+   },
+   {
+    "file": "dont-move-winner-worst-2.mp3",
+    "dj": "Tank and Nell",
+    "s": 5.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "The winner got lasered more than anybody!"
+     },
+     {
+      "at": 2.22,
+      "who": "Nell",
+      "text": "That isn't losing, Tank. That's foreplay."
+     }
+    ]
+   }
+  ],
+  "tie": [
+   {
+    "file": "dont-move-tie-1.mp3",
+    "dj": "Nell",
+    "s": 3.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "A tie. Kiss, or fight. I'm happy either way."
+     }
+    ]
+   }
+  ]
+ }
+}

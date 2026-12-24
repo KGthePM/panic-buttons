@@ -20,7 +20,8 @@ export default function PhoneDontMove({ st, priv }) {
   const id = priv.playerId;
   const racing = st.phase === 'READY' || st.phase === 'LIVE';
   let screen;
-  if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
+  if (st.phase === 'INTRO') screen = <Intro st={st} id={id} />;
+  else if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
   else if (!racing) screen = <Result st={st} id={id} />;
   else if (priv.spotter) screen = <Spotter st={st} priv={priv} />;
   else if (!st.runners[id]) screen = <Late st={st} />;
@@ -28,6 +29,15 @@ export default function PhoneDontMove({ st, priv }) {
   else screen = <Race st={st} id={id} has={priv.whistle} />;
   return <div className="phone dm" style={{ '--me': colorOf(st, id) }}>{screen}</div>;
 }
+
+// The TV is talking. The host may have heard it before.
+const Intro = ({ st, id }) => (
+  <div className="dm-still">
+    <h1>Listen to Nell</h1>
+    <p>She’s on the TV. Hold your screen to run, let go before it looks.</p>
+    {st.hostId === id && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}
+  </div>
+);
 
 const Late = ({ st }) => (
   <div className="dm-still">

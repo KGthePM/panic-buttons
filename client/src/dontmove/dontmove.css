@@ -132,12 +132,20 @@
 .dm-plus { font: 700 40px/1 var(--body); color: #FFFDF5; text-align: right; }
 .dm-total { font: 400 58px/1 var(--display); text-align: right; }
 
-.dm-break { display: grid; grid-template-columns: 800px 1fr; align-items: center; gap: 50px; padding: 20px 70px; }
+.dm-break { display: grid; grid-template-columns: 800px 1fr; align-items: center; gap: 50px; padding: 14px 70px 108px; }
+.dm-break .dm-rows { --h: min(88px, calc((840px - 10px * var(--n)) / var(--n))); }
 .dm-replay { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .dm-replay h1 { font: 400 104px/1 var(--display); }
 .dm-replay p { font: 400 50px/1.15 var(--display); }
 .dm-replay p b { font-weight: 400; }
-.dm-slowmo { width: 800px; height: 521px; border-radius: 30px; background: #163037; }
+.dm-slowmo { width: 760px; height: 495px; border-radius: 30px; background: #163037; }
+
+.dm-intro h1 { position: absolute; left: 0; width: 1530px; top: 300px; text-align: center; font: 400 210px/1 var(--display); -webkit-text-stroke: 28px #161310; paint-order: stroke fill; }
+/* Nell's captions: at the bottom, but during a race over the houses, clear of the runners. */
+.dm-host.intro { left: 765px; bottom: 46px; max-width: 1380px; font-size: 46px; }
+.dm-host.live { left: 895px; top: 248px; bottom: auto; max-width: 1300px; padding: 4px 24px 4px 8px; font-size: 38px; white-space: nowrap; }
+.dm-tv:has(~ .dm-host) .dm-blown { left: 24px; top: 196px; width: 330px; }
+.dm-tv:has(~ .dm-host) .dm-lockline { opacity: 0; }
 
 .dm-end-tv { display: grid; grid-template-columns: 980px 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 6px 60px; padding: 14px 70px 20px; }
 .dm-end-tv h1 { grid-column: 1 / -1; font-family: var(--display); font-weight: 400; line-height: 1.05; min-height: 150px; display: grid; place-items: center; white-space: nowrap; }
