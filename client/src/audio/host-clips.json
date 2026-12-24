@@ -11990,5 +11990,575 @@
     ]
    }
   ]
+ },
+ "lobby": {
+  "open": [
+   {
+    "file": "lobby-open-1.mp3",
+    "dj": "Lily",
+    "s": 19.93,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? Six games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!"
+     }
+    ]
+   },
+   {
+    "file": "lobby-open-2.mp3",
+    "dj": "Lily",
+    "s": 8.96,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Good evening, and welcome to Panic Buttons! I'm Lily, and I run the door. Scan the code, come on in, and wipe your thumbs. Somebody always forgets to wipe their thumbs."
+     }
+    ]
+   },
+   {
+    "file": "lobby-open-3.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 8.96,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Hello, hello, and welcome to Panic Buttons! I'm Lily, your host!"
+     },
+     {
+      "at": 3.74,
+      "who": "Ruby Nightcap",
+      "text": "There's already a host, darling."
+     },
+     {
+      "at": 5.84,
+      "who": "Lily",
+      "text": "Ruby, you're a radio."
+     },
+     {
+      "at": 7.61,
+      "who": "Ruby Nightcap",
+      "text": "I'm the radio."
+     }
+    ]
+   }
+  ],
+  "first-phone": [
+   {
+    "file": "lobby-first-phone-1.mp3",
+    "dj": "Lily",
+    "s": 6.32,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Oh good, you're here! Phones out, code scanned, thumbs at the ready. Tonight we find out which of your friends is a liability."
+     }
+    ]
+   },
+   {
+    "file": "lobby-first-phone-2.mp3",
+    "dj": "Lily",
+    "s": 4.52,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Our first guest! Nobody else is here yet, so technically, you're winning. Do enjoy it."
+     }
+    ]
+   },
+   {
+    "file": "lobby-first-phone-3.mp3",
+    "dj": "Lily",
+    "s": 8.02,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "The first phone in wears the crown. The crown picks the game, and lives with the consequences. Heavy is the head. Heavier is the group chat afterwards."
+     }
+    ]
+   }
+  ],
+  "joining": [
+   {
+    "file": "lobby-joining-1.mp3",
+    "dj": "Lily",
+    "s": 5.67,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Look at you all, pouring in. At least one of you will panic in the first thirty seconds. It's tradition, really."
+     }
+    ]
+   },
+   {
+    "file": "lobby-joining-2.mp3",
+    "dj": "Lily",
+    "s": 3.37,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Another one! Lovely. Coats on the chair, dignity in the bin."
+     }
+    ]
+   },
+   {
+    "file": "lobby-joining-3.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 8.52,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Welcome! Let me just find you on the list."
+     },
+     {
+      "at": 2.41,
+      "who": "Ruby Nightcap",
+      "text": "There's a list?"
+     },
+     {
+      "at": 3.61,
+      "who": "Lily",
+      "text": "There's always a list, Ruby."
+     },
+     {
+      "at": 5.68,
+      "who": "Ruby Nightcap",
+      "text": "Am I on it?"
+     },
+     {
+      "at": 7.0,
+      "who": "Lily",
+      "text": "You're underlined."
+     }
+    ]
+   }
+  ],
+  "full": [
+   {
+    "file": "lobby-full-1.mp3",
+    "dj": "Lily",
+    "s": 4.44,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Full house! Not a seat left. If anybody else turns up, they can hold the coats."
+     }
+    ]
+   }
+  ],
+  "need-more": [
+   {
+    "file": "lobby-need-more-1.mp3",
+    "dj": "Lily",
+    "s": 8.52,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Is this everybody? Really? We need more than that. Go drag somebody in from another room. This is a bonding experience, and so far you are bonding terribly."
+     }
+    ]
+   },
+   {
+    "file": "lobby-need-more-2.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 7.37,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "We're still short of players."
+     },
+     {
+      "at": 2.07,
+      "who": "Ruby Nightcap",
+      "text": "I could play."
+     },
+     {
+      "at": 3.31,
+      "who": "Lily",
+      "text": "You're inside a radio, Ruby."
+     },
+     {
+      "at": 5.55,
+      "who": "Ruby Nightcap",
+      "text": "And yet I've got your boat."
+     }
+    ]
+   }
+  ],
+  "just-two": [
+   {
+    "file": "lobby-just-two-1.mp3",
+    "dj": "Lily",
+    "s": 4.44,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Two of you. That's not a party, that's a date. And from here, it isn't going well."
+     }
+    ]
+   }
+  ],
+  "bots": [
+   {
+    "file": "lobby-bots-1.mp3",
+    "dj": "Lily",
+    "s": 7.52,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Short on friends tonight? Add a bot. Bots never panic, never complain, and have absolutely no fear of the volcano. Show-offs, honestly."
+     }
+    ]
+   }
+  ],
+  "bot-added": [
+   {
+    "file": "lobby-bot-added-1.mp3",
+    "dj": "Lily",
+    "s": 4.6,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "A bot! No friends, no feelings, and no plans for tomorrow. It'll fit right in."
+     }
+    ]
+   },
+   {
+    "file": "lobby-bot-added-2.mp3",
+    "dj": "Ruby Nightcap and Lily",
+    "s": 7.34,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Is that a robot?"
+     },
+     {
+      "at": 1.55,
+      "who": "Lily",
+      "text": "That's a guest, Ruby."
+     },
+     {
+      "at": 3.27,
+      "who": "Ruby Nightcap",
+      "text": "It isn't drinking."
+     },
+     {
+      "at": 4.85,
+      "who": "Lily",
+      "text": "It's being polite. You could learn from it."
+     }
+    ]
+   }
+  ],
+  "radio": [
+   {
+    "file": "lobby-radio-1.mp3",
+    "dj": "Lily",
+    "s": 8.2,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "While you wait, enjoy the radio. Eight stations, zero chill, and a DJ who I am fairly sure is trapped in there. Don't ask. Just enjoy the music."
+     }
+    ]
+   },
+   {
+    "file": "lobby-radio-2.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 9.12,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Ruby, are you trapped in there? Cough once for yes."
+     },
+     {
+      "at": 2.78,
+      "who": "Ruby Nightcap",
+      "text": "I'm not trapped, darling. I locked it from the inside."
+     },
+     {
+      "at": 5.97,
+      "who": "Lily",
+      "text": "Whatever for?"
+     },
+     {
+      "at": 7.41,
+      "who": "Ruby Nightcap",
+      "text": "Have you met Sebastian?"
+     }
+    ]
+   }
+  ],
+  "feud": [
+   {
+    "file": "lobby-feud-1.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 8.07,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Ruby, I want my boat back."
+     },
+     {
+      "at": 2.13,
+      "who": "Ruby Nightcap",
+      "text": "I won it at cards, darling. Fair and square."
+     },
+     {
+      "at": 4.99,
+      "who": "Lily",
+      "text": "I was seasick!"
+     },
+     {
+      "at": 6.41,
+      "who": "Ruby Nightcap",
+      "text": "We were in a car park."
+     }
+    ]
+   },
+   {
+    "file": "lobby-feud-2.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 6.74,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "How is my boat, Ruby?"
+     },
+     {
+      "at": 1.95,
+      "who": "Ruby Nightcap",
+      "text": "Beautiful. I gave it a new name."
+     },
+     {
+      "at": 3.98,
+      "who": "Lily",
+      "text": "What name?"
+     },
+     {
+      "at": 5.14,
+      "who": "Ruby Nightcap",
+      "text": "Lily's Last Hand."
+     }
+    ]
+   },
+   {
+    "file": "lobby-feud-3.mp3",
+    "dj": "Ruby Nightcap and Lily",
+    "s": 5.96,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "You're very good at this, you know."
+     },
+     {
+      "at": 1.81,
+      "who": "Lily",
+      "text": "Oh! Thank you, Ruby."
+     },
+     {
+      "at": 3.43,
+      "who": "Ruby Nightcap",
+      "text": "The door, I mean. You open it beautifully."
+     }
+    ]
+   },
+   {
+    "file": "lobby-feud-4.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 8.02,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "I am the voice of this lobby."
+     },
+     {
+      "at": 2.08,
+      "who": "Ruby Nightcap",
+      "text": "And I'm the one they turn up."
+     },
+     {
+      "at": 3.91,
+      "who": "Lily",
+      "text": "They can also turn you off."
+     },
+     {
+      "at": 5.92,
+      "who": "Ruby Nightcap",
+      "text": "Nobody ever has, darling."
+     }
+    ]
+   },
+   {
+    "file": "lobby-feud-5.mp3",
+    "dj": "Tank and Lily and Ruby Nightcap",
+    "s": 7.58,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Tank",
+      "text": "Are you two fighting?"
+     },
+     {
+      "at": 1.16,
+      "who": "Lily",
+      "text": "No, Tank."
+     },
+     {
+      "at": 2.49,
+      "who": "Ruby Nightcap",
+      "text": "No, sweetheart."
+     },
+     {
+      "at": 3.97,
+      "who": "Tank",
+      "text": "Okay. I made sandwiches."
+     },
+     {
+      "at": 5.65,
+      "who": "Lily",
+      "text": "What kind of sandwiches?"
+     }
+    ]
+   }
+  ],
+  "picking": [
+   {
+    "file": "lobby-picking-1.mp3",
+    "dj": "Lily",
+    "s": 2.64,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "The crown is thinking. We can all hear it."
+     }
+    ]
+   },
+   {
+    "file": "lobby-picking-2.mp3",
+    "dj": "Ruby Nightcap and Lily",
+    "s": 5.25,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Let them take their time, darling."
+     },
+     {
+      "at": 2.04,
+      "who": "Lily",
+      "text": "They've had their time, Ruby. This is mine they're using now."
+     }
+    ]
+   }
+  ],
+  "last-button": [
+   {
+    "file": "lobby-last-button-1.mp3",
+    "dj": "Lily",
+    "s": 5.43,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "Everybody has pressed their button. Except one. I won't say who. I'll just let everybody look at you."
+     }
+    ]
+   },
+   {
+    "file": "lobby-last-button-2.mp3",
+    "dj": "Ruby Nightcap and Lily",
+    "s": 6.48,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Ruby Nightcap",
+      "text": "Go on, sweetheart, press it. What's the worst that could happen?"
+     },
+     {
+      "at": 3.67,
+      "who": "Lily",
+      "text": "She said that to me once. I used to have a boat."
+     }
+    ]
+   }
+  ],
+  "crown-gone": [
+   {
+    "file": "lobby-crown-gone-1.mp3",
+    "dj": "Lily",
+    "s": 5.85,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "The crown has left the building! Quick, somebody, pick it up. Anybody with a phone will do. Standards are not high."
+     }
+    ]
+   }
+  ],
+  "back": [
+   {
+    "file": "lobby-back-1.mp3",
+    "dj": "Lily",
+    "s": 2.93,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "That was magnificent. Not the playing. The shouting."
+     }
+    ]
+   },
+   {
+    "file": "lobby-back-2.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 7.76,
+    "turns": [
+     {
+      "at": 0.0,
+      "who": "Lily",
+      "text": "One more game?"
+     },
+     {
+      "at": 1.48,
+      "who": "Ruby Nightcap",
+      "text": "That's what you said at the card table."
+     },
+     {
+      "at": 3.62,
+      "who": "Lily",
+      "text": "And look what happened!"
+     },
+     {
+      "at": 5.32,
+      "who": "Ruby Nightcap",
+      "text": "I am looking at it, darling. It floats."
+     }
+    ]
+   }
+  ]
  }
 }

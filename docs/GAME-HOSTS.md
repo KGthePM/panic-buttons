@@ -70,5 +70,14 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **"Ow. Kiki" came out as "how kicky".** Put something else after a cry, and turn every clip back into text.
 - `client/src/sewer/host.js` and `useHost.js` are the example for quips on what happens during a round.
 
+## What the lobby added (done Dec 24)
+- **Lily is a game show host, not a DJ.** `"clean": true` in `dj_script.json` leaves out the radio sound: she is in the room, Ruby is in the radio, also within one conversation.
+- **She runs the door, the DJs own the waiting.** She reacts to people coming in, a bot, the last button, the crown's phone dropping off. Each moment comes at most once between two games, and she lets a DJ finish.
+- **One old radio line became a story.** Ruby once won a small boat in a card game. It was Lily's. Look through the DJs' lines for more loose ends like that.
+- **Old news is no news:** a welcome that had to wait too long is dropped.
+- The long welcome plays once per 12 hours. It says "six games": record it again when that number changes.
+- She waits for the first click on the page, because browsers have no sound before that.
+- Rules and timing: `client/src/tv/lobby-host.js`, with tests. `useLobbyHost.js` talks.
+
 ## Next
 Perhaps Mayday with Miles Overdue. Only for games that make the final cut.

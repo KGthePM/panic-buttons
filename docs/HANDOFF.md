@@ -140,6 +140,7 @@ Shuffle is at the top of the stations, on the phone and the PC. Off at first, an
 | High Moon | Heavy Boots, silent from the stare down until the replay is over |
 
 ## Game hosts (all but Mayday done Dec 24)
+The lobby has one too: Lily (`client/src/tv/lobby-host.js`, "What the lobby added" in `GAME-HOSTS.md`).
 A DJ introduces the game and comments on what happens, on the TV only, with captions. Don't Move has **Nell**, with **Tank** and **Sebastian Smooth** as guests. The owner wants a small cast per game, not every DJ everywhere, and likes the clever lines that react to the game most.
 - **When, in Don't Move:** an intro (9 to 18 s the first time, 3 to 7 s after that), one line in every break, some of the looks, Sudden Death, the end. Never while people run.
 - **What:** the situation first (won after being caught again and again, same winner, laser on a rocket, saved by the mirror, a player's color), a bit if nothing special happened. Nothing repeats until a moment's lines are used up, and the TV remembers across rooms.

@@ -1,6 +1,7 @@
 /* The show host's captions. Each game says where they go. */
 .host-line { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: max-content; max-width: 1500px; display: flex; align-items: center; gap: 20px; padding: 10px 30px 10px 12px; border-radius: 20px; background: #161310; color: #FFFDF5; font: 700 40px/1.15 var(--body); text-align: left; }
 .host-line b { flex: none; padding: 8px 18px; border-radius: 12px; background: #B49CFF; color: #161310; font: 400 34px/1 var(--display); }
+.host-line[data-who="Lily"] b { background: #BFF1FF; }
 .host-line[data-who="Tank"] b { background: #FF8A6B; }
 .host-line[data-who="Sebastian Smooth"] b { background: #FF8FC8; }
 .host-line[data-who="Lefty"] b { background: #FFC83D; }
@@ -12,3 +13,8 @@
 .host-line[data-who="Miles Overdue"] b { background: #9FE0CF; }
 .host-line[data-who="Kiki Pop"] b { background: #FF7FD0; }
 .host-line[data-who="Dante Sparks, in a jar"] b { background: #BFF1FF; }
+/* Lily, between games: along the top of the lobby, and beside the logo in the picker. */
+.host-line.at-door { z-index: 5; bottom: auto; top: 40px; max-width: 1240px; font-size: 36px; }
+.host-line.at-door.picking { top: auto; bottom: 34px; }
+.stage:has(.pick.many) > .host-line.picking { left: 1178px; top: 66px; bottom: auto; transform: none; width: 316px; max-width: none; display: block; padding: 14px 18px 18px; border-radius: 26px; font-size: 33px; }
+.stage:has(.pick.many) > .host-line.picking b { display: table; margin-bottom: 12px; font-size: 32px; }

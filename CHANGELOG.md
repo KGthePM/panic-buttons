@@ -2,6 +2,10 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.5.0 (2026-12-24)
+- The lobby has a host: Lily, who runs the door. She welcomes people, minds the crown, and wants her boat back from Ruby Nightcap. "Turn DJs off" turns her off too.
+- The radio DJs leave a bit of music after a host has talked.
+
 ## 0.4.0 (2026-12-24)
 - Sewer Slap has hosts: Kiki Pop, doing her community service, with Tank, who is stuck in a manhole, and Nell, who used to date the Sewer King.
 

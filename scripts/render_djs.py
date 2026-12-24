@@ -31,6 +31,8 @@ KOKORO_PY = Path.home() / "Applications/kokoro-tts/bin/python"
 RADIO = ("highpass=f=180,lowpass=f=6500,equalizer=f=2500:t=q:w=1:g=3,"
          "acompressor=threshold=-24dB:ratio=5:attack=5:release=120:makeup=4,"
          "loudnorm=I=-16:TP=-1.5:LRA=7")
+# For a DJ with "clean": in the room, not on the radio.
+CLEAN = "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7"
 # As in client/src/audio: LEVEL.full, TALKING and the fade in music.js, VOICE in djs.js.
 FULL, TALKING, FADE = 0.3, 0.25, 0.6
 VOICE_GAIN = 0.6
@@ -65,6 +67,8 @@ def say(turn):
 for job in json.load(open(sys.argv[1])):
     turns = [say(t) for t in job["turns"]]
     sf.write(job["wav"], np.concatenate(turns), 24000, subtype="FLOAT")
+    for n, t in enumerate(turns):
+        sf.write(f"{job['wav']}.{n}.wav", t, 24000, subtype="FLOAT")
     json.dump([len(t) / 24000 for t in turns], open(job["wav"] + ".json", "w"))
 """
 
@@ -157,7 +161,13 @@ def main():
                 old.unlink()
         for job in jobs:
             mp3 = out / f"{job['name']}.mp3"
-            ffmpeg("-i", job["wav"], "-af", RADIO, "-ar", 44100, "-ac", 1, "-q:a", 5, mp3)
+            if any(t.get("clean") for t in job["turns"]):  # everyone gets their own sound
+                files = [arg for n in range(len(job["turns"])) for arg in ("-i", f"{job['wav']}.{n}.wav")]
+                own = ";".join(f"[{n}]{CLEAN if t.get('clean') else RADIO},aresample=44100[t{n}]" for n, t in enumerate(job["turns"]))
+                joined = "".join(f"[t{n}]" for n in range(len(job["turns"])))
+                ffmpeg(*files, "-filter_complex", f"{own};{joined}concat=n={len(job['turns'])}:v=0:a=1[out]", "-map", "[out]", "-ar", 44100, "-ac", 1, "-q:a", 5, mp3)
+            else:
+                ffmpeg("-i", job["wav"], "-af", RADIO, "-ar", 44100, "-ac", 1, "-q:a", 5, mp3)
             if args.mix:
                 mix(mp3, REPO / "client/public/audio/music" / songs[job["station"]], out / f"{job['name']}-mix.mp3")
             job["s"] = seconds(mp3)

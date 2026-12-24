@@ -13,6 +13,7 @@ const HELLO_MS = 2500; // a station the host only flicks past says nothing
 const AGAIN_MS = 60_000; // back on the same station this soon: no new hello
 const GAP_MS = [45_000, 110_000]; // between lines, while people wait
 const RETRY_MS = 1000;
+const BREATH_MS = 6000; // some music between the host's last word and the DJ's first
 
 const listeners = new Set();
 const spoke = new Map(); // station -> when its DJ last talked
@@ -34,6 +35,9 @@ const save = (heard) => { try { localStorage.setItem(HEARD, JSON.stringify(heard
 const later = (ms) => { clearTimeout(timer); timer = setTimeout(talk, ms); };
 const nextGap = () => GAP_MS[0] + Math.random() * (GAP_MS[1] - GAP_MS[0]);
 
+// Is a DJ talking? The lobby's host lets them finish.
+export const djBusy = () => !!voice;
+
 function hush() {
   if (!voice) return;
   const { src, gain, ctx } = voice;
@@ -46,9 +50,9 @@ function hush() {
 
 async function talk() {
   const mine = turn;
-  // Nobody has clicked the page yet, the song isn't running, or a game's host is
-  // still talking: wait for it.
-  if (!playable() || !musicOnAir() || hostBusy()) { later(RETRY_MS); return; }
+  // Nobody has clicked the page yet, or the song isn't running: wait for it.
+  if (!playable() || !musicOnAir()) { later(RETRY_MS); return; }
+  if (hostBusy()) { later(hostBusy() + BREATH_MS); return; }
   const { clip, heard } = drawLine(CLIPS[station] ?? [], load());
   if (!clip) return;
   let buffer;
@@ -58,6 +62,7 @@ async function talk() {
     buffer = await playable()?.ctx.decodeAudioData(await res.arrayBuffer());
   } catch { /* no DJ this time, the music plays on */ }
   if (mine !== turn) return;
+  if (hostBusy()) { later(hostBusy() + BREATH_MS); return; } // the host was quicker
   const audio = playable();
   if (!buffer || !audio) { later(nextGap()); return; }
   const src = audio.ctx.createBufferSource();

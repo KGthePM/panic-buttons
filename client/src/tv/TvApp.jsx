@@ -12,6 +12,9 @@ import { stationOf } from '../audio/stations.js';
 import { playRadio } from '../audio/music.js';
 import { setDj } from '../audio/djs.js';
 import Radio from './Radio.jsx';
+import HostCaption from './HostCaption.jsx';
+import { isLobby } from './lobby-host.js';
+import { useLobbyHost } from './useLobbyHost.js';
 import PcHost, { BarSwitch, CampSwitch, useMouse } from './PcHost.jsx';
 import { Arrow, BackToGames, Bots } from '../play/HostRemote.jsx';
 import { GAMES, gameOf } from '../games.jsx';
@@ -74,6 +77,7 @@ export default function TvApp() {
         <>
           <Sounds st={st} />
           <Music radio={st.radio} phase={st.phase} />
+          <LobbyHost st={st} />
           {st.phase === 'PICK' && <Picker st={st} tv={tv} offer={offer} onRadio={openRadio} />}
           {(st.phase === 'LOBBY' || st.phase === 'COUNTDOWN') && <Lobby st={st} tv={tv} game={game} onRadio={openRadio} />}
           {!between && game && (
@@ -127,6 +131,12 @@ function Sounds({ st }) {
     seen.current = { n, ready, phase: st.phase };
   }, [n, ready, st.phase]);
   return null;
+}
+
+// Lily, between games. Always here, so she knows when people come back from one.
+function LobbyHost({ st }) {
+  useLobbyHost(st);
+  return isLobby(st.phase) ? <HostCaption className={`at-door ${st.phase === 'PICK' ? 'picking' : ''}`} /> : null;
 }
 
 const WIN_MS = 9000; // the winner's moment comes before the DJ

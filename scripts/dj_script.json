@@ -11,7 +11,8 @@
     "The Other Lefty": { "voice": "bm_lewis", "speed": 1.08 },
     "Roxy Fuse": { "voice": "af_kore", "speed": 1.08 },
     "Dante Sparks": { "voice": "am_echo", "speed": 1.1 },
-    "Dante Sparks, in a jar": { "voice": "am_echo", "speed": 1.05, "jar": true }
+    "Dante Sparks, in a jar": { "voice": "am_echo", "speed": 1.05, "jar": true },
+    "Lily": { "voice": "bf_lily", "speed": 1.05, "clean": true }
   },
   "stations": {
     "cold-sweat": [
@@ -1719,6 +1720,128 @@
       "tie": [
         ["Kiki Pop: It's still a tie! You all win! Now slap each other!", "Nell: Kiki.", "Kiki Pop: High five! I meant high five!"],
         "Nell: You'll have to share the crown. It fits, if you press your cheeks together."
+      ]
+    },
+    "lobby": {
+      "open": [
+        "Lily: Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? Six games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!",
+        "Lily: Good evening, and welcome to Panic Buttons! I'm Lily, and I run the door. Scan the code, come on in, and wipe your thumbs. Somebody always forgets to wipe their thumbs.",
+        [
+          "Lily: Hello, hello, and welcome to Panic Buttons! I'm Lily, your host!",
+          "Ruby Nightcap: There's already a host, darling.",
+          "Lily: Ruby, you're a radio.",
+          "Ruby Nightcap: I'm the radio."
+        ]
+      ],
+      "first-phone": [
+        "Lily: Oh good, you're here! Phones out, code scanned, thumbs at the ready. Tonight we find out which of your friends is a liability.",
+        "Lily: Our first guest! Nobody else is here yet, so technically, you're winning. Do enjoy it.",
+        "Lily: The first phone in wears the crown. The crown picks the game, and lives with the consequences. Heavy is the head. Heavier is the group chat afterwards."
+      ],
+      "joining": [
+        "Lily: Look at you all, pouring in. At least one of you will panic in the first thirty seconds. It's tradition, really.",
+        "Lily: Another one! Lovely. Coats on the chair, dignity in the bin.",
+        [
+          "Lily: Welcome! Let me just find you on the list.",
+          "Ruby Nightcap: There's a list?",
+          "Lily: There's always a list, Ruby.",
+          "Ruby Nightcap: Am I on it?",
+          "Lily: You're underlined."
+        ]
+      ],
+      "full": [
+        "Lily: Full house! Not a seat left. If anybody else turns up, they can hold the coats."
+      ],
+      "need-more": [
+        "Lily: Is this everybody? Really? We need more than that. Go drag somebody in from another room. This is a bonding experience, and so far you are bonding terribly.",
+        [
+          "Lily: We're still short of players.",
+          "Ruby Nightcap: I could play.",
+          "Lily: You're inside a radio, Ruby.",
+          "Ruby Nightcap: And yet I've got your boat."
+        ]
+      ],
+      "just-two": [
+        "Lily: Two of you. That's not a party, that's a date. And from here, it isn't going well."
+      ],
+      "bots": [
+        "Lily: Short on friends tonight? Add a bot. Bots never panic, never complain, and have absolutely no fear of the volcano. Show-offs, honestly."
+      ],
+      "bot-added": [
+        "Lily: A bot! No friends, no feelings, and no plans for tomorrow. It'll fit right in.",
+        [
+          "Ruby Nightcap: Is that a robot?",
+          "Lily: That's a guest, Ruby.",
+          "Ruby Nightcap: It isn't drinking.",
+          "Lily: It's being polite. You could learn from it."
+        ]
+      ],
+      "radio": [
+        "Lily: While you wait, enjoy the radio. Eight stations, zero chill, and a DJ who I am fairly sure is trapped in there. Don't ask. Just enjoy the music.",
+        [
+          "Lily: Ruby, are you trapped in there? Cough once for yes.",
+          "Ruby Nightcap: I'm not trapped, darling. I locked it from the inside.",
+          "Lily: Whatever for?",
+          "Ruby Nightcap: Have you met Sebastian?"
+        ]
+      ],
+      "feud": [
+        [
+          "Lily: Ruby, I want my boat back.",
+          "Ruby Nightcap: I won it at cards, darling. Fair and square.",
+          "Lily: I was seasick!",
+          "Ruby Nightcap: We were in a car park."
+        ],
+        [
+          "Lily: How is my boat, Ruby?",
+          "Ruby Nightcap: Beautiful. I gave it a new name.",
+          "Lily: What name?",
+          "Ruby Nightcap: Lily's Last Hand."
+        ],
+        [
+          "Ruby Nightcap: You're very good at this, you know.",
+          "Lily: Oh! Thank you, Ruby.",
+          "Ruby Nightcap: The door, I mean. You open it beautifully."
+        ],
+        [
+          "Lily: I am the voice of this lobby.",
+          "Ruby Nightcap: And I'm the one they turn up.",
+          "Lily: They can also turn you off.",
+          "Ruby Nightcap: Nobody ever has, darling."
+        ],
+        [
+          "Tank: Are you two fighting?",
+          "Lily: No, Tank.",
+          "Ruby Nightcap: No, sweetheart.",
+          "Tank: Okay. I made sandwiches.",
+          "Lily: What kind of sandwiches?"
+        ]
+      ],
+      "picking": [
+        "Lily: The crown is thinking. We can all hear it.",
+        [
+          "Ruby Nightcap: Let them take their time, darling.",
+          "Lily: They've had their time, Ruby. This is mine they're using now."
+        ]
+      ],
+      "last-button": [
+        "Lily: Everybody has pressed their button. Except one. I won't say who. I'll just let everybody look at you.",
+        [
+          "Ruby Nightcap: Go on, sweetheart, press it. What's the worst that could happen?",
+          "Lily: She said that to me once. I used to have a boat."
+        ]
+      ],
+      "crown-gone": [
+        "Lily: The crown has left the building! Quick, somebody, pick it up. Anybody with a phone will do. Standards are not high."
+      ],
+      "back": [
+        "Lily: That was magnificent. Not the playing. The shouting.",
+        [
+          "Lily: One more game?",
+          "Ruby Nightcap: That's what you said at the card table.",
+          "Lily: And look what happened!",
+          "Ruby Nightcap: I am looking at it, darling. It floats."
+        ]
       ]
     }
   }
