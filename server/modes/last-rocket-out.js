@@ -404,6 +404,7 @@ export const lastRocketOutMode = {
       },
       // The host's Skip: first the calm, then the end of the jump.
       onTimeout(room) {
+        if (!room.roundData.jump.wait) erupt(room); // skipped while paused
         const { wait, calm } = room.roundData.jump;
         if (calm && Date.now() >= calm.at) {
           const to = endJump(room);

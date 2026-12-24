@@ -338,6 +338,15 @@ test("the host's skip: first the calm, then the end of the jump", () => {
   assert.deepEqual(view(t).result.fallen, t.ids.slice(2));
 });
 
+test('skip while paused: the calm comes, the game never gets stuck', () => {
+  const t = make(4);
+  start(t);
+  t.room.pauseTimer();
+  t.room.hostSkip();
+  tick(LEAD);
+  assert.equal(J(t).calm.at, Date.now());
+});
+
 test('someone leaves: the jump starts over with the right number of rocks', () => {
   const t = make(4);
   start(t);
