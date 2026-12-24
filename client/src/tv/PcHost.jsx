@@ -51,6 +51,27 @@ export function BarSwitch() {
   );
 }
 
+// Camping mode: this computer makes its own wifi (server/camp.js). Turning it on or
+// off cuts off every phone that's in, so both take a second click.
+export function CampSwitch() {
+  const camp = useGame((s) => s.tv?.camp?.state);
+  const [sure, setSure] = useState(false);
+  useEffect(() => { setSure(false); }, [camp]);
+  useEffect(() => { if (!sure) return undefined; const t = setTimeout(() => setSure(false), 6000); return () => clearTimeout(t); }, [sure]);
+  if (!camp) return null; // only on Linux so far
+  const click = () => {
+    if (camp === 'opening') socket.emit('host:camp', { on: false });
+    else if (sure) socket.emit('host:camp', { on: camp === 'off' });
+    else setSure(true);
+  };
+  return (
+    <button className={`btn bar-switch ${sure ? 'danger' : camp === 'on' ? 'go' : ''}`} onClick={click}>
+      <b>{sure ? (camp === 'on' ? 'Turn it off?' : 'Turn it on?') : { off: 'Camping mode', opening: 'Making the wifi…', on: 'Camping mode is on' }[camp]}</b>
+      <span>{sure ? (camp === 'on' ? 'Every phone drops out' : 'This computer goes offline') : { off: 'No internet? Make our own wifi', opening: 'Click to cancel', on: 'Phones join our own wifi' }[camp]}</span>
+    </button>
+  );
+}
+
 // open: null, 'crown' or 'radio'.
 export default function PcHost({ st, game, open, setOpen }) {
   const seats = useGame((s) => s.devSeats);
@@ -85,6 +106,7 @@ export default function PcHost({ st, game, open, setOpen }) {
           {extras.length > 0 && <div className="row">{extras.map((x) => <button key={x.type} className="btn" onClick={() => { socket.emit(x.type); close(); }}>{x.label}</button>)}</div>}
           <Controls st={st} me={null} game={game} playing={playing} seats={st.dev ? seats : null} onClose={close} onRadio={() => setOpen('radio')} />
           <BarSwitch />
+          <CampSwitch />
           {st.phase === 'PICK' && <button className="btn" onClick={send('host:dev', { on: !st.dev })}>{st.dev ? 'Turn dev mode off' : 'Dev mode: test with bots'}</button>}
         </Sheet>
       )}

@@ -6,7 +6,7 @@
 
 The TV shows the game and each phone is a controller. Players scan a code and they're in. It all runs on one computer, on your own wifi: free, with no accounts and no ads.
 
-**[Install](#install)** · **[Play](#play)** · **[The games](#the-games)** · **[Bar mode](#away-from-home-bar-mode)** · **[What's new](CHANGELOG.md)**
+**[Install](#install)** · **[Play](#play)** · **[The games](#the-games)** · **[Bar mode](#away-from-home-bar-mode)** · **[Camping mode](#no-internet-at-all-camping-mode)** · **[What's new](CHANGELOG.md)**
 
 ## Install
 
@@ -62,6 +62,20 @@ Start the game as usual and click **Bar mode** on the TV page. The code on the T
 The free address is new each time you start. To keep one address, make a named tunnel in Cloudflare (needs your own domain) that points at `http://localhost:3003`, then set `TUNNEL_TOKEN` and `PUBLIC_URL=https://your.address` before you start the game.
 
 Anyone with the link can try to join while it runs. They can't open rooms of their own: the TV page only works on your own network. The server itself is plain HTTP, so don't open its port to the internet any other way.
+
+### No internet at all: camping mode
+
+The computer makes its own wifi, so you can play in a tent with no signal. For now this needs Linux with NetworkManager (Ubuntu, Mint, Fedora and most others) and a wifi card that can host.
+
+1. **At home,** start the game once after every update: that part needs internet.
+2. **At the camp,** start the game and click **Camping mode** on the TV page, twice. The computer goes offline while it's on.
+3. **On each phone,** turn airplane mode on and then wifi back on. Scan the first code to join the wifi and the second to join the game. If the phone says there's no internet, stay connected.
+
+Click it again, or stop the game, to go back to your normal wifi. The wifi's name and password stay the same, so phones know it next time.
+
+**Phones join the wifi but the game won't open?** The computer's firewall is probably blocking port 3003. With `ufw`: `sudo ufw allow 3003/tcp`.
+
+**On Windows or Mac,** any wifi works, even one without internet, like a small travel router. Connect the computer and the phones to it and play as usual.
 
 ## Working on it
 

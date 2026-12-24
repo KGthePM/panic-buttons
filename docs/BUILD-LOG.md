@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-24: Camping mode
+
+**Done:** the laptop makes its own wifi (Linux), with two codes on the TV. The address on the TV follows the network while the game runs. How it works is under "Camping mode" in the handoff.
+
+**Tested:** `npm test` (320), with a stand-in for `nmcli`: on, off, cancel, failures, a nap, another wifi, quitting, a crash. The wifi profile itself was checked with `nmcli --offline`. One look in Chrome: game list, lobby, top bar.
+
+**Not tested:** a real wifi card, real phones, firewalls, how many phones it can take.
+
 ## 2026-12-24: A launcher, updates and version numbers
 
 **Done:** start files for Windows, Mac and Linux, a check for a new version that asks first, and `CHANGELOG.md`. Now 0.2.0. How it works is under "Versions and the launcher" in the handoff.

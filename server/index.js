@@ -1,18 +1,20 @@
 // Panic Buttons server: the TV page, the phone page and the game sockets.
 // Plain HTTP on the home network, port 3003 (PORT overrides). For a public
-// address, bar mode puts a Cloudflare tunnel in front (tunnel.js).
+// address, bar mode puts a Cloudflare tunnel in front (tunnel.js). Without any
+// network, camping mode makes a wifi (camp.js).
 import express from 'express';
 import { createServer } from 'node:http';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import os from 'node:os';
 import { Server } from 'socket.io';
 import { createRoom, getRooms, startSweep } from './engine/Room.js';
 import { hostTalks } from './engine/host.js';
 import { songOver, startShuffled, tuneRadio } from './engine/radio.js';
 import { modes } from './modes/index.js';
 import { makeTunnel } from './tunnel.js';
+import { makeCamp } from './camp.js';
+import { lanAddress } from './lan.js';
 
 const PORT = Number(process.env.PORT ?? 3003);
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'client', 'dist');
@@ -42,25 +44,26 @@ if (existsSync(DIST)) {
   app.get('*', (_req, res) => res.status(503).send('Page not built yet. Run: npm run build-client'));
 }
 
-// The address phones on the same wifi can reach. Skips Docker and VPN adapters.
-function lanOrigin() {
-  const all = Object.entries(os.networkInterfaces())
-    .filter(([name]) => !/^(docker|br-|veth|virbr|tailscale|tun|wg)/.test(name))
-    .flatMap(([, list]) => list ?? []);
-  const ip = all.find((i) => i.family === 'IPv4' && !i.internal)?.address ?? 'localhost';
-  return `http://${ip}:${PORT}`;
-}
+// Null without a network: then no phone can get in.
+const lanOrigin = () => { const ip = camp.ip ?? lanAddress(); return ip && `http://${ip}:${PORT}`; };
 
-// Bar mode: every TV redraws its code when the public address comes or goes.
+// Every TV redraws its code when the address phones need comes, goes or changes.
 const everyTv = (event, make) => { for (const room of getRooms().values()) for (const id of room.tvSockets) io.to(id).emit(event, make(room)); };
 const tunnel = makeTunnel({
   port: PORT,
   onChange: () => everyTv('tv:room', tvRoom),
   onProblem: (message) => everyTv('oops', () => ({ code: 'BAR', message })),
 });
-const tvRoom = (room) => ({ roomCode: room.roomCode, tvToken: room.tvToken, lanOrigin: lanOrigin(), publicOrigin: tunnel.origin, bar: tunnel.state });
-// The tunnel must never outlive the game.
-process.on('exit', () => tunnel.stop());
+const camp = makeCamp({
+  onChange: () => everyTv('tv:room', tvRoom),
+  onProblem: (message) => everyTv('oops', () => ({ code: 'CAMP', message })),
+});
+const CAN_CAMP = process.platform === 'linux';
+const tvRoom = (room) => ({ roomCode: room.roomCode, tvToken: room.tvToken, lanOrigin: lanOrigin(), publicOrigin: tunnel.origin, bar: tunnel.state, camp: CAN_CAMP ? { state: camp.state, name: camp.name, password: camp.password } : null });
+let shown = lanOrigin();
+setInterval(() => { const now = lanOrigin(); if (now !== shown) { shown = now; everyTv('tv:room', tvRoom); } }, 3_000).unref();
+// Neither may outlive the game.
+process.on('exit', () => { tunnel.stop(); camp.stopNow(); });
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => process.exit(0));
 
 // ---------- sockets ----------
@@ -216,7 +219,14 @@ io.on('connection', (socket) => {
   // Only the PC, and only from this network: it opens the game to the internet.
   onHost('host:bar', (_room, { on: bar }, me) => {
     if (me || viaTunnel(socket.handshake)) return { error: FAIL.host };
-    if (bar === true) tunnel.start(); else tunnel.stop();
+    if (bar === true) { camp.stop(); tunnel.start(); } else tunnel.stop();
+    return {};
+  });
+  // Only the TV page on this very computer: any other screen would cut itself off.
+  onHost('host:camp', (_room, { on: camping }, me) => {
+    if (me || viaTunnel(socket.handshake) || !CAN_CAMP) return { error: FAIL.host };
+    if (!/^(::1|(::ffff:)?127\.)/.test(socket.handshake.address)) return { error: { code: 'NOT_ALLOWED', message: `Turn camping mode on at the computer itself, at localhost:${PORT}/tv.` } };
+    if (camping === true) { tunnel.stop(); camp.start(); } else camp.stop();
     return {};
   });
   onHost('host:botsPause', (room, { on: pause }) => room.pauseBots(pause === true));
@@ -236,6 +246,7 @@ process.on('unhandledRejection', (e) => console.error('💥 unhandled rejection:
 
 startSweep(io);
 http.listen(PORT, '0.0.0.0', () => {
-  console.log(`🔴 Panic Buttons\n   TV:     ${lanOrigin()}/tv\n   Phones: ${lanOrigin()}`);
+  console.log(`🔴 Panic Buttons\n   TV:     ${lanOrigin() ?? `http://localhost:${PORT}`}/tv\n   Phones: ${lanOrigin() ?? 'no network yet'}`);
+  if (CAN_CAMP) camp.recover();
   if (process.argv.includes('--bar')) tunnel.start();
 });

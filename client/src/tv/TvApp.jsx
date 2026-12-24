@@ -12,7 +12,7 @@ import { stationOf } from '../audio/stations.js';
 import { playRadio } from '../audio/music.js';
 import { setDj } from '../audio/djs.js';
 import Radio from './Radio.jsx';
-import PcHost, { BarSwitch, useMouse } from './PcHost.jsx';
+import PcHost, { BarSwitch, CampSwitch, useMouse } from './PcHost.jsx';
 import { Arrow, BackToGames, Bots } from '../play/HostRemote.jsx';
 import { GAMES, gameOf } from '../games.jsx';
 import { Credit, DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
@@ -96,7 +96,8 @@ export default function TvApp() {
 
 const hostName = (st) => playerIn(st, st.hostId)?.name ?? 'The host';
 // In bar mode phones come in through the tunnel, however this page was opened.
-const joinOrigin = (tv) => tv.publicOrigin ?? (/^(localhost|127\.|\[::1\])/.test(window.location.hostname) ? tv.lanOrigin : window.location.origin);
+// Camping, only our own wifi's address works. Null: no network at all.
+const joinOrigin = (tv) => tv.publicOrigin ?? (tv.camp?.state === 'on' || /^(localhost|127\.|\[::1\])/.test(window.location.hostname) ? tv.lanOrigin : window.location.origin);
 
 // A fixed 1920x1080 canvas, scaled to whatever screen this is.
 function Stage({ world, mouse, children }) {
@@ -159,12 +160,30 @@ function SoundHint() {
 
 function JoinCard({ tv }) {
   if (tv.bar === 'opening') return <section className="join"><div className="join-qr waiting">Opening the public address…</div><div className="join-code">{tv.roomCode}</div></section>;
+  if (tv.camp?.state === 'opening') return <section className="join"><div className="join-qr waiting">Making our own wifi…</div><div className="join-code">{tv.roomCode}</div></section>;
   const origin = joinOrigin(tv);
+  if (!origin) return <section className="join"><div className="join-qr waiting">{tv.camp ? 'No wifi. Join one, or turn on Camping mode.' : 'No wifi. Connect this computer to one.'}</div><div className="join-code">{tv.roomCode}</div></section>;
+  if (tv.camp?.state === 'on') return <CampCard tv={tv} origin={origin} />;
   return (
     <section className="join">
       <div className="join-qr"><QRCodeSVG value={`${origin}/play?room=${tv.roomCode}`} size={300} level="M" bgColor="#ffffff" fgColor="#161310" /></div>
       <div className="join-code" aria-label={`Room code ${tv.roomCode}`}>{tv.roomCode}</div>
       <div className={`join-how ${tv.publicOrigin ? 'far' : ''}`}>Scan to join, or go to<b>{origin.replace(/^https?:\/\//, '')}</b></div>
+    </section>
+  );
+}
+
+// Camping: first our own wifi, then the game. In airplane mode a phone can't drift
+// back to its cell data.
+function CampCard({ tv, origin }) {
+  const { name, password } = tv.camp;
+  const code = (value) => <div className="join-qr"><QRCodeSVG value={value} size={170} level="M" bgColor="#ffffff" fgColor="#161310" /></div>;
+  return (
+    <section className="join camp">
+      <p className="camp-tip">Airplane mode on, <b>then wifi back on</b></p>
+      <div className="camp-step">{code(`WIFI:T:WPA;S:${name};P:${password};;`)}<div><h3>1. Wifi</h3>{name}<b>{password}</b></div></div>
+      <div className="camp-step">{code(`${origin}/play?room=${tv.roomCode}`)}<div><h3>2. Game</h3>Room<strong>{tv.roomCode}</strong></div></div>
+      <p className="camp-foot"><b>{origin.replace(/^https?:\/\//, '')}</b>“No internet”? Stay connected.</p>
     </section>
   );
 }
@@ -186,7 +205,7 @@ function Picker({ st, tv, offer, onRadio }) {
         {offer && <button className="old-room" onClick={() => socket.emit('tv:resume', offer.saved)}>Go back to room {offer.roomCode} ({offer.players} {offer.players === 1 ? 'player' : 'players'})</button>}
       </section>
       <Radio radio={st.radio} onOpen={onRadio} />
-      <BarSwitch />
+      <div className="net-switches"><BarSwitch /><CampSwitch /></div>
       <ul className="games">
         {GAMES.map((g) => (
           <li key={g.id} className={g.soon ? 'soon' : ''}>
@@ -254,12 +273,19 @@ function StopToGames({ over }) {
   return <button className={`btn back tv-back ${sure ? 'danger' : ''}`} onClick={() => (sure ? socket.emit('host:picker') : setSure(true))}>{sure ? 'Stop? Click again' : <><Arrow />Games</>}</button>;
 }
 
+function TopAddress({ tv }) {
+  if (tv.bar === 'opening' || tv.camp?.state === 'opening') return <span>Connecting…</span>;
+  const address = joinOrigin(tv)?.replace(/^https?:\/\//, '') ?? 'No wifi';
+  if (tv.camp?.state === 'on') return <span className="far">Wifi {tv.camp.name}, {tv.camp.password}<br />{address}</span>;
+  return <span className={tv.publicOrigin ? 'far' : ''}>{address}</span>;
+}
+
 function TopBar({ st, tv, game, onRadio }) {
   return (
     <header className="tv-top">
       <div className="tv-left"><div className="tv-home">{st.phase !== 'GAME_END' && <span className="tv-pack">Panic Buttons</span>}<StopToGames over={st.phase === 'GAME_END'} /></div><Radio radio={st.radio} onOpen={onRadio} small /></div>
       <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one.` : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
-      <span className="tv-join"><span className={tv.publicOrigin ? 'far' : ''}>{tv.bar === 'opening' ? 'Connecting…' : joinOrigin(tv).replace(/^https?:\/\//, '')}</span><b>{st.roomCode}</b></span>
+      <span className="tv-join"><TopAddress tv={tv} /><b>{st.roomCode}</b></span>
     </header>
   );
 }

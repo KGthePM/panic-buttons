@@ -11,7 +11,7 @@ export const useGame = create((set) => ({
   st: null, // room:state, what everyone may see
   priv: null, // player:private, this phone only
   me: null, // { playerId, name, roomCode } once seated
-  tv: null, // { roomCode, tvToken, lanOrigin } on the TV
+  tv: null, // { roomCode, tvToken, lanOrigin, publicOrigin, bar, camp } on the TV
   armed: false, // this page load has had the tap that turns sound on
   devSeats: null, // the PC of a dev room: { playerId: token } of the bots
   toasts: [],

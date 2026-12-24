@@ -26,7 +26,7 @@ Read the ⏱ lines in the server log, then tell me per game: keep, change or dro
 what you'd fix first. For a game that stays, read the box at the top of its spec and
 its entries in docs/BUILD-LOG.md before changing it. Then update the build log and
 this handoff, commit, merge into main, and stop.
-Not played yet? Then camping mode ("Next up") is the next job.
+Camping mode is built. How the backyard test on the laptop went: [notes here].
 The first bar test of bar mode was the night of Dec 23. What happened: [notes here].
 ```
 
@@ -57,20 +57,23 @@ The host adds them before any game, on the phone or the PC: with the mouse in us
 
 **Add soon (Dec 23): bot personalities.** Now that bots play in normal games, they all play about the same. The full idea is under "bots that play like people" in the dev controls. New for Don't Move since then: a brave one lets go late, a nervous one stops at every fake, and one with a grudge saves its tire for whoever hit it (a tire hits whoever is just ahead, so it has to wait for the right moment). In the server log the bots' reaction times are mixed in with the people's: leave them out when tuning.
 
-## Next up: camping mode
-The owner's name and idea (Dec 23): the PC or laptop hosts its own wifi, so people can play where there is no internet and no signal. Bar mode (a button on the TV page, done) covers places that do have signal. Nothing is built yet.
+## Camping mode (built Dec 24, not tried on a real wifi card yet)
+The owner's name and idea: the laptop hosts its own wifi, so people can play in a tent without internet or signal. The owner's laptop runs Linux, so Linux only for now. How to use it is in the README.
+- **How it works:** "Camping mode" under Bar mode on the game list, or behind the crown. Two codes on the TV, the wifi and then the game. During a game the wifi and password are in the top bar. Bar mode and camping mode turn each other off.
+- **Only from `localhost`:** any other screen would cut itself off.
+- **The wifi:** `PanicButtons`, 2.4 GHz, WPA2, a random password made once and kept in `~/.config/panic-buttons/camp.json`. The profile is only in NetworkManager's memory, so a reboot clears it.
+- **It goes back to the old wifi** when it's turned off or the game stops. After a crash the next start does it. After a nap (laptop lid) the wifi comes back by itself. If somebody picks another wifi on the laptop, that wins and camping mode goes off.
+- **The address on the TV** now follows the network while the game runs, skips more virtual adapters, and says so when there is no wifi.
+- **Code:** `server/camp.js`, `server/lan.js`, `CampSwitch` in `tv/PcHost.jsx`, `CampCard` in `tv/TvApp.jsx`. `NMCLI` points at a stand-in for testing: turning it on for real cuts off a session that runs over wifi.
 
-**The plan, to check with the owner**
-- The TV page turns it on, next to the Bar mode button (the owner wants the TV to start these modes). Turning it off, or stopping the game, puts the old wifi back.
-- Two codes on the TV: "1. Join the wifi" (a `WIFI:T:WPA;S:name;P:password;;` code), then "2. Join the game". Show the name and password as text too.
-- On Linux with NetworkManager: `nmcli device wifi hotspot ifname <wifi> ssid PanicButtons password <password>`. The owner's PC reports that its card can host. Mac and Windows would need their own way, or a travel router.
-
-**Watch out for**
-- One wifi card can't comfortably host and stay online, so the PC goes offline, along with anything else that uses it. The game itself must need no internet: check that.
-- Phones warn about "no internet" or drift back to cell data, which cuts them off. Test on iPhone and Android, and say on the TV to choose "stay connected".
-- `lanOrigin()` takes the first address it finds, so with ethernet plugged in too it could show the wrong one. In camping mode, use the wifi card's address.
-- The wifi may need a moment before it has an address: start the game after that.
-- Not known yet: how many phones the card can handle. Try it with 10.
+**Next: the backyard test, on the laptop**
+- [ ] Turn it on, off, and on again. Is the old wifi back each time? Also with Ctrl+C, by closing the window, and after closing the lid.
+- [ ] An iPhone and an Android in airplane mode with wifi on: do both codes work, and do they stay connected for a whole game?
+- [ ] As many phones as possible, up to 10: does the wifi card keep up, are the fast games fair?
+- [ ] Can people read a laptop screen from across the tent? How long does the battery last?
+- **If phones get the wifi but not the game:** the laptop's firewall (README). Fedora's firewalld blocks shared wifi by default.
+- **When it works:** `npm version minor --no-git-tag-version` and lines in `CHANGELOG.md`, so players are offered it. Not done yet on purpose.
+- **Later, if wanted:** Windows and Mac. A travel router already works for them.
 
 ## After that: the rest of the dev controls
 **Done Dec 23:** on the PC's game list, crown, "Dev mode" (or `/tv?dev=1` as before).
@@ -194,7 +197,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 303 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 320 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

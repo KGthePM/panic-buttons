@@ -93,6 +93,18 @@ ul, ol { list-style: none; }
 .join-how.far b, .pick.many .join-how.far b { font-size: 20px; line-height: 1.2; white-space: normal; max-width: 400px; margin: 0 auto; }
 .join-qr.waiting { display: grid; place-items: center; width: 250px; height: 250px; padding: 20px; font-size: 30px; line-height: 1.2; text-align: center; color: #161310; background: #fff; }
 
+/* camping mode: two codes, the wifi and then the game */
+.join.camp, .pick.many .join.camp { width: 400px; padding: 18px 20px 16px; gap: 12px; align-items: stretch; }
+.pick.many:has(.camp) { grid-template-columns: 400px 1fr; }
+.camp-step { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; font-size: 22px; line-height: 1.2; }
+.join.camp .camp-step .join-qr { padding: 10px; border-radius: 16px; }
+.join.camp .camp-step .join-qr svg { width: 144px; height: 144px; }
+.camp-step h3 { font: 400 38px/1 var(--display); color: var(--yellow); margin-bottom: 8px; }
+.camp-step b { display: block; font-size: 25px; }
+.camp-step strong { display: block; font: 400 60px/1 var(--display); letter-spacing: 0.03em; }
+.camp-tip, .camp-foot { font-size: 21px; line-height: 1.25; text-align: center; }
+.camp-foot b { display: block; font-size: 25px; }
+
 .pick { position: absolute; inset: 28px 0; padding: 34px 72px 30px; display: grid; grid-template-columns: 440px 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 24px 72px; }
 .pick-main { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px; }
 .pick .logo { font-size: 226px; }
@@ -192,11 +204,12 @@ ul, ol { list-style: none; }
 .pc-crown { position: absolute; z-index: 35; right: 10px; bottom: 10px; width: 76px; height: 76px; border-radius: 50%; border: 5px solid var(--black); background: var(--yellow); color: var(--black); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity 200ms; }
 .pc-crown svg { width: 40px; height: 40px; fill: currentColor; }
 .mouse .pc-crown, .pc-crown:focus-visible { opacity: 1; pointer-events: auto; }
-/* bar mode: under the radio on the game list, and behind the crown */
+/* bar and camping mode: under the radio on the game list, and behind the crown */
 .bar-switch b, .bar-switch span { display: block; }
 .bar-switch span { font-weight: 500; font-size: 0.8em; }
-.pick > .bar-switch { position: absolute; right: 72px; top: 376px; width: 330px; font-size: 28px; border-width: 5px; padding: 12px; }
-.pick > .bar-switch span { font-size: 20px; margin-top: 4px; }
+.net-switches { position: absolute; right: 72px; top: 364px; width: 330px; display: grid; gap: 8px; }
+.net-switches .bar-switch { font-size: 26px; line-height: 1.15; border-width: 5px; padding: 5px 12px; min-height: 0; }
+.net-switches .bar-switch span { font-size: 20px; margin-top: 4px; }
 .mouse .bar-switch:not(.go):not(.danger):hover { background: var(--yellow-2); }
 /* the bots on the TV's lobby: there with the mouse, like the crown; the space is always kept */
 .lobby-left .p-bots { width: 400px; grid-template-columns: 88px 1fr 88px; border-width: 5px; visibility: hidden; }
