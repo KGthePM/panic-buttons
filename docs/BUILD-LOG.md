@@ -2,6 +2,33 @@
 
 Newest first.
 
+## 2026-12-23: Last Rocket Out Phase 2, screens and sound
+
+**Done**
+- **Playable from the menu**, with Runs and Gentle mode in the settings. Screens and sounds are in `client/src/rocket/`.
+- **Phone:** dark with glowing cracks and WAIT, then pale with the rocks on a shuffled grid. A yellow "?" for burps, Slipped, Safe, Splash, the big red ROCKET button, and the Spectator's Burp with a small view of the lake.
+- **TV:** the lake with a volcano, little astronauts, rocks that bob up with letters, leaps and bounces, SPLASH, the rocket up close for the last jump, the launch, the planet blowing up, points and awards.
+- **Sound:** all synthesized, no files. A rumble that never stops until the calm, so the sudden quiet is the signal. It gets louder during the last jump.
+- **The menu has room for six games:** three across from five games on, four across as before with four. The host's list on small phones is tighter.
+- What the screens work out themselves is in `rocket-state.js`, with tests.
+
+**Decided while building**
+- **A rock somebody is jumping to can't be tapped any more.** You'd only lose 0.4 s in the air. Two taps at almost the same moment still both count.
+- **The rocks stay on screen while you're in the air,** so you can see what's left if you bounce off.
+- **The Burp button doesn't go grey when a calm is announced,** only when it's there. Otherwise Spectators would see it coming half a second early.
+- **On the TV everyone stands in the order they landed,** so nobody jumps sideways between two jumps.
+- **Long names are cut on the TV's name tags,** as in Mayday.
+
+**Tested in Chrome:** one run each with 3, 6, 7 and 10 players (two phones that tap by themselves, the rest bots), with slips, burps, a Spectator's burp, a pause, and the host's crown (a hold opens it and is no slip). No errors. The menu with four, five and six games. `npm test` (238).
+
+**Not tested:** real phones and people, a game of 3 runs in the browser, Gentle mode in the browser, a phone that drops, a shared rocket, and nobody has listened to the sounds. The other games' browser runs were not repeated; only the menu changed for them.
+
+**How to test:** build, start, open `/tv`, pick Last Rocket Out, add bots.
+
+**To take it out:** `client/src/rocket/`, `server/modes/last-rocket-out.js`, its two tests and the simulator, plus its lines in `games.jsx`, `store.js`, `main.jsx`, `server/modes/index.js` and `package.json`. High Moon needs `quick-tap.js`.
+
+**Next:** High Moon, Phase 1.
+
 ## 2026-12-23: Last Rocket Out Phase 1, the game on the server
 
 **Done**

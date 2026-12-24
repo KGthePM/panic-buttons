@@ -17,6 +17,10 @@ import TvMayday, { DockLobby } from './mayday/TvMayday.jsx';
 import { listenMayday } from './mayday/events.js';
 import { unmanned } from './mayday/mayday-state.js';
 import { howToSail, stormTitle } from './mayday/mayday-ui.js';
+import PhoneLastRocketOut from './rocket/PhoneLastRocketOut.jsx';
+import TvLastRocketOut, { PlanetLobby } from './rocket/TvLastRocketOut.jsx';
+import { listenLastRocketOut } from './rocket/events.js';
+import { howToJump, runTitle } from './rocket/rocket-ui.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -75,6 +79,20 @@ export const GAMES = [
     title: (st) => `Don't Move, ${raceTitle(st)}`,
     holdRemote: (st) => ['READY', 'LIVE'].includes(st.phase),
     skipLabel: (st) => (st.phase === 'LIVE' ? 'End this race' : 'Skip ahead'),
+  },
+  {
+    id: 'last-rocket-out', name: 'Last Rocket Out', range: '3 to 10 players',
+    tag: 'Wait for the calm, then grab a rock. There’s one too few.',
+    icon: icon('M32 3 Q46 18 45 38 L56 52 L42 49 H22 L8 52 L19 38 Q18 18 32 3 Z M26 53 H38 L32 63 Z', <circle className="hole" cx="32" cy="26" r="6.5" />),
+    Phone: PhoneLastRocketOut,
+    Tv: TvLastRocketOut,
+    LobbyArt: PlanetLobby,
+    listen: listenLastRocketOut,
+    howTo: howToJump,
+    title: (st) => `Last Rocket Out, ${runTitle(st)}`,
+    // Every tap on the screen is a jump or a slip, so the crown takes a hold.
+    holdRemote: (st) => ['READY', 'JUMP', 'SPLASH'].includes(st.phase),
+    skipLabel: (st) => (st.phase === 'JUMP' ? 'End the wait' : 'Skip ahead'),
   },
 ];
 export const gameOf = (st) => GAMES.find((g) => g.id === st?.mode) ?? null;

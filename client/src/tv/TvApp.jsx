@@ -171,7 +171,7 @@ function JoinCard({ tv }) {
 function Picker({ st, tv, offer, onRadio }) {
   const host = playerIn(st, st.hostId);
   return (
-    <div className="pick">
+    <div className={`pick ${GAMES.length > 4 ? 'many' : ''}`}>
       <JoinCard tv={tv} />
       <section className="pick-main">
         <h1 className="logo">Panic<br />Buttons</h1>

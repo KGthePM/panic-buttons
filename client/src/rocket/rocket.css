@@ -1,0 +1,168 @@
+/* Last Rocket Out: dark basalt and orange lava, until it goes calm and pale. */
+.world-last-rocket-out { background: #1C1518; }
+.world-last-rocket-out .stage { background: #1C1518; color: #FFFDF5; }
+
+/* ---------- the astronauts' poses ---------- */
+.rk-astro g { transition: transform 110ms ease-out; }
+.rk-crouch .rk-top { transform: translateY(11px); }
+.rk-crouch .rk-legs { transform: translateY(5px) scaleY(0.82); }
+.rk-crouch .rk-arm-f, .rk-leap .rk-leg-b { transform: rotate(38deg); }
+.rk-crouch .rk-arm-b, .rk-leap .rk-leg-f { transform: rotate(-38deg); }
+.rk-leap .rk-arm-f { transform: rotate(118deg); }
+.rk-leap .rk-arm-b { transform: rotate(-118deg); }
+.rk-slip .rk-top { transform: rotate(-17deg); }
+.rk-slip .rk-arm-f { transform: rotate(105deg); }
+.rk-slip .rk-arm-b { transform: rotate(-80deg); }
+.rk-slip .rk-leg-f { transform: rotate(-42deg); }
+.rk-wave .rk-arm-b { animation: rk-wave 320ms ease-in-out infinite alternate; }
+@keyframes rk-wave { from { transform: rotate(-95deg); } to { transform: rotate(-140deg); } }
+.rk-letter { font: 400 56px/1 var(--display); fill: #FFFDF5; text-anchor: middle; }
+
+/* ---------- phone ---------- */
+.phone.rk { height: 100dvh; min-height: 0; overflow: hidden; background: #241B1E; color: #FFFDF5; touch-action: none; overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.rk-play { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: max(16px, env(safe-area-inset-top)) 14px max(76px, calc(env(safe-area-inset-bottom) + 66px)); }
+.rk-word { position: relative; font: 400 min(calc(150vw / var(--len)), 34dvh)/0.95 var(--display); text-transform: uppercase; max-width: 100%; }
+.rk-small { position: relative; font: 400 26px/1.15 var(--display); min-height: 2.3em; max-width: 14em; }
+.rk-cracks { position: absolute; inset: 0; width: 100%; height: 100%; animation: rk-glow 1.1s ease-in-out infinite alternate; }
+.rk-cracks path { fill: none; stroke: #FF7A1F; stroke-width: 9; stroke-linejoin: round; }
+@keyframes rk-glow { from { opacity: 0.45; } to { opacity: 0.9; } }
+.rk-play.paused .rk-cracks { animation: none; opacity: 0.25; }
+.rk-play.burp { background: #FFC61A; color: #161310; }
+.rk-play.burp .rk-word { font-size: min(110vw, 56dvh); line-height: 0.9; }
+.rk-play.slipped, .rk-play.over { background: #A7A3A4; color: #161310; }
+.rk-play.slipped .rk-word { transform: rotate(-9deg); }
+.rk-play.safe { background: var(--me); color: #161310; }
+.rk-play.rocks { background: #D5EEEA; color: #161310; justify-content: flex-start; gap: 8px; padding-left: 10px; padding-right: 10px; }
+.rk-hint { flex: none; font: 400 30px/1.2 var(--display); }
+.rk-grid { flex: 1; min-height: 0; width: 100%; display: grid; gap: 8px; grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+.rk-grid.of12 { grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); }
+.rk-rock { position: relative; border: 0; background: none; color: #FFFDF5; display: grid; place-items: center; touch-action: none; }
+.rk-rock > * { pointer-events: none; }
+.rk-rock svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rk-rock path { fill: #3A2E33; stroke: #161310; stroke-width: 6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.rk-rock b { position: relative; font: 400 min(22vw, 13dvh)/1 var(--display); }
+.of12 .rk-rock b { font-size: min(17vw, 11dvh); }
+.rk-rock.taken { color: #7C9390; }
+.rk-rock.taken path { fill: #BAD3CF; stroke: #A3BFBA; }
+.rk-rock.mine { color: #161310; }
+.rk-rock.mine path { fill: var(--me); }
+.rk-seat { flex: 1; min-height: 0; width: 100%; border: 0; background: none; display: grid; place-items: center; touch-action: none; }
+.phone .rk-seat .red { --s: min(88vw, 62dvh); pointer-events: none; }
+.rk-seat:active .red-dome { transform: none; box-shadow: none; }
+
+.rk-still { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: max(16px, env(safe-area-inset-top)) 18px max(84px, env(safe-area-inset-bottom)); }
+.rk-still h1 { font: 400 42px/1.05 var(--display); overflow-wrap: anywhere; }
+.rk-still h1.rk-big { white-space: nowrap; font-size: min(21vw, 130px); text-transform: uppercase; }
+.rk-still p { font-size: 20px; font-weight: 700; max-width: 20em; }
+.rk-still.grey { background: #A7A3A4; color: #161310; }
+.rk-still.mine { background: var(--me); color: #161310; }
+.rk-me { width: min(56vw, 30dvh); }
+.rk-gain { font: 400 min(34vw, 18dvh)/1 var(--display); color: var(--me); }
+.mine .rk-gain { color: #161310; }
+.rk-still .rk-bonus { background: #FFC61A; color: #161310; border: 4px solid #161310; border-radius: 14px; padding: 8px 16px; }
+.rk-burp { width: min(66vw, 32dvh); aspect-ratio: 1; border-radius: 50%; border: 10px solid #161310; background: #FFFDF5; color: #161310; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 14px 0 #0D090B; touch-action: none; }
+.rk-burp svg { width: 56%; }
+.rk-burp b { font: 400 38px/1 var(--display); }
+.rk-burp:active:not(:disabled) { box-shadow: none; transform: translateY(14px); }
+.rk-burp:disabled { background: #8E8588; cursor: default; }
+.rk-spec p { min-height: 2.8em; }
+.rk-mini { width: 100%; max-width: 420px; max-height: 18dvh; background: #C94E16; border-radius: 14px; }
+.rk-mini.calm { background: #D5EEEA; }
+.rk-mini text { font: 400 20px/1 var(--display); text-anchor: middle; }
+.rk-end .stat { background: #1C1518; color: #FFFDF5; }
+.rk-end .stat-num { font-size: 32px; white-space: nowrap; }
+.rk-end .stat-card { width: min(100%, 420px); }
+
+/* ---------- TV ---------- */
+.rk-tv { position: absolute; inset: 0; overflow: hidden; }
+.rk-scene { position: absolute; inset: 0; width: 1920px; height: 968px; }
+.rk-sky { fill: #33242A; }
+.rk-hills { fill: #2A1F23; stroke: #161310; stroke-width: 7; }
+.rk-lava { fill: #E8521A; }
+.rk-ground { fill: #4B3D42; stroke: #161310; stroke-width: 10; }
+.rk-ground.gone { transform: translateY(300px); transition: transform 1200ms 300ms ease-in; }
+.rk-crust { fill: #7A2B14; animation: rk-drift 2.6s ease-in-out infinite alternate; }
+.rk-wave { fill: none; stroke: #FFB52E; stroke-width: 13; stroke-linecap: round; animation: rk-roll 1.5s linear infinite; }
+.rk-wave.back, .rk-crust.back { animation-direction: reverse; }
+@keyframes rk-drift { from { transform: translate(-34px, -9px); } to { transform: translate(34px, 9px); } }
+@keyframes rk-roll { to { transform: translateX(220px); } }
+.rk-flat { transition: transform 160ms ease-out; }
+.rk-hot { animation: rk-glow 700ms ease-in-out infinite alternate; }
+.rk-shake { animation: rk-shake 140ms linear infinite; }
+@keyframes rk-shake { 0%, 100% { transform: translate(-3px, 0); } 50% { transform: translate(3px, -3px); } }
+.rk-bomb { fill: #FFB52E; stroke: #161310; stroke-width: 6; animation: rk-bomb 1400ms linear infinite; }
+@keyframes rk-bomb { 0% { transform: none; } 25% { transform: translate(calc(var(--x) * 0.25), -130px); } 50% { transform: translate(calc(var(--x) * 0.5), -165px); } 75% { transform: translate(calc(var(--x) * 0.75), -60px); } 100% { transform: translate(var(--x), 260px); } }
+/* quiet: everything stops at once */
+.rk-tv:not(.churn) :is(.rk-crust, .rk-wave, .rk-hot, .rk-shake) { animation-play-state: paused; }
+.rk-tv:not(.churn) .rk-flat { transform: scaleY(0.06); }
+.rk-tv:is(.calm, .over) .rk-sky { fill: #D5EEEA; }
+.rk-tv:is(.calm, .over) .rk-hills { fill: #8FB3AE; }
+.rk-tv:is(.calm, .over) .rk-lava { fill: #F6C48E; }
+.rk-tv:is(.calm, .over) .rk-crust { fill: #EDAE72; }
+.rk-tv:is(.calm, .over) .rk-wave { stroke: #FFE3BE; }
+.rk-bob { animation: rk-bob 200ms cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes rk-bob { from { transform: translateY(70px); opacity: 0; } }
+.rk-tag rect { fill: #161310; }
+.rk-tag text { font-family: var(--display); text-anchor: middle; dominant-baseline: central; }
+.rk-tag { transform-box: view-box; }
+.rk-tag rect, .rk-tag text { transform: translateY(8px); }
+.rk-tag .rk-slipped { fill: #FFC61A; stroke: #161310; stroke-width: 12; stroke-linejoin: round; paint-order: stroke fill; }
+.rk-crown { fill: #FF7A1F; stroke: #161310; stroke-width: 9; stroke-linejoin: round; animation: rk-crown 900ms 200ms ease-out both; }
+@keyframes rk-crown { 0% { transform: scale(0.3, 0); opacity: 1; } 35% { transform: scale(1.15, 1.35); } 80% { transform: scale(1.3, 0.35); opacity: 1; } 100% { transform: scale(1.4, 0); opacity: 0; } }
+.rk-bubble { animation: rk-bubble 1200ms ease-in both; }
+@keyframes rk-bubble { 0% { transform: translateY(70px) scale(0.2); opacity: 1; } 78% { transform: none; opacity: 1; } 88%, 100% { transform: scale(1.7); opacity: 0; } }
+.rk-sent rect { fill: #161310; }
+.rk-sent text { font: 400 44px/1 var(--display); fill: #FFC61A; text-anchor: middle; }
+.rk-shout { position: absolute; left: 660px; width: 760px; top: 34px; text-align: center; font: 400 190px/1 var(--display); text-transform: uppercase; white-space: nowrap; color: #FFFDF5; -webkit-text-stroke: 26px #161310; paint-order: stroke fill; }
+.calm .rk-shout { animation: slam 160ms ease-out; color: #FFC61A; }
+.rk-shout.rk-ask { font-size: 330px; top: 4px; color: #FFC61A; animation: slam 160ms ease-out; }
+.rk-line { position: absolute; left: 50%; transform: translateX(-50%); top: 226px; white-space: nowrap; font: 700 40px/1 var(--body); background: #161310; padding: 16px 30px; border-radius: 16px; }
+.rk-line.low { top: auto; bottom: 26px; }
+.rk-splash { position: absolute; left: 0; right: 0; top: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; animation: slam 280ms cubic-bezier(.2, 1.4, .4, 1); }
+.rk-splash b { font: 400 165px/1 var(--display); text-transform: uppercase; color: #FF7A1F; -webkit-text-stroke: 28px #161310; paint-order: stroke fill; }
+.rk-splash span { font-family: var(--display); line-height: 1.1; background: #161310; padding: 6px 34px 10px; border-radius: 20px; white-space: nowrap; }
+.rk-ready { position: absolute; left: 0; right: 0; top: 56px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.rk-ready h1 { font: 400 170px/1 var(--display); -webkit-text-stroke: 26px #161310; paint-order: stroke fill; }
+.rk-ready p { font: 700 42px/1 var(--body); background: #161310; padding: 16px 30px; border-radius: 16px; }
+.rk-liftoff { animation: rk-liftoff 1700ms 250ms ease-in both; }
+@keyframes rk-liftoff { 0%, 12% { transform: none; } 6% { transform: translateX(6px); } 100% { transform: translateY(-1500px); } }
+.rk-space { position: absolute; inset: 0; background: #1C1518; }
+svg.rk-space, .rk-space > svg { width: 1920px; height: 968px; }
+.rk-arrive { transform-origin: 960px 700px; animation: rk-arrive 1500ms 300ms ease-in both; }
+@keyframes rk-arrive { 0% { transform: none; opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(5); opacity: 0; visibility: hidden; } }
+.rk-leave { animation: rk-in 200ms var(--in) both; }
+@keyframes rk-in { from { opacity: 0; } }
+.rk-planet { animation: rk-gone 200ms var(--boom) both; }
+@keyframes rk-gone { to { transform: scale(1.25); opacity: 0; } }
+.rk-boom { animation: rk-boom 1500ms var(--boom) ease-out both; }
+@keyframes rk-boom { 0% { transform: scale(0); opacity: 1; } 18% { transform: scale(1.25) rotate(8deg); opacity: 1; } 60% { opacity: 1; } 100% { transform: scale(1.5) rotate(24deg); opacity: 0; } }
+.rk-away { transform: translate(560px, 180px); animation: rk-away 3s var(--in) cubic-bezier(.2, .6, .4, 1) both; }
+@keyframes rk-away { from { transform: translate(420px, 520px) scale(0.4); } }
+.rk-flame { animation: rk-flame 90ms linear infinite alternate; transform-origin: 0 -46px; }
+@keyframes rk-flame { to { transform: scale(0.88, 0.8); } }
+.rk-board { position: absolute; right: 70px; top: 0; bottom: 0; width: 1090px; display: flex; flex-direction: column; justify-content: center; gap: 22px; text-align: center; animation: land 260ms calc(var(--boom) + 500ms) ease-out both; }
+.rk-board h1 { font-family: var(--display); font-weight: 400; line-height: 1.05; white-space: nowrap; }
+.rk-rows { --h: min(84px, calc((740px - 9px * var(--n)) / var(--n))); position: relative; display: flex; flex-direction: column; justify-content: center; gap: 9px; min-height: 0; text-align: left; }
+.rk-rows li { display: grid; grid-template-columns: 56px 1fr 100px 120px; align-items: center; gap: 16px; height: var(--h); flex: none; padding: 0 28px; background: #3A2E33; border-radius: 18px; color: var(--pc); }
+.rk-rows b { font-family: var(--display); font-weight: 400; line-height: 1.1; white-space: nowrap; overflow: hidden; }
+.rk-place { font: 400 42px/1 var(--display); color: #FFFDF5; }
+.rk-plus { font: 700 40px/1 var(--body); color: #FFFDF5; text-align: right; }
+.rk-total { font: 400 58px/1 var(--display); text-align: right; }
+
+.rk-end-tv { display: grid; grid-template-columns: 960px 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 6px 70px; padding: 14px 70px 24px; background: #1C1518; }
+.rk-end-tv h1 { position: relative; grid-column: 1 / -1; font-family: var(--display); font-weight: 400; line-height: 1.05; min-height: 150px; display: grid; place-items: center; white-space: nowrap; }
+.rk-awards { position: relative; display: grid; grid-template-columns: 1fr 230px; align-items: center; gap: 20px; min-height: 0; }
+.rk-awards > div { display: flex; flex-direction: column; gap: 30px; }
+.rk-awards span { display: block; font-size: 30px; font-weight: 700; }
+.rk-awards b { display: block; font: 400 52px/1.05 var(--display); overflow-wrap: anywhere; }
+.rk-awards i { font: 400 38px/1.1 var(--display); color: #FFC61A; }
+.rk-awards svg { width: 230px; overflow: visible; }
+
+.lobby:has(.rk-lobby) .lobby-game h1 { font-size: 62px; }
+.rk-lobby { width: 100%; margin-top: 26px; }
+.rk-joins { animation: land 260ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-cracks, .rk-shake, .rk-hot, .rk-bomb, .rk-bob, .rk-shout, .rk-splash, .rk-flame, .rk-wave .rk-arm-b, .rk-joins { animation: none !important; }
+  .rk-arrive { animation: rk-in 300ms 900ms reverse both; }
+}
