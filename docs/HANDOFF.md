@@ -43,6 +43,7 @@ record the lines and make the audition page with a demo round. Stop and let me l
 - **The footer** on the TV and phones shows that number and the commit.
 - **The launcher:** `Start-Windows.bat`, `Start-Mac.command` and `Start-Linux.sh` all run `scripts/start.mjs`; the update rules are in `scripts/updates.mjs`. It never updates a copy with changes, on another branch, or from another repo. A zip copy only gets a download link.
 - **Not tested yet:** Windows and Mac.
+- **README pictures** (`docs/images/`) are real games with bots and an invented address. If a game is dropped, take its cell out of "The games" and check the GIF: it shows Don't Move, Sewer Slap, Last Rocket Out and High Moon.
 
 ## Done Dec 23: the PC can host
 - **How it works:** move the mouse on the TV page and a crown appears bottom right. Click a game to pick it, the radio for the stations, the crown for the rest (start, settings, pause, skip, end, players). Esc closes the panel. Without a mouse the TV looks as before.

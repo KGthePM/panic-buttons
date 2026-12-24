@@ -1,43 +1,57 @@
 # Panic Buttons
 
-A loud, fast party game pack for 3 to 10 players. One TV, everyone's phone, no app to install.
+**A loud, fast party game pack for 3 to 10 players. One TV, everyone's phone, no app to install.**
 
-The TV shows the game, each phone is a controller, and everything runs on one computer on your own wifi.
+![Four of the games, each on the TV and on a player's phone](docs/images/play.gif)
+
+The TV shows the game and each phone is a controller. Players scan a code and they're in. It all runs on one computer, on your own wifi: free, with no accounts and no ads.
+
+**[Install](#install)** · **[Play](#play)** · **[The games](#the-games)** · **[Bar mode](#away-from-home-bar-mode)** · **[What's new](CHANGELOG.md)**
+
+## Install
+
+You need [Node.js](https://nodejs.org) 20 or newer (the LTS version) and [Git](https://git-scm.com/downloads). Then paste one line into a terminal. It downloads the game, sets it up and opens it.
+
+**Windows** (in PowerShell)
+```powershell
+git clone https://github.com/KGthePM/panic-buttons.git; cd panic-buttons; .\Start-Windows.bat
+```
+
+**Mac**
+```bash
+git clone https://github.com/KGthePM/panic-buttons.git && cd panic-buttons && ./Start-Mac.command
+```
+
+**Linux**
+```bash
+git clone https://github.com/KGthePM/panic-buttons.git && cd panic-buttons && ./Start-Linux.sh
+```
+
+**Next time,** open the `panic-buttons` folder and double-click `Start-Windows.bat` or `Start-Mac.command`. On Linux run `./Start-Linux.sh`, or run `./Start-Linux.sh --shortcut` once to add the game to your app menu.
+
+- **Updates:** when there's a new version, the game asks if you want it when it starts.
+- **No internet?** Only the first start and updates need it.
+- **No Git?** [Download the zip](https://github.com/KGthePM/panic-buttons/archive/refs/heads/main.zip), unzip it and double-click the start file. It tells you about new versions, but you download them yourself. If a Mac blocks the file, allow it in System Settings, Privacy & Security.
+
+## Play
+
+![The TV page, with the code to scan and the six games](docs/images/tv.jpg)
+
+1. The TV page opens by itself, at `http://localhost:3003/tv`. Put it on the TV.
+2. Everyone scans the code with a phone on the same wifi.
+3. The first phone in is the host and picks the game. The computer showing the TV page can host too: move the mouse and click the crown.
+
+Not enough people? Add bots. There's also a radio with eight stations and its own DJs, and two of the games have hosts who won't stop talking.
+
+**Phones can't connect?** Check that they're on the same wifi and that your firewall allows port 3003. To use another port, set `PORT` before you start.
 
 ## The games
 
-| Game | Players | What you do |
-|---|---|---|
-| Hot Wire | 3 to 10 | Pass the live wire before it blows. Nobody can see the fuse. |
-| Sewer Slap | 3 to 8 | Your phone is a manhole. Slap whatever pops up. |
-| Mayday | 3 to 8 | One sinking ship, one loud crew. Win or sink together. |
-| Don't Move | 3 to 10 | Hold to run at the Watchman. Let go before it turns. |
-| Last Rocket Out | 3 to 10 | Tap a rock when the lava calms. There's always one too few. |
-| High Moon | 3 to 10 | A quick draw with cowboy aliens. Wait for the bell. |
-
-There are also bots to fill empty seats, and a radio with eight stations and its own DJs.
-
-## Running it
-
-1. Install [Node.js](https://nodejs.org) 20 or newer (the LTS version).
-2. Get the game: `git clone https://github.com/KGthePM/panic-buttons.git`, or [download the zip](https://github.com/KGthePM/panic-buttons/archive/refs/heads/main.zip) and unzip it. Only a git copy can update itself.
-3. Start it:
-
-| Computer | How |
+| | |
 |---|---|
-| Windows | Double-click `Start-Windows.bat` |
-| Mac | Double-click `Start-Mac.command`. If the Mac blocks it, allow it in System Settings, Privacy & Security |
-| Linux | Run `./Start-Linux.sh`. To add it to your app menu, run `./Start-Linux.sh --shortcut` once |
-
-The first start takes a minute and needs internet. After that it works without. If there's a new version, it asks before updating. [What's new](CHANGELOG.md)
-
-Then, to play:
-
-1. The TV page opens by itself, at `http://localhost:3003/tv`. Put it on the TV.
-2. Scan the code with a phone on the same wifi.
-3. The first phone in is the host and picks the game. The computer showing the TV page can host too: move the mouse and click the crown.
-
-Set `PORT` to use another port. If phones can't connect, check that your firewall allows it.
+| ![Hot Wire on the TV](docs/images/hot-wire.jpg)<br>**Hot Wire**, 3 to 10 players<br>Pass the live wire before it blows. Nobody can see the fuse. | ![Sewer Slap on the TV](docs/images/sewer-slap.jpg)<br>**Sewer Slap**, 3 to 8 players<br>Your phone is a manhole. Slap whatever pops up. |
+| ![Mayday on the TV](docs/images/mayday.jpg)<br>**Mayday**, 3 to 8 players<br>One sinking ship, one loud crew. Win or sink together. | ![Don't Move on the TV](docs/images/dont-move.jpg)<br>**Don't Move**, 3 to 10 players<br>Hold to run at the Watchman. Let go before it turns. |
+| ![Last Rocket Out on the TV](docs/images/last-rocket-out.jpg)<br>**Last Rocket Out**, 3 to 10 players<br>Tap a rock when the lava calms. There's always one too few. | ![High Moon on the TV](docs/images/high-moon.jpg)<br>**High Moon**, 3 to 10 players<br>A quick draw with cowboy aliens. Wait for the bell. |
 
 ### Away from home: bar mode
 
