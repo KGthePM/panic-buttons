@@ -4,9 +4,11 @@
 
 ![Four of the games, each on the TV and on a player's phone](docs/images/play.gif)
 
-The TV shows the game and each phone is a controller. Players scan a code and they're in. It all runs on one computer, on your own wifi: free, with no accounts and no ads.
+The TV shows the game and each phone is a controller. Players scan a code and they're in. Six games, a cast of hosts who can't behave, and a radio with its own soap opera. It all runs on one computer, on your own wifi: free, with no accounts and no ads.
 
-**[Install](#install)** · **[Play](#play)** · **[The games](#the-games)** · **[Bar mode](#away-from-home-bar-mode)** · **[Camping mode](#no-internet-at-all-camping-mode)** · **[What's new](CHANGELOG.md)**
+**[Try it in your browser: buttons.pinecomputenj.com](https://buttons.pinecomputenj.com)**. Press the big red button, play a tiny version of every game, and turn the radio dial.
+
+**[Install](#install)** · **[Play](#play)** · **[The games](#the-games)** · **[The hosts](#the-hosts)** · **[The radio](#the-radio)** · **[Bar mode](#away-from-home-bar-mode)** · **[Camping mode](#no-internet-at-all-camping-mode)** · **[What's new](CHANGELOG.md)**
 
 ## Install
 
@@ -35,13 +37,13 @@ git clone https://github.com/KGthePM/panic-buttons.git && cd panic-buttons && ./
 
 ## Play
 
-![The TV page, with the code to scan and the six games](docs/images/tv.jpg)
+![The TV page, with the code to scan, the six games and the radio. Lily the host says: That was magnificent. Not the playing. The shouting.](docs/images/tv.jpg)
 
 1. The TV page opens by itself, at `http://localhost:3003/tv`. Put it on the TV, move the mouse and click the full screen button in the corner.
 2. Everyone scans the code with a phone on the same wifi.
 3. The first phone in is the host and picks the game. The computer showing the TV page can host too: move the mouse and click the crown.
 
-Not enough people? Add bots. There's also a radio with eight stations and its own DJs, five of the games have hosts who won't stop talking, and Lily runs the lobby.
+Not enough people? Add bots. As Lily at the door puts it: "No friends, no feelings, and no plans for tomorrow. It'll fit right in."
 
 **Phones can't connect?** Check that they're on the same wifi and that your firewall allows port 3003. To use another port, set `PORT` before you start.
 
@@ -49,9 +51,46 @@ Not enough people? Add bots. There's also a radio with eight stations and its ow
 
 | | |
 |---|---|
-| ![Hot Wire on the TV](docs/images/hot-wire.jpg)<br>**Hot Wire**, 3 to 10 players<br>Pass the live wire before it blows. Nobody can see the fuse. | ![Sewer Slap on the TV](docs/images/sewer-slap.jpg)<br>**Sewer Slap**, 3 to 8 players<br>Your phone is a manhole. Slap whatever pops up. |
-| ![Mayday on the TV](docs/images/mayday.jpg)<br>**Mayday**, 3 to 8 players<br>One sinking ship, one loud crew. Win or sink together. | ![Don't Move on the TV](docs/images/dont-move.jpg)<br>**Don't Move**, 3 to 10 players<br>Hold to run at the Watchman. Let go before it turns. |
-| ![Last Rocket Out on the TV](docs/images/last-rocket-out.jpg)<br>**Last Rocket Out**, 3 to 10 players<br>Tap a rock when the lava calms. There's always one too few. | ![High Moon on the TV](docs/images/high-moon.jpg)<br>**High Moon**, 3 to 10 players<br>A quick draw with cowboy aliens. Wait for the bell. |
+| ![Hot Wire on the TV](docs/images/hot-wire.jpg)<br>**Hot Wire**, 3 to 10 players<br>Pass the live wire before it blows. Nobody can see the fuse.<br>*Hosts: Lefty, The Other Lefty and Roxy Fuse* | ![Sewer Slap on the TV](docs/images/sewer-slap.jpg)<br>**Sewer Slap**, 3 to 8 players<br>Your phone is a manhole. Slap whatever pops up.<br>*Hosts: Kiki Pop, Tank and Nell* |
+| ![Don't Move on the TV](docs/images/dont-move.jpg)<br>**Don't Move**, 3 to 10 players<br>Hold to run at the Watchman. Let go before it turns.<br>*Hosts: Nell, Tank and Sebastian Smooth* | ![High Moon on the TV](docs/images/high-moon.jpg)<br>**High Moon**, 3 to 10 players<br>A quick draw with cowboy aliens. Wait for the bell.<br>*Hosts: Tank, Ruby Nightcap and Dante Sparks* |
+| ![Last Rocket Out on the TV](docs/images/last-rocket-out.jpg)<br>**Last Rocket Out**, 3 to 10 players<br>Tap a rock when the lava calms. There's always one too few.<br>*Hosts: Sunny Burns, Miles Overdue and Sebastian Smooth* | ![Mayday on the TV](docs/images/mayday.jpg)<br>**Mayday**, 3 to 8 players<br>One sinking ship, one loud crew. Win or sink together.<br>*No hosts. You'll be doing the shouting.* |
+
+## The hosts
+
+They explain the rules, badly. They watch you play, and they have opinions. They also have exes, grudges and a stolen boat, and it all carries over from game to game.
+
+| | |
+|---|---|
+| ![High Moon: Tank shouts "Hey, look, a duck!", Sam zaps too early and ends up in a jar](docs/images/host-duck.gif)<br>**Tank** saw a duck. Sam paid for it. | ![Hot Wire: Lefty finally remembers rule three, and the bomb goes off before he can say it](docs/images/host-rule-three.gif)<br>**Lefty** remembers rule three. Almost. |
+| ![Sewer Slap: Tank, stuck in a manhole with a bowl, says: I brought them soup. Then I ate the soup. Now I don't fit.](docs/images/host-tank.jpg)<br>**Tank** again. He's in there for the whole game. | ![Last Rocket Out: Miles stands on a rock in space with his suitcase and says: They always say that.](docs/images/host-miles.jpg)<br>**Miles Overdue** has just missed the last rocket. |
+
+And at the door is **Lily**, who runs the lobby and would like her boat back:
+
+> **Lily:** Ruby, I want my boat back.<br>
+> **Ruby Nightcap:** I won it at cards, darling. Fair and square.<br>
+> **Lily:** I was seasick!<br>
+> **Ruby Nightcap:** We were in a car park.
+
+Everything they say is also on the screen, so it works in a loud room. Had enough? "Turn DJs off" sends them all home.
+
+## The radio
+
+Eight stations, tuned from the host's phone. Each has its own DJs, its own callers and a story that goes on one part at a time.
+
+| Station | | On air |
+|---|---|---|
+| **Cold Sweat** | 88.1 | Two retired bomb experts called Lefty. Each says he's the real one. |
+| **Tick Tock FM** | 91.5 | Miles Overdue is on his way to the beach. He has been for a while. |
+| **Last Call Lounge** | 94.3 | Ruby Nightcap, strong drinks, and a boat that used to be Lily's. |
+| **Sugar Rush** | 97.7 | Kiki Pop has had nine sodas and is dating a vending machine. |
+| **Easy Does It** | 100.3 | Sebastian Smooth is writing a love letter. Kiki ate it. |
+| **Heavy Boots** | 102.9 | Tank and a duck in a tiny hat. |
+| **Night Shift** | 105.5 | Nell has a caller who only breathes. She likes him. |
+| **Sunburn FM** | 108.1 | Sunny Burns rented a planet for the weekend. There's a scratch on it. |
+
+Still playing after midnight? Then the DJs get a little more honest.
+
+## More ways to play
 
 ### Away from home: bar mode
 
@@ -95,4 +134,4 @@ npm test             # rules, bots and server state
 | `scripts/` | Game balance simulators, the DJ voice renderer and the launcher |
 | `docs/` | Specs, plans and the build log. Start with `docs/HANDOFF.md` |
 
-The DJ lines are recorded ahead of time with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) text to speech. Nothing uses AI while you play.
+The hosts' and DJs' lines, more than 900 of them, are recorded ahead of time with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) text to speech. Nothing uses AI while you play.
