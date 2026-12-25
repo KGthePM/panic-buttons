@@ -15,6 +15,8 @@ const GAP_MS = [45_000, 110_000]; // between lines, while people wait
 const RETRY_MS = 1000;
 const BREATH_MS = 6000; // some music between the host's last word and the DJ's first
 
+const LATE_UNTIL = 5; // from midnight to 5 the DJs also have their late lines
+
 const listeners = new Set();
 const spoke = new Map(); // station -> when its DJ last talked
 let station = null;
@@ -53,7 +55,7 @@ async function talk() {
   // Nobody has clicked the page yet, or the song isn't running: wait for it.
   if (!playable() || !musicOnAir()) { later(RETRY_MS); return; }
   if (hostBusy()) { later(hostBusy() + BREATH_MS); return; }
-  const { clip, heard } = drawLine(CLIPS[station] ?? [], load());
+  const { clip, heard } = drawLine(CLIPS[station] ?? [], load(), new Date().getHours() < LATE_UNTIL);
   if (!clip) return;
   let buffer;
   try {
@@ -74,10 +76,11 @@ async function talk() {
   src.onended = () => {
     if (voice?.src !== src) return; // cut off
     hush();
+    if (clip.story) save(heard);
     spoke.set(station, Date.now());
     later(nextGap());
   };
-  save(heard);
+  if (!clip.story) save(heard); // a part of a story only counts once it's finished
   spoke.set(station, Date.now());
   duckMusic(true);
   src.start(audio.ctx.currentTime + 0.5); // once the music has stepped back

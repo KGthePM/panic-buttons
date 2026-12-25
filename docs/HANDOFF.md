@@ -103,13 +103,16 @@ Shuffle is at the top of the stations, on the phone and the PC. Off at first, an
 - **Songs still loop,** and the next one is asked for 1.5 s before the end so they overlap. While a DJ talks the song goes round again until the line is finished. If the server is away it just keeps looping.
 - **Code:** the server picks (`songOver` in `server/engine/radio.js`), the TV says when (`moveOn` in `client/src/audio/music.js`).
 
-## Radio DJs (done Dec 23)
-11 hosts, 53 recorded lines, made with Kokoro. The owner on the cast: "nailing the aura, randomness and fun". Nell ("perfect") is the guide for the tone: fun and provocative.
+## Radio DJs (done Dec 23, season two Dec 25)
+11 hosts and 6 callers, 157 recorded lines, made with Kokoro. The owner on the cast: "nailing the aura, randomness and fun". Nell ("perfect") is the guide for the tone: fun and provocative.
 - **When:** 2.5 s after a station comes on, then every 45 to 110 s while people wait (game list, lobbies, 9 s into an end screen). Never during play, and the countdown cuts them off.
 - **Random:** a station repeats nothing until all its lines are used. The TV remembers across rooms. With several hosts, never the same one twice in a row if it can be helped.
+- **Stories:** `stories` in the script, one per station, 4 or 5 parts. In order, never two parts in a row, spread over the other lines. A part that gets cut off comes again. After the last line of a station everything starts over.
+- **After midnight** (until 5, by the TV's clock) every DJ has one serious line: `late` in the script.
+- **Callers** have `"phone": true`: a telephone sound, also within one conversation.
 - **Cold Sweat has four hosts,** including two Leftys who both say they're the real one. On every station other DJs drop in for a short conversation.
 - **Turn DJs off** is in the tuner, on the phone and the PC. The TV remembers it. The radio on the game list shows who is talking.
-- **Add or change lines:** `scripts/dj_script.json`, then `python3 scripts/render_djs.py` (about 5 minutes), build, commit the mp3s. Its `--out`, `--mix` and `--voices` are for trying things out first.
+- **Add or change lines:** `scripts/dj_script.json`, then `python3 scripts/render_djs.py` (about 30 minutes, and every line comes out slightly different from the approved one), build, commit the mp3s. For a few new lines: render with `--out`, copy those mp3s in, then `--list`. Its `--out`, `--mix` and `--voices` are for trying things out first.
 - **Code:** `client/src/audio/djs.js` (when they talk), `dj-bag.js` (which line), `djs` in `server/engine/radio.js`.
 
 | Station | Host |
@@ -197,6 +200,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 - [ ] Play Last Rocket Out with Sunny hosting. Too much or too little talk, which lines fall flat, do the splashes drag when they wait for a joke? Is the quieter rumble still loud enough for the sudden quiet to work? Do people notice Miles?
 - [ ] Play Sewer Slap with Kiki hosting. Can you hear the quips while you watch your own phone, or are they in the way? Is Nell loud enough at the table? Do the breaks drag when they wait for a joke?
 - [ ] Hear the DJs on the TV with people in the room. Do they talk too often, or too loud over the music? Which lines fall flat?
+- [ ] Radio season two: can people follow a story over an evening, or are the parts too far apart? Are the callers clear enough through the phone sound?
 - [ ] Leave Shuffle on for an evening. Does any station not fit a game, now that they can land anywhere?
 - [ ] Try bar mode (the button on the TV) with phones on cell data. Lock a phone mid-game, unlock it, switch it between wifi and cell. Are the fast games still fair?
 

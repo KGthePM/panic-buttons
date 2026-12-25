@@ -39,6 +39,68 @@
     {
       "file": "cold-sweat-10.mp3",
       "dj": "Dante Sparks and Roxy Fuse"
+    },
+    {
+      "file": "cold-sweat-11.mp3",
+      "dj": "The Other Lefty and Lefty"
+    },
+    {
+      "file": "cold-sweat-12.mp3",
+      "dj": "Roxy Fuse"
+    },
+    {
+      "file": "cold-sweat-13.mp3",
+      "dj": "Lefty"
+    },
+    {
+      "file": "cold-sweat-14.mp3",
+      "dj": "The Other Lefty"
+    },
+    {
+      "file": "cold-sweat-15.mp3",
+      "dj": "Dante Sparks"
+    },
+    {
+      "file": "cold-sweat-16.mp3",
+      "dj": "Roxy Fuse"
+    },
+    {
+      "file": "cold-sweat-17.mp3",
+      "dj": "Dante Sparks and Roxy Fuse"
+    },
+    {
+      "file": "cold-sweat-18.mp3",
+      "dj": "Lefty"
+    },
+    {
+      "file": "cold-sweat-story-1.mp3",
+      "dj": "The Other Lefty and Lefty",
+      "story": 1
+    },
+    {
+      "file": "cold-sweat-story-2.mp3",
+      "dj": "The Other Lefty and Lefty",
+      "story": 2
+    },
+    {
+      "file": "cold-sweat-story-3.mp3",
+      "dj": "The Other Lefty and Lefty",
+      "story": 3
+    },
+    {
+      "file": "cold-sweat-story-4.mp3",
+      "dj": "Lefty and The Other Lefty",
+      "story": 4
+    },
+    {
+      "file": "cold-sweat-story-5.mp3",
+      "dj": "Doris, Lefty and The Other Lefty",
+      "story": 5
+    },
+    {
+      "file": "cold-sweat-late-1.mp3",
+      "dj": "Lefty",
+      "late": true
     }
   ],
   "tick-tock": [
@@ -65,6 +127,63 @@
     {
       "file": "tick-tock-6.mp3",
       "dj": "Sunny Burns and Miles Overdue"
+    },
+    {
+      "file": "tick-tock-7.mp3",
+      "dj": "Nell and Miles Overdue"
+    },
+    {
+      "file": "tick-tock-8.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-9.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-10.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-11.mp3",
+      "dj": "Kiki Pop and Miles Overdue"
+    },
+    {
+      "file": "tick-tock-12.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-13.mp3",
+      "dj": "Miles Overdue"
+    },
+    {
+      "file": "tick-tock-14.mp3",
+      "dj": "The speaking clock and Miles Overdue"
+    },
+    {
+      "file": "tick-tock-story-1.mp3",
+      "dj": "Sunny Burns and Miles Overdue",
+      "story": 1
+    },
+    {
+      "file": "tick-tock-story-2.mp3",
+      "dj": "Miles Overdue",
+      "story": 2
+    },
+    {
+      "file": "tick-tock-story-3.mp3",
+      "dj": "Sunny Burns and Miles Overdue",
+      "story": 3
+    },
+    {
+      "file": "tick-tock-story-4.mp3",
+      "dj": "Miles Overdue and Sunny Burns",
+      "story": 4
+    },
+    {
+      "file": "tick-tock-late-1.mp3",
+      "dj": "Miles Overdue",
+      "late": true
     }
   ],
   "last-call": [
@@ -95,6 +214,64 @@
     {
       "file": "last-call-7.mp3",
       "dj": "Tank and Ruby Nightcap"
+    },
+    {
+      "file": "last-call-8.mp3",
+      "dj": "Dante Sparks and Ruby Nightcap"
+    },
+    {
+      "file": "last-call-9.mp3",
+      "dj": "Ruby Nightcap"
+    },
+    {
+      "file": "last-call-10.mp3",
+      "dj": "Nell and Ruby Nightcap"
+    },
+    {
+      "file": "last-call-11.mp3",
+      "dj": "Ruby Nightcap"
+    },
+    {
+      "file": "last-call-12.mp3",
+      "dj": "Ruby Nightcap"
+    },
+    {
+      "file": "last-call-13.mp3",
+      "dj": "Kiki Pop and Ruby Nightcap"
+    },
+    {
+      "file": "last-call-14.mp3",
+      "dj": "Ruby Nightcap"
+    },
+    {
+      "file": "last-call-story-1.mp3",
+      "dj": "Ruby Nightcap and Lily",
+      "story": 1
+    },
+    {
+      "file": "last-call-story-2.mp3",
+      "dj": "Lily and Ruby Nightcap",
+      "story": 2
+    },
+    {
+      "file": "last-call-story-3.mp3",
+      "dj": "Ruby Nightcap, Lily and Tank",
+      "story": 3
+    },
+    {
+      "file": "last-call-story-4.mp3",
+      "dj": "Tank, Lily and Ruby Nightcap",
+      "story": 4
+    },
+    {
+      "file": "last-call-story-5.mp3",
+      "dj": "Ruby Nightcap",
+      "story": 5
+    },
+    {
+      "file": "last-call-late-1.mp3",
+      "dj": "Ruby Nightcap",
+      "late": true
     }
   ],
   "sugar-rush": [
@@ -121,6 +298,67 @@
     {
       "file": "sugar-rush-6.mp3",
       "dj": "Nell and Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-7.mp3",
+      "dj": "Kiki Pop and Tank"
+    },
+    {
+      "file": "sugar-rush-8.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-9.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-10.mp3",
+      "dj": "Sebastian Smooth and Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-11.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-12.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-13.mp3",
+      "dj": "Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-14.mp3",
+      "dj": "Officer Kevin and Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-15.mp3",
+      "dj": "Kiki's doctor and Kiki Pop"
+    },
+    {
+      "file": "sugar-rush-story-1.mp3",
+      "dj": "Kiki Pop",
+      "story": 1
+    },
+    {
+      "file": "sugar-rush-story-2.mp3",
+      "dj": "Kiki Pop",
+      "story": 2
+    },
+    {
+      "file": "sugar-rush-story-3.mp3",
+      "dj": "Kiki Pop and Nell",
+      "story": 3
+    },
+    {
+      "file": "sugar-rush-story-4.mp3",
+      "dj": "Kiki Pop and Nell",
+      "story": 4
+    },
+    {
+      "file": "sugar-rush-late-1.mp3",
+      "dj": "Kiki Pop",
+      "late": true
     }
   ],
   "easy-does-it": [
@@ -147,6 +385,59 @@
     {
       "file": "easy-does-it-6.mp3",
       "dj": "Kiki Pop and Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-7.mp3",
+      "dj": "Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-8.mp3",
+      "dj": "Tank and Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-9.mp3",
+      "dj": "Dante Sparks and Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-10.mp3",
+      "dj": "Lily and Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-11.mp3",
+      "dj": "Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-12.mp3",
+      "dj": "Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-13.mp3",
+      "dj": "Sebastian Smooth"
+    },
+    {
+      "file": "easy-does-it-story-1.mp3",
+      "dj": "Sebastian Smooth",
+      "story": 1
+    },
+    {
+      "file": "easy-does-it-story-2.mp3",
+      "dj": "Sebastian Smooth and Kiki Pop",
+      "story": 2
+    },
+    {
+      "file": "easy-does-it-story-3.mp3",
+      "dj": "Sebastian Smooth and Nell",
+      "story": 3
+    },
+    {
+      "file": "easy-does-it-story-4.mp3",
+      "dj": "Sebastian Smooth",
+      "story": 4
+    },
+    {
+      "file": "easy-does-it-late-1.mp3",
+      "dj": "Sebastian Smooth",
+      "late": true
     }
   ],
   "heavy-boots": [
@@ -173,6 +464,59 @@
     {
       "file": "heavy-boots-6.mp3",
       "dj": "Roxy Fuse and Tank"
+    },
+    {
+      "file": "heavy-boots-7.mp3",
+      "dj": "Tank"
+    },
+    {
+      "file": "heavy-boots-8.mp3",
+      "dj": "Tank and Nell"
+    },
+    {
+      "file": "heavy-boots-9.mp3",
+      "dj": "Tank"
+    },
+    {
+      "file": "heavy-boots-10.mp3",
+      "dj": "Tank"
+    },
+    {
+      "file": "heavy-boots-11.mp3",
+      "dj": "Tank"
+    },
+    {
+      "file": "heavy-boots-12.mp3",
+      "dj": "Ruby Nightcap and Tank"
+    },
+    {
+      "file": "heavy-boots-13.mp3",
+      "dj": "Sunny Burns and Tank"
+    },
+    {
+      "file": "heavy-boots-story-1.mp3",
+      "dj": "Tank",
+      "story": 1
+    },
+    {
+      "file": "heavy-boots-story-2.mp3",
+      "dj": "Tank",
+      "story": 2
+    },
+    {
+      "file": "heavy-boots-story-3.mp3",
+      "dj": "Tank and Ruby Nightcap",
+      "story": 3
+    },
+    {
+      "file": "heavy-boots-story-4.mp3",
+      "dj": "Tank",
+      "story": 4
+    },
+    {
+      "file": "heavy-boots-late-1.mp3",
+      "dj": "Tank",
+      "late": true
     }
   ],
   "night-shift": [
@@ -199,6 +543,63 @@
     {
       "file": "night-shift-6.mp3",
       "dj": "Sebastian Smooth and Nell"
+    },
+    {
+      "file": "night-shift-7.mp3",
+      "dj": "Sunny Burns and Nell"
+    },
+    {
+      "file": "night-shift-8.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-9.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-10.mp3",
+      "dj": "Lefty and Nell"
+    },
+    {
+      "file": "night-shift-11.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-12.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-13.mp3",
+      "dj": "Nell"
+    },
+    {
+      "file": "night-shift-14.mp3",
+      "dj": "Leonard, the Sewer King and Nell"
+    },
+    {
+      "file": "night-shift-story-1.mp3",
+      "dj": "Nell",
+      "story": 1
+    },
+    {
+      "file": "night-shift-story-2.mp3",
+      "dj": "Nell",
+      "story": 2
+    },
+    {
+      "file": "night-shift-story-3.mp3",
+      "dj": "Nell and Tank",
+      "story": 3
+    },
+    {
+      "file": "night-shift-story-4.mp3",
+      "dj": "Nell and Tank",
+      "story": 4
+    },
+    {
+      "file": "night-shift-late-1.mp3",
+      "dj": "Nell",
+      "late": true
     }
   ],
   "sunburn": [
@@ -225,6 +626,64 @@
     {
       "file": "sunburn-6.mp3",
       "dj": "Dante Sparks and Sunny Burns"
+    },
+    {
+      "file": "sunburn-7.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-8.mp3",
+      "dj": "Sebastian Smooth and Sunny Burns"
+    },
+    {
+      "file": "sunburn-9.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-10.mp3",
+      "dj": "Roxy Fuse and Sunny Burns"
+    },
+    {
+      "file": "sunburn-11.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-12.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-13.mp3",
+      "dj": "Sunny Burns"
+    },
+    {
+      "file": "sunburn-story-1.mp3",
+      "dj": "Sunny Burns",
+      "story": 1
+    },
+    {
+      "file": "sunburn-story-2.mp3",
+      "dj": "Sunny Burns",
+      "story": 2
+    },
+    {
+      "file": "sunburn-story-3.mp3",
+      "dj": "The landlord and Sunny Burns",
+      "story": 3
+    },
+    {
+      "file": "sunburn-story-4.mp3",
+      "dj": "Sunny Burns",
+      "story": 4
+    },
+    {
+      "file": "sunburn-story-5.mp3",
+      "dj": "Sunny Burns and Miles Overdue",
+      "story": 5
+    },
+    {
+      "file": "sunburn-late-1.mp3",
+      "dj": "Sunny Burns",
+      "late": true
     }
   ]
 }

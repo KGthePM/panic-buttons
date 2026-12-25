@@ -90,7 +90,10 @@ test('every station has DJ lines, and every recording is on the list', () => {
   const clips = JSON.parse(readFileSync(new URL('../client/src/audio/dj-clips.json', import.meta.url)));
   const script = JSON.parse(readFileSync(new URL('../scripts/dj_script.json', import.meta.url)));
   assert.deepEqual(Object.keys(clips).sort(), STATIONS.map((s) => s.id).sort());
-  for (const s of STATIONS) assert.equal(clips[s.id].length, script.stations[s.id].length, `${s.id}: run scripts/render_djs.py`);
+  for (const s of STATIONS) {
+    const count = script.stations[s.id].length + script.stories[s.id].length + script.late[s.id].length;
+    assert.equal(clips[s.id].length, count, `${s.id}: run scripts/render_djs.py`);
+  }
   const files = readdirSync(new URL('../client/public/audio/dj/', import.meta.url)).sort();
   assert.deepEqual(files, Object.values(clips).flat().map((c) => c.file).sort());
 });
@@ -104,6 +107,41 @@ test('a DJ says everything once before repeating, and never the same line twice 
   for (let i = 1; i < 40; i += 1) assert.notEqual(said[i], said[i - 1]);
   assert.ok(heard.includes('other-station'), 'other stations keep their place');
   assert.equal(drawLine([], heard).clip, null);
+});
+
+const STATION = [...'abcdefgh'].map((file) => ({ file, dj: 'One' }))
+  .concat([1, 2, 3, 4].map((story) => ({ file: `s${story}`, dj: 'One', story })), { file: 'late', dj: 'One', late: true });
+const listen = (times, late, heard = []) => {
+  const said = [];
+  for (let i = 0; i < times; i += 1) { const r = drawLine(STATION, heard, late); heard = r.heard; said.push(r.clip.file); }
+  return said;
+};
+
+test('a story is told in order, with something else between two parts', () => {
+  for (let run = 0; run < 200; run += 1) {
+    const said = listen(36, false);
+    for (let i = 0; i < 36; i += 12) {
+      const round = said.slice(i, i + 12);
+      assert.equal(new Set(round).size, 12, 'everything once');
+      assert.deepEqual(round.filter((f) => f.startsWith('s')), ['s1', 's2', 's3', 's4']);
+    }
+    for (let i = 1; i < said.length; i += 1) assert.ok(!(said[i][0] === 's' && said[i - 1][0] === 's'), said.join());
+  }
+});
+
+test('a part that was cut off comes again before the next one', () => {
+  const heard = ['a', 's1', 'b'];
+  for (let i = 0; i < 100; i += 1) {
+    const { clip } = drawLine(STATION, heard); // never saved: cut off every time
+    if (clip.story) assert.equal(clip.file, 's2');
+  }
+});
+
+test('the late line only comes after midnight, once a round', () => {
+  for (let run = 0; run < 50; run += 1) {
+    assert.ok(!listen(30, false).includes('late'));
+    assert.equal(listen(13, true).filter((f) => f === 'late').length, 1);
+  }
 });
 
 test('the DJs have their own switch, and the music stays as it was', () => {

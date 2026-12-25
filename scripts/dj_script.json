@@ -12,7 +12,22 @@
     "Roxy Fuse": { "voice": "af_kore", "speed": 1.08 },
     "Dante Sparks": { "voice": "am_echo", "speed": 1.1 },
     "Dante Sparks, in a jar": { "voice": "am_echo", "speed": 1.05, "jar": true },
-    "Lily": { "voice": "bf_lily", "speed": 1.05, "clean": true }
+    "Lily": { "voice": "bf_lily", "speed": 1.05, "clean": true },
+    "Lily, on the phone": { "voice": "bf_lily", "speed": 1.05, "phone": true },
+    "Dante Sparks, on the phone": { "voice": "am_echo", "speed": 1.1, "phone": true },
+    "Miles Overdue, on the phone": { "voice": "bm_fable", "speed": 1.0, "phone": true },
+    "Sunny Burns, on the phone": { "voice": "af_heart", "speed": 1.1, "phone": true },
+    "Tank, on the phone": { "voice": "am_fenrir", "speed": 0.95, "phone": true },
+    "Ruby Nightcap, on the phone": { "voice": "bf_isabella", "speed": 0.95, "phone": true },
+    "Sebastian Smooth, on the phone": { "voice": "bm_george", "speed": 0.95, "phone": true },
+    "Lily, in the studio": { "voice": "bf_lily", "speed": 1.05 },
+    "Kiki Pop, quietly": { "voice": "af_bella", "speed": 0.95 },
+    "Doris": { "voice": "bf_alice", "speed": 0.9, "phone": true },
+    "Leonard, the Sewer King": { "voice": "im_nicola", "speed": 0.92, "phone": true, "lang": "a" },
+    "Officer Kevin": { "voice": "am_liam", "speed": 1.0, "phone": true },
+    "The landlord": { "voice": "em_alex", "speed": 1.0, "phone": true, "lang": "a" },
+    "Kiki's doctor": { "voice": "bm_daniel", "speed": 1.0, "phone": true },
+    "The speaking clock": { "voice": "bf_alice", "speed": 0.95, "phone": true }
   },
   "stations": {
     "cold-sweat": [
@@ -25,7 +40,15 @@
       "Dante Sparks: Dante Sparks, back again! My therapist says I push people's buttons. I said, doc, that's the whole game!",
       "The Other Lefty: Lefty speaking. The handsome one. A little tip for tonight. If somebody hands you something that ticks, say thank you, and hand it straight to someone you dislike.",
       ["Lefty: You're listening to Lefty.", "The Other Lefty: No. You're listening to Lefty.", "Lefty: I'm Lefty!", "The Other Lefty: Then why are you holding the wire cutters in your right hand?", "Lefty: ... This is Cold Sweat."],
-      ["Dante Sparks: Roxy! You, me, dinner, tonight!", "Roxy Fuse: Dante, sweetheart. Last time you set the table on fire.", "Dante Sparks: That was romance!", "Roxy Fuse: That was a restaurant."]
+      ["Dante Sparks: Roxy! You, me, dinner, tonight!", "Roxy Fuse: Dante, sweetheart. Last time you set the table on fire.", "Dante Sparks: That was romance!", "Roxy Fuse: That was a restaurant."],
+      ["The Other Lefty: There's a policeman on the line. An Officer Kevin.", "Lefty: Kevin? I defused a bomb called Kevin once!", "The Other Lefty: He says his mother named him after a very loud noise in the neighborhood.", "Lefty: ... Maybe I didn't defuse him."],
+      "Roxy Fuse: Roxy Fuse, with a dedication. This one's for a gentleman in a padded suit. He told me he needed some space. He was very specific. Two hundred feet, in every direction.",
+      "Lefty: Lefty here, with the traffic! There was a suspicious package on Main Street, but don't worry, everybody. I went and got it. It's right here in the studio. It's for a Mister Fragile.",
+      "The Other Lefty: This hour is brought to you by my memoirs. Forty chapters. And every single one of them stops, without any warning, right in the middle of a",
+      "Dante Sparks: Dante Sparks! Somebody gave me a smoke detector for my birthday! It's my biggest fan! Every time I cook, it screams!",
+      "Roxy Fuse: Roxy's dating tip of the night. If your heart's pounding, and your knees are weak, and you can't think straight, that's love. Or it's a gas leak. Either way, honey, open a window.",
+      ["Dante Sparks: Roxy! I got us a table! At a place that can't burn down!", "Roxy Fuse: Where?", "Dante Sparks: The swimming pool!", "Roxy Fuse: ... And the candles, Dante?", "Dante Sparks: They float!", "Roxy Fuse: Pick me up at eight."],
+      "Lefty: It's time for Red Wire, Blue Wire! The only quiz with two answers! Caller, is it red, or blue? ... Caller? ... Aww. We never get to round two."
     ],
     "tick-tock": [
       "Miles Overdue: Tick Tock FM, ninety-one five. I'm Miles Overdue. I'm never in a rush, and I always last the whole song. Ask anyone! Actually... don't ask anyone.",
@@ -33,7 +56,15 @@
       "Miles Overdue: This is Tick Tock FM. Do you feel that? That slow, building tension? That's either the music, or somebody here fancies you.",
       "Miles Overdue: Miles here. My ex said I never commit. So I set a reminder to call her back. That was in March. Tick tock.",
       "Miles Overdue: Tick Tock FM. A quick word on safety. In an emergency, stay calm, find your captain, and check whether your captain is currently screaming.",
-      ["Sunny Burns: Miles! You said you'd be at the beach at noon!", "Miles Overdue: And I will be, darling. I never said which noon."]
+      ["Sunny Burns: Miles! You said you'd be at the beach at noon!", "Miles Overdue: And I will be, darling. I never said which noon."],
+      ["Nell: Miles. We had an appointment.", "Miles Overdue: Nell! I'm so sorry. What was it for?", "Nell: Your time was up. On Tuesday.", "Miles Overdue: Goodness. And I missed it? Could we find another day?", "Nell: ... Nobody's ever asked."],
+      "Miles Overdue: Tick Tock FM, with the news. The storm is expected to... ah. This is last week's news. You all survived, by the way. Well done, everybody.",
+      "Miles Overdue: A listener asks, Miles, how do you stay so calm? It's simple. By the time I hear about a disaster, it's over, and somebody's made tea.",
+      "Miles Overdue: Miles here, with the lost and found. We've got one umbrella, one left glove, and a birthday cake with my name on it. Ah. So that's where everybody was.",
+      ["Kiki Pop: Miles! I listened to your whole show in four seconds!", "Miles Overdue: And how was it?", "Kiki Pop: Too long!"],
+      "Miles Overdue: I called the speaking clock last night. She said, oh. It's you. We talked for an hour. Neither of us mentioned the time.",
+      "Miles Overdue: I'm reading a book about being on time. I've been on page one since April. It's a very good page.",
+      ["The speaking clock: At the third stroke, it will be ten minutes past nine. You said you'd call at eight.", "Miles Overdue: I'm so sorry. I lost track of the time.", "The speaking clock: ... I told you the time, Miles. I told you all day."]
     ],
     "last-call": [
       "Ruby Nightcap: Last Call Lounge, ninety-four three. I'm Ruby Nightcap. The lights are low, the drinks are strong, and I've seen how you look at that big red button. Go on, darling. I won't tell.",
@@ -42,7 +73,14 @@
       "Ruby Nightcap: Ruby Nightcap, keeping you company. I've loved, I've lost, and I once won a small boat in a card game. Never play me for anything you want to keep.",
       "Ruby Nightcap: Last Call Lounge. Look to your left. Now look to your right. One of these people is going to betray you tonight. The other one wishes they'd thought of it first.",
       ["Sebastian Smooth: Ruby, my dear. Your station, or mine?", "Ruby Nightcap: Sebastian, you're on the air.", "Sebastian Smooth: I know. I wanted witnesses.", "Ruby Nightcap: Last Call Lounge, everybody. He'll be here all night. I've tried locking the door."],
-      ["Tank: Hey, Ruby. Is this a bad time?", "Ruby Nightcap: Tank, sweetheart, are you crying?", "Tank: It's a really pretty song.", "Ruby Nightcap: Come here, you enormous thing."]
+      ["Tank: Hey, Ruby. Is this a bad time?", "Ruby Nightcap: Tank, sweetheart, are you crying?", "Tank: It's a really pretty song.", "Ruby Nightcap: Come here, you enormous thing."],
+      ["Dante Sparks, on the phone: Ruby! Long time listener! First time caller!", "Ruby Nightcap: Dante, you've called nine times tonight.", "Dante Sparks, on the phone: It's the first time you picked up!"],
+      "Ruby Nightcap: Ruby here, with the lost and found. Tonight we have one glove, one wedding ring, and one husband. The ring's already been claimed.",
+      ["Nell: Ruby. Your third husband says hello.", "Ruby Nightcap: Does he, now?", "Nell: He wants to know where you hid the money.", "Ruby Nightcap: Ask him where he hid the letters.", "Nell: ... He's gone very quiet.", "Ruby Nightcap: He always did, darling."],
+      "Ruby Nightcap: A word about the cocktails. The first one is for courage. The second one is for honesty. And the third one is for whoever has to take you home and hear about it.",
+      "Ruby Nightcap: A little safety notice, darlings. In case of fire, there are two exits. And in case of Dante, there will be a fire.",
+      ["Kiki Pop: Ruby! One espresso martini! Hold the martini! Hold the glass! Just throw it at me!", "Ruby Nightcap: Sweetheart, when did you last sleep?", "Kiki Pop: What year is it?"],
+      "Ruby Nightcap: Last Call Lounge. A gentleman at the bar asked me what I was drinking. I said, yours."
     ],
     "sugar-rush": [
       "Kiki Pop: Sugar Rush, ninety-seven seven! It's Kiki Pop! I've had nine sodas, I can hear colors, and my doctor has stopped returning my calls! Turn it up!",
@@ -50,7 +88,16 @@
       "Kiki Pop: It's Sugar Rush! Quick poll! Who here is single? Who here is lying? And who here just looked at somebody? I saw that!",
       "Kiki Pop: Kiki here! I slapped a vending machine today, and it gave me two candy bars and its phone number! Best! Tuesday! Ever!",
       "Kiki Pop: Sugar Rush! Warm up those hands, people! Shake them out! Now high-five the person next to you! Too slow! They're going to destroy you!",
-      ["Nell: Kiki. You need to sleep.", "Kiki Pop: Sleep? I tried it once! It was so boring! Nothing happened!", "Nell: That's what you think. I was there."]
+      ["Nell: Kiki. You need to sleep.", "Kiki Pop: Sleep? I tried it once! It was so boring! Nothing happened!", "Nell: That's what you think. I was there."],
+      ["Kiki Pop: Tank! Quick! Say something fast!", "Tank: ... Soup.", "Kiki Pop: Faster!", "Tank: ... Cold soup.", "Kiki Pop: How is that faster?", "Tank: You don't have to wait for it."],
+      "Kiki Pop: My neighbor knocked on my door at three in the morning! He said, it went quiet in here! Are you okay? I was blinking! That's a good neighbor!",
+      "Kiki Pop: Sugar Rush traffic! There's a red car! There's a blue car! There's a dog driving a car! No! He's just sitting in the front! Everybody's fine! I love you, dog!",
+      ["Sebastian Smooth, on the phone: Kiki, you left something in my studio.", "Kiki Pop: What was it?", "Sebastian Smooth, on the phone: A muddy footprint.", "Kiki Pop: Just one?", "Sebastian Smooth, on the phone: The others are on the ceiling."],
+      "Kiki Pop: I went to meditation class! The man said, empty your mind! I said, done! He said, already? I said, there was only one thing in there, and it was running!",
+      "Kiki Pop: It's Kiki's cooking show! Today's recipe is sugar! It serves four! It serves two! It's gone!",
+      "Kiki Pop: Did you know a hummingbird's heart beats a thousand times a minute? I met one today! He told me to calm down!",
+      ["Officer Kevin: Good evening. This is Officer Kevin. We've had a noise complaint.", "Kiki Pop: About me?", "Officer Kevin: No, ma'am. From you.", "Kiki Pop: It was too quiet!"],
+      ["Kiki's doctor: Kiki, this is your doctor. I have your test results.", "Kiki Pop: Did I win?", "Kiki's doctor: ... In a way. They're naming it after you."]
     ],
     "easy-does-it": [
       "Sebastian Smooth: Good evening, gorgeous. Sebastian Smooth, Easy Does It, one hundred point three. I've been told my voice should come with a warning label. I've also been told to stop calling. Mixed signals!",
@@ -58,7 +105,14 @@
       "Sebastian Smooth: Sebastian Smooth here. A listener writes, dear Sebastian, how do I tell somebody I like them? Simple. Beat them at a party game, and then apologize far too close to their ear.",
       "Sebastian Smooth: You're listening to Easy Does It. I'm wearing a velvet robe. You didn't ask. But now you know, and we both have to live with that.",
       "Sebastian Smooth: Sebastian here. Some say it's not about winning. Those people have never seen me win. It's breathtaking. I cried. Everybody clapped.",
-      ["Kiki Pop: Sebastian! Sebastian! Your station is so slow! I aged!", "Sebastian Smooth: Kiki, how did you get in here?", "Kiki Pop: Through the window!", "Sebastian Smooth: We're on the ninth floor."]
+      ["Kiki Pop: Sebastian! Sebastian! Your station is so slow! I aged!", "Sebastian Smooth: Kiki, how did you get in here?", "Kiki Pop: Through the window!", "Sebastian Smooth: We're on the ninth floor."],
+      "Sebastian Smooth: Close your eyes. You're on a beach. The sand is warm. The waves are gentle. And somebody is walking toward you, in velvet. It's far too hot for velvet. He isn't doing well. Open your eyes.",
+      ["Tank: Sebastian, how do I talk to somebody I like?", "Sebastian Smooth: Just say something true, Tank. Slowly. In a low voice.", "Tank: ... I made soup.", "Sebastian Smooth: ... Good lord. That's better than mine."],
+      ["Dante Sparks, on the phone: Sebastian! How do you stay so calm?", "Sebastian Smooth: Breathe in, and count to four.", "Dante Sparks, on the phone: Four!", "Sebastian Smooth: ... Let's go back to the breathing."],
+      ["Lily, on the phone: Sebastian, this is Lily, at the door. You're not on the list.", "Sebastian Smooth: Darling, I'm on everybody's list.", "Lily, on the phone: Yes. This is the other list."],
+      "Sebastian Smooth: A listener writes, dear Sebastian, my boyfriend says I spend too much time with your voice. Tell him I understand completely. I've been with it for years, and I still can't get enough.",
+      "Sebastian Smooth: Easy Does It is proud to have no sponsors. I wrote to every one of them. By hand. With perfume. They've all moved.",
+      "Sebastian Smooth: Sebastian here, with tonight's weather. Warm, and slightly damp, with an eighty percent chance of me."
     ],
     "heavy-boots": [
       "Tank: Heavy Boots, one oh two point nine. They call me Tank. I lift trucks, I cry at weddings, and I am always the little spoon. So get over here. And bring snacks.",
@@ -66,7 +120,14 @@
       "Tank: You're listening to Heavy Boots. If you lose tonight, that's okay. Come find Tank. Tank gives hugs. The hugs are not optional.",
       "Tank: Heavy Boots. A lot of people see the muscles, and they think I'm dangerous. And they're right. I bake, and nobody stops at one cookie.",
       "Tank: It's Tank. Somebody asked me for my number. I said two hundred and ninety pounds. I think I messed that up. Call me. Please.",
-      ["Roxy Fuse: Hey there, Tank. You're a big boy.", "Tank: Thank you, ma'am. I drink a lot of milk.", "Roxy Fuse: Oh, honey. You're adorable."]
+      ["Roxy Fuse: Hey there, Tank. You're a big boy.", "Tank: Thank you, ma'am. I drink a lot of milk.", "Roxy Fuse: Oh, honey. You're adorable."],
+      "Tank: Heavy Boots, with the news. A man lifted up a whole bus today. It was me. There was a snail.",
+      ["Tank: Nell? There's something under my bed.", "Nell: I know.", "Tank: Is it you?", "Nell: No, Tank. I'm in the closet.", "Tank: Oh, good. Good night, Nell.", "Nell: Good night, Tank."],
+      "Tank: Somebody wrote in, Tank, have you ever been angry? Yes. Once. A man cut in line, in front of an old lady. So I picked him up, and I carried him to the back. And then I waited with him. He looked lonely.",
+      "Tank: Welcome to Tank's book club. This week, it's the one about the caterpillar. He's very hungry. I don't want to spoil it. But I was not ready for that ending.",
+      "Tank: My mom called the station. She said, Tank, you sound thin. I said, Mom, I'm on the radio. She said, I know. Eat something. ... I'm eating something, Mom.",
+      ["Ruby Nightcap, on the phone: Tank, I've got a call for you. It's a cow.", "Tank: Brisket?", "Ruby Nightcap, on the phone: She isn't saying much.", "Tank: ... She gets shy on the phone."],
+      ["Sunny Burns: Tank! Come to the beach!", "Tank: I can't. Last time, a little kid climbed on me. And then there was a line.", "Sunny Burns: How long was the line?", "Tank: I got home on Wednesday."]
     ],
     "night-shift": [
       "Nell: You're listening to Night Shift, one oh five point five. I'm Nell. It's just you, me... and whoever is standing behind you. Oh. They like this song.",
@@ -74,7 +135,15 @@
       "Nell: Night Shift. I've been watching this room for a while now. One of you has a secret. It's a good one. I'll keep it... for a price.",
       "Nell: Nell here. If you feel a cold hand on your shoulder tonight, that's me. If it's warm... I don't know who that is.",
       "Nell: One oh five point five. Come closer. Closer. That's close enough. I bite. But only if you ask nicely.",
-      ["Sebastian Smooth: Nell. I've never seen you in daylight.", "Nell: No. You haven't.", "Sebastian Smooth: I find that wildly attractive.", "Nell: Everyone does. At first."]
+      ["Sebastian Smooth: Nell. I've never seen you in daylight.", "Nell: No. You haven't.", "Sebastian Smooth: I find that wildly attractive.", "Nell: Everyone does. At first."],
+      ["Sunny Burns: Nell! Come to the beach! Get some sun!", "Nell: I tried it once. There was a small fire.", "Sunny Burns: Aww! Did anybody bring marshmallows?", "Nell: Sunny. I was the small fire."],
+      "Nell: You locked your front door tonight. Good. And then you went back, and you checked. Smart. It's a very good lock. I've always admired it, from in here.",
+      "Nell: Night Shift, with the weather. Tonight will be dark. Tomorrow will be bright and clear. The dark patch behind your couch is staying where it is.",
+      ["Lefty: Nell? Do you ever hear from the old bomb squad?", "Nell: All the time.", "Lefty: Aww! Do they talk about me?", "Nell: They say you parked too close."],
+      "Nell: Your horoscope. Aries. Somebody is thinking about you. Taurus. Somebody is looking at you. Gemini. There are three of you now. Count again.",
+      "Nell: For rent. A charming old house. Four bedrooms, two bathrooms, and one Margaret. Margaret comes with the house. Please don't move the chairs. Margaret will move the chairs.",
+      "Nell: Somebody left flowers on my grave. That was so sweet. I'm not in that one. But I'll pass them along.",
+      ["Leonard, the Sewer King: Nell. It's Leonard. I still have your toothbrush.", "Nell: You can keep it, Leonard.", "Leonard, the Sewer King: I've been using it every day.", "Nell: ... On your teeth?", "Leonard, the Sewer King: On the crown. I'm not an animal."]
     ],
     "sunburn": [
       "Sunny Burns: Sunburn FM, one oh eight point one! I'm Sunny Burns! The drinks are cold, the sand is everywhere, and I need a volunteer to do my back. You! No, not you. The cute one!",
@@ -82,7 +151,93 @@
       "Sunny Burns: Sunburn FM! I met a lifeguard today. I wasn't drowning, but I made it work! Two whistles, one rescue, no regrets!",
       "Sunny Burns: It's Sunny! Remember, sunscreen first, bad decisions second! And if you forgot the sunscreen, skip straight to the bad decisions!",
       "Sunny Burns: You're on Sunburn FM! Loser buys the drinks! Winner drinks the drinks! And I'm the judge, so you'd better start flirting now!",
-      ["Dante Sparks: Sunny! I brought fireworks to the beach!", "Sunny Burns: Dante, it's two in the afternoon!", "Dante Sparks: So we'll squint!"]
+      ["Dante Sparks: Sunny! I brought fireworks to the beach!", "Sunny Burns: Dante, it's two in the afternoon!", "Dante Sparks: So we'll squint!"],
+      "Sunny Burns: Sunburn FM, with the surf report! The waves are huge! And there's a guy out there, and he's waving! Hi! ... He's still waving! He's so friendly! ... Oh no.",
+      ["Sebastian Smooth: Sunny, would you put some lotion on my back?", "Sunny Burns: Sebastian, you're wearing a robe!", "Sebastian Smooth: Go around it."],
+      "Sunny Burns: I buried my ex in the sand today! Just for fun! Up to his neck! Then I got an ice cream, and I met some people, and... hey, does anybody know when the tide comes in?",
+      ["Roxy Fuse: Sunny, honey, is it hot out there?", "Sunny Burns: It's so hot!", "Roxy Fuse: And did you use protection?", "Sunny Burns: Factor fifty!", "Roxy Fuse: ... Never change, sweetheart."],
+      "Sunny Burns: This show is brought to you by sunscreen! Factor thirty for the shade! Factor fifty for the sun! And for Nell, we just close the curtains!",
+      "Sunny Burns: Beach lost and found! We've got four flip-flops, and they're all left ones! So either somebody has four left feet, or the right ones ran off together!",
+      "Sunny Burns: I've got sand in my shoes! Sand in my hair! Sand in my sandwich! ... Sand! Which! Oh my gosh! It was a warning!"
+    ]
+  },
+  "stories": {
+    "cold-sweat": [
+      ["The Other Lefty: Tonight, for the first time, I shall finish the Vienna story. It was winter. The bomb was under the piano.", "Lefty: Was it a big piano?", "The Other Lefty: It was a normal piano.", "Lefty: Was it upright?", "The Other Lefty: It was, until then."],
+      ["The Other Lefty: Vienna, part two. There I was, lying under the piano, with nothing but a butter knife. The ambassador never stopped playing.", "Lefty: Did you have any butter?", "The Other Lefty: Why would I have butter?", "Lefty: Then why did you have a butter knife?", "The Other Lefty: ... I've never thought about it. I need a moment."],
+      ["The Other Lefty: Vienna. Three seconds left on the clock. I reached up, with my good hand.", "Lefty: Which one's that?", "The Other Lefty: The one I left there.", "Lefty: So that's when the bomb got it!", "The Other Lefty: The bomb? Good heavens, no. The bomb turned out to be a clock. The ambassador shut the piano."],
+      ["Lefty: So what did the ambassador say? After the thing with your hand?", "The Other Lefty: She looked down at me, and she said, sit up straight, Lefty.", "Lefty: My mom says that!", "The Other Lefty: I know.", "Lefty: ... Does my mom play the piano?", "The Other Lefty: We are not doing this on the air.", "Lefty: Can I call you Lefty?", "The Other Lefty: ... Just this once."],
+      ["Doris: Hello? I'm calling for Lefty.", "Lefty: Hi, Mom!", "The Other Lefty: Good evening, Mother.", "Doris: No, not you two, dears. The one who visits."]
+    ],
+    "tick-tock": [
+      ["Sunny Burns, on the phone: Miles! It's noon! I'm on the beach! Where are you?", "Miles Overdue: I'm on my way, darling.", "Sunny Burns, on the phone: I can hear you on the radio!", "Miles Overdue: I'm on my way out of the chair."],
+      "Miles Overdue, on the phone: Miles Overdue, live from the road. I've left for the beach! I've got a towel, a hat, and a bunch of flowers. They were roses when I bought them. Now they're more of a tea.",
+      ["Sunny Burns, on the phone: Miles! It's dark! They're closing the beach!", "Miles Overdue, on the phone: I'm nearly there. I can see the sea.", "Sunny Burns, on the phone: Which sea?", "Miles Overdue, on the phone: ... How many are there?"],
+      ["Miles Overdue, on the phone: Sunny! I made it! I'm on the beach! Where are you?", "Sunny Burns: I'm in your studio! I came to pick you up!", "Miles Overdue, on the phone: Oh, that's lovely. Stay right there. I'm on my way.", "Sunny Burns: ... See you in autumn!"]
+    ],
+    "last-call": [
+      ["Ruby Nightcap: Last Call Lounge. We have a caller.", "Lily, on the phone: Good evening. I'm calling anonymously, about a stolen boat.", "Ruby Nightcap: Lily, I can see you. You're standing by the door.", "Lily, on the phone: This isn't Lily. This is a concerned member of the public.", "Ruby Nightcap: You're waving your fist, darling."],
+      ["Lily, on the phone: Ruby, I want a rematch. One hand of cards, for the boat. I've been practicing.", "Ruby Nightcap: With whom?", "Lily, on the phone: With Tank.", "Ruby Nightcap: And who won?", "Lily, on the phone: ... He cried, so I gave it all back."],
+      ["Ruby Nightcap: Tonight, live from the card table, one hand, for one small boat. Tank is our referee.", "Lily, in the studio: I've got four kings! What has she got, Tank?", "Ruby Nightcap: Don't you dare, sweetheart.", "Lily, in the studio: Tank! What has she got?", "Tank: ... She's got really kind eyes."],
+      ["Tank: So who won the card game?", "Lily, in the studio: She said, double or nothing. So now I've lost two boats.", "Tank: But you only had one boat.", "Lily, in the studio: I know, Tank!", "Ruby Nightcap: Take your time finding the other one, darling."],
+      "Ruby Nightcap: Funny thing. Somebody left the key to a small boat under Lily's doormat. I've no idea who. The note says, Sundays only. And bring her back clean."
+    ],
+    "sugar-rush": [
+      "Kiki Pop: Remember the vending machine? The one that gave me its phone number? I called it! A repair man picked up! I said, sir, put him on!",
+      "Kiki Pop: I had a date with the vending machine! He hums! He's warm! He lights up when I walk in! I pushed one button, and he dropped everything for me! Nobody's ever done that!",
+      ["Kiki Pop: Nell! I saw him with somebody else!", "Nell: The vending machine?", "Kiki Pop: Some guy in a tie! He put in a dollar, and he got chips! He told me he was out of chips!", "Nell: They always say that."],
+      ["Kiki Pop: It's over! I told the vending machine how I feel, and he gave me all my money back!", "Nell: That's a refund, Kiki.", "Kiki Pop: That's closure!", "Nell: How are you feeling?", "Kiki Pop: Rich! I'm going to go meet the juice machine!"]
+    ],
+    "easy-does-it": [
+      "Sebastian Smooth: I'm writing a love letter tonight. To a certain lady with a late show, and a small boat. So far, I have, dear Ruby. But look at that R. I've been working on it since Thursday.",
+      ["Sebastian Smooth: Kiki, would you read my letter? Be honest.", "Kiki Pop: Dear Ruby! Your voice is like warm honey! ... Honey! Can I eat this?", "Sebastian Smooth: It's a letter, Kiki.", "Kiki Pop: It was!"],
+      ["Sebastian Smooth: Nell, you know about affairs of the heart.", "Nell: I have several. In jars.", "Sebastian Smooth: Is my letter too much?", "Nell: Take out the poem. And the other poem.", "Sebastian Smooth: But then there's nothing left. Only my name.", "Nell: Yes. Send that."],
+      "Sebastian Smooth: Ruby sent my letter back. With corrections. In red. Two spelling mistakes, and one lie about my height. At the bottom, I had written, yours, if you want. And she had crossed out, if you want. ... Here's some music."
+    ],
+    "heavy-boots": [
+      "Tank: I've got news about the duck. The one in the tiny hat. I saw him again today, and it was a different hat. He has more than one hat, everybody. I had to pull over.",
+      "Tank: It's getting cold, so I knitted the duck a scarf. He looked at it. He looked at me. And then he sat down on my boot. That was four hours ago. I'm doing the show from the park.",
+      ["Tank: The duck brought his family. There's nine babies. And none of them have hats.", "Ruby Nightcap, on the phone: Tank, sweetheart, did you get any sleep?", "Tank: I got six.", "Ruby Nightcap, on the phone: Six hours?", "Tank: Six hats."],
+      "Tank: The ducks flew south today. All of them, with their hats on. And when I got home, the first tiny hat was sitting on my doorstep. It doesn't fit me. I'm wearing it right now."
+    ],
+    "night-shift": [
+      "Nell: Night Shift. We have a caller. ... He isn't saying anything. He's only breathing. Slow. And heavy. ... I like him already. Same time tomorrow?",
+      "Nell: My breather called again. That's eleven nights. He never says a word. Last night, I told him, sweet dreams. And I heard him pull up his blanket. It's the healthiest relationship I've ever had.",
+      ["Nell: You're on the air. You can talk to me. I don't bite over the phone.", "Tank, on the phone: ... Hi, Nell.", "Nell: Tank?", "Tank, on the phone: I get too scared to say anything.", "Nell: Then why do you keep calling?", "Tank, on the phone: So you're not all alone in there.", "Nell: ... Nobody tell anyone I smiled."],
+      ["Nell: Tank, you can hang up now. It's way past your bedtime.", "Tank: I did hang up, Nell. I'm right here. I brought you soup.", "Nell: ... Then who's still breathing on line one?", "Tank: ... Do they want soup?"]
+    ],
+    "sunburn": [
+      "Sunny Burns: I had to call my landlord today! About the planet I rented for the weekend! I said, there's a tiny little scratch on it! He said, where? I said, you know the whole thing?",
+      "Sunny Burns: My landlord's coming over to look at the damage! I said, bring a hard hat! And a chair! And something to put the chair on!",
+      ["The landlord: Miss Burns. This is your landlord. I came by to look at my planet.", "Sunny Burns: Great! Where are you now?", "The landlord: That is what I would like to know."],
+      "Sunny Burns: The landlord came over! He was furious! And then he met Gary! Gary's my volcano! They looked at each other! I felt a rumble! And it wasn't Gary!",
+      ["Sunny Burns: Big news! Gary and my landlord are getting married!", "Miles Overdue: How lovely! So will you get your deposit back?", "Sunny Burns: No! He spent it on the ring!", "Miles Overdue: How do you put a ring on a volcano?", "Sunny Burns: You throw it!"]
+    ]
+  },
+  "late": {
+    "cold-sweat": [
+      "Lefty: It's late, so I'll tell you a secret. I never cut one wire in my life. I just drove the van. But every single night, I kept the engine running, and I saved everybody a seat. Somebody's got to be the van."
+    ],
+    "tick-tock": [
+      "Miles Overdue: It's terribly late now. Everybody else worries about that. I never do. This is the one hour of the day when nobody's waiting for you. So stay as long as you like. That's what it's for."
+    ],
+    "last-call": [
+      "Ruby Nightcap: It's late, darlings. Everybody who had somewhere better to be has gone there. And you're still here. You're my favorites. I say that every night. The trick is, I mean it every night."
+    ],
+    "sugar-rush": [
+      "Kiki Pop, quietly: Hi. It's Kiki. It's late, so this is my real inside voice. Sometimes I stop, just for one second, and I look at everybody laughing. And it's better than soda. ... Okay! That was the second!"
+    ],
+    "easy-does-it": [
+      "Sebastian Smooth: It's late, so I'm going to take the voice off for a moment. This is how I really sound. ... It's exactly the same. I know. I was hoping for more, too."
+    ],
+    "heavy-boots": [
+      "Tank: It's late. So this one's for the big ones. Everybody always asks you to carry stuff. The couch. The fridge. The bad news. So who carries yours? ... Anyway. My arms are free. That's all."
+    ],
+    "night-shift": [
+      "Nell: It's after midnight. Everybody says they're afraid of the dark. Nobody ever asks if the dark gets lonely. ... So thank you for staying up with me. I'll walk you home. You won't see me. But I will."
+    ],
+    "sunburn": [
+      "Sunny Burns: The sun's gone down, everybody. Nobody ever puts this part on a postcard. It's quiet, and the sand's still warm, and nobody has to look cute. I like it better than noon. Don't tell noon."
     ]
   },
   "games": {

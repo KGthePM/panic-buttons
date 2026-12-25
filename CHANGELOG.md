@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.6.0 (2026-12-25)
+- The radio has 104 new lines. Every station now tells a story, one part at a time: Miles tries to reach the beach, Kiki dates a vending machine, and Lily plays cards for her boat.
+- New callers: Doris, Officer Kevin, Leonard the Sewer King, Sunny's landlord, Kiki's doctor and the speaking clock.
+- Play past midnight, and each DJ has something a little more honest to say.
+
 ## 0.5.1 (2026-12-24)
 - The TV page has a full screen button: move the mouse and it's in the bottom right corner, next to the crown. Esc or another click leaves it.
 - The crown on the TV page is bigger, and says what it's for when you point at it.
