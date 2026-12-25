@@ -24,4 +24,14 @@ export const playSiren = with_((c, o, v) => {
   tone(c, o, 'sawtooth', 380, 1150, 0.55, 0.3 * v);
   setTimeout(() => { const a = playable(); if (a) tone(a.ctx, a.out, 'sawtooth', 380, 1250, 0.6, 0.3 * v); }, 560);
 });
+// Somebody won the whole thing.
+export const playFanfare = with_((c, o, v) => {
+  [[0, 392], [130, 523], [260, 659], [390, 784], [650, 659], [780, 1047]].forEach(([ms, hz], i) => setTimeout(() => {
+    const a = playable();
+    if (!a) return;
+    const long = i === 5 ? 1.1 : 0.2;
+    tone(a.ctx, a.out, 'sawtooth', hz, hz, long, 0.2 * v);
+    tone(a.ctx, a.out, 'triangle', hz / 2, hz / 2, long, 0.4 * v);
+  }, ms));
+});
 export const playJoin = with_((c, o, v) => tone(c, o, 'triangle', 420, 840, 0.14, 0.3 * v));

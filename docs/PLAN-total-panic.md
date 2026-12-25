@@ -4,13 +4,13 @@ Agreed with the owner on Dec 25, 2026, after a playtest of all six games with th
 
 | Step | What | Done when |
 |---|---|---|
-| 1. Total Panic | Lineup, points, standings between games, the big winner screen | A whole tournament plays through with people and with bots |
+| 1. Total Panic (built Dec 25, waiting for people to play it) | Lineup, points, standings between games, the big winner screen | A whole tournament plays through with people and with bots |
 | 2. Team Panic | Teams for a single game and for Total Panic | All three ways to split up work, and everybody can see who is with whom |
 | 3. Host lines | The hosts talk about both modes. Script and audition first (`GAME-HOSTS.md`) | The owner has listened and approved |
 | 4. Vote | Phones choose the next game | |
 
 ## Total Panic (the tournament)
-Players join the lobby once and go through several games to one winner: the **Last Button Standing**.
+Players join the lobby once and go through several games to one winner, who is **Panic Proof**. (First called the Last Button Standing; the owner changed it on Dec 25: it's about being brave, not about buttons.)
 
 **Decided**
 - **Lineup:** Shuffle (random, no repeats) or Host's pick. Vote comes in step 4.
@@ -22,15 +22,23 @@ Players join the lobby once and go through several games to one winner: the **La
 - **Between games:** standings on the TV, then everyone smashes the button for the next one.
 - **Lily's boat** may be a joke in the hosts' lines, never something you need to know. New players don't get the inside jokes.
 
-**To work out while building** (pick a sensible default and tell the owner)
-- The points per place, the size of the Mayday bonus, and a tie for first at the end.
-- People who come late, leave, or come back; the host ending or skipping a game in the middle.
-- Which settings each game uses.
+**Worked out while building** (defaults, the owner hasn't judged them yet)
+- **Points:** 10, 7, 5, 4, 3, 2, and 1 for everybody after that. A tie: both get the points of that place, and the next place is skipped.
+- **Mayday:** 2 points a star for the whole crew, nothing for sinking.
+- **Level at the end:** most games won, then the better place in the last game. Still level: they share it.
+- **Coming late:** you start level with whoever is last. Joined in the middle of a game: no points for that one.
+- **Leaving:** your points wait for you. The same phone or the same name gets them back.
+- **The host ends a game early:** the places count as they are. If nobody had scored yet there are no points, and the host can play it again.
+- **"Swap this game"** in the lobby takes another one. With none left the tournament gets shorter, but it never loses its last game.
+- **Settings:** whatever the host last set for each game, and they can still change them in its lobby.
+- **A shuffled lineup is a surprise:** you only see the next game.
+- **Host's pick** is made up front, in order. If Mayday would be last, it moves one earlier.
 
 **In the code**
-- `resetGame` in `server/engine/Room.js` sets every score to 0 for each game, so the tournament's points need their own place in the room.
-- There is no shared list of finishing places yet. Sewer Slap, Don't Move, Last Rocket Out and High Moon have `gameData.winners`, sometimes several; Hot Wire has one `gameData.winner`; Mayday has `outcome` and `stars`. Below the winners, places can come from `score`.
-- Between games a phone that is gone for 3 minutes loses its seat (`LOBBY_SEAT_MS`). Its points shouldn't be lost with it.
+- **Rules:** `server/engine/total.js`. The room moves it along (`openTotal` to `swapTotal` in `Room.js`), with three phases between games: `TOTAL`, `STANDINGS`, `CHAMPION`.
+- **Screens:** `client/src/total/`. The ten characters are in `figures.jsx`, one for each player color, and their poses in `figures.css`. All phases between games are listed in `client/src/phases.js`.
+- **Phones and TV get it as `st.tour`:** the word "total" is a secret the Hot Wire test looks for.
+- **A new game** needs nothing if it sets `gameData.winners` and scores. Otherwise it has `places(room)`, or `crew(room)` when everybody wins or loses together.
 
 ## Team Panic (teams)
 **Decided**

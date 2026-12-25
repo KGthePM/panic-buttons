@@ -51,7 +51,7 @@ export function notice(door, s, now, rnd = Math.random) {
     if (door.said[moment] || door.news?.moment === 'first-phone') return;
     door.news = { moment, until: now + secs * SECOND };
   };
-  if (was.phase === 'GAME_END' && isLobby(s.phase)) {
+  if (['GAME_END', 'STANDINGS', 'CHAMPION'].includes(was.phase) && isLobby(s.phase)) {
     Object.assign(door, newVisit(now), { news: null });
     tell('back', 15);
   }

@@ -192,6 +192,11 @@ io.on('connection', (socket) => {
   });
   onHost('host:pick', (room, { mode }) => room.pickMode(String(mode)));
   onHost('host:picker', (room) => room.toPicker());
+  onHost('host:total', (room) => room.openTotal());
+  onHost('host:totalSet', (room, patch) => room.setTotal(patch));
+  onHost('host:totalStart', (room) => room.startTotal());
+  onHost('host:totalNext', (room, { from }) => room.nextTotal(from));
+  onHost('host:totalSwap', (room) => room.swapTotal());
   onHost('host:lobby', (room) => (room.phase === 'GAME_END' ? room.toLobby() : { error: { code: 'WRONG_PHASE', message: 'End this game first.' } }));
   onHost('host:settings', (room, patch) => room.applySettings(patch));
   onHost('host:radio', (room, patch) => tuneRadio(room, patch));

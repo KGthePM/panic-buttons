@@ -16,17 +16,23 @@ Updated Dec 25, 2026. Start here in a new chat. Update this file at the end of e
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
-## Next: Total Panic, then Team Panic
-All six games were played on Dec 25 with three people and some bots: a blast. Now the owner wants a tournament and teams. Everything agreed, and the order, is in `PLAN-total-panic.md`:
-1. **Total Panic,** the tournament. The winner is the Last Button Standing.
+## Next: people play Total Panic, then Team Panic
+Everything agreed, and the order, is in `PLAN-total-panic.md`:
+1. **Total Panic,** the tournament: **built Dec 25** (0.7.0), not played by people yet. The defaults chosen while building are in the plan.
 2. **Team Panic,** teams.
 3. Host lines for both.
 4. A vote for the next game.
 
+**To find out by playing Total Panic**
+- [ ] Are the points fair: does first place run away with it, does the double last game decide too much?
+- [ ] Are the standings on screen long enough (14 seconds, or the host moves on)?
+- [ ] Is the end exciting, with everybody fainting one by one? Do the phones do it at the same time as the TV?
+- [ ] Is Full too long for one evening?
+
 ## Prompt for the next chat
 
 ```
-Read docs/HANDOFF.md and docs/PLAN-total-panic.md, then build step 1, Total Panic, and stop so I can play it.
+Read docs/HANDOFF.md and docs/PLAN-total-panic.md. Here's how Total Panic went: <feedback>. Fix that, then build step 2, Team Panic, and stop so I can play it.
 ```
 
 **Still waiting:** hosts for Mayday, with Miles Overdue (recipe in `GAME-HOSTS.md`), and how the backyard test of camping mode and the first night with bar mode went.
@@ -211,7 +217,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 327 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 358 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

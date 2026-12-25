@@ -18,6 +18,9 @@ import { useLobbyHost } from './useLobbyHost.js';
 import PcHost, { BarSwitch, CampSwitch, useMouse } from './PcHost.jsx';
 import { Arrow, BackToGames, Bots } from '../play/HostRemote.jsx';
 import { GAMES, gameOf } from '../games.jsx';
+import { isBetween } from '../phases.js';
+import { TvChampion, TvSetup, TvStandings } from '../total/TvTotal.jsx';
+import { gameCount, next } from '../total/total-ui.jsx';
 import { Credit, DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 
 // A refresh goes back to the same room. Opening the page fresh always starts a
@@ -68,7 +71,7 @@ export default function TvApp() {
   }, []);
 
   const game = gameOf(st);
-  const between = ['PICK', 'LOBBY', 'COUNTDOWN'].includes(st?.phase);
+  const between = isBetween(st?.phase);
   // The old room is only on offer while this new one is still empty.
   const offer = old && st?.players.length === 0 && old.roomCode !== st.roomCode ? old : null;
   return (
@@ -80,6 +83,9 @@ export default function TvApp() {
           <LobbyHost st={st} />
           {st.phase === 'PICK' && <Picker st={st} tv={tv} offer={offer} onRadio={openRadio} />}
           {(st.phase === 'LOBBY' || st.phase === 'COUNTDOWN') && <Lobby st={st} tv={tv} game={game} onRadio={openRadio} />}
+          {st.phase === 'TOTAL' && <TvSetup st={st} join={<JoinCard tv={tv} />} radio={<Radio radio={st.radio} onOpen={openRadio} small />} />}
+          {st.phase === 'STANDINGS' && <TvStandings st={st} />}
+          {st.phase === 'CHAMPION' && <TvChampion st={st} />}
           {!between && game && (
             <>
               <TopBar st={st} tv={tv} game={game} onRadio={openRadio} />
@@ -148,7 +154,8 @@ function Music({ radio: { on, djs, shuffle, tune, level }, phase }) {
     localStorage.setItem(MUSIC, on ? 'on' : 'off');
   }, [on, shuffle, tune, level]);
   // The DJs talk while people wait: not in a game, and not over the countdown.
-  const dj = on && djs && level === 'full' && phase !== 'COUNTDOWN' ? tune : null;
+  // Nor over the standings and the winner of Total Panic.
+  const dj = on && djs && level === 'full' && !['COUNTDOWN', 'STANDINGS', 'CHAMPION'].includes(phase) ? tune : null;
   useEffect(() => { setDj(dj, phase === 'GAME_END' ? WIN_MS : undefined); }, [dj]);
   useEffect(() => () => setDj(null), []);
   useEffect(() => { localStorage.setItem(DJS, djs ? 'on' : 'off'); }, [djs]);
@@ -215,6 +222,7 @@ function Picker({ st, tv, offer, onRadio }) {
         {offer && <button className="old-room" onClick={() => socket.emit('tv:resume', offer.saved)}>Go back to room {offer.roomCode} ({offer.players} {offer.players === 1 ? 'player' : 'players'})</button>}
       </section>
       <Radio radio={st.radio} onOpen={onRadio} />
+      <RedButton onPress={() => socket.emit('host:total')} className="tp-enter" label="Total Panic: several games, one winner">Total Panic</RedButton>
       <div className="net-switches"><BarSwitch /><CampSwitch /></div>
       <ul className="games">
         {GAMES.map((g) => (
@@ -254,6 +262,7 @@ function Lobby({ st, tv, game, onRadio }) {
         <p className="lobby-line">{line}</p>
       </section>
       <section className="lobby-side">
+        {st.tour && <span className={`tp-count ${st.tour.last ? 'last' : ''}`}>{gameCount(st.tour)}</span>}
         <div className="lobby-game">{game.icon}<h1>{game.name}</h1></div>
         <ol>{game.howTo(st).map((l) => <li key={l.b}><b>{l.b}</b> {l.t}</li>)}</ol>
         {game.LobbyArt && <game.LobbyArt st={st} pressed={pressed} />}
@@ -261,7 +270,7 @@ function Lobby({ st, tv, game, onRadio }) {
       <ul className="lamps" style={{ '--n': Math.max(5, Math.ceil(st.players.length / (st.players.length > 6 ? 2 : 1))) }}>
         {st.players.map((p) => (
           <li key={p.id} className={`${p.ready ? 'lit' : ''} ${p.connected ? '' : 'offline'}`} style={{ '--pc': colorOf(st, p.id) }}>
-            <i /><span>{p.name}</span>{!p.connected && <small>asleep</small>}{p.bot && <small>bot</small>}
+            <i /><span>{p.name}</span>{!p.connected && <small>asleep</small>}{p.bot && !st.tour?.at && <small>bot</small>}{st.tour?.at > 0 && p.connected && <small>{st.tour.table.find((r) => r.id === p.id)?.points ?? 0}</small>}
           </li>
         ))}
       </ul>
@@ -290,11 +299,19 @@ function TopAddress({ tv }) {
   return <span className={tv.publicOrigin ? 'far' : ''}>{address}</span>;
 }
 
+// At the end of a game. In Total Panic the mouse gets the button for what comes next.
+function NextUp({ st }) {
+  const { tour: total } = st;
+  if (!total) return `${hostName(st)} can start the next one.`;
+  const line = total.early ? 'Ended early, so no points.' : `${hostName(st)} ${total.last ? 'can show the winner.' : 'can open the standings.'}`;
+  return <span className="tp-end"><span>{line}</span><button className="btn go tp-mouse" onClick={next(st)}>{total.last ? 'Show the winner' : 'Standings'}</button></span>;
+}
+
 function TopBar({ st, tv, game, onRadio }) {
   return (
     <header className="tv-top">
-      <div className="tv-left"><div className="tv-home">{st.phase !== 'GAME_END' && <span className="tv-pack">Panic Buttons</span>}<StopToGames over={st.phase === 'GAME_END'} /></div><Radio radio={st.radio} onOpen={onRadio} small /></div>
-      <span className="tv-mid">{st.phase === 'GAME_END' ? `${hostName(st)} can start the next one.` : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
+      <div className="tv-left"><div className="tv-home">{st.phase !== 'GAME_END' && <span className="tv-pack">{st.tour ? `Total Panic ${st.tour.at + 1}/${st.tour.count}` : 'Panic Buttons'}</span>}<StopToGames over={st.phase === 'GAME_END'} /></div><Radio radio={st.radio} onOpen={onRadio} small /></div>
+      <span className="tv-mid">{st.phase === 'GAME_END' ? <NextUp st={st} /> : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
       <span className="tv-join"><TopAddress tv={tv} /><b>{st.roomCode}</b></span>
     </header>
   );

@@ -6,19 +6,31 @@ import { socket } from '../socket.js';
 import { GAMES } from '../games.jsx';
 import { colorOf } from '../ui.jsx';
 import { STATIONS, stationOf } from '../audio/stations.js';
+import { useGame } from '../store.js';
+import { isBetween } from '../phases.js';
 
 const send = (type, payload) => () => socket.emit(type, payload);
 
 // The one way back to the game list. It looks the same everywhere: arrow and all.
 export const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4 6.5 12l8 8" /></svg>;
-export const BackToGames = ({ children = 'All games', className = '' }) => (
-  <button className={`btn back ${className}`} onClick={send('host:picker')}><Arrow />{children}</button>
-);
+// In the middle of Total Panic it would throw away everybody's points: ask first.
+export function BackToGames({ children = 'All games', className = '' }) {
+  const risky = useGame(({ st }) => !!st?.tour && !['TOTAL', 'CHAMPION'].includes(st.phase));
+  const [sure, setSure] = useState(false);
+  useEffect(() => {
+    if (!sure) return undefined;
+    const t = setTimeout(() => setSure(false), 3000);
+    return () => clearTimeout(t);
+  }, [sure]);
+  const click = () => { if (risky && !sure) setSure(true); else { setSure(false); socket.emit('host:picker'); } };
+  return <button className={`btn back ${className} ${sure ? 'danger' : ''}`} onClick={click}>{sure ? 'End Total Panic?' : <><Arrow />{children}</>}</button>;
+}
 
 export function PickList() {
   return (
     <>
       <h1 className="p-title">Pick a game</h1>
+      <button className="p-total" onClick={send('host:total')}><span><b>Total Panic</b><small>Several games, one winner</small></span></button>
       <ul className="p-games">
         {GAMES.map((g) => (
           <li key={g.id}>
@@ -55,11 +67,17 @@ export function LobbyTools({ st }) {
     <div className="p-tools">
       {!st.blocked && waiting.some((p) => p.id !== st.hostId) && waiting.length < here.length && <button className="btn" onClick={send('host:start')}>Start without waiting</button>}
       <Bots st={st} />
-      {st.settingDefs.length > 0 && <button className="btn" onClick={() => setOpen(true)}>Settings</button>}
+      <div className="row">
+        {st.settingDefs.length > 0 && <button className="btn" onClick={() => setOpen(true)}>Settings</button>}
+        {st.tour && <SwapGame />}
+      </div>
       {open && <Sheet title={`${st.modeName} settings`} onClose={() => setOpen(false)}><Settings st={st} /></Sheet>}
     </div>
   );
 }
+
+// In Total Panic: not this one, another game.
+export const SwapGame = () => <button className="btn" onClick={send('host:totalSwap')}>Swap this game</button>;
 
 const label = (def, v) => def.optionLabels?.[v] ?? (v === true ? 'On' : v === false ? 'Off' : v === 'auto' ? 'Auto' : String(v));
 export function Settings({ st }) {
@@ -76,6 +94,15 @@ export function Settings({ st }) {
 }
 
 export function EndTools({ className = 'bar' }) {
+  const total = useGame((s) => s.st?.tour);
+  if (total) {
+    return (
+      <div className={className}>
+        <button className="btn go" onClick={send('host:totalNext', { from: 'GAME_END' })}>{total.last ? 'Show the winner' : 'Standings'}</button>
+        {total.early ? <button className="btn" onClick={send('host:lobby')}>Play it again</button> : <BackToGames />}
+      </div>
+    );
+  }
   return (
     <div className={className}>
       <button className="btn go" onClick={send('host:lobby')}>Play again</button>
@@ -142,7 +169,7 @@ export function HostRemote({ st, me, game }) {
     const t = setTimeout(() => setHint(null), 1800);
     return () => clearTimeout(t);
   }, [hint]);
-  const playing = !['PICK', 'LOBBY', 'COUNTDOWN'].includes(st.phase);
+  const playing = !isBetween(st.phase);
   return (
     <>
       {paused && !open && <div className="bar"><p>Paused.</p><button className="btn go" onClick={send('host:resume')}>Resume</button></div>}
@@ -185,9 +212,10 @@ export function Controls({ st, me, game, playing, seats, onClose, onRadio }) {
           <button className="btn go" onClick={run(paused ? 'host:resume' : 'host:pause')}>{paused ? 'Resume' : 'Pause'}</button>
           {twice('skip', game?.skipLabel?.(st) ?? 'Skip ahead', `Sure? ${tap} again`, 'host:skip')}
           {twice('end', 'End this game', `End it for everyone? ${tap} again`, 'host:end')}
-          {twice('games', <><Arrow />Back to all games</>, `Stop this game? ${tap} again`, 'host:picker')}
+          {twice('games', <><Arrow />Back to all games</>, `${st.tour ? 'End Total Panic' : 'Stop this game'}? ${tap} again`, 'host:picker')}
         </div>
       )}
+      {st.phase === 'STANDINGS' && <BackToGames />}
       {playing && <button className="btn" onClick={onRadio}>Radio: {tunedTo(st)}</button>}
       {others.length > 0 && <h3>Players</h3>}
       <ul className="p-people">

@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.7.0 (2026-12-25)
+- **Total Panic:** a tournament. Play 3 games, or all of them, for points. The last one counts double, and whoever wins is Panic Proof. It's the big red button on the game list.
+- Everybody has their own character, in their own color and wearing whatever they grabbed in a panic: a saucepan, a traffic cone, a rubber duck.
+- Shuffle picks the games for you, or the host picks them in order. Bots can play too, and games that don't fit your group are left out.
+
 ## 0.6.1 (2026-12-25)
 - Mayday is for people only now: it's all about talking to each other, and bots don't. Every other game still takes them.
 

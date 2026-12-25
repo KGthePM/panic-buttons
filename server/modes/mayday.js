@@ -543,6 +543,9 @@ export const maydayMode = {
 
   firstPhase: 'CALM',
 
+  // For Total Panic: 2 points a star for everybody, nothing for sinking.
+  crew: (room) => (room.gameData.outcome ? 2 * room.gameData.stars : null),
+
   onPlayerDisconnected(room, id) {
     room.roundData?.pumping.delete(id);
   },

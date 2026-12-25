@@ -4,7 +4,8 @@
 // The room outlives its games. Phones scan once and keep their seat while the
 // host switches games. Engine phases: PICK (choose a game), LOBBY (everyone
 // smashes the button), COUNTDOWN (all pressed). Everything after that belongs
-// to the game, except GAME_END, which every game must have.
+// to the game, except GAME_END, which every game must have. A tournament adds
+// TOTAL, STANDINGS and CHAMPION between games (see total.js).
 //
 // The host is a player, and their phone is the remote. The PC that shows the TV
 // page can press the same buttons (onHost in index.js), but never sees secrets.
@@ -12,6 +13,8 @@ import { makeRoomCode, makeToken } from './codes.js';
 import { makeRng } from './rng.js';
 import { newRadio, radioView } from './radio.js';
 import { wantsIntro } from './host.js';
+import { BETWEEN } from '../../client/src/phases.js';
+import { STANDINGS_MS, book, drawLineup, enter, isLast, makeItFit, newTotal, setUp, swap, table, totalView, whyNotGo } from './total.js';
 
 const CLEANUP_MS = 30 * 60 * 1000; // a room with nobody connected for this long is deleted
 const LOBBY_SEAT_MS = 3 * 60 * 1000; // between games, a phone gone for this long loses its seat
@@ -21,7 +24,6 @@ const DEV_FAST_FACTOR = 4; // dev "fast timers"
 const DEV_FAST_MIN_MS = 3_000; // ...but never shorter than this
 const BOT_TICK_MS = 1_500;
 const BOT_NAMES = ['Ava', 'Ben', 'Cleo', 'Dez', 'Elle', 'Finn', 'Gus', 'Hana', 'Ike', 'June'];
-const BETWEEN = ['PICK', 'LOBBY', 'COUNTDOWN'];
 
 const err = (code, message) => ({ error: { code, message } });
 const rooms = new Map(); // code -> Room
@@ -54,6 +56,7 @@ export class Room {
     this.round = 0;
     this.roundData = null; // owned by the game
     this.gameData = {}; // owned by the game
+    this.total = null; // Total Panic, while one is on (see total.js)
 
     this.timerHandle = null;
     this.timer = { endsAt: null, paused: false, remainingMs: null };
@@ -62,6 +65,7 @@ export class Room {
     this.radio = newRadio();
     this.introduced = new Set(); // games the show host has introduced here
     this.introAgain = false;
+    this.totalBefore = {}; // how the last tournament was set up
 
     this.dev = false; // a room for testing: fast timers, pausing the bots, opening a bot's phone
     this.devFast = false;
@@ -92,7 +96,7 @@ export class Room {
     return !BETWEEN.includes(this.phase) && this.phase !== 'GAME_END';
   }
 
-  newSeat(name, extra = {}) {
+  newSeat(name, extra = {}, oldToken = null) {
     const used = new Set(this.seats().map((p) => p.color));
     const color = [...Array(MAX_SEATS).keys()].find((c) => !used.has(c)) ?? 0;
     const player = {
@@ -111,6 +115,7 @@ export class Room {
       ...extra,
     };
     this.players.set(player.id, player);
+    if (this.total) enter(this, player, oldToken);
     return player;
   }
 
@@ -130,7 +135,7 @@ export class Room {
       if (!clean) return err('BAD_NAME', 'Type your name first.');
       if (this.seats().length >= this.cap()) this.dropBot();
       if (this.seats().length >= MAX_SEATS) return err('ROOM_FULL', `This room is full (${MAX_SEATS} players).`);
-      player = this.newSeat(clean);
+      player = this.newSeat(clean, {}, token);
     }
     if (this.isBot(player.id) && this.phase === 'LOBBY') player.ready = false; // now a person presses the button
     player.connected = true;
@@ -201,9 +206,8 @@ export class Room {
     const mode = Object.hasOwn(this.modes, modeId) ? this.modes[modeId] : null;
     if (!mode) return err('BAD_INPUT', "That game isn't ready yet.");
     if (this.inGame()) return err('WRONG_PHASE', 'End this game first.');
-    this.mode = mode;
-    while (this.seats().length > this.cap() && this.dropBot()); // this game may take fewer
-    this.settings = this.savedSettings[mode.id] ??= Object.fromEntries(mode.settings.map((s) => [s.key, s.default]));
+    if (this.total) return err('WRONG_PHASE', 'Stop Total Panic first.');
+    this.loadMode(mode);
     this.toLobby();
     if (!this.botsAllowed() && this.seats().some((p) => p.bot)) {
       this.setBots(0);
@@ -211,16 +215,25 @@ export class Room {
     }
     return {};
   }
+  loadMode(mode) {
+    this.mode = mode;
+    while (this.seats().length > this.cap() && this.dropBot()); // this game may take fewer
+    this.settings = this.savedSettings[mode.id] ??= Object.fromEntries(mode.settings.map((s) => [s.key, s.default]));
+  }
   toLobby() {
     this.resetGame();
     for (const p of this.players.values()) p.ready = this.isBot(p.id);
     this.setPhase('LOBBY');
   }
   toPicker() {
+    this.total = null;
+    this.leaveMode('PICK');
+  }
+  leaveMode(phase) {
     this.resetGame();
     this.mode = null;
     this.settings = {};
-    this.setPhase('PICK');
+    this.setPhase(phase);
   }
   resetGame() {
     for (const [id, p] of this.players) {
@@ -232,6 +245,60 @@ export class Room {
     this.round = 0;
     this.roundData = null;
     this.gameData = this.mode?.newGame?.() ?? {};
+  }
+
+  // ---------- Total Panic, the tournament (total.js) ----------
+  // Set it up, from the game list or for another go.
+  openTotal() {
+    if (!['PICK', 'CHAMPION'].includes(this.phase)) return err('WRONG_PHASE', 'Go back to the game list first.');
+    this.total = newTotal(this, this.total ?? this.totalBefore);
+    this.leaveMode('TOTAL');
+    return {};
+  }
+  setTotal(patch) {
+    if (this.phase !== 'TOTAL') return err('WRONG_PHASE', 'Total Panic has already started.');
+    setUp(this, patch);
+    this.totalBefore = { length: this.total.length, how: this.total.how };
+    this.broadcast();
+    return {};
+  }
+  startTotal() {
+    if (this.phase !== 'TOTAL') return err('WRONG_PHASE', 'Total Panic has already started.');
+    const why = whyNotGo(this);
+    if (why) return err('BAD_INPUT', why);
+    drawLineup(this);
+    this.loadMode(this.modes[this.total.lineup[0]]);
+    this.toLobby();
+    return {};
+  }
+  // On to the standings, the next game or the winner. from: the phase the host
+  // was looking at, so a double tap doesn't skip one.
+  nextTotal(from) {
+    if (!this.total || from !== this.phase) return {};
+    if (this.phase === 'STANDINGS') { this.toLobby(); return {}; }
+    if (this.phase !== 'GAME_END') return err('WRONG_PHASE', 'End this game first.');
+    book(this);
+    if (isLast(this.total)) {
+      this.total.champion = table(this); // stays, whoever leaves now
+      this.leaveMode('CHAMPION');
+      return {};
+    }
+    this.total.at += 1;
+    this.resetGame(); // whoever was removed is really gone now
+    makeItFit(this);
+    this.loadMode(this.modes[this.total.lineup[this.total.at]]);
+    this.resetGame();
+    this.setPhase('STANDINGS');
+    return {};
+  }
+  // Not this game: another one, or none.
+  swapTotal() {
+    if (!this.total || this.phase !== 'LOBBY') return err('WRONG_PHASE', 'Only before a game starts.');
+    swap(this);
+    makeItFit(this);
+    this.loadMode(this.modes[this.total.lineup[this.total.at]]);
+    this.toLobby();
+    return {};
   }
 
   applySettings(patch) {
@@ -291,6 +358,7 @@ export class Room {
     this.clearEvents();
     this.phase = phase;
     if (phase === 'COUNTDOWN') this.startTimer(COUNTDOWN_MS, { raw: true });
+    if (phase === 'STANDINGS') this.startTimer(STANDINGS_MS, { raw: true });
     this.mode?.phases[phase]?.onEnter?.(this);
     this.broadcast();
   }
@@ -327,7 +395,7 @@ export class Room {
   }
   setDevFast(on) {
     this.devFast = !!on;
-    if (this.timerHandle && !this.timer.paused && this.phase !== 'COUNTDOWN') {
+    if (this.timerHandle && !this.timer.paused && !BETWEEN.includes(this.phase)) {
       const left = Math.max(0, this.timer.endsAt - Date.now());
       const scaled = on ? Math.max(Math.min(left, DEV_FAST_MIN_MS), Math.round(left / DEV_FAST_FACTOR)) : left * DEV_FAST_FACTOR;
       this.startTimer(scaled, { raw: true, hidden: this.timer.hidden });
@@ -357,6 +425,7 @@ export class Room {
     this.timerHandle = null;
     try {
       if (this.phase === 'COUNTDOWN') { this.startGame(); return; }
+      if (this.phase === 'STANDINGS') { this.toLobby(); return; }
       const res = this.mode?.phases[this.phase]?.onTimeout?.(this);
       if (res?.to) this.setPhase(res.to);
       else this.broadcast();
@@ -548,6 +617,7 @@ export class Room {
       devFast: this.dev && this.devFast,
       botsPaused: this.dev && this.botsPaused,
       radio: radioView(this),
+      tour: totalView(this), // not `total`: in Hot Wire that word is a secret the tests look for
       intro: this.phase === 'INTRO' ? { again: this.introAgain } : null,
       players: this.seats().map((p) => ({
         id: p.id, name: p.name, color: p.color, connected: p.connected, score: p.score, ready: p.ready, pending: p.pending, bot: p.bot, driven: p.bot && !!p.socketId,

@@ -1,0 +1,151 @@
+/* Total Panic, the tournament. In the pack's own world: yellow, black, big buttons. */
+
+/* ---------- the way in ---------- */
+.red.tp-enter { --s: 262px; position: absolute; z-index: 1; left: 1214px; top: 268px; }
+.tp-enter .red-text { font-size: 47px; }
+.pick.many:has(.tp-enter) .crew { max-width: 700px; }
+.pick.many .crew:has(:nth-child(5)) { gap: 8px; }
+.pick.many .crew:has(:nth-child(5)) .chip { font-size: 25px; padding: 5px 16px; }
+.pick.many .crew:has(:nth-child(9)) .chip { font-size: 21px; padding: 3px 13px; }
+.p-total { display: flex; align-items: center; gap: 16px; text-align: left; background: var(--red); color: var(--white); border: 4px solid var(--black); border-radius: 22px; padding: 12px 18px; box-shadow: 0 6px 0 var(--black); margin-bottom: 4px; }
+.p-total:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--black); }
+.p-total b { display: block; font: 400 32px/1 var(--display); text-transform: uppercase; }
+.p-total small { font-size: 16px; font-weight: 700; }
+
+/* ---------- setting it up ---------- */
+.tp-setup { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.tp-setup .seg { flex-wrap: nowrap; }
+.tp-setup .seg button { flex: 1 1 0; line-height: 1.15; }
+.tp-setup .seg small { display: block; font-size: 0.78em; font-weight: 500; }
+.tp-pool { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tp-pool button { position: relative; width: 100%; height: 100%; min-height: 58px; display: flex; align-items: center; gap: 10px; text-align: left; border: 4px solid var(--black); border-radius: 16px; padding: 6px 12px; background: var(--white); color: var(--black); cursor: default; }
+.tp-pool.picking button:not(:disabled) { cursor: pointer; }
+.tp-pool svg { width: 30px; height: 30px; flex: none; }
+.tp-pool svg path { fill: currentColor; }
+.tp-pool .hole { fill: var(--white); stroke: var(--white); }
+.tp-pool b { display: block; font: 400 19px/1.02 var(--display); }
+.tp-pool small { font-size: 13px; line-height: 1.1; display: block; }
+.tp-pool button[data-out] { background: none; border-style: dashed; }
+.tp-pool button[data-out] .cut path, .tp-pool button[data-out] .hole { stroke: var(--yellow); }
+.tp-pool .on { background: var(--black); color: var(--yellow); }
+.tp-pool .on .cut path { stroke: var(--black); }
+.tp-pool .on .hole { fill: var(--black); stroke: var(--black); }
+.tp-pool i { margin-left: auto; font: 400 30px/1 var(--display); }
+.tp-host { flex: 1; justify-content: center; gap: 12px; }
+.tp-start { min-height: 64px; font: 400 24px/1.05 var(--display); }
+
+.tp-lobby { grid-template-columns: 440px 1fr 340px; grid-template-rows: 1fr auto; padding-top: 70px; column-gap: 56px; }
+.tp-main { display: flex; flex-direction: column; gap: 22px; align-self: center; }
+.tp-logo { font: 400 158px/0.84 var(--display); text-transform: uppercase; white-space: nowrap; }
+.tp-line { font-size: 34px; line-height: 1.25; }
+.stage .tp-setup { gap: 14px; }
+.stage .tp-setup .seg { gap: 14px; }
+.stage .tp-setup .seg button { font-size: 32px; border-width: 5px; border-radius: 20px; padding: 10px; }
+.stage .tp-pool { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.stage .tp-pool button { min-height: 84px; border-width: 5px; border-radius: 20px; gap: 14px; padding: 8px 16px; }
+.stage .tp-pool svg { width: 44px; height: 44px; }
+.stage .tp-pool b { font-size: 29px; }
+.stage .tp-pool small { font-size: 20px; }
+.stage .tp-pool i { font-size: 46px; }
+.mouse .tp-setup .seg button:not(.on):hover, .mouse .tp-pool.picking button:not(:disabled):not(.on):hover { background: var(--yellow-2); }
+.tp-worth { display: flex; gap: 10px; }
+.tp-worth li { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; background: var(--black); color: var(--yellow); border-radius: 16px; padding: 8px 6px 10px; font: 400 40px/1 var(--display); }
+.tp-worth small { font: 700 20px/1.3 var(--body); color: var(--white); white-space: nowrap; }
+.tp-go { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; font: 400 34px/1.15 var(--display); }
+.lobby .tp-go .red { --s: 330px; }
+.lobby .tp-go .red-text { font-size: 66px; }
+.tp-go p { min-height: 3.4em; }
+.tp-crew { grid-column: 1 / -1; flex-wrap: nowrap; justify-content: center; }
+.tp-crew .chip { font-size: 28px; }
+.tp-who { display: flex; flex-direction: column; align-items: center; animation: land 260ms ease-out; }
+.tp-who .chip { animation: none; margin-top: -4px; }
+.tp-who svg { width: 88px; height: 90px; }
+
+/* only with the mouse in use, like the crown */
+.viewport:not(.mouse) .tp-mouse { visibility: hidden; }
+
+/* ---------- which game this is ---------- */
+.tp-count { display: inline-block; background: var(--black); color: var(--yellow); font-weight: 700; font-size: 28px; line-height: 1; padding: 10px 20px; border-radius: 999px; margin-bottom: 12px; white-space: nowrap; }
+.tp-count.last { background: var(--red); color: var(--white); }
+/* the column has no room to grow: with ten players there are two rows of lamps below it */
+.lobby-side:has(.tp-count) .lobby-game { margin-bottom: 16px; }
+.lobby .lobby-side:has(.tp-count) .lobby-game h1 { font-size: 50px; white-space: nowrap; }
+.lobby-side:has(.tp-count) ol { gap: 12px; }
+.phone .tp-count { font-size: 18px; padding: 9px 16px; margin: 0 0 -8px; }
+
+/* the top bar at the end of a game: a line, or a button while the mouse is in use */
+.tp-end { display: grid; place-items: center; }
+.tp-end > * { grid-area: 1 / 1; }
+.mouse .tp-end > span { visibility: hidden; }
+.stage .tp-end .btn { min-height: 66px; }
+
+/* ---------- the standings ---------- */
+.tp-stand { position: absolute; inset: 28px 0; padding: 44px 72px 34px; display: grid; grid-template-columns: 1fr 480px; gap: 70px; }
+.tp-board h1 { font: 400 92px/1 var(--display); margin-bottom: 26px; }
+.tp-board ul { position: relative; }
+.tp-board li { position: absolute; left: 0; right: 0; top: 0; height: var(--row); display: grid; grid-template-columns: 74px auto auto auto 1fr; align-items: center; gap: 14px; transition: transform 800ms cubic-bezier(.3, 1.2, .4, 1); }
+.tp-board em { font: 400 54px/1 var(--display); text-align: right; }
+.tp-bar { width: calc(300px + 420px * var(--w)); height: calc(var(--row) - 14px); background: var(--pc); border: 6px solid var(--black); border-radius: 20px; display: flex; align-items: center; padding: 0 20px; transition: width 900ms cubic-bezier(.22, 1, .36, 1); }
+.tp-bar b { font: 400 min(46px, calc(var(--row) * 0.46))/1.1 var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-board .tf-pic { height: calc(var(--row) - 6px); width: auto; margin: 0 4px 0 -10px; }
+.tp-board strong { font: 400 60px/1 var(--display); }
+.tp-board span { justify-self: start; background: var(--black); color: var(--yellow); font-weight: 700; font-size: 30px; line-height: 1; padding: 9px 16px; border-radius: 999px; visibility: hidden; }
+.tp-board span.on { visibility: visible; animation: land 260ms ease-out; }
+.tp-next { display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.tp-word { font: 400 40px/1.1 var(--display); }
+.tp-card { background: var(--black); color: var(--white); border-radius: 44px; padding: 38px; display: flex; flex-direction: column; gap: 16px; }
+.tp-card h2 { font-weight: 700; font-size: 30px; line-height: 1.15; }
+.tp-card svg { width: 150px; height: 150px; color: var(--yellow); }
+.tp-card svg path { fill: currentColor; }
+.tp-card .cut path, .tp-card .hole { stroke: var(--black); }
+.tp-card .hole { fill: var(--black); }
+.tp-card h3 { font: 400 76px/0.95 var(--display); color: var(--yellow); }
+.tp-card p { font-size: 32px; line-height: 1.25; }
+.tp-card.last { background: var(--red); }
+.tp-card.last svg, .tp-card.last h3 { color: var(--white); }
+.tp-card.last .cut path, .tp-card.last .hole { stroke: var(--red); }
+.tp-card.last .hole { fill: var(--red); }
+.stage .btn.tp-mouse, .stage .tp-again .btn { font-size: 32px; min-height: 76px; border-width: 5px; padding: 10px 30px; }
+.tp-me { width: min(72vw, 40dvh); height: auto; }
+.tp-me.small { width: min(44vw, 19dvh); }
+.p-mid.tp-mine { gap: 14px; }
+/* the host's button stays clear of the crown and the radio */
+.phone.pack:has(.tp-mine .btn) { padding-bottom: calc(max(12px, env(safe-area-inset-bottom)) + 70px); }
+.tp-mine strong { font: 400 88px/0.9 var(--display); color: var(--pc); background: var(--black); border-radius: 30px; padding: 14px 30px 20px; }
+
+/* ---------- the winner ---------- */
+.tp-champ { position: absolute; inset: 28px 0; padding: 50px 72px 30px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden; }
+.tp-champ header, .tp-champ ul { position: relative; z-index: 1; } /* in front of the confetti */
+.tp-champ header { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.tp-champ h1 { font: 400 108px/1 var(--display); }
+.tp-champ.over h1 { background: var(--black); color: var(--yellow); font-size: 100px; padding: 18px 54px 24px; border-radius: 30px; }
+.tp-champ header p { font-family: var(--display); line-height: 1; white-space: nowrap; animation: slam 420ms cubic-bezier(.2, 1.6, .4, 1); }
+.tp-champ ul { display: flex; justify-content: center; align-items: flex-end; height: 470px; }
+.tp-champ ul::before { content: ''; position: absolute; left: -200px; right: -200px; bottom: 136px; height: 24px; background: var(--black); } /* the floor they end up on */
+.tp-champ li { width: var(--wide); display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.tp-champ .tf-pic { position: relative; width: calc(var(--wide) - 4px); height: auto; margin-bottom: 14px; }
+.tp-champ em { height: 54px; font: 400 54px/54px var(--display); }
+.tp-champ li b { font-family: var(--display); font-weight: 400; height: 40px; line-height: 40px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tp-champ li small { font-weight: 700; font-size: 26px; white-space: nowrap; }
+.tp-champ li.won { margin: 0 24px; }
+.tp-champ li.won .tf-pic { transform: scale(1.35); transform-origin: 50% 96%; transition: transform 500ms cubic-bezier(.2, 1.6, .4, 1); }
+.tp-again { display: flex; gap: 16px; margin-top: 16px; }
+.tp-confetti { position: absolute; inset: 0; pointer-events: none; }
+.tp-confetti i { position: absolute; top: -40px; width: 20px; height: 32px; border: 3px solid var(--black); border-radius: 5px; animation: tp-fall 3.6s linear infinite; }
+@keyframes tp-fall { to { transform: translateY(1120px) rotate(var(--spin)); } }
+
+.tp-champ:not(.over) .tp-again { visibility: hidden; } /* not before it's over */
+
+@media (max-height: 740px) {
+  .tp-host { gap: 8px; }
+  .tp-host .p-title { font-size: 30px; }
+  .tp-setup { gap: 8px; }
+  .tp-pool button { min-height: 48px; padding: 4px 10px; }
+  .p-total { padding: 7px 14px; }
+  .p-total b { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-board li, .tp-bar, .tp-champ .tf-pic { transition: none; }
+  .tp-champ header p, .tp-board span.on { animation: none; }
+  .tp-confetti { display: none; }
+}

@@ -402,6 +402,16 @@ export const hotWireMode = {
 
   firstPhase: 'ARM',
 
+  // For Total Panic: whoever is still in, by lives, then the last ones out first.
+  places(room) {
+    const { lives, booms, winner } = room.gameData;
+    if (!winner && !booms.length) return null;
+    const ids = room.activePlayers().map((p) => p.id).filter((id) => lives.has(id));
+    const alive = [3, 2, 1].map((n) => ids.filter((id) => lives.get(id) === n));
+    const outAt = (id) => booms.findLastIndex((b) => b.id === id);
+    return [...alive, ...ids.filter((id) => lives.get(id) <= 0).sort((a, b) => outAt(b) - outAt(a)).map((id) => [id])].filter((g) => g.length);
+  },
+
   // ---------- lifecycle ----------
   // A dropped holder keeps the wire and the fuse keeps burning (spec §7), so
   // there is no onPlayerDisconnected. A kicked holder is gone for good: the

@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
-import { BackToGames, Bots, Controls, EndTools, Settings, Sheet, Tuner } from '../play/HostRemote.jsx';
+import { isBetween } from '../phases.js';
+import { BackToGames, Bots, Controls, EndTools, Settings, Sheet, SwapGame, Tuner } from '../play/HostRemote.jsx';
 
 const IDLE_MS = 3000;
 const send = (type, payload) => () => socket.emit(type, payload);
@@ -102,7 +103,7 @@ export default function PcHost({ st, game, open, setOpen }) {
   }, []);
   const lobby = st.phase === 'LOBBY';
   const ended = st.phase === 'GAME_END';
-  const playing = !['PICK', 'LOBBY', 'COUNTDOWN', 'GAME_END'].includes(st.phase);
+  const playing = !isBetween(st.phase) && !ended;
   useEffect(close, [playing]); // a game starting is worth watching
   const extras = playing ? game?.hostExtras?.(st) ?? [] : [];
   return (
@@ -116,6 +117,7 @@ export default function PcHost({ st, game, open, setOpen }) {
             <>
               <div className="row">
                 {!st.blocked && <button className="btn go" onClick={send('host:start')}>Start now</button>}
+                {st.tour && <SwapGame />}
                 <BackToGames />
               </div>
               {!st.dev && <Bots st={st} />}

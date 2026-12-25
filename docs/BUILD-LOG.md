@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 2026-12-25: Total Panic, the tournament
+
+**Done:** the whole of step 1 in `PLAN-total-panic.md`, with the defaults chosen on the way.
+- **Start:** a red button on the game list, on the TV and the host's phone. Quick or Full, Shuffle or Host's pick.
+- **Between games:** bars that grow and trade places on the TV, your own place on your phone, and what's next.
+- **The end:** everybody in a row, in a panic. They faint one by one from last place, on the TV and on that player's phone, until one is left.
+- **Ten characters,** one for each player color. At first the players were buttons; the owner: not very fun, and it makes the game feel like it's about buttons. They wanted something like the astronauts of Last Rocket Out.
+- **"All games" asks first** during a tournament, because it throws away the points.
+- Lily starts over after the standings too, not only after a single game. The DJs are quiet during the standings and the winner.
+
+**Tested:** `npm test` (358), with whole tournaments of the real games for 3, 6, 8 and 10 bots. In Chrome: three shortened games with two phones and 4 or 8 bots, and every game's lobby with ten players (eight where that's the limit).
+
+**Not tested:** real people and real phones, a full-length tournament on screen, the new sounds by ear, and a tie for first or a Mayday rescue on screen.
+
 ## 2026-12-25: no bots in Mayday
 
 **Feedback:** all six games played with three people and some bots: a blast. But bots make no sense in Mayday, which is all about working together. Keep them there for testing.
