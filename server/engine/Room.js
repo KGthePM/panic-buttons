@@ -205,6 +205,10 @@ export class Room {
     while (this.seats().length > this.cap() && this.dropBot()); // this game may take fewer
     this.settings = this.savedSettings[mode.id] ??= Object.fromEntries(mode.settings.map((s) => [s.key, s.default]));
     this.toLobby();
+    if (!this.botsAllowed() && this.seats().some((p) => p.bot)) {
+      this.setBots(0);
+      this.toast(`${mode.name} is for people only, so the bots left.`);
+    }
     return {};
   }
   toLobby() {
@@ -405,6 +409,10 @@ export class Room {
   cap() {
     return Math.min(MAX_SEATS, this.mode?.maxPlayers ?? MAX_SEATS);
   }
+  // A game can say no to bots (bots: false). Dev rooms always get them, for testing.
+  botsAllowed() {
+    return this.dev || this.mode?.bots !== false;
+  }
   dropBot() {
     const bot = this.seats().filter((p) => this.isBot(p.id)).at(-1);
     return !!bot && this.removePlayer(bot.id);
@@ -428,6 +436,7 @@ export class Room {
   setBots(count) {
     if (this.inGame()) return err('WRONG_PHASE', 'Change bots between games.');
     const want = Math.min(MAX_SEATS, Math.max(0, Math.round(Number(count)) || 0));
+    if (want && !this.botsAllowed()) return err('NOT_ALLOWED', `${this.mode.name} is for people only.`);
     const bots = this.seats().filter((p) => p.bot);
     for (const p of bots.slice(want)) {
       const tab = this.io.sockets.sockets.get(p.socketId);
@@ -528,6 +537,7 @@ export class Room {
       modeName: m?.name ?? null,
       minPlayers: m?.minPlayers ?? null,
       maxPlayers: m?.maxPlayers ?? MAX_SEATS,
+      botsAllowed: this.botsAllowed(),
       phase: this.phase,
       round: this.round,
       hostId: this.hostId,

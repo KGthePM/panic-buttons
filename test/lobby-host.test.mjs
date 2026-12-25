@@ -67,6 +67,9 @@ test('short of players: no "two of you" with a bot there, and nothing about too 
   const two = door({ opened: true, first: room(2) });
   assert.deepEqual(two.go(130), ['just-two', 'need-more']);
   assert.ok(!door({ opened: true, first: room(3) }).go(600).some((m) => ['just-two', 'need-more', 'bots'].includes(m)));
+  const waits = (over) => door({ opened: true, first: room(1, { phase: 'LOBBY', minPlayers: 3, ...over }) }).go(600);
+  assert.ok(waits().includes('bots'));
+  assert.ok(!waits({ botsAllowed: false }).includes('bots'), 'no bots for a game that takes none');
 });
 
 test('the last button: only when one person keeps everybody waiting', () => {

@@ -2,6 +2,9 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.6.1 (2026-12-25)
+- Mayday is for people only now: it's all about talking to each other, and bots don't. Every other game still takes them.
+
 ## 0.6.0 (2026-12-25)
 - The radio has 104 new lines. Every station now tells a story, one part at a time: Miles tries to reach the beach, Kiki dates a vending machine, and Lily plays cards for her boat.
 - New callers: Doris, Officer Kevin, Leonard the Sewer King, Sunny's landlord, Kiki's doctor and the speaking clock.

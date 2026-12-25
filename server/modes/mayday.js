@@ -520,6 +520,7 @@ export const maydayMode = {
   music: 'tick-tock',
   minPlayers: 3,
   maxPlayers: MAX_CREW,
+  bots: false, // it's all about talking to each other, so people only (dev rooms still get bots)
 
   settings: [{
     key: 'difficulty', label: 'Difficulty', default: 'rough', options: Object.keys(DIFFICULTY),

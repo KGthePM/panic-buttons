@@ -29,7 +29,7 @@ function make(names = []) {
   const sent = [];
   const sockets = new Map();
   const io = { sockets: { sockets }, to: () => ({ emit: (event, payload) => sent.push({ to: 'room', event, payload: structuredClone(payload) }) }) };
-  const room = new Room({ io, modes: { toy, other: { ...toy, id: 'other' } }, roomCode: 'TEST', seed: 1 });
+  const room = new Room({ io, modes: { toy, other: { ...toy, id: 'other' }, crew: { ...toy, id: 'crew', name: 'Crew', bots: false } }, roomCode: 'TEST', seed: 1 });
   let n = 0;
   const join = (name, token) => {
     const socket = { id: `s${++n}`, data: {}, join() {}, leave() { this.left = true; }, emit(event, payload) { sent.push({ to: this.data.playerId, event, payload: structuredClone(payload) }); } };
@@ -303,6 +303,27 @@ test('people come first: a bot leaves a full room and gives up its name', () => 
   assert.equal(room.seats().length, full, 'a smaller game sends some away');
   room.setBots(0);
   assert.ok(room.seats().every((p) => !p.bot) && room.seats().length === 3);
+  room.destroy();
+});
+
+test('a game for people only sends the bots away, except in a dev room', () => {
+  const { room, ids, sent } = make(['Kai', 'Ana', 'Jo']);
+  room.setBots(2);
+  room.pickMode('crew');
+  assert.deepEqual(room.seats().map((p) => p.id), ids);
+  assert.equal(room.phase, 'LOBBY');
+  assert.ok(sent.some((m) => m.event === 'toast'), 'and says so');
+  assert.equal(room.publicSnapshot().botsAllowed, false);
+  assert.ok(room.setBots(1).error);
+  assert.equal(room.seats().length, 3);
+  room.toPicker();
+  assert.ok(!room.setBots(1).error, 'back on the game list they can come in again');
+  room.setBots(0);
+  room.setDev(true);
+  room.setBots(2);
+  room.pickMode('crew');
+  assert.equal(room.seats().length, 5);
+  assert.ok(!room.setBots(3).error);
   room.destroy();
 });
 

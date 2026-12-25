@@ -1,6 +1,6 @@
 # Panic Buttons: handoff
 
-Updated Dec 24, 2026. Start here in a new chat. Update this file at the end of every session.
+Updated Dec 25, 2026. Start here in a new chat. Update this file at the end of every session.
 
 ## Progress
 
@@ -14,35 +14,29 @@ Updated Dec 24, 2026. Start here in a new chat. Update this file at the end of e
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 
-The steps for the two new games are in `PLAN-new-games.md`. Both are built; **next, people test them** (Dec 23). Not every game may make the final cut.
+The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
+
+## Next: Total Panic, then Team Panic
+All six games were played on Dec 25 with three people and some bots: a blast. Now the owner wants a tournament and teams. Everything agreed, and the order, is in `PLAN-total-panic.md`:
+1. **Total Panic,** the tournament. The winner is the Last Button Standing.
+2. **Team Panic,** teams.
+3. Host lines for both.
+4. A vote for the next game.
 
 ## Prompt for the next chat
 
 ```
-We're continuing Panic Buttons in this repo. All six games and the music
-radio are built and playable. Read docs/HANDOFF.md and docs/PLAN-new-games.md.
-People have played Last Rocket Out and High Moon. What they said: [notes here].
-Read the ⏱ lines in the server log, then tell me per game: keep, change or drop, and
-what you'd fix first. For a game that stays, read the box at the top of its spec and
-its entries in docs/BUILD-LOG.md before changing it. Then update the build log and
-this handoff, commit, merge into main, and stop.
-Camping mode is built. How the backyard test on the laptop went: [notes here].
-The first bar test of bar mode was the night of Dec 23. What happened: [notes here].
+Read docs/HANDOFF.md and docs/PLAN-total-panic.md, then build step 1, Total Panic, and stop so I can play it.
 ```
 
-**Or hosts for another game that stays** (order and cast at the end of `GAME-HOSTS.md`):
-```
-We're continuing Panic Buttons in this repo. Five games have hosts now. Next:
-hosts for Mayday, with Miles Overdue. Read docs/HANDOFF.md and docs/GAME-HOSTS.md (the recipe). How the
-hosts went with people: [notes here]. Tell me briefly who the cast is, then write and
-record the lines and make the audition page with a demo round. Stop and let me listen.
-```
+**Still waiting:** hosts for Mayday, with Miles Overdue (recipe in `GAME-HOSTS.md`), and how the backyard test of camping mode and the first night with bar mode went.
 
 ## Versions and the launcher (Dec 24)
 - **At the end of a session that players would notice:** `npm version minor --no-git-tag-version` (`patch` for fixes), and a few plain lines at the top of `CHANGELOG.md`. A test checks that the two match. Players are only offered an update when the number goes up on GitHub's `main`.
 - **The footer** on the TV and phones shows that number and the commit.
 - **The launcher:** `Start-Windows.bat`, `Start-Mac.command` and `Start-Linux.sh` all run `scripts/start.mjs`; the update rules are in `scripts/updates.mjs`. It never updates a copy with changes, on another branch, or from another repo. A zip copy only gets a download link.
 - **Not tested yet:** Windows and Mac.
+- **Tests need Node 20 or newer.** On 18 about 190 fail for no real reason.
 - **README pictures** (`docs/images/`) are real games with bots and an invented address. If a game is dropped, take its cell out of "The games" and check the GIF: it shows Don't Move, Sewer Slap, Last Rocket Out and High Moon.
 
 ## Done Dec 23: the PC can host
@@ -54,6 +48,8 @@ record the lines and make the audition page with a demo round. Stop and let me l
 
 ## Bots (Dec 23)
 The host adds them before any game, on the phone or the PC: with the mouse in use, − and + are right on the TV's lobby, under the radio, and also behind the crown (`Bots` in `play/HostRemote.jsx`, "bots" in `server/engine/Room.js`). They make room for people. Dev mode keeps only the testing tools.
+
+**Not in Mayday (Dec 25):** after a playtest, because it needs people who talk. A game says so with `bots: false` in its server mode; bots leave when it's picked. Dev rooms still get them.
 
 **Add soon (Dec 23): bot personalities.** Now that bots play in normal games, they all play about the same. The full idea is under "bots that play like people" in the dev controls. New for Don't Move since then: a brave one lets go late, a nervous one stops at every fake, and one with a grudge saves its tire for whoever hit it (a tire hits whoever is just ahead, so it has to wait for the right moment). In the server log the bots' reaction times are mixed in with the people's: leave them out when tuning.
 

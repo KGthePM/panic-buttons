@@ -13,7 +13,7 @@ const STARE = 7 * SECOND; // the last button
 const WAITS = [
   ['just-two', 35, (s) => s.people === 2 && s.players === 2],
   ['need-more', 60, (s) => s.players < s.min],
-  ['bots', 110, (s) => s.players < s.min],
+  ['bots', 110, (s) => s.players < s.min && s.botsAllowed],
   ['picking', 60, (s) => s.phase === 'PICK' && s.players >= s.min && s.hostHere],
   ['radio', 100, (s) => s.onAir],
   ['feud', 150, (s) => s.onAir && s.tune === 'last-call'], // Ruby's own station
@@ -27,7 +27,7 @@ export function lookAround(st, onAir) {
   const here = st.players.filter((p) => p.connected);
   return {
     room: st.roomCode, phase: st.phase, people: people.length, players: st.players.length, bots: st.players.length - people.length,
-    min: st.minPlayers ?? 3, max: st.maxPlayers,
+    botsAllowed: st.botsAllowed !== false, min: st.minPlayers ?? 3, max: st.maxPlayers,
     hostHere: people.some((p) => p.id === st.hostId && p.connected),
     hostGone: people.some((p) => p.id === st.hostId && !p.connected) && people.some((p) => p.connected),
     // Everybody but one person has pressed.

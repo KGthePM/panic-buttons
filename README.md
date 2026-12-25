@@ -43,7 +43,7 @@ git clone https://github.com/KGthePM/panic-buttons.git && cd panic-buttons && ./
 2. Everyone scans the code with a phone on the same wifi.
 3. The first phone in is the host and picks the game. The computer showing the TV page can host too: move the mouse and click the crown.
 
-Not enough people? Add bots. As Lily at the door puts it: "No friends, no feelings, and no plans for tomorrow. It'll fit right in."
+Not enough people? Add bots, in every game but Mayday: that one is all about shouting at each other. As Lily at the door puts it: "No friends, no feelings, and no plans for tomorrow. It'll fit right in."
 
 **Phones can't connect?** Check that they're on the same wifi and that your firewall allows port 3003. To use another port, set `PORT` before you start.
 

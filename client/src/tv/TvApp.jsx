@@ -243,7 +243,7 @@ function Lobby({ st, tv, game, onRadio }) {
   const host = playerIn(st, st.hostId);
   let line = 'Everybody smash the button on your phone.';
   if (counting) line = 'Here we go!';
-  else if (st.blocked) line = st.players.length < st.minPlayers ? `${st.blocked} Bots can fill in.` : st.blocked;
+  else if (st.blocked) line = st.botsAllowed && st.players.length < st.minPlayers ? `${st.blocked} Bots can fill in.` : st.blocked;
   else if (host && !host.connected) line = `${host.name} dropped off. Anyone can take over from their phone.`;
   return (
     <div className={`lobby ${counting ? 'counting' : ''}`}>

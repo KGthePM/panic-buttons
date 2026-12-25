@@ -32,8 +32,9 @@ export function PickList() {
   );
 }
 
-// Computer players, to fill up a game. People always come first.
+// Computer players, to fill up a game. People always come first. Not every game takes them.
 export function Bots({ st }) {
+  if (!st.botsAllowed) return null;
   const bots = st.players.filter((p) => p.bot).length;
   const free = st.maxPlayers - st.players.length;
   const set = (count) => send('host:bots', { count });

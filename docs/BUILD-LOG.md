@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-25: no bots in Mayday
+
+**Feedback:** all six games played with three people and some bots: a blast. But bots make no sense in Mayday, which is all about working together. Keep them there for testing.
+
+**Done:** `bots: false` in a game's server mode. Picking it sends the bots away with a short message, the − and + are gone, and neither the TV nor Lily suggests a bot. Dev rooms are as before.
+
 ## 2026-12-24: Kiki hosts Sewer Slap
 
 **Feedback:** after an audition of 170 lines: maybe the best one yet, like a little soap opera. Keep them all.
