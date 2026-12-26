@@ -2,6 +2,9 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.8.1 (2026-12-25)
+- The space cow in High Moon is a lot quieter, and she has five different moos now instead of one.
+
 ## 0.8.0 (2026-12-25)
 - **Team Panic:** play any game in two teams. It's the new red button on the game list. Let the captains pick, let chance decide, or take on the bots: Humans vs Bots.
 - Your character wears your team's cape and badge, and the badge is next to your name in every game. Where you pick who to zap or who gets the wire, your own teammates are marked. You can still hit them. You'll hear about it.

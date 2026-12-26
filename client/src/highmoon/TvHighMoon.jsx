@@ -15,7 +15,7 @@ import { HIT, momentsOf, placeOnCircle, replayAt, replayMoments, shownAt, street
 import { bountyTitle, placeOf, ranked, rideTitle, tagName, winnersOf } from './moon-ui.js';
 import { useHost } from './useHost.js';
 import { Bubble, Cow, Critter, Jar, Moon, Outlaw, REACH, Riders, SHOULDER, STAR, Sheriff, Stars, Town, Tumbleweed } from './figures.jsx';
-import { playBell, playBlocked, playDuel, playFake, playGun, playHit, playJar, playMoo, playRattle, playSheriff, playShield, playShot, playSlow, playSundown, playWon, useClockTicks, useWind } from './moonSounds.js';
+import { playBell, playBlocked, playDuel, playFake, playGun, playHit, playJar, playMoo, playRattle, playSheriff, playShield, playShot, playSlow, playSmallMoo, playSundown, playWon, useClockTicks, useWind } from './moonSounds.js';
 
 const W = 1920;
 const H = 968;
@@ -282,7 +282,7 @@ function useStreetSounds({ st, s, stage, drawing, paused, r, seen, step }) {
 function Ready({ st }) {
   const { secondsLeft } = useClock(st.timer);
   useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3 && !hostBusy()) playTick(0.6); }, [secondsLeft]);
-  useEffect(() => { const t = setTimeout(() => playMoo(0.6), st.round === 1 ? 1_700 : 300); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => (st.round === 1 ? playMoo(0.3) : playSmallMoo(0.25)), st.round === 1 ? 1_700 : 300); return () => clearTimeout(t); }, []);
   return (
     <>
       {st.round === 1 && <Space />}
@@ -293,7 +293,7 @@ function Ready({ st }) {
 
 // ---------- off into the suns ----------
 function Ride({ st }) {
-  useEffect(() => { playMoo(0.9); const t = setTimeout(() => playWon(0.8), 1_100); return () => clearTimeout(t); }, []);
+  useEffect(() => { playMoo(0.4); const t = setTimeout(() => playWon(0.8), 1_100); return () => clearTimeout(t); }, []);
   const winners = winnersOf(st);
   const title = rideTitle(st);
   return (

@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 2026-12-25: a quieter cow in High Moon
+
+**Done:** version 0.8.1. The moo is less than half as loud and comes in five moods, never the same one twice in a row. After the first bounty she opens with a small one. The moods are in `moonSounds.js`, the volumes in `TvHighMoon.jsx`.
+
 ## 2026-12-25: Team Panic, two teams
 
 **Done:** step 2 of `PLAN-total-panic.md`, version 0.8.0. The defaults and where the code is are in the plan.

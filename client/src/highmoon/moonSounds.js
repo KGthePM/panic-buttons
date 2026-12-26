@@ -123,24 +123,45 @@ export const playGun = with_((c, o, v) => {
 });
 export const playSundown = steps([[0, 110], [500, 82]].map(([ms, hz]) => [ms, (c, o, v) => { tone(c, o, 'sine', hz * 2, hz * 1.98, 1.4, 0.6 * v); tone(c, o, 'triangle', hz * 3.1, hz * 3, 0.9, 0.3 * v); }]));
 export const playDuel = steps([[0, 330], [240, 440], [480, 330], [720, 440], [960, 330]].map(([ms, hz]) => [ms, (c, o, v) => { tone(c, o, 'triangle', hz, hz, 0.26, 0.5 * v); tone(c, o, 'sine', hz * 2, hz * 2, 0.16, 0.16 * v); }]));
-export const playMoo = with_((c, o, v) => {
+// The cow has a few moods. `hz` is her voice, `mouth` how far it opens, both as
+// [seconds, value]; the last time is where she's done.
+const MOOS = {
+  classic: { hz: [[0, 118], [0.25, 172], [0.8, 164], [1.3, 104]], mouth: [[0, 260], [0.4, 820], [1.3, 320]] },
+  lazy: { hz: [[0, 98], [0.4, 136], [1.1, 128], [1.7, 84]], mouth: [[0, 220], [0.7, 600], [1.7, 240]] },
+  asking: { hz: [[0, 122], [0.35, 142], [0.7, 150], [1, 206]], mouth: [[0, 260], [0.5, 640], [1, 900]] },
+  short: { hz: [[0, 126], [0.15, 160], [0.55, 112]], mouth: [[0, 260], [0.2, 700], [0.55, 300]] },
+  mumble: { hz: [[0, 108], [0.2, 124], [0.65, 96]], mouth: [[0, 200], [0.3, 360], [0.65, 210]] },
+};
+const BIG = ['classic', 'lazy', 'asking'];
+const SMALL = ['short', 'mumble', 'asking'];
+let lastMoo = null;
+// Never the same mood twice in a row, and never quite the same pitch.
+const moo = (moods) => with_((c, o, v) => {
+  const left = moods.filter((m) => m !== lastMoo);
+  lastMoo = left[Math.floor(Math.random() * left.length)];
+  const { hz, mouth } = MOOS[lastMoo];
+  const pitch = 0.92 + Math.random() * 0.16;
+  const end = hz.at(-1)[0];
   const t = c.currentTime;
   const osc = c.createOscillator();
   const f = c.createBiquadFilter();
   const g = c.createGain();
+  const glide = (param, points, k = 1) => points.forEach(([at, x]) => param[at ? 'linearRampToValueAtTime' : 'setValueAtTime'](x * k, t + at));
   osc.type = 'sawtooth';
-  for (const [at, hz] of [[0, 118], [0.25, 172], [0.8, 164], [1.3, 104]]) osc.frequency[at ? 'linearRampToValueAtTime' : 'setValueAtTime'](hz, t + at);
+  glide(osc.frequency, hz, pitch);
   f.type = 'lowpass';
-  f.Q.value = 6;
-  for (const [at, hz] of [[0, 260], [0.4, 820], [1.3, 320]]) f.frequency[at ? 'linearRampToValueAtTime' : 'setValueAtTime'](hz, t + at);
+  f.Q.value = 4;
+  glide(f.frequency, mouth);
   g.gain.setValueAtTime(0.0001, t);
   g.gain.linearRampToValueAtTime(0.6 * v, t + 0.12);
-  g.gain.setValueAtTime(0.6 * v, t + 0.95);
-  g.gain.linearRampToValueAtTime(0.0001, t + 1.35);
+  g.gain.setValueAtTime(0.6 * v, t + end * 0.7);
+  g.gain.linearRampToValueAtTime(0.0001, t + end + 0.05);
   osc.connect(f).connect(g).connect(o);
   osc.start(t);
-  osc.stop(t + 1.4);
+  osc.stop(t + end + 0.1);
 });
+export const playMoo = moo(BIG);
+export const playSmallMoo = moo(SMALL); // between bounties, where she's heard a lot
 const pluck = (hz) => (c, o, v) => {
   tone(c, o, 'sawtooth', hz, hz, 0.24, 0.16 * v);
   tone(c, o, 'triangle', hz, hz, 0.34, 0.42 * v);
