@@ -13,7 +13,8 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
-| **Ugga Ugga** (dinosaur co-op) | **Phase 3 done Dec 26: playable, for everybody.** **Waits for people to play it.** Phase 4: the station is in, the script waits for the owner | `SPEC-ugga-ugga.md` |
+| **Ugga Ugga** (dinosaur co-op) | **Phase 3 done Dec 26: playable, for everybody.** **Waits for people to play it.** Phase 4: the station is in, the hosts are recorded and wait for the owner's pick | `SPEC-ugga-ugga.md` |
+| **This UFO Will Blow** (co-op, name pending) | **Spec draft 2, Dec 26.** The owner loves the mockup, Phase 1 is next | `SPEC-ufo.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -28,8 +29,8 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
-4. **Ugga Ugga,** the dinosaur co-op game (below). Phases 1 to 3 built Dec 26. The station is in (0.17.0). **Next: the owner cuts lines in the script for Phase 4,** then the audition. People playing it can happen any time.
-5. **The UFO game** (below): the owner wants to work on it after the Ugga Ugga spec.
+4. **Ugga Ugga,** the dinosaur co-op game (below). Phases 1 to 3 built Dec 26. The station is in (0.17.0). **Next: the owner picks voices on the audition page,** then the hosts go in. People playing it can happen any time.
+5. **The UFO game** (below): spec draft 2 written Dec 26, the owner loves the three rounds. **Next: Phase 1.**
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -53,7 +54,7 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **The art** is in `client/src/ugga/figures.jsx`. The T. rex carries a red handbag that isn't hers, for Brenda's story.
 - **Not checked:** sounds by ear, real phones, a pause on the new screens, the ending where everybody gets home, the TV with 3 players.
 - **Decided by the owner (Dec 26):** the station is Primal FM, with its own loop, and the hosts are Professor Nigel Fossil and Brenda the T. rex. **The loop is in** (`music-j-loop.mp3`, instrumental). Primal FM has no DJ yet: the station is silent between songs until Nigel's lines are recorded, and `radio.test.mjs` leaves it out until then.
-- **The script is written (draft 1, Dec 26), nothing is recorded.** 54 lines for the game, 15 for Primal FM, and Lily's welcome with seven games. The bag is Nigel's, and his glasses are in it. Next: the owner cuts lines, then the recordings and the audition page.
+- **The script is written (draft 1, Dec 26), nothing is recorded.** 54 lines for the game, 15 for Primal FM, and Lily's welcome with seven games. The bag is Nigel's, and his glasses are in it. **The owner kept all of them.** Nigel and Brenda are recorded with **Pocket TTS** (the owner likes it better than Kokoro), in two voices each; the guests and Lily keep their Kokoro voices. Next: the owner picks the voices and cuts lines on the audition page, then it goes into the game.
 - **The owner tried Phase 3 on Dec 26:** "it looks great!!" Not played with a group yet, as far as we know.
 
 **From building Phase 2** (details in the build log)
@@ -74,9 +75,12 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Do people know what to do without an explanation?
 
 ### The UFO game
-The owner has a draft spec, "This UFO Will Blow": everybody defuses their own part of the ship while reading somebody else's instructions, with clues on the TV. It isn't in the repo, so ask for the file. Not reviewed in detail yet. First thoughts from Dec 26:
-- **Strong:** everybody needs somebody and is needed. The TV as a clue board is new for the pack.
-- **Look out for:** a lot of reading aloud for a loud room, people who finish early have to wait, and it's close to Keep Talking and Nobody Explodes.
+**Spec draft 2 (Dec 26): `SPEC-ufo.md`. The owner loves the three rounds, nothing is built in the game yet.** Working name: This UFO Will Blow.
+- **In short:** co-op for 3 to 10. Round 1, every phone is a machine and you flick parts to each other until they fit the engine. Round 2, everybody's hand is on the TV: hold the lid while somebody reaches in. Round 3, everybody is a rocket or crew, and you fly the ship home.
+- **A playable mockup** of all three rounds is in the owner's helper files, `ufo/three-rounds.html`. The owner: "awesome! I love them, teamwork and interactive are great".
+- **Turned down:** charades with a puppet on the TV. No acting things out, and people have to get it in a few seconds.
+- **To decide:** three small questions in section 10 of the spec. They don't block Phase 1, except the clock carrying over.
+- **Next:** Phase 1, the repair line. The prompt is in section 11.
 
 ## Still to hear: Total Panic and Team Panic
 Everything agreed, and the order, is in `PLAN-total-panic.md`:
