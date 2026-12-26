@@ -47,7 +47,8 @@ export function useHost(st) {
       say(moment, { delay: 900 });
     }
     if (phase === 'GAME_END') {
-      const moment = endMoment(st.end ?? {});
+      // With teams it's the team that wins, and they have no lines for that yet.
+      const moment = st.teams ? null : endMoment(st.end ?? {});
       if (moment) say(moment, { delay: 1_800 });
     }
   }, [phase, round]);

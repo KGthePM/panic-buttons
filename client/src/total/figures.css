@@ -9,6 +9,11 @@
 .tf-prop { animation: tf-spin 700ms linear infinite; }
 @keyframes tf-spin { 50% { transform: scaleX(-0.2); } }
 
+/* Team Panic: the cape flutters */
+.tf-cape { transform-origin: 0 -62px; animation: tf-flutter 900ms ease-in-out infinite alternate; }
+.tf.run .tf-cape { transform: rotate(34deg); animation: none; }
+@keyframes tf-flutter { from { transform: scaleX(0.94) skewX(-2deg); } to { transform: scaleX(1.05) skewX(2deg); } }
+
 /* hands on their cheeks, shaking */
 .tf.panic .tf-arm-b { transform: rotate(158deg) scaleY(1.15); }
 .tf.panic .tf-arm-f { transform: rotate(-158deg) scaleY(1.15); }

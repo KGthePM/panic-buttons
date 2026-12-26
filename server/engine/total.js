@@ -12,6 +12,8 @@
 //                   first, then by score.
 //   crew(room)      everybody wins or loses together: the points for each of them,
 //                   or null. Such a game is never the last one.
+import { BONUS, membersOf, scoreOf, whyNotTeams, wonBy } from './teams.js';
+
 export const POINTS = [10, 7, 5, 4, 3, 2]; // by place; everybody after that gets LEAST
 export const LEAST = 1;
 export const QUICK = 3; // games; Full is all that fit
@@ -21,7 +23,7 @@ export const STANDINGS_MS = 14_000;
 export const pointsFor = (place) => POINTS[place - 1] ?? LEAST;
 
 export function newTotal(room, { length = 'quick', how = 'shuffle' } = {}) {
-  const total = { length, how, picked: [], lineup: [], at: -1, skipped: new Set(), entries: [], last: null, champion: null };
+  const total = { length, how, picked: [], lineup: [], at: -1, skipped: new Set(), entries: [], last: null, teamWins: [0, 0], champion: null, championTeams: null };
   for (const p of room.seats()) total.entries.push(newEntry(p, 0));
   return total;
 }
@@ -30,7 +32,8 @@ export function newTotal(room, { length = 'quick', how = 'shuffle' } = {}) {
 const newEntry = (p, points) => ({ id: p.id, token: p.token, name: p.name, bot: p.bot, points, wins: 0, place: null, gained: 0, before: points });
 
 // Someone sat down. Back after losing their seat: they get their points back.
-// New: level with whoever is last, like late players in Hot Wire.
+// New: level with whoever is last, like late players in Hot Wire. In a team they
+// neither help nor hurt it.
 export function enter(room, p, oldToken) {
   const { entries } = room.total;
   const seated = new Set(room.seats().map((q) => q.id));
@@ -38,7 +41,12 @@ export function enter(room, p, oldToken) {
   const back = gone.find((e) => oldToken && e.token === oldToken) ?? gone.find((e) => e.name.toLowerCase() === p.name.toLowerCase());
   if (back) { Object.assign(back, { id: p.id, token: p.token, name: p.name }); return; }
   const here = entries.filter((e) => seated.has(e.id));
-  entries.push(newEntry(p, here.length ? Math.min(...here.map((e) => e.points)) : 0));
+  let points = here.length ? Math.min(...here.map((e) => e.points)) : 0;
+  if (room.teams) {
+    const mates = here.filter((e) => room.teams.of.get(e.id) === room.teams.of.get(p.id));
+    points = room.teams.score === 'sum' || !mates.length ? 0 : Math.round(mates.reduce((sum, e) => sum + e.points, 0) / mates.length);
+  }
+  entries.push(newEntry(p, points));
 }
 
 // ---------- the lineup ----------
@@ -47,6 +55,7 @@ export function whyNot(room, id) {
   const mode = room.modes[id];
   const seats = room.seats();
   if (mode.bots === false && !room.dev && seats.some((p) => p.bot)) return 'People only, no bots';
+  if (room.teams && mode.crew) return 'One ship, so no teams';
   if (seats.length > mode.maxPlayers) return `Up to ${mode.maxPlayers} players`;
   return null;
 }
@@ -82,6 +91,7 @@ export function setUp(room, { length, how, toggle }) {
 export function whyNotGo(room) {
   const here = room.seats().filter((p) => p.connected).length;
   if (here < 3) return `Total Panic needs 3 players. You have ${here}.`;
+  if (whyNotTeams(room)) return whyNotTeams(room);
   const more = size(room) - picked(room).length;
   if (room.total.how === 'pick' && more > 0) return `Pick ${more} more ${more === 1 ? 'game' : 'games'}.`;
   return null;
@@ -147,7 +157,17 @@ export function book(room) {
       place += ids.length;
     }
   }
-  t.last = { mode: room.mode.id, crew: crew !== undefined, early: endedEarly(room), double: times > 1 };
+  const early = endedEarly(room);
+  // By place alone a team could win the game and still earn less for it.
+  const team = room.teams && !early && crew === undefined ? wonBy(room) : null;
+  if (team !== null) {
+    t.teamWins[team] += 1;
+    for (const p of membersOf(room, team)) {
+      const e = t.entries.find((q) => q.id === p.id);
+      if (e && !p.pending) Object.assign(e, { gained: e.gained + BONUS * times, points: e.points + BONUS * times });
+    }
+  }
+  t.last = { mode: room.mode.id, crew: crew !== undefined, early, double: times > 1, team, bonus: team === null ? 0 : BONUS * times };
 }
 
 // Most points, then most games won, then the better place in the last game.
@@ -157,11 +177,25 @@ export function table(room) {
   const t = room.total;
   const rows = t.entries.map((e) => ({ e, p: room.players.get(e.id) })).filter(({ p }) => p && !p.kicked).sort((a, b) => better(a.e, b.e));
   const rank = (row) => rows.findIndex((r) => better(r.e, row.e) === 0) + 1;
+  const ahead = room.teams ? teamTable(room) : null;
   const old = [...rows].sort((a, b) => b.e.before - a.e.before).map((r) => r.e.id);
   return rows.map((row) => {
     const { e, p } = row;
-    return { id: e.id, name: p.name, color: p.color, rank: rank(row), was: old.indexOf(e.id), points: e.points, before: e.before, gained: e.gained, place: e.place, wins: e.wins };
+    const team = room.teams?.of.get(p.id) ?? null;
+    const first = ahead ? ahead[team]?.rank === 1 : rank(row) === 1;
+    return { id: e.id, name: p.name, color: p.color, team, proof: first, rank: rank(row), was: old.indexOf(e.id), points: e.points, before: e.before, gained: e.gained, place: e.place, wins: e.wins };
   });
+}
+
+// Both teams: the average or the sum of everyone who has a seat now. Level: most games
+// won, then the last game, then they share it.
+export function teamTable(room) {
+  const t = room.total;
+  if (!room.teams) return null;
+  const of = (team, key) => scoreOf(room, membersOf(room, team).map((p) => t.entries.find((e) => e.id === p.id)?.[key] ?? 0));
+  const rows = [0, 1].map((team) => ({ points: of(team, 'points'), before: of(team, 'before'), wins: t.teamWins[team] }));
+  const lead = rows[0].points - rows[1].points || rows[0].wins - rows[1].wins || (t.last?.team === 0 ? 1 : t.last?.team === 1 ? -1 : 0);
+  return rows.map((r, team) => ({ ...r, rank: lead === 0 || (lead > 0) === (team === 0) ? 1 : 2 }));
 }
 
 // What everyone may see. A shuffled lineup stays a surprise.
@@ -174,9 +208,10 @@ export function totalView(room) {
     length: t.length, how: t.how,
     at: t.at, count: setup ? size(room) : t.lineup.length, last: !setup && isLast(t),
     games: t.lineup.map((id, i) => (i < open ? id : null)),
-    setup: setup ? { sizes: sizes(room), picked: picked(room), out: Object.fromEntries(Object.keys(room.modes).map((id) => [id, whyNot(room, id)]).filter(([, why]) => why)), blocked: whyNotGo(room), points: POINTS, least: LEAST } : null,
+    setup: setup ? { sizes: sizes(room), picked: picked(room), out: Object.fromEntries(Object.keys(room.modes).map((id) => [id, whyNot(room, id)]).filter(([, why]) => why)), blocked: whyNotGo(room), points: POINTS, least: LEAST, bonus: room.teams ? BONUS : 0 } : null,
     early: room.phase === 'GAME_END' && endedEarly(room),
     done: t.last,
     table: t.champion ?? table(room),
+    teams: t.championTeams ?? teamTable(room),
   };
 }

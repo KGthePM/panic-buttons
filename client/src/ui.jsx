@@ -1,6 +1,7 @@
 // Pieces the TV and the phones share.
 import { useEffect } from 'react';
 import { useGame } from './store.js';
+import { TeamBadge } from './teams/teams.jsx';
 
 // Ten player colors, one per seat. The server hands them out.
 export const PLAYER_COLORS = [
@@ -17,6 +18,7 @@ export function PlayerChip({ st, id, children, className = '' }) {
   const p = playerIn(st, id);
   return (
     <span className={`chip ${p?.connected === false ? 'offline' : ''} ${className}`} style={{ '--pc': colorOf(st, id) }}>
+      <TeamBadge st={st} id={id} />
       <span className="chip-name">{p?.name ?? '?'}</span>
       {children}
     </span>

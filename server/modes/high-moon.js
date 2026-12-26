@@ -150,7 +150,7 @@ function early(room, id, payload) {
   }
   d.sheriff.push({ id, at: tap.at });
   room.emitRoom('moon:early', { id, out: true, late: 0 });
-  if (!d.cut && standing(rd).length <= (d.duel ? 1 : 2)) cutShort(room);
+  if (!d.cut && (standing(rd).length <= (d.duel ? 1 : 2) || room.oneTeam(standing(rd)))) cutShort(room);
   return SILENT;
 }
 function slip(room, id, late) {
@@ -218,7 +218,7 @@ function finishDraw(room) {
 }
 
 // The shots in the order people tapped. Returns the steps of the replay.
-function resolve(rd) {
+function resolve(room, rd) {
   const { acts, duel } = rd.draw;
   const list = [...acts].map(([id, a]) => ({ id, ...a })).sort((a, b) => a.t - b.t);
   const step = (a, what) => ({ id: a.id, target: a.target, t: Math.round(a.t), what });
@@ -241,7 +241,7 @@ function resolve(rd) {
       else if (a.target === 'shield') { what = 'shield'; shielded.add(a.id); }
       else if (!up.has(a.target)) what = 'gone';
       else if (shielded.has(a.target)) what = 'blocked';
-      else if (up.size <= 2) what = 'stopped'; // those two get their duel
+      else if (up.size <= 2 || room.oneTeam([...up])) what = 'stopped'; // those two get their duel, that team has won
       else { what = 'zap'; up.delete(a.target); }
       steps.push(step(a, what));
     }
@@ -256,7 +256,7 @@ function endDraw(room) {
   const before = rd.alive;
   const left = standing(rd);
   const back = left.length ? [] : before; // the sheriff got everybody: once more
-  const steps = d.bell && left.length ? resolve(rd) : [];
+  const steps = d.bell && left.length ? resolve(room, rd) : [];
   const zaps = steps.filter((s) => s.what === 'zap');
   const deltas = { ...d.bonus };
   const add = (id, n) => { deltas[id] = (deltas[id] ?? 0) + n; };
@@ -321,12 +321,12 @@ function payUp(room) {
   for (const [id, n] of Object.entries(rd?.unpaid ?? {})) room.players.get(id).score += n;
   if (rd) rd.unpaid = {};
 }
-const isOver = (rd) => rd.shared || rd.alive.length < 2;
+const isOver = (room, rd) => rd.shared || rd.alive.length < 2 || room.oneTeam(rd.alive);
 function afterReplay(room) {
   const rd = room.roundData;
   payUp(room);
-  if (!isOver(rd)) return 'DRAW';
-  // More than one winner when nobody would shoot. They split the points of the
+  if (!isOver(room, rd)) return 'DRAW';
+  // More than one winner when nobody would shoot, or when only one team is left. They split the points of the
   // places they fill. None when the winner just left: then it's the next best.
   const winners = rd.alive.length ? rd.alive : rd.out.filter((o) => o.place === Math.min(...rd.out.map((q) => q.place))).map((o) => o.id);
   const share = Math.round(winners.reduce((sum, _, i) => sum + (POINTS[i] ?? 0), 0) / winners.length);
@@ -384,7 +384,7 @@ function botDraws(room, id) {
 function botAims(room, id) {
   const rd = room.roundData;
   if (shieldsLeft(rd, id) > 0 && room.rng.next() < skillOf(room, id).careful) return 'shield';
-  const others = standing(rd).filter((q) => q !== id);
+  const others = room.foes(id, standing(rd).filter((q) => q !== id));
   const enemy = room.gameData.zappedBy[id];
   return others.includes(enemy) && room.rng.next() < 0.5 ? enemy : room.rng.pick(others);
 }
@@ -473,7 +473,7 @@ export const highMoonMode = {
     if (room.activePlayers().length < 2) { room.setPhase('GAME_END'); return; }
     if (wasAlive && rd.alive.length === 2) rd.quiet = 0; // the duel counts for itself
     if (!wasAlive || room.phase !== 'DRAW') return; // REPLAY looks at who's left when it ends
-    if (rd.alive.length < 2) room.setPhase(afterReplay(room));
+    if (isOver(room, rd)) room.setPhase(afterReplay(room));
     else if (!room.timer.paused) stareDown(room); // a paused one starts over anyway
   },
 
@@ -596,7 +596,7 @@ export const highMoonMode = {
       drawn: [...d.acts.keys()],
       jammed: [...d.jammed],
       result: rd.result,
-      next: room.phase === 'REPLAY' ? (isOver(rd) ? 'ride' : rd.alive.length === 2 ? 'duel' : 'draw') : null,
+      next: room.phase === 'REPLAY' ? (isOver(room, rd) ? 'ride' : rd.alive.length === 2 ? 'duel' : 'draw') : null,
       order: rd.order,
     });
   },

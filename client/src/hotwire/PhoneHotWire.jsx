@@ -1,6 +1,7 @@
 // Hot Wire on the phone. One full-screen state at a time: wait, hold the
 // wire, boom, or watch as a Spark. `wire` (who holds it, and this phone's own
 // hold) comes from wire-state.js, because passes don't send a room state.
+import { TeamBadge, endTitle, foesFirst, isMate, teamWon } from '../teams/teams.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
@@ -44,7 +45,7 @@ export default function PhoneHotWire({ st, priv }) {
 
   if (holding) {
     if (paused) return shell('hw-hot', <div className="hw-hold"><h1 className="hw-hold-title">Paused</h1><p className="hw-hold-sub">You still have the wire. Your pattern starts over when the game does.</p></div>);
-    return shell(`hw-hot s${wire.stage}`, <Hold st={st} hold={wire.hold} lives={priv?.lives} />);
+    return shell(`hw-hot s${wire.stage}`, <Hold st={st} hold={wire.hold} lives={priv?.lives} me={myId} />);
   }
 
   const boom = phase === 'BOOM' || phase === 'BREAK' ? st.boom : null;
@@ -127,7 +128,7 @@ function Arcs() {
   );
 }
 
-function Hold({ st, hold, lives }) {
+function Hold({ st, hold, lives, me }) {
   const burnt = useRef(null);
   return (
     <div className="hw-hold">
@@ -135,7 +136,7 @@ function Hold({ st, hold, lives }) {
       <Arcs />
       {hold.step === 'pattern' && <WireLock key={hold.n} hold={hold} burnt={burnt} />}
       {hold.step === 'press' && <Press key={hold.n} hold={hold} />}
-      {hold.step === 'pick' && <Pick key={hold.n} st={st} hold={hold} />}
+      {hold.step === 'pick' && <Pick key={hold.n} st={st} hold={hold} me={me} />}
       <Lives n={lives ?? 0} max={st.maxLives} className="hw-hold-lives" />
     </div>
   );
@@ -170,7 +171,7 @@ function Press({ hold }) {
   );
 }
 
-function Pick({ st, hold }) {
+function Pick({ st, hold, me }) {
   const [busy, send] = useSendOnce();
   // The tiles land under a finger that was just drawing.
   const [ready, setReady] = useState(false);
@@ -179,7 +180,7 @@ function Pick({ st, hold }) {
     return () => clearTimeout(t);
   }, []);
   const pick = (id) => ready && send(id, 'player:wirePass', { n: hold.n, targetId: id, at: serverNow() });
-  const targets = hold.targets ?? [];
+  const targets = foesFirst(st, me, hold.targets ?? []);
   return (
     <>
       <h1 className="hw-hold-title">Who gets it?</h1>
@@ -187,12 +188,12 @@ function Pick({ st, hold }) {
         {targets.map((id) => (
           <button
             key={id}
-            className={`hw-tile ${busy === id ? 'picked' : ''}`}
+            className={`hw-tile ${busy === id ? 'picked' : ''} ${isMate(st, me, id) ? 'tm-mate' : ''}`}
             style={{ '--pc': colorOf(st, id) }}
             onPointerDown={() => pick(id)}
             onClick={(e) => { if (e.detail === 0) pick(id); }}
           >
-            {nameIn(st, id)}
+            <TeamBadge st={st} id={id} />{nameIn(st, id)}{isMate(st, me, id) && <em className="tm-yours">Your team</em>}
           </button>
         ))}
       </div>
@@ -219,7 +220,7 @@ function Spark({ st, priv, wire, paused }) {
   const jam = priv.jam ?? {};
   const live = st.phase === 'LIVE';
   const canJam = live && !paused && !jam.targetId;
-  const alive = st.players.filter((p) => (st.lives?.[p.id] ?? 0) > 0);
+  const alive = foesFirst(st, priv.playerId, st.players.filter((p) => (st.lives?.[p.id] ?? 0) > 0).map((p) => p.id)).map((q) => st.players.find((p) => p.id === q));
   const target = jam.targetId ? nameIn(st, jam.targetId) : null;
   let line;
   if (paused) line = 'Paused.';
@@ -238,7 +239,7 @@ function Spark({ st, priv, wire, paused }) {
           const has = live && wire.holderId === p.id;
           return (
             <li key={p.id} className={jam.targetId === p.id ? 'mine' : ''} style={{ '--pc': colorOf(st, p.id) }}>
-              <span className="hw-jamname">{p.name}{has && <small>has the wire</small>}</span>
+              <TeamBadge st={st} id={p.id} /><span className="hw-jamname">{p.name}{isMate(st, priv.playerId, p.id) && <em className="tm-yours">Your team</em>}{has && <small>has the wire</small>}</span>
               <Lives n={st.lives[p.id]} max={st.maxLives} />
               {jam.targetId === p.id
                 ? <span className="hw-jamdone">Jammed</span>
@@ -257,12 +258,13 @@ function End({ st, priv, myId }) {
   const me = st.players.find((p) => p.id === myId);
   const place = st.players.filter((p) => p.score > (me?.score ?? 0)).length + 1;
   const jams = end.jamPoints?.[myId] ?? 0;
-  const won = end.winner && end.winner === myId;
+  const byTeam = endTitle(st, myId);
+  const won = byTeam ? teamWon(st, myId) : end.winner && end.winner === myId;
   return (
     <div className={`hw-end ${won ? 'won' : ''}`}>
       <div className="hw-calm-top"><PlayerChip st={st} id={myId} /><span className="p-room">{st.roomCode}</span></div>
       <h1 className="hw-calm-title">
-        {won ? 'Last one standing. You win!' : end.winner ? <><span style={{ color: colorOf(st, end.winner) }}>{nameIn(st, end.winner)}</span> wins</> : 'Game over'}
+        {byTeam ?? (won ? 'Last one standing. You win!' : end.winner ? <><span style={{ color: colorOf(st, end.winner) }}>{nameIn(st, end.winner)}</span> wins</> : 'Game over')}
       </h1>
       <div className="stat-card">
         <div className="stat"><span className="stat-num">{me?.score ?? 0}</span><span className="dim">points</span></div>

@@ -392,6 +392,18 @@ function winItem(room, id, r, t) {
   let x = room.rng.next() * Object.values(odds).reduce((a, b) => a + b, 0);
   setItem(room, id, Object.keys(odds).find((k) => (x -= odds[k]) < 0) ?? 'mirror');
 }
+// A tire goes for whoever is just ahead, or for the leader whoever is closest behind.
+function tireRolls(room, id, now) {
+  const list = field(room, now);
+  const mine = list.find((x) => x.id === id)?.d;
+  return { mine, target: list.filter((x) => x.d > mine).at(-1) ?? list.find((x) => x.id !== id) };
+}
+// A bot keeps its tire while a teammate is in the way.
+function botAimsWell(room, id, now) {
+  if (room.teamOf(id) === null || room.roundData.runners.get(id).item !== 'tire') return true;
+  const { target } = tireRolls(room, id, now);
+  return !target || room.teamOf(target.id) !== room.teamOf(id);
+}
 // A tap. The mirror works by itself. Nothing happens while the guard looks.
 function useItem(room, id) {
   const r = runnerFor(room, id);
@@ -413,10 +425,7 @@ function useItem(room, id) {
     });
   }
   if (r.item === 'tire') {
-    const list = field(room, now);
-    const mine = list.find((x) => x.id === id).d;
-    // Whoever is just ahead, or for the leader whoever is closest behind.
-    const target = list.filter((x) => x.d > mine).at(-1) ?? list.find((x) => x.id !== id);
+    const { mine, target } = tireRolls(room, id, now);
     if (!target) return SILENT;
     setItem(room, id, null);
     const hit = room.roundData.runners.get(target.id);
@@ -459,7 +468,9 @@ function botLocksOut(room) {
   if (!by) return;
   room.after(room.scaleMs(2_000), () => {
     if (!room.botPlays(by)) return;
-    const [first] = room.activePlayers().filter((p) => p.id !== by).sort((a, b) => b.score - a.score);
+    const others = room.activePlayers().filter((p) => p.id !== by);
+    const them = room.foes(by, others.map((p) => p.id));
+    const [first] = others.filter((p) => them.includes(p.id)).sort((a, b) => b.score - a.score);
     if (first) room.act(by, 'player:lockOut', { id: first.id });
   });
 }
@@ -531,7 +542,7 @@ function botsRun(room) {
       if (!room.botPlays(p.id) || room.phase !== 'LIVE') continue;
       if (isSpotter(room, p.id)) { if (rng.next() < 0.02) whistle(room, p.id); continue; }
       if (hasWhistle(room, p.id) && rng.next() < 0.02) whistle(room, p.id);
-      if (rd.runners.get(p.id)?.item && rng.next() < 0.06) useItem(room, p.id);
+      if (rd.runners.get(p.id)?.item && rng.next() < 0.06 && botAimsWell(room, p.id, now)) useItem(room, p.id);
       const m = rd.guard;
       const b = rd.bots.get(p.id) ?? { n: null, letGoAt: Infinity, wait: rng.int(150, 600) };
       rd.bots.set(p.id, b);

@@ -347,8 +347,10 @@ function award(room, deltas) {
   }
 }
 
+// One player left, or one team.
 function gameOver(room) {
-  return living(room).length <= 1;
+  const alive = living(room);
+  return alive.length <= 1 || room.oneTeam(alive.map((p) => p.id));
 }
 
 function scoreFinal(room) {
@@ -358,7 +360,7 @@ function scoreFinal(room) {
   // Also reached by the host's End game, where nobody has won yet.
   if (alive.length === 1) g.winner = alive[0].id;
   g.finalDeltas = { ...g.jamPoints };
-  if (g.winner) g.finalDeltas[g.winner] = (g.finalDeltas[g.winner] ?? 0) + 5;
+  if (gameOver(room)) for (const { id } of alive) g.finalDeltas[id] = (g.finalDeltas[id] ?? 0) + 5;
   award(room, g.finalDeltas);
 }
 
@@ -402,6 +404,10 @@ export const hotWireMode = {
 
   firstPhase: 'ARM',
 
+  // Team Panic: lives, so the last team standing always wins.
+  teamCounts: (room, id) => livesOf(room, id),
+  teamCountsWhat: 'lives',
+
   // For Total Panic: whoever is still in, by lives, then the last ones out first.
   places(room) {
     const { lives, booms, winner } = room.gameData;
@@ -439,11 +445,11 @@ export const hotWireMode = {
     if (room.phase !== 'LIVE' || room.timer.paused) return null;
     if (isSpark(room, playerId)) {
       return rd.jamBy.has(playerId) ? null
-        : { type: 'player:jam', payload: { targetId: room.rng.pick(living(room)).id } };
+        : { type: 'player:jam', payload: { targetId: room.rng.pick(room.foes(playerId, living(room).map((p) => p.id))) } };
     }
     const h = rd.hold;
     if (h.holderId !== playerId) return null;
-    if (h.step === 'pick') return { type: 'player:wirePass', payload: { n: h.n, targetId: room.rng.pick(passTargets(room)) } };
+    if (h.step === 'pick') return { type: 'player:wirePass', payload: { n: h.n, targetId: room.rng.pick(room.foes(playerId, passTargets(room))) } };
     if (h.step === 'press') return { type: 'player:wireTap', payload: { n: h.n } };
     if (Date.now() < h.openAt) return null;
     // Now and then a bot starts on the wrong dot.

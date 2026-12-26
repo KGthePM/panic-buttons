@@ -74,7 +74,8 @@ export function useHost(st) {
     }
     if (phase === 'INTRO' && on) sayHost(GAME, st.intro?.again ? 'intro-again' : 'intro', { delay: 900, split: CAPTION });
     if (phase === 'GAME_END' && on) {
-      const moment = endMoment(st.end ?? {}, st);
+      // With teams it's the team that wins, and they have no lines for that yet.
+      const moment = st.teams ? null : endMoment(st.end ?? {}, st);
       if (moment) say(moment, { delay: 1_800 });
     }
     return undefined;

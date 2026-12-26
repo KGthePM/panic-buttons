@@ -45,6 +45,8 @@ git clone https://github.com/KGthePM/panic-buttons.git && cd panic-buttons && ./
 
 **Total Panic** is the tournament: the big red button on the game list. Play 3 games or all of them, collect points in each, and the last one counts double. Then everybody faints, one by one, until only one is left: the one who is Panic Proof.
 
+**Team Panic** is the other red button: any game, or a whole Total Panic, in two teams. Pick captains, shuffle, or play Humans vs Bots. Everybody wears their team's cape and badge. You can still zap your own teammate, so look before you shoot.
+
 Not enough people? Add bots, in every game but Mayday: that one is all about shouting at each other. As Lily at the door puts it: "No friends, no feelings, and no plans for tomorrow. It'll fit right in."
 
 **Phones can't connect?** Check that they're on the same wifi and that your firewall allows port 3003. To use another port, set `PORT` before you start.

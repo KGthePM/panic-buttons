@@ -20,6 +20,8 @@ import { Arrow, BackToGames, Bots } from '../play/HostRemote.jsx';
 import { GAMES, gameOf } from '../games.jsx';
 import { isBetween } from '../phases.js';
 import { TvChampion, TvSetup, TvStandings } from '../total/TvTotal.jsx';
+import { TeamLamps, TeamReveal, TvTeams } from '../teams/TvTeams.jsx';
+import { TeamScore } from '../teams/teams.jsx';
 import { gameCount, next } from '../total/total-ui.jsx';
 import { Credit, DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 
@@ -83,13 +85,14 @@ export default function TvApp() {
           <LobbyHost st={st} />
           {st.phase === 'PICK' && <Picker st={st} tv={tv} offer={offer} onRadio={openRadio} />}
           {(st.phase === 'LOBBY' || st.phase === 'COUNTDOWN') && <Lobby st={st} tv={tv} game={game} onRadio={openRadio} />}
+          {st.phase === 'TEAMS' && <TvTeams st={st} join={<JoinCard tv={tv} />} radio={<Radio radio={st.radio} onOpen={openRadio} small />} />}
           {st.phase === 'TOTAL' && <TvSetup st={st} join={<JoinCard tv={tv} />} radio={<Radio radio={st.radio} onOpen={openRadio} small />} />}
           {st.phase === 'STANDINGS' && <TvStandings st={st} />}
           {st.phase === 'CHAMPION' && <TvChampion st={st} />}
           {!between && game && (
             <>
               <TopBar st={st} tv={tv} game={game} onRadio={openRadio} />
-              <main className="tv-main"><game.Tv st={st} /></main>
+              <main className="tv-main"><game.Tv st={st} />{st.phase === 'GAME_END' && st.teams?.scores && <TeamReveal st={st} />}</main>
               {st.timer.paused && <div className="tv-paused"><b>Paused</b><span>{hostName(st)} can start it again.</span><button className="btn go" onClick={() => socket.emit('host:resume')}>Resume</button></div>}
             </>
           )}
@@ -223,15 +226,16 @@ function Picker({ st, tv, offer, onRadio }) {
       </section>
       <Radio radio={st.radio} onOpen={onRadio} />
       <RedButton onPress={() => socket.emit('host:total')} className="tp-enter" label="Total Panic: several games, one winner">Total Panic</RedButton>
+      <RedButton onPress={() => socket.emit('host:teams')} className="tm-enter" label="Team Panic: play in two teams">Team Panic{st.teams && <small>is on</small>}</RedButton>
       <div className="net-switches"><BarSwitch /><CampSwitch /></div>
       <ul className="games">
         {GAMES.map((g) => (
           <li key={g.id} className={g.soon ? 'soon' : ''}>
-            <button disabled={g.soon} onClick={() => socket.emit('host:pick', { mode: g.id })}>
+            <button disabled={g.soon || st.teams?.out.includes(g.id)} onClick={() => socket.emit('host:pick', { mode: g.id })}>
               {g.icon}
               <h2>{g.name}</h2>
               <p>{g.tag}</p>
-              <span>{g.soon ? 'Coming soon' : g.range}</span>
+              <span>{g.soon ? 'Coming soon' : st.teams?.out.includes(g.id) ? 'Not with bots' : g.range}</span>
             </button>
           </li>
         ))}
@@ -249,12 +253,13 @@ function Lobby({ st, tv, game, onRadio }) {
   const here = st.players.filter((p) => p.connected);
   const pressed = here.filter((p) => p.ready).length;
   const host = playerIn(st, st.hostId);
+  const teams = st.teams && !st.teams.off;
   let line = 'Everybody smash the button on your phone.';
   if (counting) line = 'Here we go!';
   else if (st.blocked) line = st.botsAllowed && st.players.length < st.minPlayers ? `${st.blocked} Bots can fill in.` : st.blocked;
   else if (host && !host.connected) line = `${host.name} dropped off. Anyone can take over from their phone.`;
   return (
-    <div className={`lobby ${counting ? 'counting' : ''}`}>
+    <div className={`lobby ${counting ? 'counting' : ''} ${teams ? 'teamed' : ''}`}>
       <div className="lobby-left"><JoinCard tv={tv} /><Radio radio={st.radio} onOpen={onRadio} small /><Bots st={st} /></div>
       <BackToGames className="tv-back">Games</BackToGames>
       <section className="lobby-mid">
@@ -263,17 +268,18 @@ function Lobby({ st, tv, game, onRadio }) {
       </section>
       <section className="lobby-side">
         {st.tour && <span className={`tp-count ${st.tour.last ? 'last' : ''}`}>{gameCount(st.tour)}</span>}
+        {st.teams?.off && <span className="tp-count">Truce: one ship, no teams</span>}
         <div className="lobby-game">{game.icon}<h1>{game.name}</h1></div>
         <ol>{game.howTo(st).map((l) => <li key={l.b}><b>{l.b}</b> {l.t}</li>)}</ol>
         {game.LobbyArt && <game.LobbyArt st={st} pressed={pressed} />}
       </section>
-      <ul className="lamps" style={{ '--n': Math.max(5, Math.ceil(st.players.length / (st.players.length > 6 ? 2 : 1))) }}>
+      {teams ? <TeamLamps st={st} /> : <ul className="lamps" style={{ '--n': Math.max(5, Math.ceil(st.players.length / (st.players.length > 6 ? 2 : 1))) }}>
         {st.players.map((p) => (
           <li key={p.id} className={`${p.ready ? 'lit' : ''} ${p.connected ? '' : 'offline'}`} style={{ '--pc': colorOf(st, p.id) }}>
             <i /><span>{p.name}</span>{!p.connected && <small>asleep</small>}{p.bot && !st.tour?.at && <small>bot</small>}{st.tour?.at > 0 && p.connected && <small>{st.tour.table.find((r) => r.id === p.id)?.points ?? 0}</small>}
           </li>
         ))}
-      </ul>
+      </ul>}
     </div>
   );
 }
@@ -311,7 +317,7 @@ function TopBar({ st, tv, game, onRadio }) {
   return (
     <header className="tv-top">
       <div className="tv-left"><div className="tv-home">{st.phase !== 'GAME_END' && <span className="tv-pack">{st.tour ? `Total Panic ${st.tour.at + 1}/${st.tour.count}` : 'Panic Buttons'}</span>}<StopToGames over={st.phase === 'GAME_END'} /></div><Radio radio={st.radio} onOpen={onRadio} small /></div>
-      <span className="tv-mid">{st.phase === 'GAME_END' ? <NextUp st={st} /> : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}</span>
+      <span className="tv-mid">{st.phase === 'GAME_END' ? <NextUp st={st} /> : game.title?.(st) ?? `${st.modeName}, round ${st.round}`}{st.phase !== 'GAME_END' && <TeamScore st={st} />}</span>
       <span className="tv-join"><TopAddress tv={tv} /><b>{st.roomCode}</b></span>
     </header>
   );

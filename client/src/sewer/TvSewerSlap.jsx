@@ -1,6 +1,7 @@
 // Sewer Slap on the TV: the street cut open, manholes on top and pipes below.
 // The street stays mounted from the intro to the end of a round. React says
 // what exists; useFrame moves it.
+import { TeamBadge, TeamMark, endTitle, lookOf } from '../teams/teams.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
@@ -86,7 +87,7 @@ function Street({ st }) {
   // The gap nearest to the left of the King. Nothing pops out during the setup.
   const gaps = Array.from({ length: total - 1 }, (_, i) => (i + 1) * cols.w);
   const tankAt = intro ? 960 : setup ? 170 : gaps.reduce((a, b) => (Math.abs(b - 500) < Math.abs(a - 500) ? b : a), gaps[0] ?? 500);
-  const plate = (id) => fit(nameIn(st, id), 46, cols.w - 20);
+  const plate = (id) => fit(nameIn(st, id), 46, cols.w - (lookOf(st, id) ? 74 : 20));
   const scoreOf = (id) => sewer.scores[id] ?? playerIn(st, id)?.score ?? 0;
   const best = Math.max(1, ...ring.map(scoreOf));
   return (
@@ -154,7 +155,7 @@ function Street({ st }) {
 
       {slots.map((s) => s.id && (
         <div key={s.x} className={`sw-col ${plays(s.id) ? '' : 'idle'}`} style={{ left: s.x, width: cols.w, '--pc': colorOf(st, s.id) }}>
-          <b className="sw-plate" style={{ fontSize: plate(s.id) }}>{nameIn(st, s.id)}</b>
+          <b className="sw-plate" style={{ fontSize: plate(s.id) }}><TeamBadge st={st} id={s.id} />{nameIn(st, s.id)}</b>
           {!setup && <span className={`sw-score ${scoreOf(s.id) === best ? 'top' : ''}`}>{scoreOf(s.id)}</span>}
         </div>
       ))}
@@ -298,7 +299,7 @@ function Break({ st, tank }) {
         {rows.map((p) => (
           <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
             <span className="sw-place">{placeOf(st, p)}</span>
-            <b style={{ fontSize: fit(p.name, 46, 400) }}>{p.name}</b>
+            <b style={{ fontSize: fit(p.name, 46, 400) }}><TeamBadge st={st} id={p.id} />{p.name}</b>
             <span className="sw-gain">{signed(deltas[p.id] ?? 0)}</span>
             <span className="sw-total">{p.score}</span>
           </li>
@@ -359,19 +360,19 @@ function End({ st, tank }) {
   const talking = useTalking('Tank');
   const out = tank === 'out';
   const winners = st.end?.winners ?? [];
-  useEffect(() => { if (winners.length) playFanfare(0.9); }, []);
+  useEffect(() => { if (winners.length && !endTitle(st)) playFanfare(0.9); }, []);
   const names = listNames(winners.map((id) => nameIn(st, id)));
-  const title = winners.length ? `${names} ${winners.length > 1 ? 'share it' : 'wins'}` : 'Game over';
+  const title = endTitle(st) ?? (winners.length ? `${names} ${winners.length > 1 ? 'share it' : 'wins'}` : 'Game over');
   const rows = ranked(st);
   const awards = awardsOf(st);
   return (
     <div className="sw-tv sw-end-tv" style={{ '--n': rows.length }}>
-      <h1 style={{ fontSize: fit(title, 170, 1700), color: winners.length === 1 ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
+      <h1 style={{ fontSize: fit(title, 170, 1700), color: winners.length === 1 && !endTitle(st) ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
       <ol className="sw-rows">
         {rows.map((p) => (
           <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
             <span className="sw-place">{placeOf(st, p)}</span>
-            <b style={{ fontSize: fit(p.name, 46, 440) }}>{p.name}</b>
+            <b style={{ fontSize: fit(p.name, 46, 440) }}><TeamBadge st={st} id={p.id} />{p.name}</b>
             <span className="sw-gain" />
             <span className="sw-total">{p.score}</span>
           </li>

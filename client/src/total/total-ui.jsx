@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { socket } from '../socket.js';
 import { GAMES } from '../games.jsx';
 import { listNames } from '../words.js';
+import { looksOf } from '../teams/teams.jsx';
 
 export const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
 export const points = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
@@ -26,21 +27,29 @@ export function useSteps(times) {
 }
 // The standings: the old ones, then the points, then everybody finds their new place.
 export const STANDINGS_STEPS = [1500, 3000];
-// The end: they faint one by one, last place first. Then whoever is left has won.
+// The end: they faint one by one, last place first. Then whoever is left has won: one
+// player, or a whole team (proof).
 export function finale(table) {
-  const down = table.filter((r) => r.rank > 1).length;
+  const down = table.filter((r) => !r.proof).length;
   const gap = down > 5 ? 750 : 1000;
   return [...Array(down).keys()].map((i) => 1800 + i * gap).concat(1800 + down * gap + 700);
 }
-export const isDown = (table, i, step) => table[i].rank > 1 && table.length - i <= step;
-export const winners = (table) => table.filter((r) => r.rank === 1);
-export const winnerNames = (table) => listNames(winners(table).map((r) => r.name));
+export const isDown = (table, i, step) => !table[i].proof && table.length - i <= step;
+export const winners = (table) => table.filter((r) => r.proof);
+// { names, many }: of the players, or of the teams.
+export function champions(st) {
+  const { table, teams } = st.tour;
+  const list = teams && st.teams ? looksOf(st).filter((_, i) => teams[i].rank === 1) : winners(table);
+  return { names: listNames(list.map((r) => r.name)), many: list.length > 1 };
+}
 
 // What the last game was worth, when that needs a word.
-export function lastWord({ done, table }) {
+export function lastWord(st) {
+  const { done, table } = st.tour;
   if (!done) return null;
   const name = gameNamed(done.mode)?.name;
   if (done.early) return `${name} ended early, so no points.`;
+  if (done.bonus && st.teams) return `${looksOf(st)[done.team].name} won ${name}: ${done.bonus} extra for each of them.`;
   if (!done.crew) return null;
   const won = Math.max(0, ...table.map((r) => r.gained));
   return won ? `Rescued! ${won} points for the whole crew.` : 'The ship sank. No points for anybody.';

@@ -1,5 +1,6 @@
 // Last Rocket Out on the phone: dark and WAIT, until it flips to pale with rocks
 // to tap. Every tap counts, also the ones that come too early.
+import { endTitle, teamWon } from '../teams/teams.jsx';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
@@ -214,11 +215,11 @@ function Launch({ st, id }) {
 
 function End({ st, id }) {
   const { winners = [], stats = {} } = st.end ?? {};
-  const won = winners.includes(id);
+  const won = endTitle(st, id) ? teamWon(st, id) : winners.includes(id);
   const me = playerIn(st, id);
   const s = stats[id];
   useEffect(() => { if (won) playWon(); }, []);
-  const title = won ? (winners.length > 1 ? 'You share the win!' : 'You win!') : winners.length ? `${listNames(winners.map((w) => nameIn(st, w)))} ${winners.length > 1 ? 'win' : 'wins'}` : 'Game over';
+  const title = endTitle(st, id) ?? (won ? (winners.length > 1 ? 'You share the win!' : 'You win!') : winners.length ? `${listNames(winners.map((w) => nameIn(st, w)))} ${winners.length > 1 ? 'win' : 'wins'}` : 'Game over');
   return (
     <Still className={`rk-end ${won ? 'mine' : ''}`}>
       <h1>{title}</h1>

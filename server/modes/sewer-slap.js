@@ -426,7 +426,8 @@ function endRound(room) {
   if (rd.type === 'mayhem') {
     g.winners = leaders(room);
     g.contenders = g.winners;
-    return { to: g.winners.length > 1 ? 'READY' : 'GAME_END' };
+    // With teams a tie between two players decides nothing.
+    return { to: g.winners.length > 1 && !room.teams ? 'READY' : 'GAME_END' };
   }
   const still = rd.players; // sudden death: most golden pops; still level, they share it
   const most = Math.max(...still.map((id) => g.sudden[id] ?? 0));
@@ -450,7 +451,7 @@ function botsPlan(room, pop) {
     return;
   }
   plan(pop.id, cop || pop.kind === 'fake' ? 0.15 : 0.8, slap, r);
-  for (const id of yankers(room, pop.id)) plan(id, cop ? 0.05 : 0.2, yank, rng.int(320, 750));
+  for (const id of yankers(room, pop.id).filter((q) => room.teamOf(q) === null || room.teamOf(q) !== room.teamOf(pop.id))) plan(id, cop ? 0.05 : 0.2, yank, rng.int(320, 750));
 }
 
 // ---------- the mode ----------

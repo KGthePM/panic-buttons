@@ -2,6 +2,7 @@
 // the wire, the players and the boom all happen in the same place; BREAK is the
 // scoreboard and GAME_END the replay. During INTRO the arena waits while the hosts talk. Nothing here may hint at how long the
 // fuse has left beyond wire.stage (0, 1, 2).
+import { TeamBadge, endTitle } from '../teams/teams.jsx';
 import { useEffect, useRef } from 'react';
 import { useGame } from '../store.js';
 import { colorOf } from '../ui.jsx';
@@ -115,6 +116,7 @@ function Arena({ st, wire, paused }) {
         ].join(' ');
         return (
           <div key={p.id} className={cls} data-pid={p.id} style={{ left: pos[p.id].x, top: pos[p.id].y, '--pc': colorOf(st, p.id), '--len': Math.max(9, p.name.length) }}>
+            <TeamBadge st={st} id={p.id} className="tm-corner" />
             <div className="hw-seat-name">{p.name}</div>
             <div className="hw-seat-row">
               {out.has(p.id) && !hit
@@ -322,7 +324,7 @@ function Board({ st }) {
           const n = st.lives?.[p.id] ?? 0;
           return (
             <div key={p.id} className={`hw-row ${n ? '' : 'out'} ${p.id === boom.id ? 'hit' : ''}`} style={{ '--pc': colorOf(st, p.id), '--len': Math.max(9, p.name.length) }}>
-              <span className="hw-row-name">{p.name}</span>
+              <span className="hw-row-name"><TeamBadge st={st} id={p.id} />{p.name}</span>
               {n ? <Lives n={n} max={st.maxLives} popped={p.id === boom.id} /> : <span className="hw-seat-tag">Spark</span>}
               <span className="hw-row-delta">{deltas[p.id] ? `+${deltas[p.id]}` : ''}</span>
               <span className="hw-row-score">{p.score}</span>
@@ -341,11 +343,12 @@ function EndScreen({ st }) {
   const deltas = end.finalDeltas ?? {};
   const ranked = [...st.players].filter((p) => !p.pending).sort((a, b) => b.score - a.score);
   const Name = ({ id }) => <b style={{ color: colorOf(st, id) }}>{nameIn(st, id)}</b>;
-  const winner = end.winner ? nameIn(st, end.winner) : null;
+  const byTeam = endTitle(st);
+  const winner = end.winner && !byTeam ? nameIn(st, end.winner) : null;
   return (
     <div className={`hw-tv hw-endscreen ${booms.length > 12 ? 'dense' : ''} ${booms.length > 20 ? 'packed' : ''} ${ranked.length > 8 ? 'many' : ''}`}>
-      <h1 className="hw-winner" style={{ color: winner ? colorOf(st, end.winner) : undefined, '--len': Math.max(10, (winner ?? 'Game over').length + 5) }}>
-        {winner ? `${winner} wins` : 'Game over'}
+      <h1 className="hw-winner" style={{ color: winner ? colorOf(st, end.winner) : undefined, '--len': Math.max(10, (byTeam ?? `${winner ?? 'Game'} wins`).length) }}>
+        {byTeam ?? (winner ? `${winner} wins` : 'Game over')}
       </h1>
       <div className="hw-endcols">
         <section>
@@ -372,13 +375,13 @@ function EndScreen({ st }) {
             {ranked.map((p) => (
               <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
                 <span className="place">{ranked.filter((q) => q.score > p.score).length + 1}</span>
-                <span className="hw-row-name">{p.name}</span>
+                <span className="hw-row-name"><TeamBadge st={st} id={p.id} />{p.name}</span>
                 <span className="hw-row-delta">{deltas[p.id] ? `+${deltas[p.id]}` : ''}</span>
                 <span className="hw-row-score">{p.score}</span>
               </li>
             ))}
           </ol>
-          <p className="hw-key">+5 for winning, +1 for each jam that hit</p>
+          <p className="hw-key">+5 for {byTeam ? 'surviving' : 'winning'}, +1 for each jam that hit</p>
         </section>
       </div>
     </div>

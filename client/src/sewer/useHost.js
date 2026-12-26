@@ -83,7 +83,8 @@ export function useHost(st) {
       }
     }
     if (phase === 'GAME_END') {
-      const moment = endMoment({ ...st.end, players: ring, king: m.king, difficulty });
+      // With teams it's the team that wins, and they have no lines for that yet.
+      const moment = st.teams ? null : endMoment({ ...st.end, players: ring, king: m.king, difficulty });
       if (moment) say(moment, { delay: 1_900 });
       // Stuck to the very end, unless this is the line where he gets out.
       if (hostLine()?.turns.some((t) => t.text.startsWith('I\'m out!'))) later(1_900, () => setTank('out'));

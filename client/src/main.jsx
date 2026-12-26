@@ -12,6 +12,7 @@ import './rocket/rocket.css';
 import './highmoon/highmoon.css';
 import './total/figures.css';
 import './total/total.css';
+import './teams/teams.css';
 import TvApp from './tv/TvApp.jsx';
 import PhoneApp from './play/PhoneApp.jsx';
 

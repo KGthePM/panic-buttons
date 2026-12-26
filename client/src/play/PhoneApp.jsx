@@ -10,6 +10,7 @@ import { keepAwake, useKeepAwake } from '../keep-awake.js';
 import { GAMES, gameOf } from '../games.jsx';
 import { isBetween } from '../phases.js';
 import { PhoneChampion, PhoneSetup, PhoneStandings } from '../total/PhoneTotal.jsx';
+import { MyTeam, PhoneTeams } from '../teams/PhoneTeams.jsx';
 import { gameCount } from '../total/total-ui.jsx';
 import { Credit, DevLabel, PlayerChip, RedButton, Toasts, colorOf, playerIn } from '../ui.jsx';
 import { BackToGames, HostRemote, PickList, LobbyTools, EndTools } from './HostRemote.jsx';
@@ -67,12 +68,12 @@ export default function PhoneApp() {
 
   const game = gameOf(st);
   const between = isBetween(st.phase);
-  const TotalScreen = { TOTAL: PhoneSetup, STANDINGS: PhoneStandings, CHAMPION: PhoneChampion }[st.phase];
+  const TotalScreen = { TEAMS: PhoneTeams, TOTAL: PhoneSetup, STANDINGS: PhoneStandings, CHAMPION: PhoneChampion }[st.phase];
   const isHost = st.hostId === me.playerId;
   let screen;
   if (!armed) screen = <ArmGate urgent={game?.urgent?.(priv)} />;
   else if (st.phase === 'PICK') screen = <Pick st={st} me={me} isHost={isHost} />;
-  else if (TotalScreen) screen = <div className="phone pack"><Head st={st} me={me} back={isHost && st.phase === 'TOTAL'} /><TotalScreen st={st} me={me} isHost={isHost} /></div>;
+  else if (TotalScreen) screen = <div className="phone pack"><Head st={st} me={me} back={isHost && ['TEAMS', 'TOTAL'].includes(st.phase)} /><TotalScreen st={st} me={me} isHost={isHost} /></div>;
   else if (between) screen = <Lobby st={st} me={me} isHost={isHost} />;
   else screen = <game.Phone st={st} priv={priv} />;
 
@@ -174,6 +175,7 @@ function Lobby({ st, me, isHost }) {
       <div className="p-mid">
         {st.tour && <span className={`tp-count ${st.tour.last ? 'last' : ''}`}>{gameCount(st.tour)}</span>}
         <h1 className="p-title">{st.modeName}</h1>
+        <MyTeam st={st} id={me.playerId} />
         <RedButton onPress={smash} down={mine?.ready} label="Smash to say you're ready">{counting ? 'Go!' : mine?.ready ? 'Ready' : 'Smash it'}</RedButton>
         <p aria-live="polite">{counting ? 'Here we go!' : mine?.ready ? st.blocked ?? `${here.filter((p) => p.ready).length} of ${here.length} pressed` : 'Smash the button when you’re ready.'}</p>
       </div>

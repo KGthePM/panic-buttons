@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-25: Team Panic, two teams
+
+**Done:** step 2 of `PLAN-total-panic.md`, version 0.8.0. The defaults and where the code is are in the plan.
+- **Setup screen** on the TV and the host's phone: Random, Captains or Humans vs Bots, Average or Sum, and tap anybody to move them. Captains pick on their own phones.
+- **Characters** wear a cape and a badge on the chest. Badges are also next to names in every game, and teammates are striped and say "Your team" where you pick a target.
+- **After a game** the TV shows which team won before the game's own end screen.
+- **Bots** go after the other team in every game.
+- **High Moon with 7 or more:** the front row stands wider than the back row, because figures covered each other's names. Also without teams.
+- **Lily's captions on the game list** moved next to the join code, off the red buttons.
+
+**Tested:** `npm test`, with whole tournaments of bots in teams for 3, 6 and 10 players, and a look in a browser at the setup, all six games, and Total Panic to the end, with 3 phones and 5 to 7 bots.
+**Not tested:** real phones, a whole game with 10 people, and Don't Move's lock out and Hot Wire's jam buttons with teams (only in code).
+
 ## 2026-12-25: Total Panic, the tournament
 
 **Done:** the whole of step 1 in `PLAN-total-panic.md`, with the defaults chosen on the way.

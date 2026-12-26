@@ -2,6 +2,12 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.8.0 (2026-12-25)
+- **Team Panic:** play any game in two teams. It's the new red button on the game list. Let the captains pick, let chance decide, or take on the bots: Humans vs Bots.
+- Your character wears your team's cape and badge, and the badge is next to your name in every game. Where you pick who to zap or who gets the wire, your own teammates are marked. You can still hit them. You'll hear about it.
+- **Total Panic works with teams too,** and then a whole team is Panic Proof. Everybody on the team that wins a game gets 5 extra points.
+- Mayday is a truce: one ship, one crew, and the teams are back afterwards.
+
 ## 0.7.0 (2026-12-25)
 - **Total Panic:** a tournament. Play 3 games, or all of them, for points. The last one counts double, and whoever wins is Panic Proof. It's the big red button on the game list.
 - Everybody has their own character, in their own color and wearing whatever they grabbed in a panic: a saucepan, a traffic cone, a rubber duck.

@@ -1,6 +1,7 @@
-// The players of Total Panic: ten nervous people in the players' colors, each with
+// The players of Total Panic and Team Panic: ten nervous people in the players' colors, each with
 // whatever they grabbed on the way out. All our own. The poses are in figures.css.
 import { PLAYER_COLORS } from '../ui.jsx';
+import { TeamMark } from '../teams/teams.jsx';
 
 const INK = '#161310';
 const line = { stroke: INK, strokeWidth: 6.5, strokeLinejoin: 'round', strokeLinecap: 'round' };
@@ -49,7 +50,8 @@ const EYES_IN = { cheer: 'happy', down: 'out' };
 
 // Feet at 0,0, about 180 tall with the hat. seat: their color's number.
 // pose: stand, panic, run, cheer, or down (falls over and stays there).
-export function Person({ seat = 0, pose = 'stand' }) {
+// look: their team's (teams/teams.jsx), for the cape and the badge.
+export function Person({ seat = 0, pose = 'stand', look = null }) {
   const n = seat % PLAYER_COLORS.length;
   const color = PLAYER_COLORS[n];
   const limb = (d) => <><path d={d} strokeWidth="20" fill="none" /><path d={d} stroke={color} strokeWidth="8" fill="none" /></>;
@@ -58,11 +60,13 @@ export function Person({ seat = 0, pose = 'stand' }) {
   return (
     <g className={`tf ${pose}`} {...line}>
       <g className="tf-all">
+        {look && <path className="tf-cape" d="M-19 -62 Q-34 -40 -50 -8 Q-36 -14 -26 -5 Q-13 -13 0 -4 Q13 -13 26 -5 Q36 -14 50 -8 Q34 -40 19 -62 Z" fill={look.color} />}
         <g transform="translate(-11 -26)"><g className="tf-leg-b">{leg}</g></g>
         <g transform="translate(9 -26)"><g className="tf-leg-f">{leg}</g></g>
         <g className="tf-top">
           <path d="M-20 -64 H20 Q28 -42 23 -22 H-23 Q-28 -42 -20 -64 Z" fill={color} />
           <path d="M-25 -38 Q0 -32 25 -38 L24 -26 Q0 -20 -24 -26 Z" fill={YELLOW} strokeWidth="4.5" /><path d="M-14 -34 l-5 9 M0 -33 l-5 9 M14 -34 l-5 9" strokeWidth="5" />
+          <TeamMark look={look} y={-42} r={17} />
           <g className="tf-head">
             <path d="M-37 -92 Q-37 -128 0 -128 Q37 -128 37 -92 Q37 -56 0 -56 Q-37 -56 -37 -92 Z" fill={color} />
             {EYES[EYES_IN[pose] ?? 'open']}
@@ -81,6 +85,6 @@ export function Person({ seat = 0, pose = 'stand' }) {
 }
 
 // One of them on their own. Whoever falls over may stick out a bit.
-export const PersonPic = ({ seat, pose, className = '' }) => <svg className={`tf-pic ${className}`} viewBox="-80 -184 160 192" aria-hidden="true"><Person seat={seat} pose={pose} /></svg>;
+export const PersonPic = ({ seat, pose, look, className = '' }) => <svg className={`tf-pic ${className}`} viewBox="-80 -184 160 192" aria-hidden="true"><Person seat={seat} pose={pose} look={look} /></svg>;
 // Just the head, next to a name.
 export const HeadPic = ({ seat }) => <svg className="tf-face" viewBox="-60 -182 130 132" aria-hidden="true"><Person seat={seat} /></svg>;

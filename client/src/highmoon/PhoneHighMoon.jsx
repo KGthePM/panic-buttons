@@ -1,5 +1,6 @@
 // High Moon on the phone: the same circle as on the TV, dark until the bell. You
 // pick your victim while you wait. Only pressing a button counts as firing early.
+import { TeamBadge, TeamMark, endTitle, isMate, lookOf, teamWon } from '../teams/teams.jsx';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
@@ -37,6 +38,7 @@ const Name = ({ st, id }) => <b className="hm-name" style={{ '--len': Math.max(5
 const Me = ({ st, id, pose, jar }) => (
   <svg className="hm-me" viewBox="-80 -150 160 156" aria-hidden="true">
     {jar ? <Jar color={colorOf(st, id)} /> : <Outlaw color={colorOf(st, id)} pose={pose} aim={-8} />}
+    <TeamMark look={lookOf(st, id)} x={-58} y={-20} r={18} />
   </svg>
 );
 
@@ -132,8 +134,8 @@ function Circle({ st, s, id, byKey }) {
       {tilesOf(st.circle).map(({ id: q, col, row, wide }) => {
         const place = { gridColumn: wide ? '1 / -1' : col, gridRow: row, '--pc': colorOf(st, q), '--len': q === id ? 6 : Math.max(5, nameIn(st, q).length) };
         if (q === id) return <button key={q} type="button" className="hm-tile shield" style={place} data-target="shield" onClick={byKey} aria-disabled={!s.shields}><ShieldIcon /><b>{s.shields ? 'Shield' : 'You'}</b></button>;
-        if (!s.alive.includes(q)) return <span key={q} className="hm-tile gone" style={place}><b>{nameIn(st, q)}</b></span>;
-        return <button key={q} type="button" className="hm-tile" style={place} data-target={q} onClick={byKey}><Face color={colorOf(st, q)} /><b>{nameIn(st, q)}</b>{s.got[id] === q && <i>Got you last time</i>}</button>;
+        if (!s.alive.includes(q)) return <span key={q} className="hm-tile gone" style={place}><TeamBadge st={st} id={q} className="tm-corner" /><b>{nameIn(st, q)}</b></span>;
+        return <button key={q} type="button" className={`hm-tile ${isMate(st, id, q) ? 'tm-mate' : ''}`} style={place} data-target={q} onClick={byKey}><TeamBadge st={st} id={q} className="tm-corner" /><Face color={colorOf(st, q)} /><b>{nameIn(st, q)}</b>{isMate(st, id, q) && <em className="tm-yours">Your team</em>}{s.got[id] === q && <i>Got you last time</i>}</button>;
       })}
     </div>
   );
@@ -184,7 +186,7 @@ function Replay({ st, id }) {
   const [title, text] = {
     blocked: ['Blocked!', `${them} had a shield up.`],
     gone: ['Too late!', `${them} was already in a jar.`],
-    stopped: ['Phew!', 'Two are left, so the last shots don’t count.'],
+    stopped: ['Phew!', st.next === 'duel' ? 'Two are left, so the last shots don’t count.' : 'Only one team is left, so the last shots don’t count.'],
     miss: ['Missed!', 'Same moment, so you both missed. Once more!'],
     slow: ['Too slow!', 'Somebody was quicker.'],
   }[mine.what];
@@ -238,11 +240,11 @@ function Ride({ st, id }) {
 
 function End({ st, id }) {
   const { winners = [], stats = {}, grudge } = st.end ?? {};
-  const won = winners.includes(id);
+  const won = endTitle(st, id) ? teamWon(st, id) : winners.includes(id);
   const me = playerIn(st, id);
   const s = stats[id];
   useEffect(() => { if (won) playWon(); }, []);
-  const title = won ? (winners.length > 1 ? 'You share the win!' : 'You win!') : winners.length ? `${listNames(winners.map((w) => nameIn(st, w)))} ${winners.length > 1 ? 'win' : 'wins'}` : 'Game over';
+  const title = endTitle(st, id) ?? (won ? (winners.length > 1 ? 'You share the win!' : 'You win!') : winners.length ? `${listNames(winners.map((w) => nameIn(st, w)))} ${winners.length > 1 ? 'win' : 'wins'}` : 'Game over');
   return (
     <Still className={`hm-end ${won ? 'mine' : ''}`}>
       <h1>{title}</h1>

@@ -8,6 +8,7 @@ import { colorOf } from '../ui.jsx';
 import { STATIONS, stationOf } from '../audio/stations.js';
 import { useGame } from '../store.js';
 import { isBetween } from '../phases.js';
+import { TeamLists } from '../teams/crowd.jsx';
 
 const send = (type, payload) => () => socket.emit(type, payload);
 
@@ -15,7 +16,7 @@ const send = (type, payload) => () => socket.emit(type, payload);
 export const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4 6.5 12l8 8" /></svg>;
 // In the middle of Total Panic it would throw away everybody's points: ask first.
 export function BackToGames({ children = 'All games', className = '' }) {
-  const risky = useGame(({ st }) => !!st?.tour && !['TOTAL', 'CHAMPION'].includes(st.phase));
+  const risky = useGame(({ st }) => !!st?.tour && !['TEAMS', 'TOTAL', 'CHAMPION'].includes(st.phase));
   const [sure, setSure] = useState(false);
   useEffect(() => {
     if (!sure) return undefined;
@@ -27,15 +28,19 @@ export function BackToGames({ children = 'All games', className = '' }) {
 }
 
 export function PickList() {
+  const teams = useGame((s) => s.st?.teams);
   return (
     <>
       <h1 className="p-title">Pick a game</h1>
-      <button className="p-total" onClick={send('host:total')}><span><b>Total Panic</b><small>Several games, one winner</small></span></button>
+      <div className="p-totals">
+        <button className="p-total" onClick={send('host:total')}><span><b>Total Panic</b><small>Several games, one winner</small></span></button>
+        <button className="p-total" onClick={send('host:teams')}><span><b>Team Panic</b><small>{teams ? 'It’s on. Tap to change' : 'Two teams, any game'}</small></span></button>
+      </div>
       <ul className="p-games">
         {GAMES.map((g) => (
           <li key={g.id}>
-            <button disabled={g.soon} onClick={send('host:pick', { mode: g.id })}>
-              {g.icon}<span><b>{g.name}</b><small>{g.soon ? 'Coming soon' : g.range}</small></span>
+            <button disabled={g.soon || teams?.out.includes(g.id)} onClick={send('host:pick', { mode: g.id })}>
+              {g.icon}<span><b>{g.name}</b><small>{g.soon ? 'Coming soon' : teams?.out.includes(g.id) ? 'Not with Humans vs Bots' : g.range}</small></span>
             </button>
           </li>
         ))}
@@ -61,6 +66,7 @@ export function Bots({ st }) {
 
 export function LobbyTools({ st }) {
   const [open, setOpen] = useState(false);
+  const [moving, setMoving] = useState(false);
   const here = st.players.filter((p) => p.connected);
   const waiting = here.filter((p) => !p.ready);
   return (
@@ -69,8 +75,10 @@ export function LobbyTools({ st }) {
       <Bots st={st} />
       <div className="row">
         {st.settingDefs.length > 0 && <button className="btn" onClick={() => setOpen(true)}>Settings</button>}
+        {st.teams && !st.teams.off && <button className="btn" onClick={() => setMoving(true)}>Teams</button>}
         {st.tour && <SwapGame />}
       </div>
+      {moving && <Sheet title="Tap to switch teams" onClose={() => setMoving(false)}><TeamLists st={st} me={st.hostId} onPick={(playerId) => socket.emit('host:teamsMove', { playerId })} /></Sheet>}
       {open && <Sheet title={`${st.modeName} settings`} onClose={() => setOpen(false)}><Settings st={st} /></Sheet>}
     </div>
   );

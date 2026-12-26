@@ -5,7 +5,8 @@
 // host switches games. Engine phases: PICK (choose a game), LOBBY (everyone
 // smashes the button), COUNTDOWN (all pressed). Everything after that belongs
 // to the game, except GAME_END, which every game must have. A tournament adds
-// TOTAL, STANDINGS and CHAMPION between games (see total.js).
+// TOTAL, STANDINGS and CHAMPION between games (see total.js), and TEAMS is where
+// the players are split up (see teams.js).
 //
 // The host is a player, and their phone is the remote. The PC that shows the TV
 // page can press the same buttons (onHost in index.js), but never sees secrets.
@@ -14,7 +15,8 @@ import { makeRng } from './rng.js';
 import { newRadio, radioView } from './radio.js';
 import { wantsIntro } from './host.js';
 import { BETWEEN } from '../../client/src/phases.js';
-import { STANDINGS_MS, book, drawLineup, enter, isLast, makeItFit, newTotal, setUp, swap, table, totalView, whyNotGo } from './total.js';
+import { HOWS, SCORES, captainPicks, joinTeam, leaveTeam, move, newTeams, split, teamsView, whyNoTeams, whyNotTeams } from './teams.js';
+import { STANDINGS_MS, book, drawLineup, enter, isLast, makeItFit, newTotal, setUp, swap, table, teamTable, totalView, whyNotGo } from './total.js';
 
 const CLEANUP_MS = 30 * 60 * 1000; // a room with nobody connected for this long is deleted
 const LOBBY_SEAT_MS = 3 * 60 * 1000; // between games, a phone gone for this long loses its seat
@@ -57,6 +59,7 @@ export class Room {
     this.roundData = null; // owned by the game
     this.gameData = {}; // owned by the game
     this.total = null; // Total Panic, while one is on (see total.js)
+    this.teams = null; // Team Panic, while it's on (see teams.js)
 
     this.timerHandle = null;
     this.timer = { endsAt: null, paused: false, remainingMs: null };
@@ -66,6 +69,7 @@ export class Room {
     this.introduced = new Set(); // games the show host has introduced here
     this.introAgain = false;
     this.totalBefore = {}; // how the last tournament was set up
+    this.teamsBefore = {}; // and the last teams
 
     this.dev = false; // a room for testing: fast timers, pausing the bots, opening a bot's phone
     this.devFast = false;
@@ -115,6 +119,7 @@ export class Room {
       ...extra,
     };
     this.players.set(player.id, player);
+    if (this.teams) joinTeam(this, player, oldToken);
     if (this.total) enter(this, player, oldToken);
     return player;
   }
@@ -173,6 +178,7 @@ export class Room {
     p.connected = false;
     p.socketId = null;
     this.ring = this.ring.filter((id) => id !== playerId);
+    if (this.teams) leaveTeam(this, p);
     if (this.inGame()) this.mode.onPlayerKicked?.(this, playerId);
     if (BETWEEN.includes(this.phase)) this.players.delete(playerId);
     this.io.sockets.sockets.get(socketId)?.leave?.(this.roomCode);
@@ -207,6 +213,7 @@ export class Room {
     if (!mode) return err('BAD_INPUT', "That game isn't ready yet.");
     if (this.inGame()) return err('WRONG_PHASE', 'End this game first.');
     if (this.total) return err('WRONG_PHASE', 'Stop Total Panic first.');
+    if (whyNoTeams(this, mode)) return err('BAD_INPUT', `${mode.name} is for people only. Pick other teams first.`);
     this.loadMode(mode);
     this.toLobby();
     if (!this.botsAllowed() && this.seats().some((p) => p.bot)) {
@@ -247,6 +254,55 @@ export class Room {
     this.gameData = this.mode?.newGame?.() ?? {};
   }
 
+  // ---------- Team Panic (teams.js) ----------
+  // Between games they stay as they are, until the host turns them off.
+  openTeams() {
+    if (!['PICK', 'TOTAL'].includes(this.phase)) return err('WRONG_PHASE', 'Go back to the game list first.');
+    if (!this.teams) newTeams(this, this.teamsBefore);
+    this.setPhase('TEAMS');
+    return {};
+  }
+  setTeams({ how, score }) {
+    if (this.phase !== 'TEAMS') return err('WRONG_PHASE', 'Change the teams between games.');
+    if (SCORES.includes(score)) this.teams.score = score;
+    if (HOWS.includes(how)) { this.teams.how = how; split(this); } // the same one again: a new draw
+    this.teamsBefore = { how: this.teams.how, score: this.teams.score };
+    this.broadcast();
+    return {};
+  }
+  moveTeam(playerId) {
+    if (!['TEAMS', 'PICK', 'TOTAL', 'LOBBY', 'STANDINGS'].includes(this.phase)) return err('WRONG_PHASE', 'Change the teams between games.');
+    if (move(this, playerId)) this.broadcast();
+    return {};
+  }
+  pickForTeam(captainId, playerId) {
+    if (this.phase === 'TEAMS' && captainPicks(this, captainId, playerId)) this.broadcast();
+    return {};
+  }
+  // Teams are made: on to the game list, or back to Total Panic.
+  closeTeams({ on, total }) {
+    if (this.phase !== 'TEAMS') return {};
+    if (on === false) this.teams = null;
+    const why = whyNotTeams(this);
+    if (why) return err('BAD_INPUT', why);
+    if (total && !this.total) this.total = newTotal(this, this.totalBefore);
+    this.setPhase(this.total ? 'TOTAL' : 'PICK');
+    return {};
+  }
+  teamOf(id) {
+    return this.mode?.crew ? null : this.teams?.of.get(id) ?? null;
+  }
+  // Is everybody in this list on the same team? Then a game has nothing left to decide.
+  oneTeam(ids) {
+    return ids.length > 0 && this.teamOf(ids[0]) !== null && ids.every((id) => this.teamOf(id) === this.teamOf(ids[0]));
+  }
+  // Whom a bot goes for: the other team, or anybody if there are no teams.
+  foes(id, ids) {
+    const mine = this.teamOf(id);
+    const them = mine === null ? ids : ids.filter((q) => this.teamOf(q) !== mine);
+    return them.length ? them : ids;
+  }
+
   // ---------- Total Panic, the tournament (total.js) ----------
   // Set it up, from the game list or for another go.
   openTotal() {
@@ -279,7 +335,8 @@ export class Room {
     if (this.phase !== 'GAME_END') return err('WRONG_PHASE', 'End this game first.');
     book(this);
     if (isLast(this.total)) {
-      this.total.champion = table(this); // stays, whoever leaves now
+      this.total.champion = [...table(this)].sort((a, b) => b.proof - a.proof); // stays, whoever leaves now
+      this.total.championTeams = teamTable(this);
       this.leaveMode('CHAMPION');
       return {};
     }
@@ -326,7 +383,7 @@ export class Room {
     const n = this.seats().filter((p) => p.connected).length;
     if (n < this.mode.minPlayers) return `${this.mode.name} needs ${this.mode.minPlayers} players. You have ${n}.`;
     if (n > this.mode.maxPlayers) return `${this.mode.name} takes up to ${this.mode.maxPlayers} players. You have ${n}.`;
-    return null;
+    return this.mode.crew ? null : whyNotTeams(this);
   }
   // All connected phones pressed: start counting. Bots alone never start by
   // themselves, only when the PC says so. Someone new walks in, or too
@@ -618,6 +675,7 @@ export class Room {
       botsPaused: this.dev && this.botsPaused,
       radio: radioView(this),
       tour: totalView(this), // not `total`: in Hot Wire that word is a secret the tests look for
+      teams: teamsView(this),
       intro: this.phase === 'INTRO' ? { again: this.introAgain } : null,
       players: this.seats().map((p) => ({
         id: p.id, name: p.name, color: p.color, connected: p.connected, score: p.score, ready: p.ready, pending: p.pending, bot: p.bot, driven: p.bot && !!p.socketId,

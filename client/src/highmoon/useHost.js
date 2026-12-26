@@ -67,7 +67,8 @@ export function useHost(st) {
       }
     }
     if (phase === 'GAME_END') {
-      const moment = endMoment(st.end ?? {}, st);
+      // With teams it's the team that wins, and they have no lines for that yet.
+      const moment = st.teams ? null : endMoment(st.end ?? {}, st);
       if (moment) say(moment, { delay: 1_900, fits: fitsDante(false) });
     }
     wait();

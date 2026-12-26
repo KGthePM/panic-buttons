@@ -178,6 +178,7 @@ io.on('connection', (socket) => {
     socket.emit('player:out', { why: 'left' });
   });
   onPlayer('player:ready', (room, player) => room.pressReady(player.id));
+  onPlayer('player:teamPick', (room, player, { playerId }) => room.pickForTeam(player.id, playerId));
   onPlayer('player:claimHost', (room, player) => room.claimHost(player.id));
   for (const type of ACTIONS) onPlayer(type, (room, player, payload) => room.act(player.id, type, payload));
 
@@ -197,6 +198,10 @@ io.on('connection', (socket) => {
   onHost('host:totalStart', (room) => room.startTotal());
   onHost('host:totalNext', (room, { from }) => room.nextTotal(from));
   onHost('host:totalSwap', (room) => room.swapTotal());
+  onHost('host:teams', (room) => room.openTeams());
+  onHost('host:teamsSet', (room, patch) => room.setTeams(patch));
+  onHost('host:teamsMove', (room, { playerId }) => room.moveTeam(playerId));
+  onHost('host:teamsDone', (room, how) => room.closeTeams(how));
   onHost('host:lobby', (room) => (room.phase === 'GAME_END' ? room.toLobby() : { error: { code: 'WRONG_PHASE', message: 'End this game first.' } }));
   onHost('host:settings', (room, patch) => room.applySettings(patch));
   onHost('host:radio', (room, patch) => tuneRadio(room, patch));

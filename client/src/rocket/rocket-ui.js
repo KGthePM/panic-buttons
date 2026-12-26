@@ -1,4 +1,5 @@
 // Last Rocket Out words shared by the TV and the phones.
+import { sharedTeam } from '../teams/teams.jsx';
 import { listNames, nameIn } from '../words.js';
 
 export const runTitle = (st) => `run ${st.round} of ${st.runs}`;
@@ -15,11 +16,12 @@ export const winnersOf = (st) => (st.order ?? []).filter((o) => o.place === 1).m
 export function launchTitle(st) {
   const ids = winnersOf(st);
   if (!ids.length) return 'Nobody left';
+  if (sharedTeam(st, ids)) return `${sharedTeam(st, ids)} made it out!`;
   return `${listNames(ids.map((id) => nameIn(st, id)))} ${ids.length > 1 ? 'share the rocket' : 'made it out'}!`;
 }
 
 // For name tags. The color says who it is, so the first part is enough.
-export const tagName = (name) => (name.length > 9 ? `${name.slice(0, 8).trim()}…` : name);
+export const tagName = (name, most = 9) => (name.length > most ? `${name.slice(0, most - 1).trim()}…` : name);
 
 const won = (st, p) => (st.end?.winners.includes(p.id) ? 1 : 0);
 export const ranked = (st) => [...st.players].filter((p) => !p.pending || p.score > 0).sort((a, b) => b.score - a.score || won(st, b) - won(st, a));

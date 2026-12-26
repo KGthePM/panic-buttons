@@ -1,5 +1,6 @@
 // Sewer Slap on the phone: a manhole, seen from above at arm's length. In play
 // the whole screen is the target and words are two at most.
+import { endTitle, teamWon } from '../teams/teams.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
@@ -247,11 +248,11 @@ function Break({ st, id }) {
 
 function End({ st, id }) {
   const { winners = [], stats = {} } = st.end ?? {};
-  const won = winners.includes(id);
+  const won = endTitle(st, id) ? teamWon(st, id) : winners.includes(id);
   const me = playerIn(st, id);
   const s = stats[id];
   useEffect(() => { if (won) playFanfare(); }, []);
-  const title = won ? (winners.length > 1 ? 'You share the win!' : 'You win!') : winners.length ? `${listNames(winners.map((w) => nameIn(st, w)))} ${winners.length > 1 ? 'win' : 'wins'}` : 'Game over';
+  const title = endTitle(st, id) ?? (won ? (winners.length > 1 ? 'You share the win!' : 'You win!') : winners.length ? `${listNames(winners.map((w) => nameIn(st, w)))} ${winners.length > 1 ? 'win' : 'wins'}` : 'Game over');
   return (
     <div className="sw-still sw-end">
       {won && <svg className="sw-end-hand" viewBox="-110 -110 220 220" aria-hidden="true"><Hand color="var(--me)" /></svg>}

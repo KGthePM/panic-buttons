@@ -1,5 +1,6 @@
 // Don't Move on the phone: the whole screen is one button. Its color says run or
 // stop, and so does a big word, because half the time you're watching the TV.
+import { TeamBadge, endTitle, foesFirst, isMate, teamWon } from '../teams/teams.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
@@ -223,13 +224,13 @@ function MiniStreet({ st, stage }) {
 // ---------- after a race ----------
 // Handicap: last place picks who can't run at the start of the next round.
 function LockOut({ st, id }) {
-  const others = st.players.filter((p) => p.id !== id && !p.pending);
+  const others = foesFirst(st, id, st.players.filter((p) => p.id !== id && !p.pending).map((p) => p.id)).map((q) => playerIn(st, q));
   return (
     <div className="dm-still dm-pick">
       <h1>Who gets locked out?</h1>
       <p>You’re last, so you pick. They can’t run for 3 seconds.</p>
       <div>
-        {others.map((p) => <button key={p.id} type="button" style={{ background: colorOf(st, p.id) }} onClick={() => socket.emit('player:lockOut', { id: p.id })}>{p.name}</button>)}
+        {others.map((p) => <button key={p.id} type="button" className={isMate(st, id, p.id) ? 'tm-mate' : ''} style={{ background: colorOf(st, p.id) }} onClick={() => socket.emit('player:lockOut', { id: p.id })}><TeamBadge st={st} id={p.id} />{p.name}{isMate(st, id, p.id) && <em className="tm-yours">Your team</em>}</button>)}
       </div>
     </div>
   );
@@ -262,11 +263,11 @@ function Result({ st, id }) {
 
 function End({ st, id }) {
   const { winners = [], stats = {} } = st.end ?? {};
-  const won = winners.includes(id);
+  const won = endTitle(st, id) ? teamWon(st, id) : winners.includes(id);
   const me = playerIn(st, id);
   const s = stats[id];
   useEffect(() => { if (won) playWon(); }, []);
-  const title = won ? (winners.length > 1 ? 'You share the win!' : 'You win!') : winners.length ? `${listNames(winners.map((w) => nameIn(st, w)))} ${winners.length > 1 ? 'win' : 'wins'}` : 'Game over';
+  const title = endTitle(st, id) ?? (won ? (winners.length > 1 ? 'You share the win!' : 'You win!') : winners.length ? `${listNames(winners.map((w) => nameIn(st, w)))} ${winners.length > 1 ? 'win' : 'wins'}` : 'Game over');
   return (
     <div className={`dm-still dm-end ${won ? 'won' : ''}`}>
       <h1>{title}</h1>

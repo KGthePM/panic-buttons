@@ -1,6 +1,7 @@
 // High Moon on the TV: main street with everyone in a circle around the space cow,
 // two suns that creep together, and a sheriff who is also the bell. After the bell
 // comes the part people shout about: who shot whom, in the order they tapped.
+import { TeamBadge, TeamMark, endTitle, lookOf } from '../teams/teams.jsx';
 import { useEffect, useRef } from 'react';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
@@ -78,7 +79,9 @@ function Street({ st, dante }) {
   const spotOf = (id) => {
     if (duel && pair.includes(id)) return { x: pair.indexOf(id) ? 1500 : 420, y: 800, k: 2.6, left: pair.indexOf(id) === 1 };
     const p = placeOnCircle(st.circle.indexOf(id), st.circle.length);
-    return { x: RING.x + RING.rx * p.x, y: RING.y + RING.ry * p.y, k: size * (1 + 0.1 * p.y), left: p.x > 0.01 };
+    // A full street: the front row stands wider than the back row, so nobody covers a name.
+    const wider = st.circle.length > 6 ? 1 + 0.3 * p.y : 1;
+    return { x: RING.x + RING.rx * p.x * wider, y: RING.y + RING.ry * p.y, k: size * (1 + 0.1 * p.y), left: p.x > 0.01 };
   };
 
   const poseOf = (id) => {
@@ -124,6 +127,8 @@ function Street({ st, dante }) {
           const name = tagName(nameIn(st, id), inside ? 7 : 9);
           const type = inside ? 30 : duel ? 58 : Math.min(46, 30 * place.k + 4);
           const wide = inside ? 118 : name.length * type * 0.56 + 30;
+          const look = lookOf(st, id);
+          const badge = look && !inside ? type * 1.25 : 0; // room for it on the tag
           const x = r?.steps.findIndex((q) => q.id === id && q.target !== 'shield') ?? -1;
           const mark = !inside && x >= 0 && seen.step >= x && !seen.tail;
           const slow = r?.steps[x]?.what === 'slow' && seen.step >= x && !inside;
@@ -138,7 +143,8 @@ function Street({ st, dante }) {
                 </g>
               </g>
               <g className={`hm-tag ${st.phase === 'READY' ? 'hm-later' : ''}`} style={{ animationDelay: `${st.round === 1 ? 2600 : 1100}ms`, transform: `translate(${place.x}px, ${place.y + (inside ? 6 : 12)}px)` }}>
-                <rect x={-wide / 2} width={wide} height={type * 1.25} rx="10" /><text y={type * 0.66} fontSize={fit(name, type, wide - 14)} fill={colorOf(st, id)}>{name}</text>
+                <rect x={-(wide + badge) / 2} width={wide + badge} height={type * 1.25} rx="10" /><text x={badge / 2 - (badge && 5)} y={type * 0.66} fontSize={fit(name, type, wide - 14)} fill={colorOf(st, id)}>{name}</text>
+                <TeamMark look={look} x={-(wide + badge) / 2 + (inside ? 0 : type * 0.68)} y={inside ? -type * 0.5 : type * 0.625} r={type * (inside ? 0.62 : 0.58)} />
               </g>
               {mark && <g transform={`translate(${place.x + (place.left ? 1 : -1) * 58 * place.k} ${place.y - 112 * place.k})`}><g className="hm-pop"><circle r={duel ? 44 : 32} className="hm-nr" /><text className="hm-nr-text" fontSize={duel ? 56 : 42}>{x + 1}</text></g></g>}
               {slow && <text className="hm-slow" x={place.x} y={place.y - 146 * place.k} fontSize={duel ? 90 : 52}>Too slow</text>}
@@ -200,7 +206,7 @@ function Told({ st, r, seen, step, payback }) {
     shield: <>{nr}{a} put up a shield</>,
     slow: <>{nr}{a} was too slow{!r.duel && <> to get {b}</>}</>,
     gone: <>{nr}{a} shot at {b}, already gone</>,
-    stopped: <>{nr}Two left! {a} doesn’t count</>,
+    stopped: <>{nr}{st.next === 'duel' ? 'Two left!' : 'One team left!'} {a} doesn’t count</>,
     miss: <>{nr}{a} missed!</>,
   }[step.what];
 }
@@ -316,7 +322,7 @@ function Rows({ st, order }) {
         return (
           <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
             <span className="hm-nth">{placeOf(st, p)}</span>
-            <b style={{ fontSize: fit(p.name, 44, 420) }}>{p.name}</b>
+            <b style={{ fontSize: fit(p.name, 44, 420) }}><TeamBadge st={st} id={p.id} />{p.name}</b>
             <span className="hm-got">{o ? signed(o.points) : ''}</span>
             <span className="hm-total">{p.score}</span>
           </li>
@@ -347,11 +353,11 @@ function awardsOf(st) {
 }
 function End({ st }) {
   const winners = st.end?.winners ?? [];
-  useEffect(() => { if (winners.length) playWon(0.9); }, []);
-  const title = winners.length ? `${listNames(winners.map((id) => nameIn(st, id)))} ${winners.length > 1 ? 'share it' : 'wins'}` : 'Game over';
+  useEffect(() => { if (winners.length && !endTitle(st)) playWon(0.9); }, []);
+  const title = endTitle(st) ?? (winners.length ? `${listNames(winners.map((id) => nameIn(st, id)))} ${winners.length > 1 ? 'share it' : 'wins'}` : 'Game over');
   return (
     <div className="hm-tv hm-end-tv">
-      <h1 style={{ fontSize: fit(title, 150, 1700), color: winners.length === 1 ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
+      <h1 style={{ fontSize: fit(title, 150, 1700), color: winners.length === 1 && !endTitle(st) ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
       <Rows st={st} />
       <section className="hm-awards">
         <div>

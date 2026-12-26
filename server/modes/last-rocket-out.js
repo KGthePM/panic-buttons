@@ -244,13 +244,13 @@ function endJump(room) {
     closest: j.closest ?? null,
     fooled: j.early.filter((e) => e.fake).map((e) => e.id), // by a burp
   };
-  return landed.length > 1 ? 'SPLASH' : launch(room, landed);
+  return landed.length > 1 && !room.oneTeam(landed) ? 'SPLASH' : launch(room, landed);
 }
 function pay(room, deltas) {
   for (const [id, n] of Object.entries(deltas)) room.players.get(id).score += n;
 }
 
-// winners: one, or more when nobody would jump. They split the top places' points.
+// winners: one, or more when nobody would jump or only one team is left. They split the top places' points.
 function launch(room, winners) {
   const rd = room.roundData;
   const g = room.gameData;
@@ -370,7 +370,7 @@ export const lastRocketOutMode = {
     rd.result = null; // its names and rocks may be theirs
     if (room.activePlayers().length < 2) { room.setPhase('GAME_END'); return; }
     if (!wasAlive || !['JUMP', 'SPLASH'].includes(room.phase)) return;
-    if (rd.alive.length < 2) room.setPhase(launch(room, rd.alive));
+    if (rd.alive.length < 2 || room.oneTeam(rd.alive)) room.setPhase(launch(room, rd.alive));
     // One rock too many now, so this jump starts over. A paused one does anyway.
     else if (room.phase === 'JUMP' && !room.timer.paused) erupt(room);
   },

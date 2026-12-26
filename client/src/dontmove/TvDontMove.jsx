@@ -1,5 +1,6 @@
 // Don't Move on the TV: a street at night, one lane per player, and the Night
 // Watchman at the far end. React says what exists; useFrame moves it.
+import { TeamBadge, TeamMark, endTitle, lookOf } from '../teams/teams.jsx';
 import { useEffect, useRef } from 'react';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
@@ -132,7 +133,8 @@ function Street({ st }) {
           return (
             <g key={id} transform={`translate(24 ${top + lane * (i + 0.5) - h / 2})`} opacity={move.runners[id].out || !playerIn(st, id)?.connected ? 0.45 : 1}>
               <rect width="258" height={h} rx="12" fill={colorOf(st, id)} stroke="#161310" strokeWidth="6" />
-              <text className="dm-name" x="129" y={h / 2} fontSize={fit(name, h * 0.62, 236)}>{name}</text>
+              <text className="dm-name" x="129" y={h / 2} fontSize={fit(name, h * 0.62, lookOf(st, id) ? 180 : 236)}>{name}</text>
+              <TeamMark look={lookOf(st, id)} x={14} y={h / 2} r={Math.min(28, h * 0.5)} />
               {move.runners[id].item && <g key={move.runners[id].item} transform={`translate(232 ${h / 2 - 28}) scale(.93)`}><g className="dm-got"><circle cx="30" cy="30" r="37" fill="#FFFDF5" stroke="#161310" strokeWidth="5" /><Item item={move.runners[id].item} /></g></g>}
             </g>
           );
@@ -267,7 +269,7 @@ function Rows({ st, order = [] }) {
         return (
           <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
             <span className="dm-place">{placeOf(st, p)}</span>
-            <b style={{ fontSize: fit(p.name, 44, 330) }}>{p.name}</b>
+            <b style={{ fontSize: fit(p.name, 44, 330) }}><TeamBadge st={st} id={p.id} />{p.name}</b>
             <span className="dm-extra">{o?.coldFeet && <i>Cold Feet +1</i>}{o?.whistle && <i>Whistle +1</i>}</span>
             <span className="dm-plus">{o ? signed(o.points) : ''}</span>
             <span className="dm-total">{p.score}</span>
@@ -343,11 +345,11 @@ function awardsOf(st) {
 }
 function End({ st }) {
   const winners = st.end?.winners ?? [];
-  useEffect(() => { if (winners.length) playWon(0.9); }, []);
-  const title = winners.length ? `${listNames(winners.map((id) => nameIn(st, id)))} ${winners.length > 1 ? 'share it' : 'wins'}` : 'Game over';
+  useEffect(() => { if (winners.length && !endTitle(st)) playWon(0.9); }, []);
+  const title = endTitle(st) ?? (winners.length ? `${listNames(winners.map((id) => nameIn(st, id)))} ${winners.length > 1 ? 'share it' : 'wins'}` : 'Game over');
   return (
     <div className="dm-tv dm-end-tv">
-      <h1 style={{ fontSize: fit(title, 160, 1700), color: winners.length === 1 ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
+      <h1 style={{ fontSize: fit(title, 160, 1700), color: winners.length === 1 && !endTitle(st) ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
       <Rows st={st} order={st.end?.result?.order} />
       <section className="dm-awards">
         <div>

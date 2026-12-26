@@ -1,6 +1,7 @@
 // Last Rocket Out on the TV: a lake of lava seen from the shore, everyone on
 // their rock, and a rocket on the far side. React says what exists; useFrame
 // moves the astronauts.
+import { TeamBadge, TeamMark, endTitle, lookOf } from '../teams/teams.jsx';
 import { useEffect, useRef } from 'react';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
@@ -137,13 +138,16 @@ function Lake({ st }) {
         {shore ? <path className={`rk-ground ${st.phase === 'SPLASH' ? 'gone' : ''}`} d={`M-10 ${H + 10} V${NEAR - 22} L220 ${NEAR - 34} L520 ${NEAR - 24} L860 ${NEAR - 36} L1240 ${NEAR - 26} L1600 ${NEAR - 38} L1930 ${NEAR - 22} V${H + 10} Z`} />
           : <g clipPath="url(#rk-deep)">{row.map((id) => <g key={id} ref={refs(slabs, id, 'g')}><Rock taken /></g>)}</g>}
         {row.map((id) => {
-          const name = tagName(nameIn(st, id));
+          const look = lookOf(st, id);
+          const name = tagName(nameIn(st, id), look ? 7 : undefined);
+          const badge = look ? tag * 1.2 : 0; // room for it on the tag
           return (
             <g key={id} opacity={playerIn(st, id)?.connected ? 1 : 0.5}>
               <g clipPath="url(#rk-surface)"><g ref={refs(people, id, 'g')}><g ref={refs(people, id, 'body')} className="rk-crouch"><Astronaut color={colorOf(st, id)} /></g></g></g>
               <g ref={refs(people, id, 'tag')} className="rk-tag">
                 <rect x={-wide / 2} width={wide} height={tag * 1.25} rx="12" />
-                <text y={tag * 0.66} fontSize={fit(name, tag, wide - 18)} fill={colorOf(st, id)}>{name}</text>
+                <text x={badge / 2} y={tag * 0.66} fontSize={fit(name, tag, wide - 18 - badge)} fill={colorOf(st, id)}>{name}</text>
+                <TeamMark look={look} x={-wide / 2 + tag * 0.68} y={tag * 0.625 + 8} r={tag * 0.56} />
                 {s.late[id] && jumping && <text className="rk-slipped" y={-24} fontSize={Math.min(60, wide * 0.28)}>Slipped!</text>}
               </g>
             </g>
@@ -276,7 +280,7 @@ function Rows({ st, order }) {
         return (
           <li key={p.id} style={{ '--pc': colorOf(st, p.id) }}>
             <span className="rk-place">{placeOf(st, p)}</span>
-            <b style={{ fontSize: fit(p.name, 44, 420) }}>{p.name}</b>
+            <b style={{ fontSize: fit(p.name, 44, 420) }}><TeamBadge st={st} id={p.id} />{p.name}</b>
             <span className="rk-plus">{o ? signed(o.points) : ''}</span>
             <span className="rk-total">{p.score}</span>
           </li>
@@ -306,12 +310,12 @@ function awardsOf(st) {
 }
 function End({ st }) {
   const winners = st.end?.winners ?? [];
-  useEffect(() => { if (winners.length) playWon(0.9); }, []);
-  const title = winners.length ? `${listNames(winners.map((id) => nameIn(st, id)))} ${winners.length > 1 ? 'share it' : 'wins'}` : 'Game over';
+  useEffect(() => { if (winners.length && !endTitle(st)) playWon(0.9); }, []);
+  const title = endTitle(st) ?? (winners.length ? `${listNames(winners.map((id) => nameIn(st, id)))} ${winners.length > 1 ? 'share it' : 'wins'}` : 'Game over');
   return (
     <div className="rk-tv rk-end-tv">
       <svg className="rk-scene" viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><Stars /></svg>
-      <h1 style={{ fontSize: fit(title, 150, 1700), color: winners.length === 1 ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
+      <h1 style={{ fontSize: fit(title, 150, 1700), color: winners.length === 1 && !endTitle(st) ? colorOf(st, winners[0]) : undefined }}>{title}</h1>
       <Rows st={st} />
       <section className="rk-awards">
         <div>

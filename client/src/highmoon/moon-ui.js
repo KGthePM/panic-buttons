@@ -1,5 +1,6 @@
 // High Moon words shared by the TV and the phones.
 import { listNames, nameIn } from '../words.js';
+import { sharedTeam } from '../teams/teams.jsx';
 
 export const bountyTitle = (st) => `bounty ${st.round} of ${st.bounties}`;
 
@@ -14,6 +15,7 @@ export const winnersOf = (st) => (st.order ?? []).filter((o) => o.place === 1).m
 export function rideTitle(st) {
   const ids = winnersOf(st);
   if (!ids.length) return 'Nobody left';
+  if (sharedTeam(st, ids)) return `${sharedTeam(st, ids)} gets the cow!`;
   return `${listNames(ids.map((id) => nameIn(st, id)))} ${ids.length > 1 ? 'share the cow' : 'gets the cow'}!`;
 }
 

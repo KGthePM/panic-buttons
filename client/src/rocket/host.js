@@ -57,7 +57,7 @@ export function shoreMoment({ round, runs }, rnd = Math.random) {
 export function launchMoment({ order, result, slipped = [], last = null }, { said = [] } = {}, rnd = Math.random) {
   const winners = (order ?? []).filter((o) => o.place === 1).map((o) => o.id);
   if (!winners.length) return null;
-  if (winners.length > 1) return 'launch-shared';
+  if (winners.length > 1) return result ? null : 'launch-shared'; // with a result it's a team that made it, and they did jump
   const [w] = winners;
   const about = [];
   if (result && !result.final) about.push('launch-free');

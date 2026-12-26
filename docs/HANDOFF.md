@@ -16,12 +16,21 @@ Updated Dec 25, 2026. Start here in a new chat. Update this file at the end of e
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
-## Next: people play Total Panic, then Team Panic
+## Next: people play Total Panic and Team Panic
 Everything agreed, and the order, is in `PLAN-total-panic.md`:
 1. **Total Panic,** the tournament: **built Dec 25** (0.7.0), not played by people yet. The defaults chosen while building are in the plan.
-2. **Team Panic,** teams.
+2. **Team Panic,** teams: **built Dec 25** (0.8.0), not played by people yet. The defaults are in the plan too.
 3. Host lines for both.
 4. A vote for the next game.
+
+**To find out by playing Team Panic**
+- [ ] Can everybody see who is with whom, on the TV and in the heat of the moment on a phone? Does anybody hit a teammate by accident?
+- [ ] Is it fun that you can hit them at all?
+- [ ] Captains: is picking on the phones fun or slow? Is Humans vs Bots a fair fight?
+- [ ] Do games end too soon now that they stop with one team left (Hot Wire, High Moon, Last Rocket Out)?
+- [ ] Total Panic with teams: is 5 extra for the winning team right?
+- [ ] Hot Wire with 10 players took over 9 minutes with bots (Dec 25). Too long, mostly in a tournament? Fewer lives would be the easy fix.
+- [ ] Is the truce in Mayday clear, or should it be left out with teams?
 
 **To find out by playing Total Panic**
 - [ ] Are the points fair: does first place run away with it, does the double last game decide too much?
@@ -32,7 +41,7 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 ## Prompt for the next chat
 
 ```
-Read docs/HANDOFF.md and docs/PLAN-total-panic.md. Here's how Total Panic went: <feedback>. Fix that, then build step 2, Team Panic, and stop so I can play it.
+Read docs/HANDOFF.md and docs/PLAN-total-panic.md. Here's how Team Panic and Total Panic went: <feedback>. Fix that, then write the script for step 3, the host lines, and stop so I can read it.
 ```
 
 **Still waiting:** hosts for Mayday, with Miles Overdue (recipe in `GAME-HOSTS.md`), and how the backyard test of camping mode and the first night with bar mode went.
