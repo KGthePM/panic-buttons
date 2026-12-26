@@ -14,7 +14,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **Phase 3 done Dec 26: playable, for everybody.** **Waits for people to play it.** Phase 4: the station is in, the hosts are recorded and wait for the owner's pick | `SPEC-ugga-ugga.md` |
-| **This UFO Will Blow** (co-op, name pending) | **Spec draft 2, Dec 26.** The owner loves the mockup, Phase 1 is next | `SPEC-ufo.md` |
+| **This UFO Will Blow** (co-op) | **Spec draft 2, Dec 26.** The owner loves the mockup, Phase 1 is next | `SPEC-ufo.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -75,11 +75,12 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Do people know what to do without an explanation?
 
 ### The UFO game
-**Spec draft 2 (Dec 26): `SPEC-ufo.md`. The owner loves the three rounds, nothing is built in the game yet.** Working name: This UFO Will Blow.
+**Spec draft 2 (Dec 26): `SPEC-ufo.md`. The owner loves the three rounds, nothing is built in the game yet.** The name is the owner's: This UFO Will Blow.
 - **In short:** co-op for 3 to 10. Round 1, every phone is a machine and you flick parts to each other until they fit the engine. Round 2, everybody's hand is on the TV: hold the lid while somebody reaches in. Round 3, everybody is a rocket or crew, and you fly the ship home.
 - **A playable mockup** of all three rounds is in the owner's helper files, `ufo/three-rounds.html`. The owner: "awesome! I love them, teamwork and interactive are great".
 - **Turned down:** charades with a puppet on the TV. No acting things out, and people have to get it in a few seconds.
-- **To decide:** three small questions in section 10 of the spec. They don't block Phase 1, except the clock carrying over.
+- **The owner's own first spec** turned up on Dec 26. The best of it is in: the DO NOT PRESS button, the vent, everybody pressing on "1" at the end, the driveway. The box at the top of the spec says what was left out and why.
+- **To decide:** does the clock carry over between rounds? Suggested: yes.
 - **Next:** Phase 1, the repair line. The prompt is in section 11.
 
 ## Still to hear: Total Panic and Team Panic
@@ -105,6 +106,11 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 - [ ] Is Full too long for one evening?
 
 ## Prompt for the next chat
+
+**The UFO game, Phase 1:**
+```
+New mode: This UFO Will Blow (co-op). Read docs/HANDOFF.md, docs/SPEC-ufo.md and docs/BUILD-LOG.md first, and open the mockup named in the spec. Then do Phase 1 only, following its prompt in section 11 of the spec. The clock carries over between rounds: <yes / no>.
+```
 
 **Ugga Ugga, after playing it:**
 ```
