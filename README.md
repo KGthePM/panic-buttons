@@ -96,7 +96,7 @@ Tuned from the host's phone, or with a mouse on the TV: point at the radio and i
 
 Still playing after midnight? Then the DJs get a little more honest.
 
-**AM** is songs about panic buttons: the theme song, Panic Rock (an anthem), Panic Proof (disco) and Big Red Button (a shanty). Nobody talks over them. A game always starts on FM, so its hosts get their say.
+**AM** is songs about panic buttons: the theme song, Panic Rock (an anthem), Don't Press Me (a telenovela), Panic Proof (disco) and Big Red Button (a shanty). Nobody talks over them. A game always starts on FM, so its hosts get their say.
 
 ## More ways to play
 

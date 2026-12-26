@@ -2,6 +2,9 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.15.0 (2026-12-26)
+- **A love song on AM:** Don't Press Me, a telenovela ballad about someone and the button they can never have. Phones in the air, please.
+
 ## 0.14.0 (2026-12-26)
 - **Two new songs on AM:** Panic Rock, an anthem with Grandma and a zapper, and Big Red Button, a shanty for the whole room. Somebody presses it.
 
