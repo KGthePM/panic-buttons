@@ -2,6 +2,9 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.16.0 (2026-12-26)
+- **A dance on AM:** Panic Slide. The DJ calls the moves and the whole room does them, until he forgets them. Push the coffee table aside first.
+
 ## 0.15.0 (2026-12-26)
 - **A love song on AM:** Don't Press Me, a telenovela ballad about someone and the button they can never have. Phones in the air, please.
 
