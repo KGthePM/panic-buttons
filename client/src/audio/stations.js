@@ -16,6 +16,7 @@ export const STATIONS = [
   { id: 'panic-buttons', band: 'am', freq: 580, name: 'Panic Buttons', kind: 'The theme song', file: 'panic-buttons-song.mp3' },
   { id: 'panic-rock', band: 'am', freq: 880, name: 'Panic Rock', kind: 'Rock, with Grandma', file: 'panic-rock-song.mp3' },
   { id: 'dont-press-me', band: 'am', freq: 970, name: "Don't Press Me", kind: 'A forbidden love', file: 'dont-press-me-song.mp3' },
+  { id: 'panic-slide', band: 'am', freq: 1180, name: 'Panic Slide', kind: 'Everybody up!', file: 'panic-slide-song.mp3' },
   { id: 'panic-proof', band: 'am', freq: 1300, name: 'Panic Proof', kind: 'Disco for survivors', file: 'panic-proof-song.mp3' },
   { id: 'big-red-button', band: 'am', freq: 1660, name: 'Big Red Button', kind: 'A shanty. Sorry, Dave', file: 'big-red-button-song.mp3' },
 ];
@@ -30,7 +31,7 @@ export function nextTo(band, id, step = 1) {
 
 export const DIALS = {
   fm: { from: 86, to: 110, marks: [88, 96, 104] },
-  am: { from: 540, to: 1700, marks: [740, 1130, 1480] },
+  am: { from: 540, to: 1700, marks: [740, 1430] },
 };
 export const dialPct = (band, freq) => ((freq - DIALS[band].from) / (DIALS[band].to - DIALS[band].from)) * 100;
 export const freqText = (s) => (s.band === 'fm' ? s.freq.toFixed(1) : String(s.freq));
