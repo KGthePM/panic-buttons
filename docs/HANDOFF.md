@@ -53,6 +53,7 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **The art** is in `client/src/ugga/figures.jsx`. The T. rex carries a red handbag that isn't hers, for Brenda's story.
 - **Not checked:** sounds by ear, real phones, a pause on the new screens, the ending where everybody gets home, the TV with 3 players.
 - **Decided by the owner (Dec 26):** the station is Primal FM, with its own loop, and the hosts are Professor Nigel Fossil and Brenda the T. rex. Phase 4 can start with the script. The loop is still to be made: the game plays Heavy Boots until it's there.
+- **The owner tried Phase 3 on Dec 26:** "it looks great!!" Not played with a group yet, as far as we know. **Next chat:** the owner brings the song (most likely the Primal FM loop). Put it in as the game's station, then the Phase 4 script.
 
 **From building Phase 2** (details in the build log)
 - **Tuned with the simulation only:** an average tribe gets home 73 to 82% of the time on Chase, and nobody has played it. The bots' skill is a guess. **If people go extinct every time, play Stroll,** and then turn down `NEAR.miss` and `bite` in `server/modes/ugga-ugga.js`.
