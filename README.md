@@ -82,10 +82,11 @@ Everything they say is also on the screen, so it works in a loud room. Had enoug
 
 Tuned from the host's phone, or with a mouse on the TV: point at the radio and it turns into its own controls.
 
-**FM** has eight stations, with their own DJs, their own callers and a story that goes on one part at a time.
+**FM** has nine stations. All but the newest have their own DJs, their own callers and a story that goes on one part at a time.
 
 | Station | | On air |
 |---|---|---|
+| **Primal FM** | 86.5 | Music from before music. Drums and bones, and nobody at the microphone yet. |
 | **Cold Sweat** | 88.1 | Two retired bomb experts called Lefty. Each says he's the real one. |
 | **Tick Tock FM** | 91.5 | Miles Overdue is on his way to the beach. He has been for a while. |
 | **Last Call Lounge** | 94.3 | Ruby Nightcap, strong drinks, and a boat that used to be Lily's. |

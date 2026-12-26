@@ -5,6 +5,7 @@
 // `freq` is its place on the dial (FM 86 to 110, AM 540 to 1700), `kind` tells the
 // host what to expect. AM songs follow each other in the order of this list.
 export const STATIONS = [
+  { id: 'primal', band: 'fm', freq: 86.5, name: 'Primal FM', kind: 'Drums and bones', file: 'music-j-loop.mp3' },
   { id: 'cold-sweat', band: 'fm', freq: 88.1, name: 'Cold Sweat', kind: 'Tense groove', file: 'music-a-loop.mp3' },
   { id: 'tick-tock', band: 'fm', freq: 91.5, name: 'Tick Tock FM', kind: 'Steady suspense', file: 'music-b-loop.mp3' },
   { id: 'last-call', band: 'fm', freq: 94.3, name: 'Last Call Lounge', kind: 'Dark, slow lounge', file: 'music-c-loop.mp3' },

@@ -13,7 +13,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
-| **Ugga Ugga** (dinosaur co-op) | **Phase 3 done Dec 26: playable, for everybody.** **Waits for people to play it,** then Phase 4 (hosts, station) | `SPEC-ugga-ugga.md` |
+| **Ugga Ugga** (dinosaur co-op) | **Phase 3 done Dec 26: playable, for everybody.** **Waits for people to play it.** Phase 4: the station is in, the script waits for the owner | `SPEC-ugga-ugga.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -28,7 +28,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
-4. **Ugga Ugga,** the dinosaur co-op game (below). Phases 1 to 3 built Dec 26. **Next: people play it,** then Phase 4 (hosts, station, Lily's welcome).
+4. **Ugga Ugga,** the dinosaur co-op game (below). Phases 1 to 3 built Dec 26. The station is in (0.17.0). **Next: the owner cuts lines in the script for Phase 4,** then the audition. People playing it can happen any time.
 5. **The UFO game** (below): the owner wants to work on it after the Ugga Ugga spec.
 
 ### Hot Wire: to find out by playing it
@@ -47,13 +47,14 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **The boulder** needs exactly the right number of hands, and only the Boss knows how many. Pushing hides your word buttons.
 - **The T. rex grabs people.** They keep yelling from its mouth. Everybody has one throw per game: a rock to free a friend, or meat to buy time.
 - **No phone motion, people only,** `crew` in the mode.
-- **Everything but the hosts is in:** rules, art, sounds, awards, all endings, Total Panic (Full is seven games) and Team Panic. The station is Heavy Boots for now.
+- **Everything but the hosts is in:** rules, art, sounds, awards, all endings, Total Panic (Full is seven games) and Team Panic. The station is Primal FM.
 - **To play it:** pick it like any other game. No bots, except in a dev room.
-- **It still needs a version number** and lines in `CHANGELOG.md`. Panic Slide (0.16.0) was unfinished in the same folder, so this commit left both files alone. Players only get an update when the number goes up.
+- **Version 0.17.0** (Dec 26): the game and its station. Not pushed yet, so players aren't offered it.
 - **The art** is in `client/src/ugga/figures.jsx`. The T. rex carries a red handbag that isn't hers, for Brenda's story.
 - **Not checked:** sounds by ear, real phones, a pause on the new screens, the ending where everybody gets home, the TV with 3 players.
-- **Decided by the owner (Dec 26):** the station is Primal FM, with its own loop, and the hosts are Professor Nigel Fossil and Brenda the T. rex. Phase 4 can start with the script. The loop is still to be made: the game plays Heavy Boots until it's there.
-- **The owner tried Phase 3 on Dec 26:** "it looks great!!" Not played with a group yet, as far as we know. **Next chat:** the owner brings the song (most likely the Primal FM loop). Put it in as the game's station, then the Phase 4 script.
+- **Decided by the owner (Dec 26):** the station is Primal FM, with its own loop, and the hosts are Professor Nigel Fossil and Brenda the T. rex. **The loop is in** (`music-j-loop.mp3`, instrumental). Primal FM has no DJ yet: the station is silent between songs until Nigel's lines are recorded, and `radio.test.mjs` leaves it out until then.
+- **The script is written (draft 1, Dec 26), nothing is recorded.** 54 lines for the game, 15 for Primal FM, and Lily's welcome with seven games. The bag is Nigel's, and his glasses are in it. Next: the owner cuts lines, then the recordings and the audition page.
+- **The owner tried Phase 3 on Dec 26:** "it looks great!!" Not played with a group yet, as far as we know.
 
 **From building Phase 2** (details in the build log)
 - **Tuned with the simulation only:** an average tribe gets home 73 to 82% of the time on Chase, and nobody has played it. The bots' skill is a guess. **If people go extinct every time, play Stroll,** and then turn down `NEAR.miss` and `bite` in `server/modes/ugga-ugga.js`.

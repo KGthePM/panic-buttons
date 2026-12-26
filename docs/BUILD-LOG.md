@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-12-26: Primal FM, version 0.17.0
+
+**Done:** Ugga Ugga has its own station, Primal FM (86.5), with the owner's loop. The version covers the game itself too, which had no number yet.
+- **The loop:** the song had 4 seconds of silence at the start and a fade at the end. It's cut from its first beat to its last hit (122 seconds, 61 bars at 120 BPM), and the tail of that hit rings on over the start. 1.4 dB softer, so nothing clips.
+- **No DJ yet:** a station without recordings just plays music. `radio.test.mjs` leaves Primal FM out of the DJ check until its lines are recorded: take that out then.
+- **Phase 4:** the script for Nigel and Brenda is written, and waits for the owner. Nothing is recorded or built.
+
+**Checked:** `npm test`, 455 pass. In Chrome: the station on the game list, once around the loop, and in a game with six bots. Not checked: the loop by ear.
+
 ## 2026-12-26: Ugga Ugga, Phase 3
 
 **Done:** the real game. It's in the game list for everybody, on the TV and the host's phone, and Full in Total Panic now has seven games.

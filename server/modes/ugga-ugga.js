@@ -634,7 +634,7 @@ const newLeg = (ids) => ({
 export const uggaUggaMode = {
   id: 'ugga-ugga',
   name: 'Ugga Ugga',
-  music: 'heavy-boots',
+  music: 'primal',
   minPlayers: 3,
   maxPlayers: 10,
   bots: false, // it's all about yelling at each other, so people only (dev rooms still get bots)

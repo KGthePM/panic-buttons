@@ -288,7 +288,7 @@ Creatures get 3 seconds more. Growls get the time in the table.
 - **The seventh game:** the TV's game list is built for six (two rows of three). Full becomes 7 games. Lily's long welcome says "Six games" and has to be recorded again, and the README and landing page say six too.
 
 ### Radio station
-A new one: **Primal FM,** 86.5 (name approved Dec 26). Drums, bones and grunting: "music from before music". Other names: Rock Bottom, The Big Beat. The owner makes or picks the loop. Until then the game plays Heavy Boots.
+A new one: **Primal FM,** 86.5 (name approved Dec 26). Drums, bones and grunting: "music from before music". Other names: Rock Bottom, The Big Beat. **The owner's loop is in since Dec 26.**
 
 **During a leg** the music is low and never changes when a growl or danger comes, so it gives nothing away.
 

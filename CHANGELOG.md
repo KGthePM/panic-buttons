@@ -2,6 +2,10 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.17.0 (2026-12-26)
+- **A new game: Ugga Ugga,** for 3 to 10 players. Space cavemen run home with a T. rex behind them. You see the danger, somebody else has the button, and the only way to tell them is to yell in caveman. Everybody gets home together, or gets eaten together.
+- **A new station on FM:** Primal FM, 86.5. Music from before music.
+
 ## 0.16.0 (2026-12-26)
 - **A dance on AM:** Panic Slide. The DJ calls the moves and the whole room does them, until he forgets them. Push the coffee table aside first.
 
