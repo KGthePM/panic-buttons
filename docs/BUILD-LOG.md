@@ -2,6 +2,34 @@
 
 Newest first.
 
+## 2026-12-26: This UFO Will Blow, Phase 1
+
+**Done:** the repair line is playable from the lobby to a simple end screen, with 3 to 10 players. Only in dev rooms, so no new version number.
+- **Everything from section 3 of the spec:** six machines, the table by player count, the swap halfway, bombs, the vent, and parts that each need something different.
+- **The clock** (section 2) starts at 75 seconds. What's left is kept for the next round (the owner: it carries over). There's no next round yet, so the end screen shows it.
+- **Bots** work every machine, in dev rooms only.
+- **Somebody drops out:** after 3 seconds their machines go to the others and their parts move along.
+- **Code:** `server/modes/ufo.js` (all rules, numbers at the top), `client/src/ufo/` (`ufo-state.js` is the logic without a screen).
+
+**Chosen on the way**
+- **The order of the works is free.** Hammer first or oven first, both are fine. The first three parts use every machine there is, later ones can be shorter.
+- **The engine shows 2 to 4 places,** by player count. A finished part that's already waiting gets the next free place, so work is never wasted.
+- **Too many waiting** means more than 4 next to the one you're on. The oldest unfinished part falls. Finished parts never fall, and nothing falls on somebody who's holding the vent.
+- **New lumps keep coming,** more than needed, first to whoever has the least to do.
+- **One bomb at a time,** and never first to whoever has the airlock.
+- **Burnt** undoes everything on that part. Letting go too early only starts the oven over.
+- **The oven is timed on the phone,** so slow wifi burns nothing.
+- **Total Panic** in a dev room: 2 points each if it's fixed, 0 for a boom. Stars come in Phase 4. Station: Sugar Rush for now.
+- **Older tests** counted the games in a dev room with a fixed number. They now count the list.
+
+**Fixed after looking at it in Chrome:** the vent card stayed up over "The engine runs!", the airlock's lever was cut off, the fifth machine hid behind the oven on short phones, the drill's handle sat under the small icons, and some hints were too small to read.
+
+**Checked:** `npm test`, 496 pass. In Chrome, a phone played with real gestures and bots as the rest, with 3, 5, 6, 7 and 10 players on five screen sizes: all six machines, a swap, bombs, the vent, a win. One loss, with the bots paused. No page errors. In a simulation an average crew of bots fixes it 95 to 100% of the time, with 21 to 42 seconds left. **The bots' skill is a guess.**
+
+**Not checked:** real phones, real people, two real phones in one round, sounds by ear, a pause on these screens in the browser.
+
+**To test with people:** build and restart the server (that closes open rooms). On the TV: move the mouse, crown, "Dev mode". Everybody joins, pick This UFO Will Blow, smash the button. Each round writes a ⏱ line to the server log.
+
 ## 2026-12-26: hosts for Ugga Ugga, version 0.18.0
 **Why:** Phase 4 of the spec. The owner kept all of the first script, picked the voices, and wanted the third voice as Nigel's dad, calling to check on him.
 **Done**

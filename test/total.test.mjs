@@ -245,7 +245,7 @@ for (const [count, seed] of [[3, 1], [6, 2], [8, 3], [10, 4]]) {
     const kai = room.players.get(room.hostId);
     kai.bot = true; kai.socketId = null; // plays along by itself
     go(room, { length: 'full' });
-    assert.equal(room.total.lineup.length, count > 8 ? 5 : 7);
+    assert.equal(room.total.lineup.length, Object.values(modes).filter((m) => m.maxPlayers >= count).length);
     assert.ok(room.total.lineup.includes('ugga-ugga'));
     const played = [];
     for (let i = 0; room.phase !== 'CHAMPION'; i += 1) {

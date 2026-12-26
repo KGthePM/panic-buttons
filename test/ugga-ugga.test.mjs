@@ -148,7 +148,7 @@ test('a game that isn’t finished (devOnly): only a dev room can pick it, also 
   room.openTotal();
   room.setTotal({ length: 'full', how: 'pick', toggle: 'ugga-ugga' });
   assert.deepEqual(room.total.picked, []);
-  assert.equal(pub({ room }).tour.setup.sizes.full, Object.keys(modes).length - 1);
+  assert.equal(pub({ room }).tour.setup.sizes.full, Object.values(modes).filter((m) => !m.devOnly).length - 1);
   room.dev = true;
   room.setTotal({ toggle: 'ugga-ugga' });
   assert.deepEqual(room.total.picked, ['ugga-ugga']);

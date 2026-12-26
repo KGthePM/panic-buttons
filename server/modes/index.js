@@ -7,5 +7,6 @@ import { maydayMode } from './mayday.js';
 import { lastRocketOutMode } from './last-rocket-out.js';
 import { highMoonMode } from './high-moon.js';
 import { uggaUggaMode } from './ugga-ugga.js';
+import { ufoMode } from './ufo.js';
 
-export const modes = { [hotWireMode.id]: hotWireMode, [sewerSlapMode.id]: sewerSlapMode, [dontMoveMode.id]: dontMoveMode, [maydayMode.id]: maydayMode, [lastRocketOutMode.id]: lastRocketOutMode, [highMoonMode.id]: highMoonMode, [uggaUggaMode.id]: uggaUggaMode };
+export const modes = { [hotWireMode.id]: hotWireMode, [sewerSlapMode.id]: sewerSlapMode, [dontMoveMode.id]: dontMoveMode, [maydayMode.id]: maydayMode, [lastRocketOutMode.id]: lastRocketOutMode, [highMoonMode.id]: highMoonMode, [uggaUggaMode.id]: uggaUggaMode, [ufoMode.id]: ufoMode };

@@ -14,7 +14,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
-| **This UFO Will Blow** (co-op) | **Spec draft 2, Dec 26.** The owner loves the mockup, Phase 1 is next | `SPEC-ufo.md` |
+| **This UFO Will Blow** (co-op) | **Phase 1 done Dec 26: round 1 is playable, in dev rooms only.** Try it with people, then Phase 2 | `SPEC-ufo.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -30,7 +30,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: people play it.**
-5. **The UFO game** (below): spec draft 2 written Dec 26, the owner loves the rounds. **Next: Phase 1.**
+5. **The UFO game** (below): Phase 1 built Dec 26. **Next: try round 1 with people, then Phase 2.**
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -77,13 +77,24 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Do people know what to do without an explanation?
 
 ### The UFO game
-**Spec draft 2 (Dec 26): `SPEC-ufo.md`. The owner loves the rounds, nothing is built in the game yet.** The name is the owner's: This UFO Will Blow.
+**Phase 1 built Dec 26: round 1, the repair line, in dev rooms only. The spec is `SPEC-ufo.md`, and the owner loves the rounds.** The name is the owner's: This UFO Will Blow.
 - **In short:** co-op for 3 to 10. Round 1, every phone is a machine and you flick parts to each other until they fit the engine. Round 2, everybody's hand is on the TV: hold the lid while somebody reaches in. Round 3, you read somebody the rule for their part while somebody else reads you yours, with the clues on the TV. Round 4, everybody is a rocket or crew, and you fly the ship home.
 - **A playable mockup** of all four rounds is in the owner's helper files, `ufo/rounds.html`. The owner: "awesome! I love them, teamwork and interactive are great".
 - **Turned down:** charades with a puppet on the TV. No acting things out, and people have to get it in a few seconds.
 - **The owner's own first spec** turned up on Dec 26. The best of it is in: reading pages to each other (round 3), the DO NOT PRESS button, the vent, everybody pressing on "1" at the end, the driveway. The box at the top of the spec says what was left out and why.
-- **To decide:** does the clock carry over between rounds? Suggested: yes.
-- **Next:** Phase 1, the repair line. The prompt is in section 12.
+- **Decided Dec 26:** the clock carries over between rounds. `gameData.clock` holds what's left, `CLOCK.added` is the 65 seconds a new round gets.
+- **The code:** `server/modes/ufo.js` and `client/src/ufo/`. What was chosen while building is in the build log.
+- **Next:** Phase 2, all hands. The prompt is below.
+
+**To try it:** build, restart the server, then on the TV: crown, "Dev mode", everybody joins, pick it. Bots can fill up, but they play well: leave them out if there are enough people.
+
+**To find out by playing round 1**
+- [ ] Do people get it without an explanation? Do they yell for each other's machines?
+- [ ] Is it too easy? Bots fix it with 21 to 42 seconds left, and that time carries over. Read the ⏱ lines, then change `CLOCK` or the repairs needed (`needFor`).
+- [ ] Does flicking hit the right person, with five or six machines at the top?
+- [ ] Is the swap funny or annoying? Whoever leaves the engine keeps its finished parts and has to flick them on.
+- [ ] Do bombs and the vent stand out enough, and are two machines at once too much with 3 or 4 players?
+- [ ] Are the sounds right? Nobody has heard them yet.
 
 ## Still to hear: Total Panic and Team Panic
 Everything agreed, and the order, is in `PLAN-total-panic.md`:
@@ -109,9 +120,9 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
-**The UFO game, Phase 1:**
+**The UFO game, Phase 2:**
 ```
-New mode: This UFO Will Blow (co-op). Read docs/HANDOFF.md, docs/SPEC-ufo.md and docs/BUILD-LOG.md first, and open the mockup named in the spec. Then do Phase 1 only, following its prompt in section 12 of the spec. The clock carries over between rounds: <yes / no>.
+Phase 2 of This UFO Will Blow. Read docs/HANDOFF.md, docs/SPEC-ufo.md and docs/BUILD-LOG.md first, and open the mockup. Then do Phase 2 only, following its prompt in section 12 of the spec. Trying round 1 went like this: <feedback, or: not tried yet>.
 ```
 
 **Ugga Ugga, after playing it:**
@@ -311,7 +322,7 @@ All seven games are built. Last Rocket Out and High Moon get their real test tog
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 455 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 496 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

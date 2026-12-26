@@ -30,6 +30,10 @@ import PhoneUgga from './ugga/PhoneUgga.jsx';
 import TvUgga, { CraterLobby } from './ugga/TvUgga.jsx';
 import { listenUgga } from './ugga/events.js';
 import { howToUgga, uggaTitle } from './ugga/ugga-ui.js';
+import PhoneUfo from './ufo/PhoneUfo.jsx';
+import TvUfo from './ufo/TvUfo.jsx';
+import { listenUfo } from './ufo/events.js';
+import { howToFix, ufoTitle } from './ufo/ufo-ui.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -131,6 +135,20 @@ export const GAMES = [
     crew: { won: 'Home!', all: 'the whole tribe', lost: 'Extinct.' },
     title: (st) => (st.phase === 'INTRO' ? 'Ugga Ugga' : `Ugga Ugga, ${uggaTitle(st)}`),
     skipLabel: (st) => (st.phase === 'LEG' ? 'End this leg' : 'Skip ahead'),
+  },
+  {
+    id: 'ufo', name: 'This UFO Will Blow', range: '3 to 10 players', dev: true,
+    tag: 'Your phone is a machine. Fix the ship together before it blows.',
+    icon: icon('M18 26 Q20 8 32 8 Q44 8 46 26 Q60 29 60 36 Q60 46 32 46 Q4 46 4 36 Q4 29 18 26 Z M14 49 L21 50 L15 61 H7 Z M29 51 H35 V62 H29 Z M43 50 L50 49 L57 61 H49 Z', <g className="cut"><path d="M20 28 Q32 33 44 28" /></g>),
+    Phone: PhoneUfo,
+    Tv: TvUfo,
+    listen: listenUfo,
+    howTo: howToFix,
+    crew: { won: 'It runs!', all: 'the whole crew', lost: 'The ship blew up.' },
+    title: (st) => `This UFO Will Blow, ${ufoTitle(st)}`,
+    // Parts wait right next to the crown, so it takes a hold.
+    holdRemote: (st) => st.phase === 'REPAIR',
+    skipLabel: (st) => (st.phase === 'REPAIR' ? 'Call it fixed' : 'Skip ahead'),
   },
 ];
 export const gamesFor = (st) => GAMES.filter((g) => !g.dev || st?.dev);

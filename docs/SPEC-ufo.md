@@ -4,7 +4,7 @@ A co-op mode for the action pack. You've been abducted, and one of you pressed t
 
 Lines marked **[default]** are choices the owner can change. All numbers are first guesses until people have tried them. **Build phases**, with one prompt per build session, are the last section.
 
-> **Status, Dec 26, 2026: draft 2. The owner loves the rounds. Nothing is built in the game yet.**
+> **Status, Dec 26, 2026: draft 2. The owner loves the rounds. Phase 1 is built** (round 1, dev rooms only). What was chosen while building is in `BUILD-LOG.md`.
 >
 > **Decided by the owner**
 > 1. Co-op like Mayday, inspired by the co-op bomb game *Bombanana!*, with aliens and a UFO. We take the spirit only: our own puzzles, art and names.
@@ -12,6 +12,7 @@ Lines marked **[default]** are choices the owner can change. All numbers are fir
 > 3. The phones and the TV are the tools, like Jackbox.
 > 4. **The repair line, all hands, fly it home.** They played a mockup of all three: "awesome! I love them, teamwork and interactive are great".
 > 5. **Start the ship, the round where you read to each other.** It comes from their own first spec: "that's not wordy that's communication". So few words means short rules, not silence.
+> 6. **The clock carries over between rounds.**
 >
 > **Turned down:** draft 1, with charades through a puppet on the TV. It was hard to see how you play. **Nothing gets acted out, in any form,** and every round has to be clear in a few seconds.
 >
@@ -43,7 +44,7 @@ Those two are about **telling** somebody what you see. Here three of the four ro
 ## 2. The clock
 
 - **One big clock on the TV,** in every round. At zero the ship blows and the game is over.
-- It starts at **75 seconds. Every new round adds 65,** so time saved early helps later **[default]**.
+- It starts at **75 seconds. Every new round adds 65,** so time saved early helps later. The owner: yes, it carries over.
 - Mistakes cost seconds, and the TV says what happened, never who: "BURNT! -3".
 - The last 15 seconds are red and tick out loud.
 - It stands still in the rests, and while a host finishes a joke.
@@ -227,9 +228,6 @@ Nobody talks during a round. The intro, the rests and the end carry the story.
 - **The cow.** She says "moo", and the computer translates, at length.
 
 ## 11. Open questions
-
-**For the owner**
-1. Is one clock that carries over right, or should every round start fresh?
 
 **Settled by the owner's first spec:** the name stays This UFO Will Blow, and the game ends with everybody pressing together.
 
