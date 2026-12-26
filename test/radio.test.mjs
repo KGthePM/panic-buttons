@@ -169,7 +169,7 @@ test('a game without a music line is silent until the host picks something', () 
 test('every station has DJ lines, and every recording is on the list', () => {
   const clips = JSON.parse(readFileSync(new URL('../client/src/audio/dj-clips.json', import.meta.url)));
   const script = JSON.parse(readFileSync(new URL('../scripts/dj_script.json', import.meta.url)));
-  const voiced = onBand('fm').filter((s) => s.id !== 'primal'); // AM has no DJs, and Primal FM's aren't recorded yet
+  const voiced = onBand('fm'); // AM has no DJs
   assert.deepEqual(Object.keys(clips).sort(), voiced.map((s) => s.id).sort());
   for (const s of voiced) {
     const count = script.stations[s.id].length + script.stories[s.id].length + script.late[s.id].length;

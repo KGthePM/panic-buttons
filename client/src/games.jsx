@@ -129,7 +129,7 @@ export const GAMES = [
     listen: listenUgga,
     howTo: howToUgga,
     crew: { won: 'Home!', all: 'the whole tribe', lost: 'Extinct.' },
-    title: (st) => `Ugga Ugga, ${uggaTitle(st)}`,
+    title: (st) => (st.phase === 'INTRO' ? 'Ugga Ugga' : `Ugga Ugga, ${uggaTitle(st)}`),
     skipLabel: (st) => (st.phase === 'LEG' ? 'End this leg' : 'Skip ahead'),
   },
 ];

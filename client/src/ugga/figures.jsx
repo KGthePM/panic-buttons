@@ -96,7 +96,7 @@ export const MOUTH = { x: -92, y: -446 }; // where people fly in and out
 const REX = '#3F9B74';
 const REX_DARK = '#2A6E52';
 const SUIT = '#F3E4C6';
-export function Rex({ how = 'run', eaten = [], face = 'grin' }) {
+export function Rex({ how = 'run', eaten = [], face = 'grin', nigel = false, bag = true }) {
   const leg = <><path d="M-62 -40 Q-60 -110 4 -104 Q70 -96 60 -20 Q50 40 14 84 L-34 78 Q-56 20 -62 -40 Z" fill={SUIT} /><path d="M-38 62 L20 74" stroke="#E5662B" strokeWidth="13" /><path d="M-34 84 Q-46 128 -34 138 H70 Q86 118 58 108 L14 90 Z" fill={REX} /><path d="M36 138 L40 122 M54 138 L58 122 M18 138 L22 122" strokeWidth="5" /></>;
   const teeth = (x0, n, y, up) => <path d={Array.from({ length: n }, (_, i) => `M${x0 + i * 25} ${y} l12 ${up ? -23 : 25} l12 ${up ? 23 : -25} Z`).join(' ')} fill="#FFFDF5" strokeWidth="5" />;
   return (
@@ -126,6 +126,7 @@ export function Rex({ how = 'run', eaten = [], face = 'grin' }) {
                 : <><circle cx="-246" cy="-600" r="29" fill="#FFE27A" strokeWidth="7" /><circle cx="-236" cy="-596" r="11" fill={INK} stroke="none" /><path d="M-288 -634 L-212 -618" strokeWidth="13" /></>}
           {/* people hang out over the lower half */}
           {eaten.map((p, i) => <g key={p.id ?? i} transform={`translate(${-70 - i * 74} -348) scale(.92)`}><g className="ug-stuck" style={{ animationDelay: `${-i * 0.37}s` }}><Caveman {...p} how="eaten" /></g></g>)}
+          {nigel && <g transform={`translate(${-70 - eaten.length * 74} -400) scale(1.15)`}><g className="ug-stuck"><NigelHead /></g></g>}
           <g transform="translate(-262 -424)"><g className="ug-jaw">
             <path d="M-34 -8 Q-10 6 24 4 L206 14 Q230 24 222 48 Q210 70 170 70 L30 66 Q-40 60 -58 14 Z" fill={REX} />
             <g transform="translate(0 0)">{teeth(66, 6, 8, true)}</g>
@@ -137,7 +138,7 @@ export function Rex({ how = 'run', eaten = [], face = 'grin' }) {
         </g>
         {/* the tiny arm, and the bag */}
         <g transform="translate(-216 -330)"><g className="ug-tiny">
-          <g transform="translate(58 30)"><g className="ug-bag"><path d="M-22 8 Q-20 -26 4 -26 Q26 -26 26 8" fill="none" strokeWidth="7" /><path d="M-34 6 H38 L46 62 H-42 Z" fill="#E8434B" strokeWidth="7" /><path d="M-36 26 H40" strokeWidth="5" /><circle cx="2" cy="28" r="7" fill="#FFC61A" strokeWidth="5" /></g></g>
+          {bag && <g transform="translate(58 30)"><g className="ug-bag"><Handbag /></g></g>}
           <path d="M-14 -20 Q20 -26 40 -6 L34 24 Q4 26 -16 16 Z" fill={SUIT} strokeWidth="7" /><path d="M34 -12 L30 24" stroke="#E5662B" strokeWidth="8" />
           <path d="M40 -4 Q58 -4 66 6 M37 14 Q52 18 60 26" strokeWidth="17" fill="none" /><path d="M40 -4 Q58 -4 66 6 M37 14 Q52 18 60 26" stroke={REX} strokeWidth="6" fill="none" />
         </g></g>
@@ -146,6 +147,32 @@ export function Rex({ how = 'run', eaten = [], face = 'grin' }) {
     </g>
   );
 }
+
+const Handbag = () => <><path d="M-22 8 Q-20 -26 4 -26 Q26 -26 26 8" fill="none" strokeWidth="7" /><path d="M-34 6 H38 L46 62 H-42 Z" fill="#E8434B" strokeWidth="7" /><path d="M-36 26 H40" strokeWidth="5" /><circle cx="2" cy="28" r="7" fill="#FFC61A" strokeWidth="5" /></>;
+
+// ---------- Professor Nigel Fossil, who films all this from a bush ----------
+// His chin at 0,0. A sun hat in space, and binoculars, because his glasses are in the bag.
+const NigelHead = ({ glasses = false }) => (
+  <g {...line} strokeWidth="5">
+    <path d="M-36 -62 Q-40 2 0 6 Q42 2 38 -62 Z" fill="#F0BE98" />
+    <path d="M-37 -46 q-13 5 -7 24 l11 3 Z M39 -46 q13 5 7 24 l-11 3 Z" fill="#E9E9F0" strokeWidth="4" />
+    <path d="M-8 -8 Q1 -2 11 -8" strokeWidth="4" fill="none" />
+    <path d="M-27 -11 Q-16 -25 1 -18 Q18 -25 29 -11 Q14 -8 1 -13 Q-12 -8 -27 -11 Z" fill="#FFFDF5" strokeWidth="3.5" />
+    <ellipse cx="1" cy="-24" rx="7" ry="6" fill="#E39A74" strokeWidth="3.5" />
+    {glasses ? <><circle cx="-15" cy="-39" r="14" fill="#FFFDF5" strokeWidth="4.5" /><circle cx="18" cy="-39" r="14" fill="#FFFDF5" strokeWidth="4.5" /><g fill={INK} stroke="none"><circle cx="-12" cy="-38" r="5" /><circle cx="21" cy="-38" r="5" /></g></>
+      : <><path d="M-4 -40 H8" strokeWidth="9" /><g fill="#8C9299" strokeWidth="4"><circle cx="-15" cy="-39" r="14" /><circle cx="18" cy="-39" r="14" /></g><g fill={GLASS} strokeWidth="3"><circle cx="-15" cy="-39" r="8.5" /><circle cx="18" cy="-39" r="8.5" /></g></>}
+    <path d="M-36 -64 Q-36 -106 1 -108 Q38 -106 38 -64 Z" fill="#D9C08A" /><path d="M-36 -74 Q1 -84 38 -74" stroke="#8A6A3A" strokeWidth="7" fill="none" /><path d="M-62 -54 Q-44 -72 1 -72 Q46 -72 64 -54 Q30 -62 1 -62 Q-28 -62 -62 -54 Z" fill="#E9D3A0" /><path d="M1 -108 V-116" strokeWidth="7" />
+  </g>
+);
+// Feet at 0,0, about 220 tall. talks: he bobs. bag: he has it back, and his glasses on.
+export const NigelBush = ({ talks = false, bag = false }) => (
+  <g {...line} className={`ug-nigel ${talks ? 'talks' : ''}`}>
+    <g className="ug-nigel-head" transform="translate(4 -88) scale(1.15)"><g><NigelHead glasses={bag} /></g></g>
+    <path d="M-92 0 Q-116 -40 -76 -56 Q-78 -92 -38 -80 Q-18 -104 8 -76 Q40 -104 60 -72 Q100 -80 92 -46 Q118 -22 90 0 Z" fill="#5E8F3C" />
+    <path d="M-58 -26 q14 -14 28 0 M-6 -46 q14 -14 28 0 M34 -22 q14 -14 28 0" stroke="#3E6427" fill="none" />
+    {bag && <g transform="translate(74 -58) scale(.8)"><Handbag /></g>}
+  </g>
+);
 
 // ---------- what's in the way: one picture each, 200 x 200, the middle at 0,0 ----------
 const PIC = {

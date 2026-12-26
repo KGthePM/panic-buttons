@@ -17,6 +17,7 @@ import * as moon from '../client/src/highmoon/host.js';
 import * as rocket from '../client/src/rocket/host.js';
 import * as sewer from '../client/src/sewer/host.js';
 import * as mayday from '../client/src/mayday/host.js';
+import * as ugga from '../client/src/ugga/host.js';
 import { justDealt } from '../client/src/mayday/mayday-state.js';
 import { CHURN, FAKE_MS } from '../server/engine/quick-tap.js';
 import { replayAt } from '../client/src/highmoon/moon-state.js';
@@ -555,6 +556,79 @@ test('Sewer Slap: the intro, a break that waits, and a round that never does', (
 });
 
 // ---------- Mayday ----------
+test('Ugga Ugga: what a rest, the headcount and the end are worth', () => {
+  const rest = (more, said, rnd = 0.4) => ugga.restMoment({ round: 2, grabbed: ['a'], ...more }, said, () => rnd);
+  assert.equal(rest({ round: 1 }), null, 'the intro was just now');
+  assert.equal(rest({}).moment, 'dusk');
+  assert.equal(rest({ round: 3 }).moment, 'night');
+  assert.equal(rest({ grabbed: ['a', 'b', 'a'], seen: { freed: 1 } }).moment, 'twice');
+  assert.equal(rest({ seen: { freed: 1, nose: 2 } }).moment, 'freed');
+  assert.equal(rest({ seen: { freed: 1, nose: 2 } }, ['freed']).moment, 'nose', 'each once a game');
+  assert.equal(rest({ last: { wrong: 4, over: 0 } }).moment, 'wrong-words');
+  assert.equal(rest({ last: { wrong: 3, over: 1 } }).moment, 'dusk');
+  assert.equal(rest({ grabbed: [] }).moment, 'nobody-yet');
+  assert.equal(rest({ mouth: 2 }).moment, 'mouth-two');
+  assert.equal(rest({ mouth: 1 }).moment, 'mouth');
+
+  const home = (more, rnd = 0.5) => ugga.homeMoment({ outcome: 'home', round: 3, grabbed: ['a'], ...more }, () => rnd);
+  assert.equal(home({}), 'home');
+  assert.equal(home({ grabbed: [] }), 'home-untouched');
+  assert.equal(home({ missing: 2 }), 'missing');
+  assert.equal(home({ missing: 1 }, 0.3), 'missing-one');
+  assert.equal(home({ missing: 1 }, 0.1), 'missing-nigel');
+  assert.equal(home({ outcome: 'extinct', round: 1 }), 'extinct-early');
+  assert.equal(home({ outcome: 'extinct' }), 'extinct');
+  assert.equal(home({ outcome: null }), null);
+
+  const end = (more, rnd = 0.5) => ugga.endMoment({ outcome: 'home', stats: {}, ...more }, () => rnd);
+  assert.equal(end({ outcome: 'extinct' }).moment, 'museum');
+  assert.equal(end({}, 0.05).moment, 'bag');
+  assert.equal(end({ told: true }, 0.05).moment, 'bag-phone');
+  assert.equal(end({ missing: 1 }, 0.05), null);
+  assert.equal(end({}), null);
+  assert.deepEqual(end({ stats: { a: { calls: 9, inside: 9_000, tooMany: 2, bonks: 2 }, b: {} } }).only, [0, 1, 2, 3]);
+  assert.deepEqual(end({ stats: { a: { calls: 9 }, b: { calls: 9 }, c: { bonks: 2 } } }).only, [3], 'nobody is the one when two are');
+});
+
+test('Ugga Ugga: the lines fit the game', () => {
+  const clips = CLIPS['ugga-ugga'];
+  const text = (moment, i) => clips[moment][i].turns.map((t) => t.text).join(' ');
+  for (const [i, about] of [/yelled so well/, /in my mouth/, /pushed when nobody/, /hitting my nose/].entries()) assert.match(text('tribe', i), about);
+  // While somebody is in her mouth, only Nigel can talk clearly.
+  const muffled = ['mouth', 'mouth-two', 'missing', 'missing-one', 'missing-nigel', 'extinct', 'extinct-nigel', 'extinct-early'];
+  for (const moment of muffled) for (const { turns } of clips[moment]) for (const t of turns) assert.notEqual(t.who, 'Brenda', `${moment}: ${t.text}`);
+  // A leg like that, with somebody in there: the one line picked is his too.
+  for (const about of [{ grabbed: ['a', 'a'] }, { last: { wrong: 0, over: 2 } }, { last: { wrong: 4, over: 0 } }]) {
+    const { moment, only } = ugga.restMoment({ round: 2, mouth: 1, grabbed: ['a'], ...about }, [], () => 0.1);
+    assert.ok(clips[moment][only].turns.every((t) => t.who === 'Nigel Fossil'), moment);
+  }
+  // He puts his glasses on after her third turn.
+  assert.match(clips.bag[0].turns[3].text, /Oh\. Hello/);
+});
+
+test('Ugga Ugga: the intro, a rest that waits, and a leg that never does', () => {
+  const room = make({ game: 'ugga-ugga' });
+  room.startGame();
+  assert.equal(room.phase, 'INTRO');
+  assert.doesNotThrow(() => { room.publicSnapshot(); room.mode.privateView(room, room.seats()[0].id); });
+  room.removePlayer(room.seats()[3].id);
+  assert.equal(room.phase, 'INTRO');
+  room.hostSkip();
+  assert.equal(room.phase, 'REST');
+  hostTalks(room, { phase: 'REST', round: 1, ms: 14_000 });
+  assert.equal(left(room), 14_000);
+  room.hostSkip();
+  assert.equal(room.phase, 'LEG');
+  const { endsAt } = room.timer;
+  hostTalks(room, { phase: 'LEG', round: 1, ms: 90_000 });
+  assert.equal(room.timer.endsAt, endsAt);
+  const small = make({ game: 'ugga-ugga' });
+  small.startGame();
+  for (const p of small.seats().slice(1)) small.removePlayer(p.id);
+  assert.equal(small.phase, 'GAME_END');
+  assert.doesNotThrow(() => small.publicSnapshot());
+});
+
 test('Mayday: what a calm, the finale and the end are worth', () => {
   const calm = (more, said, rnd = 0.1) => mayday.calmMoment({ round: 2, from: 40, ...more }, said, () => rnd);
   assert.equal(calm({ round: 1, from: undefined }), null, 'the intro was just now');

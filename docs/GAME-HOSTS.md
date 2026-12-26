@@ -94,5 +94,13 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **A phase that waits for a punchline has no fixed length.** The slot machine worked out its start from the end of the calm. Now the server says when it started (`dealtAt`).
 - `client/src/mayday/host.js` and `useHost.js` are now the shortest example.
 
+## What Ugga Ugga added (done Dec 26)
+- **One prop carries the whole story.** Brenda's handbag was drawn before there was a script. It's Nigel's, his glasses and his phone are in it, and every joke follows from that.
+- **Two hosts who can't understand each other.** He only hears roaring. The players hear both, so they know more than either of them.
+- **A phone in the bag brings guests in.** That's how Nigel's dad came along, after the owner picked the voices: a voice that's too good to drop can become somebody new.
+- **Mouth full means mouth full.** Brenda only has clear lines when nobody is in there. A test checks it.
+- **Make room for the caption** when you draw the screens: it covered names on the wall and the museum's sign.
+- **Pocket TTS** for new characters: `"engine": "pocket"` in `dj_script.json`. `render_djs.py` leaves those recordings alone, because it can't make them. Record a few takes, turn them back into text to find the bad ones, then listen. It reads some words oddly ("Hiya", and "Tall." on its own), so change the spelling or the line.
+
 ## Next
-All six games have hosts.
+All seven games have hosts.

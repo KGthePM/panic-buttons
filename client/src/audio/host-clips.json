@@ -12102,12 +12102,12 @@
    {
     "file": "lobby-open-1.mp3",
     "dj": "Lily",
-    "s": 19.93,
+    "s": 20.74,
     "turns": [
      {
-      "at": 0.0,
+      "at": 0,
       "who": "Lily",
-      "text": "Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? Six games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!"
+      "text": "Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? Seven games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!"
      }
     ]
    },
@@ -14808,6 +14808,1134 @@
       "at": 11.57,
       "who": "The Speaking Clock",
       "text": "I'll say nine. And I'll be there at ten."
+     }
+    ]
+   }
+  ]
+ },
+ "ugga-ugga": {
+  "intro": [
+   {
+    "file": "ugga-ugga-intro-1.mp3",
+    "dj": "Nigel Fossil",
+    "s": 21.47,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Shh. I'm Professor Nigel Fossil, and I'm in a bush. Before us, a wild tribe, far from home. When one of them sees a danger, it yells the word. Somebody else has the button for that word. They tap it, and everybody lives. It's beautiful. It's also extremely loud."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-intro-2.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 15.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "The tribe must run home to its cave. Behind it, the deadliest killer on this moon."
+     },
+     {
+      "at": 6.29,
+      "who": "Brenda",
+      "text": "Hiya! Is this anybody's bag?"
+     },
+     {
+      "at": 8.94,
+      "who": "Nigel Fossil",
+      "text": "See a danger, yell the word. Somebody else has the button."
+     },
+     {
+      "at": 13.56,
+      "who": "Brenda",
+      "text": "It's quite a nice bag!"
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-intro-3.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 18.0,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "You yell the word, and somebody else taps it. But a boulder needs exactly the right number of hands, and only the Boss knows how many. I've studied this tribe for years. I have never seen it count."
+     },
+     {
+      "at": 13.42,
+      "who": "Brenda",
+      "text": "I'd help. But, you know. The arms."
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "ugga-ugga-intro-again-1.mp3",
+    "dj": "Nigel Fossil",
+    "s": 8.05,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "The tribe is back. Same path. Same dinosaur. In science, we call this a choice."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-intro-again-2.mp3",
+    "dj": "Brenda and Nigel Fossil",
+    "s": 8.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "They're back! I knew it! You don't come back for nothing!"
+     },
+     {
+      "at": 4.3,
+      "who": "Nigel Fossil",
+      "text": "Hear that roar? Pure hatred."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-intro-again-3.mp3",
+    "dj": "Brenda and Nigel Fossil",
+    "s": 10.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "I think I came on a bit strong last time. So this time, I'm going to smile. With all of them."
+     },
+     {
+      "at": 7.74,
+      "who": "Nigel Fossil",
+      "text": "Good heavens. The teeth."
+     }
+    ]
+   }
+  ],
+  "dusk": [
+   {
+    "file": "ugga-ugga-dusk-1.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 11.89,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "I've lost my bag. My glasses are in it. So from here on, the facts may be a little soft."
+     },
+     {
+      "at": 7.22,
+      "who": "Brenda",
+      "text": "What sort of bag?"
+     },
+     {
+      "at": 8.39,
+      "who": "Nigel Fossil",
+      "text": "There it is again. That terrible roar."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-dusk-2.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 9.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "The T. rex. A cold-blooded killer. It lays forty eggs, and forgets every birthday."
+     },
+     {
+      "at": 7.31,
+      "who": "Brenda",
+      "text": "I have never missed a birthday in my life."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-dusk-3.mp3",
+    "dj": "Sebastian Smooth, on the phone and Brenda",
+    "s": 10.45,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "Brenda, darling. Never chase. Let them come to you."
+     },
+     {
+      "at": 3.83,
+      "who": "Brenda",
+      "text": "I tried that. I stood in a field for a million years."
+     },
+     {
+      "at": 8.35,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "And?"
+     },
+     {
+      "at": 9.35,
+      "who": "Brenda",
+      "text": "It snowed."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-dusk-4.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 6.9,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "I shall now speak to the tribe, in its own language. Ugga. Ugga."
+     },
+     {
+      "at": 4.87,
+      "who": "Brenda",
+      "text": "Well, there's no need for that."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-dusk-5.mp3",
+    "dj": "Nigel Fossil",
+    "s": 8.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "I've moved to a closer bush. I told the crew it was for science. There is no crew. They left on Tuesday."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-dusk-6.mp3",
+    "dj": "Brenda and Nigel's dad, on the phone",
+    "s": 6.84,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "There's a phone ringing in this bag. Hello?"
+     },
+     {
+      "at": 3.17,
+      "who": "Nigel's dad, on the phone",
+      "text": "It's your father."
+     },
+     {
+      "at": 4.1,
+      "who": "Brenda",
+      "text": "My father's a fossil."
+     },
+     {
+      "at": 5.5,
+      "who": "Nigel's dad, on the phone",
+      "text": "Yes. Speaking."
+     }
+    ]
+   }
+  ],
+  "night": [
+   {
+    "file": "ugga-ugga-night-1.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 5.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "I'm so close now, I can hear its stomach."
+     },
+     {
+      "at": 2.88,
+      "who": "Brenda",
+      "text": "That's my phone."
+     },
+     {
+      "at": 4.06,
+      "who": "Nigel Fossil",
+      "text": "Magnificent."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-night-2.mp3",
+    "dj": "Sebastian Smooth, on the phone and Brenda",
+    "s": 7.63,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "Did you wear the perfume I sent you?"
+     },
+     {
+      "at": 2.65,
+      "who": "Brenda",
+      "text": "All of it."
+     },
+     {
+      "at": 3.49,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "And?"
+     },
+     {
+      "at": 4.49,
+      "who": "Brenda",
+      "text": "They ran faster."
+     },
+     {
+      "at": 5.74,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "... They always do."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-night-3.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 6.5,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "This bush is warm. And it's breathing."
+     },
+     {
+      "at": 3.23,
+      "who": "Brenda",
+      "text": "That's my leg, love."
+     },
+     {
+      "at": 4.63,
+      "who": "Nigel Fossil",
+      "text": "What a well-spoken bush."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-night-4.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 7.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Somewhere out there is my bag. My glasses. My mother's sandwich."
+     },
+     {
+      "at": 5.12,
+      "who": "Brenda",
+      "text": "... It was a lovely sandwich."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-night-5.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 7.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Look at those tiny arms. Science believes they're only for decoration."
+     },
+     {
+      "at": 4.95,
+      "who": "Brenda",
+      "text": "They're for hugs. Short ones."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-night-6.mp3",
+    "dj": "Brenda",
+    "s": 9.3,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "Everybody always runs. So I mostly see backs. You've all got lovely backs. But just once, I'd like to see a face."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-night-7.mp3",
+    "dj": "Brenda and Nigel's dad, on the phone",
+    "s": 8.99,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "Hello, somebody's bag?"
+     },
+     {
+      "at": 1.54,
+      "who": "Nigel's dad, on the phone",
+      "text": "Who's this? Where's my son?"
+     },
+     {
+      "at": 3.28,
+      "who": "Brenda",
+      "text": "What does he look like?"
+     },
+     {
+      "at": 4.51,
+      "who": "Nigel's dad, on the phone",
+      "text": "Like a man who'd sit in a bush."
+     },
+     {
+      "at": 6.24,
+      "who": "Brenda",
+      "text": "... No. Haven't seen him."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-night-8.mp3",
+    "dj": "Nigel's dad, on the phone and Brenda",
+    "s": 5.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel's dad, on the phone",
+      "text": "Has he eaten his sandwich? His mother wants to know."
+     },
+     {
+      "at": 2.95,
+      "who": "Brenda",
+      "text": "... It's been eaten."
+     },
+     {
+      "at": 4.58,
+      "who": "Nigel's dad, on the phone",
+      "text": "Good lad."
+     }
+    ]
+   }
+  ],
+  "mouth": [
+   {
+    "file": "ugga-ugga-mouth-1.mp3",
+    "dj": "Brenda, mouth full",
+    "s": 4.0,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda, mouth full",
+      "text": "Stop wriggling! I'm not eating you! I'm giving you a lift!"
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-mouth-2.mp3",
+    "dj": "Nigel Fossil and Brenda, mouth full",
+    "s": 5.98,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "And now, it chews."
+     },
+     {
+      "at": 2.39,
+      "who": "Brenda, mouth full",
+      "text": "I'm talking!"
+     },
+     {
+      "at": 3.52,
+      "who": "Nigel Fossil",
+      "text": "It chews, and it chews."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-mouth-3.mp3",
+    "dj": "Sebastian Smooth, on the phone and Brenda, mouth full",
+    "s": 5.98,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "Brenda, I can't understand a word. Have you got somebody in your mouth?"
+     },
+     {
+      "at": 4.59,
+      "who": "Brenda, mouth full",
+      "text": "... No."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-mouth-4.mp3",
+    "dj": "Nigel's dad, on the phone and Brenda, mouth full",
+    "s": 6.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel's dad, on the phone",
+      "text": "Have you got your mouth full?"
+     },
+     {
+      "at": 1.23,
+      "who": "Brenda, mouth full",
+      "text": "It's not food! It's a person!"
+     },
+     {
+      "at": 4.03,
+      "who": "Nigel's dad, on the phone",
+      "text": "Well, finish them, and ring me back."
+     }
+    ]
+   }
+  ],
+  "mouth-two": [
+   {
+    "file": "ugga-ugga-mouth-two-1.mp3",
+    "dj": "Brenda, mouth full",
+    "s": 5.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda, mouth full",
+      "text": "It's getting busy in here! It's like a party! Nobody's dancing yet."
+     }
+    ]
+   }
+  ],
+  "twice": [
+   {
+    "file": "ugga-ugga-twice-1.mp3",
+    "dj": "Brenda",
+    "s": 6.77,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "I got the same one twice! I'm not saying I have a favorite. I'm saying I'd know that taste anywhere."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-twice-2.mp3",
+    "dj": "Nigel Fossil",
+    "s": 5.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "One of you keeps going back into the mouth. In nature, we call that renting."
+     }
+    ]
+   }
+  ],
+  "nose": [
+   {
+    "file": "ugga-ugga-nose-1.mp3",
+    "dj": "Brenda",
+    "s": 5.72,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "Somebody threw a rock at my nose. I've kept it. Nobody's ever given me anything before."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-nose-2.mp3",
+    "dj": "Brenda and Sebastian Smooth, on the phone",
+    "s": 6.97,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "They threw a rock at me, Sebastian. Is that a no?"
+     },
+     {
+      "at": 3.34,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "It's a maybe, darling. A no would be a boulder."
+     }
+    ]
+   }
+  ],
+  "rolled": [
+   {
+    "file": "ugga-ugga-rolled-1.mp3",
+    "dj": "Brenda and Sebastian Smooth, on the phone",
+    "s": 7.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "Sebastian? They hit me with a boulder."
+     },
+     {
+      "at": 2.8,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "How big?"
+     },
+     {
+      "at": 4.04,
+      "who": "Brenda",
+      "text": "Big."
+     },
+     {
+      "at": 4.61,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "Oh, they're serious about you."
+     }
+    ]
+   }
+  ],
+  "freed": [
+   {
+    "file": "ugga-ugga-freed-1.mp3",
+    "dj": "Brenda and Nigel Fossil",
+    "s": 7.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "They came back for their friend. With a rock. Nobody's ever thrown a rock for me."
+     },
+     {
+      "at": 5.53,
+      "who": "Nigel Fossil",
+      "text": "It howls for its lost dinner."
+     }
+    ]
+   }
+  ],
+  "meat": [
+   {
+    "file": "ugga-ugga-meat-1.mp3",
+    "dj": "Brenda",
+    "s": 5.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "They cooked for me! Well. They threw it. But they threw it at me!"
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-meat-2.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 6.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Never feed a dinosaur. Feed it once, and it follows you home."
+     },
+     {
+      "at": 4.76,
+      "who": "Brenda",
+      "text": "I was going that way anyway!"
+     }
+    ]
+   }
+  ],
+  "stamped": [
+   {
+    "file": "ugga-ugga-stamped-1.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 6.66,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "The tribe could not agree on a number. So the dinosaur has removed the rock."
+     },
+     {
+      "at": 4.78,
+      "who": "Brenda",
+      "text": "It was in everybody's way!"
+     }
+    ]
+   }
+  ],
+  "too-many": [
+   {
+    "file": "ugga-ugga-too-many-1.mp3",
+    "dj": "Nigel Fossil",
+    "s": 8.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "The Boss yelled, one more. Everybody went. I've seen ants do this. The ants had a meeting first."
+     }
+    ]
+   }
+  ],
+  "wrong-words": [
+   {
+    "file": "ugga-ugga-wrong-words-1.mp3",
+    "dj": "Nigel Fossil",
+    "s": 7.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Tonight, the tribe invented language. It has now used every word, except the right one."
+     }
+    ]
+   }
+  ],
+  "nobody-yet": [
+   {
+    "file": "ugga-ugga-nobody-yet-1.mp3",
+    "dj": "Nigel Fossil",
+    "s": 7.47,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "So far, nobody has been eaten. I don't want to complain. But I came a very long way."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-nobody-yet-2.mp3",
+    "dj": "Brenda",
+    "s": 6.03,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "They're so fast! They're so healthy! I'm so proud of them! Come here!"
+     }
+    ]
+   }
+  ],
+  "home": [
+   {
+    "file": "ugga-ugga-home-1.mp3",
+    "dj": "Brenda and Nigel Fossil",
+    "s": 9.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "They're all in. That's nice. ... I'll just hang on to the bag, then."
+     },
+     {
+      "at": 4.61,
+      "who": "Nigel Fossil",
+      "text": "The monster plans its revenge."
+     },
+     {
+      "at": 6.64,
+      "who": "Brenda",
+      "text": "I'll try again tomorrow. I'll bring a cake."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-home-2.mp3",
+    "dj": "Nigel Fossil",
+    "s": 9.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Every single one of them, safely home. I've never seen that before. Mind you, I haven't got my glasses. That may have been sheep."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-home-3.mp3",
+    "dj": "Sebastian Smooth, on the phone and Brenda",
+    "s": 7.5,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "Did they invite you in, darling?"
+     },
+     {
+      "at": 2.56,
+      "who": "Brenda",
+      "text": "They're all pretending to be asleep."
+     },
+     {
+      "at": 4.46,
+      "who": "Sebastian Smooth, on the phone",
+      "text": "So they know you're there. That's a start."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-home-4.mp3",
+    "dj": "Nigel's dad, on the phone and Brenda",
+    "s": 8.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel's dad, on the phone",
+      "text": "Everybody got home? How lovely. My son never comes home. He lives in a bush."
+     },
+     {
+      "at": 5.46,
+      "who": "Brenda",
+      "text": "Is he happy?"
+     },
+     {
+      "at": 6.47,
+      "who": "Nigel's dad, on the phone",
+      "text": "... Do you know, I've never asked."
+     }
+    ]
+   }
+  ],
+  "home-untouched": [
+   {
+    "file": "ugga-ugga-home-untouched-1.mp3",
+    "dj": "Nigel Fossil and Brenda",
+    "s": 7.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Nobody was eaten. Not one. I've made a whole film about people shouting, and going indoors."
+     },
+     {
+      "at": 6.77,
+      "who": "Brenda",
+      "text": "I'd watch it."
+     }
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "file": "ugga-ugga-missing-1.mp3",
+    "dj": "Brenda, mouth full",
+    "s": 5.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda, mouth full",
+      "text": "They went in without you! Never mind. You can stay at mine. Do you like soup?"
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-missing-2.mp3",
+    "dj": "Nigel Fossil and Brenda, mouth full",
+    "s": 6.27,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Let us remember the fallen. Gone, but not forgotten."
+     },
+     {
+      "at": 3.65,
+      "who": "Brenda, mouth full",
+      "text": "They're right here! They're waving!"
+     }
+    ]
+   }
+  ],
+  "missing-one": [
+   {
+    "file": "ugga-ugga-missing-one-1.mp3",
+    "dj": "Nigel Fossil and Brenda, mouth full",
+    "s": 7.71,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "The tribe is home. Soon it will count itself, and get a different number every time."
+     },
+     {
+      "at": 5.9,
+      "who": "Brenda, mouth full",
+      "text": "I'll drop this one off in the morning!"
+     }
+    ]
+   }
+  ],
+  "missing-nigel": [
+   {
+    "file": "ugga-ugga-missing-nigel-1.mp3",
+    "dj": "Nigel Fossil, in the mouth",
+    "s": 8.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil, in the mouth",
+      "text": "And so, the film maker joins the food chain. It's warm in here. It's roomy. And somebody is standing on my foot."
+     }
+    ]
+   }
+  ],
+  "extinct": [
+   {
+    "file": "ugga-ugga-extinct-1.mp3",
+    "dj": "Nigel Fossil and Brenda, mouth full",
+    "s": 9.06,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "And so the tribe is gone forever. Wiped out, by..."
+     },
+     {
+      "at": 3.81,
+      "who": "Brenda, mouth full",
+      "text": "They're all in here! They're having a lovely time!"
+     },
+     {
+      "at": 6.96,
+      "who": "Nigel Fossil",
+      "text": "... by the cold."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-extinct-2.mp3",
+    "dj": "Brenda, mouth full",
+    "s": 6.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda, mouth full",
+      "text": "Right! I've got all of you now! So. Whose bag is it? ... Hello?"
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-extinct-3.mp3",
+    "dj": "Nigel's dad, on the phone and Brenda, mouth full",
+    "s": 5.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel's dad, on the phone",
+      "text": "What's all that screaming?"
+     },
+     {
+      "at": 1.31,
+      "who": "Brenda, mouth full",
+      "text": "I've got people round!"
+     },
+     {
+      "at": 2.82,
+      "who": "Nigel's dad, on the phone",
+      "text": "How nice. How many?"
+     },
+     {
+      "at": 4.67,
+      "who": "Brenda, mouth full",
+      "text": "All of them!"
+     }
+    ]
+   }
+  ],
+  "extinct-nigel": [
+   {
+    "file": "ugga-ugga-extinct-nigel-1.mp3",
+    "dj": "Nigel Fossil, in the mouth",
+    "s": 11.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil, in the mouth",
+      "text": "Professor Nigel Fossil, reporting from the inside. The tribe is alive. Everybody is saying the same thing. I yelled it. I yelled it. You never listen."
+     }
+    ]
+   }
+  ],
+  "extinct-early": [
+   {
+    "file": "ugga-ugga-extinct-early-1.mp3",
+    "dj": "Nigel Fossil",
+    "s": 5.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Extinct. On the first day. I hadn't even taken the lens cap off."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-extinct-early-2.mp3",
+    "dj": "Brenda, mouth full",
+    "s": 2.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda, mouth full",
+      "text": "That was quick! I'd only just put my hat on!"
+     }
+    ]
+   }
+  ],
+  "museum": [
+   {
+    "file": "ugga-ugga-museum-1.mp3",
+    "dj": "Nigel Fossil",
+    "s": 7.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "Many years later, they're in a museum. I wrote the sign myself. I still haven't found my glasses."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-museum-2.mp3",
+    "dj": "Brenda",
+    "s": 5.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "I come here every week to see them. I always bring the bag. Just in case."
+     }
+    ]
+   }
+  ],
+  "tribe": [
+   {
+    "file": "ugga-ugga-tribe-1.mp3",
+    "dj": "Nigel Fossil",
+    "s": 5.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "One of you yelled so well that I've named a bird after you. It's a very annoying bird."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-tribe-2.mp3",
+    "dj": "Brenda",
+    "s": 5.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "One of you was in my mouth for ages. You left a sock. I've put it in the bag."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-tribe-3.mp3",
+    "dj": "Nigel Fossil",
+    "s": 5.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "One of you always pushed when nobody asked. You'll go far. Please do."
+     }
+    ]
+   },
+   {
+    "file": "ugga-ugga-tribe-4.mp3",
+    "dj": "Brenda",
+    "s": 6.77,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "Whoever keeps hitting my nose, you've got a wonderful arm. I'm not jealous. ... I'm a bit jealous."
+     }
+    ]
+   }
+  ],
+  "bag": [
+   {
+    "file": "ugga-ugga-bag-1.mp3",
+    "dj": "Brenda and Nigel Fossil",
+    "s": 17.29,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brenda",
+      "text": "Excuse me. You, in the bush. Is this your bag?"
+     },
+     {
+      "at": 4.94,
+      "who": "Nigel Fossil",
+      "text": "My bag! My glasses!"
+     },
+     {
+      "at": 7.65,
+      "who": "Brenda",
+      "text": "Go on, then. Put them on."
+     },
+     {
+      "at": 9.61,
+      "who": "Nigel Fossil",
+      "text": "... Oh. Hello."
+     },
+     {
+      "at": 12.48,
+      "who": "Brenda",
+      "text": "Hello."
+     },
+     {
+      "at": 13.21,
+      "who": "Nigel Fossil",
+      "text": "You've got something in your teeth."
+     },
+     {
+      "at": 15.31,
+      "who": "Brenda",
+      "text": "... That's your sandwich."
+     }
+    ]
+   }
+  ],
+  "bag-phone": [
+   {
+    "file": "ugga-ugga-bag-phone-1.mp3",
+    "dj": "Nigel Fossil and Nigel's dad, on the phone",
+    "s": 11.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel Fossil",
+      "text": "My phone! Forty missed calls! Hello, Father."
+     },
+     {
+      "at": 3.95,
+      "who": "Nigel's dad, on the phone",
+      "text": "Nigel. Are you still in that bush?"
+     },
+     {
+      "at": 6.49,
+      "who": "Nigel Fossil",
+      "text": "I've met somebody."
+     },
+     {
+      "at": 7.97,
+      "who": "Nigel's dad, on the phone",
+      "text": "At last. What's she like?"
+     },
+     {
+      "at": 9.89,
+      "who": "Nigel Fossil",
+      "text": "... Tall."
      }
     ]
    }

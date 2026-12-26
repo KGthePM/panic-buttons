@@ -13,7 +13,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
-| **Ugga Ugga** (dinosaur co-op) | **Phase 3 done Dec 26: playable, for everybody.** **Waits for people to play it.** Phase 4: the station is in, the hosts are recorded and wait for the owner's pick | `SPEC-ugga-ugga.md` |
+| **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0, not pushed). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **Spec draft 2, Dec 26.** The owner loves the mockup, Phase 1 is next | `SPEC-ufo.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
@@ -29,7 +29,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
-4. **Ugga Ugga,** the dinosaur co-op game (below). Phases 1 to 3 built Dec 26. The station is in (0.17.0). **Next: the owner picks voices on the audition page,** then the hosts go in. People playing it can happen any time.
+4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: the owner listens to the ten new lines with Nigel's dad,** and people play it.
 5. **The UFO game** (below): spec draft 2 written Dec 26, the owner loves the rounds. **Next: Phase 1.**
 
 ### Hot Wire: to find out by playing it
@@ -48,20 +48,22 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **The boulder** needs exactly the right number of hands, and only the Boss knows how many. Pushing hides your word buttons.
 - **The T. rex grabs people.** They keep yelling from its mouth. Everybody has one throw per game: a rock to free a friend, or meat to buy time.
 - **No phone motion, people only,** `crew` in the mode.
-- **Everything but the hosts is in:** rules, art, sounds, awards, all endings, Total Panic (Full is seven games) and Team Panic. The station is Primal FM.
+- **Everything is in:** hosts, rules, art, sounds, awards, all endings, Total Panic (Full is seven games) and Team Panic. The station is Primal FM.
 - **To play it:** pick it like any other game. No bots, except in a dev room.
-- **Version 0.17.0** (Dec 26): the game and its station. Not pushed yet, so players aren't offered it.
+- **Versions 0.17.0 and 0.18.0** (Dec 26): the game and its station, then the hosts. Not pushed yet, so players aren't offered them.
 - **The art** is in `client/src/ugga/figures.jsx`. The T. rex carries a red handbag that isn't hers, for Brenda's story.
 - **Not checked:** sounds by ear, real phones, a pause on the new screens, the ending where everybody gets home, the TV with 3 players.
-- **Decided by the owner (Dec 26):** the station is Primal FM, with its own loop, and the hosts are Professor Nigel Fossil and Brenda the T. rex. **The loop is in** (`music-j-loop.mp3`, instrumental). Primal FM has no DJ yet: the station is silent between songs until Nigel's lines are recorded, and `radio.test.mjs` leaves it out until then.
-- **The script is written (draft 1, Dec 26), nothing is recorded.** 54 lines for the game, 15 for Primal FM, and Lily's welcome with seven games. The bag is Nigel's, and his glasses are in it. **The owner kept all of them.** Nigel and Brenda are recorded with **Pocket TTS** (the owner likes it better than Kokoro), in two voices each; the guests and Lily keep their Kokoro voices. Next: the owner picks the voices and cuts lines on the audition page, then it goes into the game.
+- **The station is Primal FM,** with its own instrumental loop (`music-j-loop.mp3`), Nigel at the microphone and Brenda on the phone.
+- **The hosts:** Professor Nigel Fossil and Brenda the T. rex, with Nigel's dad and Sebastian on the phone. 61 lines in the game, 18 on the radio. The voices are the owner's pick, made with **Pocket TTS** (Stuart Bell, Caro Davy and, for the dad, Peter Yearsley); Sebastian and Lily keep their Kokoro voices. **The owner kept the first 69 lines. The 10 with the dad were written after that and wait for a yes.**
+- **The story:** the bag is Nigel's, with his glasses, his phone and his mother's sandwich in it. He only hears roaring. With everybody home there's a small chance (`RARE`, 12%) that he gets it back, and the time after that his phone rings.
+- **When they talk:** `client/src/ugga/host.js` (what a moment is worth) and `useHost.js`. Never during a leg.
 - **The owner tried Phase 3 on Dec 26:** "it looks great!!" Not played with a group yet, as far as we know.
 
 **From building Phase 2** (details in the build log)
 - **Tuned with the simulation only:** an average tribe gets home 73 to 82% of the time on Chase, and nobody has played it. The bots' skill is a guess. **If people go extinct every time, play Stroll,** and then turn down `NEAR.miss` and `bite` in `server/modes/ugga-ugga.js`.
 - **One miss at night costs 34 to 44%,** so two or three in a row and it grabs somebody. That's what the target asks for, but it may feel harsh.
 - **The owner is worried about the boulder's *exact* number of hands.** Keep the rule for now. If it annoys people, try holding for 1 s instead of 2 first (`HOLD_MS`), then "enough hands is enough".
-- **For Phase 4:** the hosts say nothing over the standings after an extinct tribe, because Lily's line is about a ship (`standingsMoment`).
+- **Still open:** the hosts say nothing over the standings after an extinct tribe, because Lily's line is about a ship (`standingsMoment`).
 
 **To find out by playing it**
 - [ ] Can people tell from the couch what's going on, and who is who?
@@ -114,7 +116,7 @@ New mode: This UFO Will Blow (co-op). Read docs/HANDOFF.md, docs/SPEC-ufo.md and
 
 **Ugga Ugga, after playing it:**
 ```
-Read docs/HANDOFF.md, docs/SPEC-ugga-ugga.md and docs/BUILD-LOG.md. We played Ugga Ugga with <number> people and it went like this: <feedback>. Tune it first, then start Phase 4 (hosts), following its prompt in section 15 of the spec. Show me the script and stop.
+Read docs/HANDOFF.md, docs/SPEC-ugga-ugga.md and docs/BUILD-LOG.md. We played Ugga Ugga with <number> people and it went like this: <feedback>. These host lines fell flat: <lines>. Suggest what to tune and stop so I can choose.
 ```
 
 **After people have played:**
@@ -206,6 +208,7 @@ Shuffle is at the top of the stations, on the phone and the PC. Off at first, an
 
 | Station | Host |
 |---|---|
+| Primal FM | Professor Nigel Fossil, Brenda and Nigel's dad on the phone |
 | Cold Sweat | Lefty, The Other Lefty, Roxy Fuse, Dante Sparks |
 | Tick Tock FM | Miles Overdue |
 | Last Call Lounge | Ruby Nightcap |

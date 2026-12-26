@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.18.0 (2026-12-26)
+- **Ugga Ugga has hosts.** Professor Nigel Fossil films you from a bush, and he has lost his bag, with his glasses in it. Brenda, the T. rex, would like to give somebody a bag back. Nigel's dad keeps calling it.
+- They talk before you run, in the rests and at the end. While you run it's only you.
+- **Primal FM has them too,** with a story of its own.
+
 ## 0.17.0 (2026-12-26)
 - **A new game: Ugga Ugga,** for 3 to 10 players. Space cavemen run home with a T. rex behind them. You see the danger, somebody else has the button, and the only way to tell them is to yell in caveman. Everybody gets home together, or gets eaten together.
 - **A new station on FM:** Primal FM, 86.5. Music from before music.

@@ -5,6 +5,8 @@ scripts/dj_script.json has each DJ's voice, and every station's lines: "Name: wh
 they say", or a list of those for a conversation. "stories" are told in order, one
 part at a time, and "late" only after midnight. "games" has what the hosts say
 during a game, by moment.
+A DJ with "engine": "pocket" was recorded with Pocket TTS, somewhere else. Their recordings
+are in the game, and this leaves them alone.
 
   python3 scripts/render_djs.py                          # everything, into the game
   python3 scripts/render_djs.py --list                   # no recording, only the list the TV reads
@@ -159,6 +161,9 @@ def main():
     if args.only and not (args.game and args.out):
         ap.error("--only goes with --game and --out")
     script = json.loads((REPO / "scripts/dj_script.json").read_text())
+    pocket = lambda line: any(script["djs"][who].get("engine") == "pocket" for who, _ in turns_of(line))
+    if args.game and any(pocket(line) for lines in script["games"][args.game].values() for line in lines):
+        ap.error(f"{args.game} was recorded with Pocket TTS, and this would replace it")
     if args.list:
         save_list(script)
         return
@@ -171,6 +176,9 @@ def main():
     else:
         todo_lines = [(station, name, line) for station in ([args.station] if args.station else script["stations"])
                       for name, line, _ in station_lines(script, station)]
+        kept = {f"{name}.mp3" for station in script["stations"] for name, line, _ in station_lines(script, station)
+                if any(pocket(other) for _, other, _ in station_lines(script, station))}
+        todo_lines = [t for t in todo_lines if f"{t[1]}.mp3" not in kept]
 
     with tempfile.TemporaryDirectory() as tmp:
         jobs = []
@@ -187,7 +195,8 @@ def main():
         subprocess.run([str(KOKORO_PY), "-W", "ignore", "-c", KOKORO_SRC, str(todo)], check=True)
         if not args.out:
             for old in out.glob(f"{args.game}-*.mp3" if args.game else "*.mp3"):
-                old.unlink()
+                if args.game or old.name not in kept:
+                    old.unlink()
         for job in jobs:
             mp3 = out / f"{job['name']}.mp3"
             if any(t.get("clean") or t.get("phone") for t in job["turns"]):  # everyone gets their own sound

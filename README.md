@@ -58,7 +58,7 @@ Not enough people? Add bots, in every game but Mayday and Ugga Ugga: those are a
 | ![Hot Wire on the TV](docs/images/hot-wire.jpg)<br>**Hot Wire**, 3 to 10 players<br>Pass the live wire before it blows. Nobody can see the fuse.<br>*Hosts: Lefty, The Other Lefty and Roxy Fuse* | ![Sewer Slap on the TV](docs/images/sewer-slap.jpg)<br>**Sewer Slap**, 3 to 8 players<br>Your phone is a manhole. Slap whatever pops up.<br>*Hosts: Kiki Pop, Tank and Nell* |
 | ![Don't Move on the TV](docs/images/dont-move.jpg)<br>**Don't Move**, 3 to 10 players<br>Hold to run at the Watchman. Let go before it turns.<br>*Hosts: Nell, Tank and Sebastian Smooth* | ![High Moon on the TV](docs/images/high-moon.jpg)<br>**High Moon**, 3 to 10 players<br>A quick draw with cowboy aliens. Wait for the bell.<br>*Hosts: Tank, Ruby Nightcap and Dante Sparks* |
 | ![Last Rocket Out on the TV](docs/images/last-rocket-out.jpg)<br>**Last Rocket Out**, 3 to 10 players<br>Tap a rock when the lava calms. There's always one too few.<br>*Hosts: Sunny Burns, Miles Overdue and Sebastian Smooth* | ![Mayday on the TV](docs/images/mayday.jpg)<br>**Mayday**, 3 to 8 players<br>One sinking ship, one loud crew. Win or sink together.<br>*Hosts: Miles Overdue, the Speaking Clock and Lily. In a storm, you do the shouting.* |
-| ![Ugga Ugga on the TV](docs/images/ugga-ugga.jpg)<br>**Ugga Ugga**, 3 to 10 players<br>Space cavemen run home from a T. rex. Yell the cave word, somebody has the button.<br>*No hosts yet. You do the grunting.* | |
+| ![Ugga Ugga on the TV](docs/images/ugga-ugga.jpg)<br>**Ugga Ugga**, 3 to 10 players<br>Space cavemen run home from a T. rex. Yell the cave word, somebody has the button.<br>*Hosts: Professor Nigel Fossil, Brenda the T. rex and Nigel's dad. While you run, you do the grunting.* | |
 
 ## The hosts
 
@@ -82,11 +82,11 @@ Everything they say is also on the screen, so it works in a loud room. Had enoug
 
 Tuned from the host's phone, or with a mouse on the TV: point at the radio and it turns into its own controls.
 
-**FM** has nine stations. All but the newest have their own DJs, their own callers and a story that goes on one part at a time.
+**FM** has nine stations. They have their own DJs, their own callers and stories that go on one part at a time.
 
 | Station | | On air |
 |---|---|---|
-| **Primal FM** | 86.5 | Music from before music. Drums and bones, and nobody at the microphone yet. |
+| **Primal FM** | 86.5 | Professor Nigel Fossil has lost his bag. Somebody very large has found it. |
 | **Cold Sweat** | 88.1 | Two retired bomb experts called Lefty. Each says he's the real one. |
 | **Tick Tock FM** | 91.5 | Miles Overdue is on his way to the beach. He has been for a while. |
 | **Last Call Lounge** | 94.3 | Ruby Nightcap, strong drinks, and a boat that used to be Lily's. |
@@ -144,4 +144,4 @@ npm test             # rules, bots and server state
 | `scripts/` | Game balance simulators, the DJ voice renderer and the launcher |
 | `docs/` | Specs, plans and the build log. Start with `docs/HANDOFF.md` |
 
-The hosts' and DJs' lines, more than 900 of them, are recorded ahead of time with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) text to speech. Nothing uses AI while you play.
+The hosts' and DJs' lines, more than 1,100 of them, are recorded ahead of time with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) and [Pocket TTS](https://github.com/kyutai-labs/pocket-tts), text to speech. Nothing uses AI while you play.

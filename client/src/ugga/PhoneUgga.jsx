@@ -24,6 +24,7 @@ export default function PhoneUgga({ st, priv }) {
   const id = priv.playerId;
   let screen;
   if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
+  else if (st.phase === 'INTRO') screen = <Still title="Listen to Nigel"><p>He’s on the TV, in a bush. He’s wrong about most things, not about the rules.</p>{st.hostId === id && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}</Still>;
   else if (st.phase === 'HOME') screen = <Finale st={st} id={id} />;
   else if (!priv.running) screen = <Still title="They’re already running"><p>You join at the next rest. Help them yell!</p></Still>;
   // One screen for the rest and the leg, so a finger that's down early counts.

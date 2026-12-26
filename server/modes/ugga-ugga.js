@@ -19,6 +19,7 @@
 // how many hands the boulder needs, and whether the mouth is open. Each goes only to the
 // phone it's for (privateView). Everyone else sees that a danger is up, who has which
 // job, and who is pushing.
+import { INTRO } from '../engine/host.js';
 import { drawWords, oddPart } from './ugga-words.js';
 
 export const LEGS = ['day', 'dusk', 'night'];
@@ -447,7 +448,7 @@ function push(room, id) {
   if (room.timer.paused || !rd.boulder || !freeOnes(room).includes(id)) return SILENT;
   const known = rd.hands.has(id);
   rd.hands.set(id, Date.now());
-  if (!known && rd.hands.size > rd.boulder.need) count(room, id, 'tooMany');
+  if (!known && rd.hands.size > rd.boulder.need) { count(room, id, 'tooMany'); rd.log.over += 1; }
   return known ? SILENT : {};
 }
 const letGo = (room, id) => (room.roundData.hands.delete(id) ? {} : SILENT);
@@ -539,6 +540,7 @@ function tick(room) {
 }
 function logLeg(room) {
   const { log, size } = room.roundData;
+  room.gameData.last = { wrong: log.wrong, over: log.over };
   const avg = log.hits.length ? `${(log.hits.reduce((a, b) => a + b, 0) / log.hits.length / 1000).toFixed(1)}s each` : 'none';
   console.log(`⏱ Ugga Ugga ${room.roomCode} ${LEGS[room.round - 1]} (${size} players, ${room.settings.difficulty}): hits ${log.hits.length} (${avg}), missed ${log.missed}, wrong ${log.wrong}, grabbed ${log.grabs}, creatures ${log.kinds.creature[0]} (${log.kinds.creature[1]} missed), growls ${log.kinds.growl[0]} (${log.kinds.growl[1]} missed), rocks ${log.rocks[0]} in and ${log.rocks[1]} off its nose, meat ${log.meat}, at boulders ${Math.round(log.stuck / 1000)}s, longest wait ${(log.wait / 1000).toFixed(1)}s, T. rex ${Math.round(room.gameData.near)}%`);
 }
@@ -628,7 +630,7 @@ const newLeg = (ids) => ({
   last: 0,
   sentAt: 0,
   pausedAt: null,
-  log: { hits: [], missed: 0, wrong: 0, grabs: 0, stuck: 0, wait: 0, meat: 0, rocks: [0, 0], kinds: { plain: [0, 0], creature: [0, 0], growl: [0, 0] } },
+  log: { hits: [], missed: 0, wrong: 0, over: 0, grabs: 0, stuck: 0, wait: 0, meat: 0, rocks: [0, 0], kinds: { plain: [0, 0], creature: [0, 0], growl: [0, 0] } },
 });
 
 export const uggaUggaMode = {
@@ -658,6 +660,7 @@ export const uggaUggaMode = {
       seq: 0,
       boulders: 0,
       stats: {},
+      last: null, // the leg before this rest, for the hosts: wrong words, and one hand too many
       outcome: null, // home or extinct; null if the host ended it
       stars: 0,
       home: [], // in the order they run in
@@ -666,6 +669,7 @@ export const uggaUggaMode = {
   },
 
   firstPhase: 'REST',
+  hostWaits: ['INTRO', 'REST', 'HOME'], // nobody talks while they run
 
   onPlayerDisconnected(room, id) {
     room.roundData?.hands.delete(id);
@@ -676,11 +680,14 @@ export const uggaUggaMode = {
     g.throws.delete(id);
     g.mouth = g.mouth.filter((m) => m !== id);
     if (room.phase === 'HOME') return;
+    if (room.phase === 'INTRO' && room.activePlayers().length < 2) { room.setPhase('GAME_END'); return; }
     if (room.activePlayers().length < 2) { room.setPhase('GAME_END'); return; }
     if (room.phase === 'REST') settle(room, Date.now()); // in a leg the next tick does it
   },
 
   phases: {
+    INTRO,
+
     // New words and new jobs, also before the first leg.
     REST: {
       onEnter(room) {
@@ -767,6 +774,7 @@ export const uggaUggaMode = {
     if (!rd) return out;
     const who = (role) => [...new Set(holding(rd, role).map((j) => j.by))];
     Object.assign(out, { boss: bossOf(rd), shamans: who('shaman'), torches: who('torch') });
+    if (room.phase === 'REST') out.last = g.last;
     if (room.phase !== 'LEG') return out;
     out.dangers = rd.dangers.map(({ n, kind, at, end }) => ({ n, growl: kind === 'growl', at, end }));
     if (rd.boulder) out.boulder = { hands: [...rd.hands.keys()], left: rd.left };

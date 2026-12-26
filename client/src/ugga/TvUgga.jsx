@@ -9,9 +9,12 @@ import { useFrame, useServerTime } from '../useServerTime.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { fit, nameIn } from '../words.js';
+import HostCaption from '../tv/HostCaption.jsx';
+import { useTalking } from '../audio/useTalking.js';
+import { useHost } from './useHost.js';
 import { DUCKS, FLIGHT, JUMP_MS, PASS_MS, arc, freedBy, frozen, homeSteps, journey, jumpOf, leftOf, passX, placesFor, rexAt, stumbler, sunLeft } from './ugga-state.js';
 import { LEG_NAMES, ROLES, awardsOf, endTitle, fxText, legOf, signFor } from './ugga-ui.js';
-import { Bonk, BoulderArt, Bush, Cave, Caveman, Crater, Glyph, MOUTH, Meat, Mushroom, PaintedRex, Pebble, Planet, Rex, Ribs, Star, Stick, StoneRocket, Thing } from './figures.jsx';
+import { Bonk, BoulderArt, Bush, Cave, Caveman, Crater, Glyph, MOUTH, Meat, Mushroom, NigelBush, PaintedRex, Pebble, Planet, Rex, Ribs, Star, Stick, StoneRocket, Thing } from './figures.jsx';
 import { playBoing, playClonk, playCrash, playDrums, playExtinct, playFlare, playGulp, playHome, playMumble, playNose, playOneIn, playPop, playRoar, playRumble, playRustle, playThrow, playTumble, useFootsteps, useMunching } from './uggaSounds.js';
 
 const INK = '#161310';
@@ -27,9 +30,33 @@ const FOLK = 0.94;
 const BUSHES = [[1_730, 690], [1_640, 930], [1_835, 850], [1_860, 640]];
 
 export default function TvUgga({ st }) {
-  if (st.phase === 'GAME_END') return st.outcome === 'extinct' ? <Museum st={st} /> : <End st={st} />;
-  if (st.phase === 'HOME' && st.outcome === 'home') return <Home st={st} />;
-  return <Run st={st} />;
+  const nigel = useHost(st);
+  const Screen = st.phase === 'INTRO' ? Intro : st.phase === 'GAME_END' ? (st.outcome === 'extinct' ? Museum : End) : st.phase === 'HOME' && st.outcome === 'home' ? Home : Run;
+  return <><Screen st={st} nigel={nigel} /><HostCaption className="ug-host" /></>;
+}
+// He films from a bush, unless the hosts are off or he's in her mouth. Never during a leg:
+// there a bush means danger.
+function Nigel({ st, nigel, x, y = 940, k = 1.2 }) {
+  const talks = useTalking('Nigel Fossil');
+  if (!st.radio.djs || nigel.eaten) return null;
+  return <g transform={`translate(${x} ${y}) scale(${k})`}><NigelBush talks={talks} bag={nigel.bag} /></g>;
+}
+// Closer to her every rest: [x, size].
+const CREEPS = [[470, 0.9], [400, 1.1], [215, 1.35]];
+
+// Before the first leg: the two of them, and where the tribe has to go.
+function Intro({ st, nigel }) {
+  return (
+    <div className="ug-tv day intro">
+      <svg className="ug-scene" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <Moon part={(name) => (name === 'planet' ? (node) => move(node, 1_900, 100, 'scale(1.02)') : none)} />
+        <path className="ug-ground" d={`M-10 700 Q480 670 960 700 T1930 690 V${H + 10} H-10 Z`} stroke={INK} strokeWidth="8" />
+        <g transform="translate(1130 706) scale(.8)"><Mushroom cap="#7E5BB5" /></g><g transform="translate(1790 760) scale(1.2)"><Mushroom /></g>
+        <g transform="translate(860 930) scale(.86)"><Rex how="sniff" /></g>
+        <Nigel st={st} nigel={nigel} x={1_440} y={900} k={2.1} />
+      </svg>
+    </div>
+  );
 }
 
 const lookOf = (st, id) => playerIn(st, id)?.color ?? 0;
@@ -60,7 +87,7 @@ const PEBBLES = [[90, 952, 0.8], [470, 960, 1.1], [1_010, 950, 0.7], [1_390, 962
 const Scenery = () => [0, SCENERY_W].flatMap((dx) => SCENERY.map(([x, what, k]) => <g key={x + dx} transform={`translate(${x + dx} 628) scale(${k})`}>{what === 'ribs' ? <Ribs /> : <Mushroom cap={what === 'cap' ? '#C9485B' : '#7E5BB5'} />}</g>));
 
 // ---------- the run, and the rest before every leg ----------
-function Run({ st }) {
+function Run({ st, nigel }) {
   const fx = useGame((s) => s.ugga.fx);
   const near = useGame((s) => s.ugga.near);
   const now = useServerTime(fx.flatMap((e) => [e.at + FX_MS, e.at + (FLIGHT[e.what] ?? FX_MS)]));
@@ -214,10 +241,12 @@ function Run({ st }) {
         {leg && st.dangers.filter((d) => !d.growl && BUSHES[seats[d.n]]?.[1] < 800).map((d) => <g key={d.n} ref={part(`bush${d.n}`)} transform="translate(2100 700)"><Bush /></g>)}
         {st.boulder && <g transform={`translate(${BOULDER.x} ${BOULDER.y})`}><g className={`ug-rock ${hands.length ? 'pushed' : ''}`}><BoulderArt /></g></g>}
         <g ref={part('rex')} transform={`translate(${rexAt(near)} ${REX.y}) scale(${REX.size})`}>
-          <Rex how={st.eating ? 'munch' : extinct ? 'full-up' : going ? 'run' : st.phase === 'REST' ? 'sniff' : 'stomp'} face={face} eaten={inside(st, mouth)} />
+          <Rex how={st.eating ? 'munch' : extinct ? 'full-up' : going ? 'run' : st.phase === 'REST' ? 'sniff' : 'stomp'} face={face} eaten={inside(st, mouth)} nigel={nigel.eaten} />
           {extinct && inside(st, running).slice(0, 8).map((p, i) => <g key={p.id} transform={`translate(${-478 - i * 66} ${[-404, -352, -350, -372, -404, -430, -446, -448][i]})`}><Caveman {...p} how="cheer" /></g>)}
         </g>
         {st.phase === 'REST' && <g><g transform="translate(150 930) scale(1.5)"><Mushroom /></g><g transform="translate(440 960) scale(1.15)"><Mushroom cap="#7E5BB5" /></g></g>}
+        {st.phase === 'REST' && <Nigel st={st} nigel={nigel} x={CREEPS[st.round - 1][0]} k={CREEPS[st.round - 1][1]} />}
+        {extinct && <Nigel st={st} nigel={nigel} x={1_560} k={1.4} />}
         {!extinct && st.phase !== 'REST' && [0, 1].map((lane) => running.filter((id) => (places[id].y > 800) === !!lane).map((id) => (
           <g key={id} ref={part(`p${id}`)} transform={`translate(${places[id].x} ${places[id].y})`}>
             <Caveman color={colorOf(st, id)} look={lookOf(st, id)} dizzy={!!down[id]} has={st.torches.includes(id) ? 'torch' : null} how={hands?.includes(id) ? 'push' : going ? 'run' : 'idle'} />
@@ -345,7 +374,7 @@ function Painted({ st, id, how = 'idle', has = null }) {
 }
 
 // ---------- the headcount ----------
-function Home({ st }) {
+function Home({ st, nigel }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     playDrums(0.8);
@@ -355,7 +384,7 @@ function Home({ st }) {
   const all = st.home.length + st.missing.length;
   return (
     <div className="ug-tv night home">
-      <Doorstep rex={{ x: 300, eaten: inside(st, st.missing), face: st.missing.length ? 'grin' : 'sulk' }}>
+      <Doorstep nigel={<Nigel st={st} nigel={nigel} x={160} />} rex={{ x: 300, nigel: nigel.eaten, eaten: inside(st, st.missing), face: st.missing.length ? 'grin' : 'sulk' }}>
         {st.home.map((id, i) => <g key={id} className={`ug-runner ${i < n ? 'in' : ''}`} style={{ '--from': `${620 + (i % 2) * 40 - Math.floor(i / 2) * 30}px`, '--y': `${i % 2 ? 900 : 850}px` }}><g className="ug-shrink"><Caveman color={colorOf(st, id)} look={lookOf(st, id)} how="run" /></g></g>)}
       </Doorstep>
       <div className="ug-count-in"><b>{n}<small>of {all}</small></b><p>{n ? nameIn(st, st.home[n - 1]) : 'Quick, inside!'}</p></div>
@@ -363,13 +392,14 @@ function Home({ st }) {
   );
 }
 const none = () => null;
-const Doorstep = ({ rex, children }) => (
+const Doorstep = ({ rex, nigel, children }) => (
   <svg className="ug-scene" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
     <Moon part={(name) => (name === 'planet' ? (node) => move(node, 1_580, 190, 'scale(1.02)') : none)} />
     <path className="ug-ground" d={`M-10 700 Q480 670 960 700 T1930 690 V${H + 10} H-10 Z`} stroke={INK} strokeWidth="8" />
     <g transform="translate(860 700) scale(.8)"><Mushroom cap="#7E5BB5" /></g>
     <g transform="translate(1390 850) scale(1.45)"><Cave /></g>
-    <g transform={`translate(${rex.x} 930) scale(${rex.size ?? 0.8})`}><Rex how="sit" face={rex.face} eaten={rex.eaten} /></g>
+    <g transform={`translate(${rex.x} 930) scale(${rex.size ?? 0.8})`}><Rex how="sit" face={rex.face} eaten={rex.eaten} nigel={rex.nigel} bag={rex.bag} /></g>
+    {nigel}
     {children}
   </svg>
 );
@@ -382,7 +412,7 @@ function Awards({ st }) {
     </ul>
   );
 }
-function End({ st }) {
+function End({ st, nigel }) {
   const { title, sub } = endTitle(st);
   const over = st.outcome === 'home';
   useEffect(() => { if (over) playHome(0.8); }, []);
@@ -390,7 +420,7 @@ function End({ st }) {
   const step = Math.min(112, 560 / Math.max(1, crowd.length - 1));
   return (
     <div className="ug-tv night home end">
-      <Doorstep rex={{ x: 330, size: 0.68, eaten: inside(st, st.missing), face: st.missing.length ? 'grin' : 'sulk' }}>
+      <Doorstep nigel={<Nigel st={st} nigel={nigel} x={nigel.bag ? 385 : 160} y={nigel.bag ? 905 : 940} />} rex={{ x: 330, size: 0.68, nigel: nigel.eaten, bag: !nigel.bag, eaten: inside(st, st.missing), face: st.missing.length ? 'grin' : 'sulk' }}>
         {crowd.map((id, i) => <g key={id} transform={`translate(${Math.round(800 + (i - (crowd.length - 1) / 2) * step)} ${i % 2 ? 936 : 890}) scale(${crowd.length > 6 ? 0.86 : 1})`}><g className="ug-party" style={{ animationDelay: `${-i * 0.13}s` }}><Caveman color={colorOf(st, id)} look={lookOf(st, id)} how={over ? 'cheer' : 'idle'} /></g></g>)}
       </Doorstep>
       <section>

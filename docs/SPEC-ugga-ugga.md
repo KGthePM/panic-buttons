@@ -4,7 +4,7 @@ A co-op mode for the action pack, with space cavemen and space dinosaurs. The tr
 
 Lines marked **[default]** are choices the owner can change. All numbers are first guesses until the simulation (Phase 1) and real people have tried them. Open questions are near the end. **Build phases**, with one prompt per build session, are the last section.
 
-> **Status, Dec 26, 2026: approved by the owner. Phases 1, 2 and 3 are built, and it's in the game list for everybody. Next: people play it, then Phase 4.** What was chosen while building is in `BUILD-LOG.md`.
+> **Status, Dec 26, 2026: approved by the owner. All four phases are built, and it's in the game list for everybody. Next: people play it.** What was chosen while building is in `BUILD-LOG.md`.
 >
 > **Decided by the owner**
 > 1. The goal: as fun, interactive and cooperative as Mayday, the crowd favorite.

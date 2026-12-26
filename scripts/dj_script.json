@@ -28,9 +28,29 @@
     "The landlord": { "voice": "em_alex", "speed": 1.0, "phone": true, "lang": "a" },
     "Kiki's doctor": { "voice": "bm_daniel", "speed": 1.0, "phone": true },
     "The speaking clock": { "voice": "bf_alice", "speed": 0.95, "phone": true },
-    "The Speaking Clock": { "voice": "bf_alice", "speed": 0.95 }
+    "The Speaking Clock": { "voice": "bf_alice", "speed": 0.95 },
+    "Nigel Fossil": { "engine": "pocket", "voice": "stuart_bell" },
+    "Brenda": { "engine": "pocket", "voice": "caro_davy" },
+    "Nigel's dad, on the phone": { "engine": "pocket", "voice": "peter_yearsley", "phone": true },
+    "Brenda, mouth full": { "engine": "pocket", "voice": "caro_davy", "mouth": true },
+    "Nigel Fossil, in the mouth": { "engine": "pocket", "voice": "stuart_bell", "inside": true },
+    "Brenda, on the phone": { "engine": "pocket", "voice": "caro_davy", "phone": true }
   },
   "stations": {
+    "primal": [
+      "Nigel Fossil: Primal FM, eighty-six five. I'm Professor Nigel Fossil, and I'm whispering to you from inside a bush. We do have a studio. It's a different bush.",
+      "Nigel Fossil: This next song is forty thousand years old. It's one man, hitting a rock with a bone. And if you listen closely, you can hear his neighbor, inventing the complaint.",
+      "Nigel Fossil: Nature fact. The flamingo is pink because it's embarrassed. We don't know what it did.",
+      "Nigel Fossil: I've been asked to speak up. I can't. There's an owl asleep on my microphone.",
+      "Nigel Fossil: And now, the weather, for cavemen. It's dark. Later, it will be light. Nobody knows who does it.",
+      ["Tank: Professor, what does a duck eat?", "Nigel Fossil: Fear.", "Tank: ... I've been giving him bread."],
+      ["Nell: Professor. What comes out at night, and watches you sleep?", "Nigel Fossil: The common owl.", "Nell: ... Yes. Let's say owl."],
+      ["Miles Overdue: Nigel! When did the dinosaurs die out?", "Nigel Fossil: Quite suddenly. On a Thursday.", "Miles Overdue: Oh no. I've missed it."],
+      ["Brenda, on the phone: Hiya! Can I ask for a song?", "Nigel Fossil: Which one?", "Brenda, on the phone: The one with the thud.", "Nigel Fossil: Madam, they are all the one with the thud."],
+      ["Nigel's dad, on the phone: Nigel. You never answer your phone.", "Nigel Fossil: It's in my bag, Father.", "Nigel's dad, on the phone: Then who's the nice lady?", "Nigel Fossil: What nice lady?", "Nigel's dad, on the phone: ... Your mother is going to be thrilled."],
+      ["Nigel's dad, on the phone: Long-time listener, first-time caller.", "Nigel Fossil: Wonderful! What's your question?", "Nigel's dad, on the phone: When are you getting a real job?", "Nigel Fossil: ... Thank you, Father."],
+      ["Nigel's dad, on the phone: Nigel, the flamingo is pink because it eats shrimp.", "Nigel Fossil: That's what the shrimp want you to think."]
+    ],
     "cold-sweat": [
       "Lefty: Cold Sweat, eighty-eight one. I'm Lefty, retired bomb squad. People always ask me, red wire or blue wire? Honestly? I just close my eyes, pucker up, and hope for the best. Works on dates, too.",
       "The Other Lefty: Cold Sweat, eighty-eight one. I'm Lefty, retired bomb squad. The real one. Ignore the other fellow. Same name, half the fingers, none of the charm.",
@@ -163,6 +183,13 @@
     ]
   },
   "stories": {
+    "primal": [
+      ["Brenda, on the phone: Hiya. Is that the lost and found?", "Nigel Fossil: It's a nature program.", "Brenda, on the phone: Only, I've found a bag.", "Nigel Fossil: How funny! I've just lost one.", "Brenda, on the phone: Small world.", "Nigel Fossil: Tiny. Well, good night!"],
+      ["Brenda, on the phone: It's Brenda, with the bag. I keep trying to give it back, and everybody runs away.", "Nigel Fossil: But you sound so kind! What do you look like?", "Brenda, on the phone: ... Tall."],
+      ["Nigel Fossil: Do be careful out there, Brenda. There's a monster about. Huge. With horrible little arms.", "Brenda, on the phone: ... What's wrong with her arms?"],
+      ["Nigel Fossil: Brenda, I should very much like to meet you. I'll be in the third bush on the left.", "Brenda, on the phone: I'll be the one with the bag.", "Nigel Fossil: How will I know it's you?", "Brenda, on the phone: The ground shakes a bit."],
+      "Nigel Fossil: I waited all night for Brenda. She never came. The monster came. It just stood there, for hours, in a little hat, holding a cake. Horrible. ... I do hope she's all right."
+    ],
     "cold-sweat": [
       ["The Other Lefty: Tonight, for the first time, I shall finish the Vienna story. It was winter. The bomb was under the piano.", "Lefty: Was it a big piano?", "The Other Lefty: It was a normal piano.", "Lefty: Was it upright?", "The Other Lefty: It was, until then."],
       ["The Other Lefty: Vienna, part two. There I was, lying under the piano, with nothing but a butter knife. The ambassador never stopped playing.", "Lefty: Did you have any butter?", "The Other Lefty: Why would I have butter?", "Lefty: Then why did you have a butter knife?", "The Other Lefty: ... I've never thought about it. I need a moment."],
@@ -216,6 +243,9 @@
     ]
   },
   "late": {
+    "primal": [
+      "Nigel Fossil: It's very late, so here's a fact that's true. I've spent my whole life watching from a bush. You see everything from in here. And the best part is never the lions. It's when they all lie down in a heap. So if you're next to somebody tonight, stay there. That's the best part. I've watched."
+    ],
     "cold-sweat": [
       "Lefty: It's late, so I'll tell you a secret. I never cut one wire in my life. I just drove the van. But every single night, I kept the engine running, and I saved everybody a seat. Somebody's got to be the van."
     ],
@@ -1890,7 +1920,7 @@
     },
     "lobby": {
       "open": [
-        "Lily: Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? Six games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!",
+        "Lily: Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? Seven games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!",
         "Lily: Good evening, and welcome to Panic Buttons! I'm Lily, and I run the door. Scan the code, come on in, and wipe your thumbs. Somebody always forgets to wipe their thumbs.",
         [
           "Lily: Hello, hello, and welcome to Panic Buttons! I'm Lily, your host!",
@@ -2226,6 +2256,123 @@
       ],
       "dinner": [
         ["Miles Overdue: Darling? You've been telling me the time for all these years.", "The Speaking Clock: Yes, Miles.", "Miles Overdue: What do you do when you're off?", "The Speaking Clock: ... Nobody has ever asked.", "Miles Overdue: Would you like dinner? Shall we say, eight?", "The Speaking Clock: I'll say nine. And I'll be there at ten."]
+      ]
+    },
+    "ugga-ugga": {
+      "intro": [
+        "Nigel Fossil: Shh. I'm Professor Nigel Fossil, and I'm in a bush. Before us, a wild tribe, far from home. When one of them sees a danger, it yells the word. Somebody else has the button for that word. They tap it, and everybody lives. It's beautiful. It's also extremely loud.",
+        ["Nigel Fossil: The tribe must run home to its cave. Behind it, the deadliest killer on this moon.", "Brenda: Hiya! Is this anybody's bag?", "Nigel Fossil: See a danger, yell the word. Somebody else has the button.", "Brenda: It's quite a nice bag!"],
+        ["Nigel Fossil: You yell the word, and somebody else taps it. But a boulder needs exactly the right number of hands, and only the Boss knows how many. I've studied this tribe for years. I have never seen it count.", "Brenda: I'd help. But, you know. The arms."]
+      ],
+      "intro-again": [
+        "Nigel Fossil: The tribe is back. Same path. Same dinosaur. In science, we call this a choice.",
+        ["Brenda: They're back! I knew it! You don't come back for nothing!", "Nigel Fossil: Hear that roar? Pure hatred."],
+        ["Brenda: I think I came on a bit strong last time. So this time, I'm going to smile. With all of them.", "Nigel Fossil: Good heavens. The teeth."]
+      ],
+      "dusk": [
+        ["Nigel Fossil: I've lost my bag. My glasses are in it. So from here on, the facts may be a little soft.", "Brenda: What sort of bag?", "Nigel Fossil: There it is again. That terrible roar."],
+        ["Nigel Fossil: The T. rex. A cold-blooded killer. It lays forty eggs, and forgets every birthday.", "Brenda: I have never missed a birthday in my life."],
+        ["Sebastian Smooth, on the phone: Brenda, darling. Never chase. Let them come to you.", "Brenda: I tried that. I stood in a field for a million years.", "Sebastian Smooth, on the phone: And?", "Brenda: It snowed."],
+        ["Nigel Fossil: I shall now speak to the tribe, in its own language. Ugga. Ugga.", "Brenda: Well, there's no need for that."],
+        "Nigel Fossil: I've moved to a closer bush. I told the crew it was for science. There is no crew. They left on Tuesday.",
+        ["Brenda: There's a phone ringing in this bag. Hello?", "Nigel's dad, on the phone: It's your father.", "Brenda: My father's a fossil.", "Nigel's dad, on the phone: Yes. Speaking."]
+      ],
+      "night": [
+        ["Nigel Fossil: I'm so close now, I can hear its stomach.", "Brenda: That's my phone.", "Nigel Fossil: Magnificent."],
+        ["Sebastian Smooth, on the phone: Did you wear the perfume I sent you?", "Brenda: All of it.", "Sebastian Smooth, on the phone: And?", "Brenda: They ran faster.", "Sebastian Smooth, on the phone: ... They always do."],
+        ["Nigel Fossil: This bush is warm. And it's breathing.", "Brenda: That's my leg, love.", "Nigel Fossil: What a well-spoken bush."],
+        ["Nigel Fossil: Somewhere out there is my bag. My glasses. My mother's sandwich.", "Brenda: ... It was a lovely sandwich."],
+        ["Nigel Fossil: Look at those tiny arms. Science believes they're only for decoration.", "Brenda: They're for hugs. Short ones."],
+        "Brenda: Everybody always runs. So I mostly see backs. You've all got lovely backs. But just once, I'd like to see a face.",
+        ["Brenda: Hello, somebody's bag?", "Nigel's dad, on the phone: Who's this? Where's my son?", "Brenda: What does he look like?", "Nigel's dad, on the phone: Like a man who'd sit in a bush.", "Brenda: ... No. Haven't seen him."],
+        ["Nigel's dad, on the phone: Has he eaten his sandwich? His mother wants to know.", "Brenda: ... It's been eaten.", "Nigel's dad, on the phone: Good lad."]
+      ],
+      "mouth": [
+        "Brenda, mouth full: Stop wriggling! I'm not eating you! I'm giving you a lift!",
+        ["Nigel Fossil: And now, it chews.", "Brenda, mouth full: I'm talking!", "Nigel Fossil: It chews, and it chews."],
+        ["Sebastian Smooth, on the phone: Brenda, I can't understand a word. Have you got somebody in your mouth?", "Brenda, mouth full: ... No."],
+        ["Nigel's dad, on the phone: Have you got your mouth full?", "Brenda, mouth full: It's not food! It's a person!", "Nigel's dad, on the phone: Well, finish them, and ring me back."]
+      ],
+      "mouth-two": [
+        "Brenda, mouth full: It's getting busy in here! It's like a party! Nobody's dancing yet."
+      ],
+      "twice": [
+        "Brenda: I got the same one twice! I'm not saying I have a favorite. I'm saying I'd know that taste anywhere.",
+        "Nigel Fossil: One of you keeps going back into the mouth. In nature, we call that renting."
+      ],
+      "nose": [
+        "Brenda: Somebody threw a rock at my nose. I've kept it. Nobody's ever given me anything before.",
+        ["Brenda: They threw a rock at me, Sebastian. Is that a no?", "Sebastian Smooth, on the phone: It's a maybe, darling. A no would be a boulder."]
+      ],
+      "rolled": [
+        ["Brenda: Sebastian? They hit me with a boulder.", "Sebastian Smooth, on the phone: How big?", "Brenda: Big.", "Sebastian Smooth, on the phone: Oh, they're serious about you."]
+      ],
+      "freed": [
+        ["Brenda: They came back for their friend. With a rock. Nobody's ever thrown a rock for me.", "Nigel Fossil: It howls for its lost dinner."]
+      ],
+      "meat": [
+        "Brenda: They cooked for me! Well. They threw it. But they threw it at me!",
+        ["Nigel Fossil: Never feed a dinosaur. Feed it once, and it follows you home.", "Brenda: I was going that way anyway!"]
+      ],
+      "stamped": [
+        ["Nigel Fossil: The tribe could not agree on a number. So the dinosaur has removed the rock.", "Brenda: It was in everybody's way!"]
+      ],
+      "too-many": [
+        "Nigel Fossil: The Boss yelled, one more. Everybody went. I've seen ants do this. The ants had a meeting first."
+      ],
+      "wrong-words": [
+        "Nigel Fossil: Tonight, the tribe invented language. It has now used every word, except the right one."
+      ],
+      "nobody-yet": [
+        "Nigel Fossil: So far, nobody has been eaten. I don't want to complain. But I came a very long way.",
+        "Brenda: They're so fast! They're so healthy! I'm so proud of them! Come here!"
+      ],
+      "home": [
+        ["Brenda: They're all in. That's nice. ... I'll just hang on to the bag, then.", "Nigel Fossil: The monster plans its revenge.", "Brenda: I'll try again tomorrow. I'll bring a cake."],
+        "Nigel Fossil: Every single one of them, safely home. I've never seen that before. Mind you, I haven't got my glasses. That may have been sheep.",
+        ["Sebastian Smooth, on the phone: Did they invite you in, darling?", "Brenda: They're all pretending to be asleep.", "Sebastian Smooth, on the phone: So they know you're there. That's a start."],
+        ["Nigel's dad, on the phone: Everybody got home? How lovely. My son never comes home. He lives in a bush.", "Brenda: Is he happy?", "Nigel's dad, on the phone: ... Do you know, I've never asked."]
+      ],
+      "home-untouched": [
+        ["Nigel Fossil: Nobody was eaten. Not one. I've made a whole film about people shouting, and going indoors.", "Brenda: I'd watch it."]
+      ],
+      "missing": [
+        "Brenda, mouth full: They went in without you! Never mind. You can stay at mine. Do you like soup?",
+        ["Nigel Fossil: Let us remember the fallen. Gone, but not forgotten.", "Brenda, mouth full: They're right here! They're waving!"]
+      ],
+      "missing-one": [
+        ["Nigel Fossil: The tribe is home. Soon it will count itself, and get a different number every time.", "Brenda, mouth full: I'll drop this one off in the morning!"]
+      ],
+      "missing-nigel": [
+        "Nigel Fossil, in the mouth: And so, the film maker joins the food chain. It's warm in here. It's roomy. And somebody is standing on my foot."
+      ],
+      "extinct": [
+        ["Nigel Fossil: And so the tribe is gone forever. Wiped out, by...", "Brenda, mouth full: They're all in here! They're having a lovely time!", "Nigel Fossil: ... by the cold."],
+        "Brenda, mouth full: Right! I've got all of you now! So. Whose bag is it? ... Hello?",
+        ["Nigel's dad, on the phone: What's all that screaming?", "Brenda, mouth full: I've got people round!", "Nigel's dad, on the phone: How nice. How many?", "Brenda, mouth full: All of them!"]
+      ],
+      "extinct-nigel": [
+        "Nigel Fossil, in the mouth: Professor Nigel Fossil, reporting from the inside. The tribe is alive. Everybody is saying the same thing. I yelled it. I yelled it. You never listen."
+      ],
+      "extinct-early": [
+        "Nigel Fossil: Extinct. On the first day. I hadn't even taken the lens cap off.",
+        "Brenda, mouth full: That was quick! I'd only just put my hat on!"
+      ],
+      "museum": [
+        "Nigel Fossil: Many years later, they're in a museum. I wrote the sign myself. I still haven't found my glasses.",
+        "Brenda: I come here every week to see them. I always bring the bag. Just in case."
+      ],
+      "tribe": [
+        "Nigel Fossil: One of you yelled so well that I've named a bird after you. It's a very annoying bird.",
+        "Brenda: One of you was in my mouth for ages. You left a sock. I've put it in the bag.",
+        "Nigel Fossil: One of you always pushed when nobody asked. You'll go far. Please do.",
+        "Brenda: Whoever keeps hitting my nose, you've got a wonderful arm. I'm not jealous. ... I'm a bit jealous."
+      ],
+      "bag": [
+        ["Brenda: Excuse me. You, in the bush. Is this your bag?", "Nigel Fossil: My bag! My glasses!", "Brenda: Go on, then. Put them on.", "Nigel Fossil: ... Oh. Hello.", "Brenda: Hello.", "Nigel Fossil: You've got something in your teeth.", "Brenda: ... That's your sandwich."]
+      ],
+      "bag-phone": [
+        ["Nigel Fossil: My phone! Forty missed calls! Hello, Father.", "Nigel's dad, on the phone: Nigel. Are you still in that bush?", "Nigel Fossil: I've met somebody.", "Nigel's dad, on the phone: At last. What's she like?", "Nigel Fossil: ... Tall."]
       ]
     }
   }
