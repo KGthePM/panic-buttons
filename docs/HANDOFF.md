@@ -50,9 +50,9 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **Everything but the hosts is in:** rules, art, sounds, awards, all endings, Total Panic (Full is seven games) and Team Panic. The station is Heavy Boots for now.
 - **To play it:** pick it like any other game. No bots, except in a dev room.
 - **It still needs a version number** and lines in `CHANGELOG.md`. Panic Slide (0.16.0) was unfinished in the same folder, so this commit left both files alone. Players only get an update when the number goes up.
-- **The art** is in `client/src/ugga/figures.jsx`. The T. rex carries a red handbag that isn't hers, for Brenda's story. If Brenda isn't picked, take it out of `Rex`.
+- **The art** is in `client/src/ugga/figures.jsx`. The T. rex carries a red handbag that isn't hers, for Brenda's story.
 - **Not checked:** sounds by ear, real phones, a pause on the new screens, the ending where everybody gets home, the TV with 3 players.
-- **To ask the owner, before Phase 4:** the station's name and loop (Primal FM), and the hosts (Professor Nigel Fossil and Brenda the T. rex).
+- **Decided by the owner (Dec 26):** the station is Primal FM, with its own loop, and the hosts are Professor Nigel Fossil and Brenda the T. rex. Phase 4 can start with the script. The loop is still to be made: the game plays Heavy Boots until it's there.
 
 **From building Phase 2** (details in the build log)
 - **Tuned with the simulation only:** an average tribe gets home 73 to 82% of the time on Chase, and nobody has played it. The bots' skill is a guess. **If people go extinct every time, play Stroll,** and then turn down `NEAR.miss` and `bite` in `server/modes/ugga-ugga.js`.
