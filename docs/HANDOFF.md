@@ -57,6 +57,8 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **Already in:** a new Boss every leg, latecomers at the next rest, pause. Shaman and Torchbearer still have to be dealt the same way.
 - **`crew` is missing,** and `inPack()` in `server/engine/total.js` keeps the game out of Total Panic while it's `devOnly`. Phase 2 has to test tournaments with it in, but it stays dev only until Phase 3.
 - **Still unseen on screen:** pause, dropping out, being extinct.
+- **The owner is worried about the boulder's *exact* number of hands.** They tried Phase 1 on Dec 26: too bare to judge yet. Keep the rule for now, and keep it easy to change. If it annoys people, try holding for 1 s instead of 2 first (`HOLD_MS`), then "enough hands is enough".
+- **With 3 players the number is always 2,** so everybody but the Boss pushes and there's nothing to work out. Look at that in Phase 2.
 
 **To find out by playing it, once it's done**
 - [ ] Is yelling cave words fun for four minutes? Can people hear each other with 8 or more?
