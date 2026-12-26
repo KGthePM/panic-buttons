@@ -30,7 +30,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **Ugga Ugga,** the dinosaur co-op game (below). Phases 1 to 3 built Dec 26. The station is in (0.17.0). **Next: the owner picks voices on the audition page,** then the hosts go in. People playing it can happen any time.
-5. **The UFO game** (below): spec draft 2 written Dec 26, the owner loves the three rounds. **Next: Phase 1.**
+5. **The UFO game** (below): spec draft 2 written Dec 26, the owner loves the rounds. **Next: Phase 1.**
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -75,13 +75,13 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Do people know what to do without an explanation?
 
 ### The UFO game
-**Spec draft 2 (Dec 26): `SPEC-ufo.md`. The owner loves the three rounds, nothing is built in the game yet.** The name is the owner's: This UFO Will Blow.
-- **In short:** co-op for 3 to 10. Round 1, every phone is a machine and you flick parts to each other until they fit the engine. Round 2, everybody's hand is on the TV: hold the lid while somebody reaches in. Round 3, everybody is a rocket or crew, and you fly the ship home.
-- **A playable mockup** of all three rounds is in the owner's helper files, `ufo/three-rounds.html`. The owner: "awesome! I love them, teamwork and interactive are great".
+**Spec draft 2 (Dec 26): `SPEC-ufo.md`. The owner loves the rounds, nothing is built in the game yet.** The name is the owner's: This UFO Will Blow.
+- **In short:** co-op for 3 to 10. Round 1, every phone is a machine and you flick parts to each other until they fit the engine. Round 2, everybody's hand is on the TV: hold the lid while somebody reaches in. Round 3, you read somebody the rule for their part while somebody else reads you yours, with the clues on the TV. Round 4, everybody is a rocket or crew, and you fly the ship home.
+- **A playable mockup** of all four rounds is in the owner's helper files, `ufo/rounds.html`. The owner: "awesome! I love them, teamwork and interactive are great".
 - **Turned down:** charades with a puppet on the TV. No acting things out, and people have to get it in a few seconds.
-- **The owner's own first spec** turned up on Dec 26. The best of it is in: the DO NOT PRESS button, the vent, everybody pressing on "1" at the end, the driveway. The box at the top of the spec says what was left out and why.
+- **The owner's own first spec** turned up on Dec 26. The best of it is in: reading pages to each other (round 3), the DO NOT PRESS button, the vent, everybody pressing on "1" at the end, the driveway. The box at the top of the spec says what was left out and why.
 - **To decide:** does the clock carry over between rounds? Suggested: yes.
-- **Next:** Phase 1, the repair line. The prompt is in section 11.
+- **Next:** Phase 1, the repair line. The prompt is in section 12.
 
 ## Still to hear: Total Panic and Team Panic
 Everything agreed, and the order, is in `PLAN-total-panic.md`:
@@ -109,7 +109,7 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 **The UFO game, Phase 1:**
 ```
-New mode: This UFO Will Blow (co-op). Read docs/HANDOFF.md, docs/SPEC-ufo.md and docs/BUILD-LOG.md first, and open the mockup named in the spec. Then do Phase 1 only, following its prompt in section 11 of the spec. The clock carries over between rounds: <yes / no>.
+New mode: This UFO Will Blow (co-op). Read docs/HANDOFF.md, docs/SPEC-ufo.md and docs/BUILD-LOG.md first, and open the mockup named in the spec. Then do Phase 1 only, following its prompt in section 12 of the spec. The clock carries over between rounds: <yes / no>.
 ```
 
 **Ugga Ugga, after playing it:**
