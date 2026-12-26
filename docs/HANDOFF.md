@@ -13,7 +13,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
-| **Ugga Ugga** (dinosaur co-op) | **Phase 2 built Dec 26: all the rules,** plain screens, dev mode only. **Waits for the owner to play it,** then Phase 3 | `SPEC-ugga-ugga.md` |
+| **Ugga Ugga** (dinosaur co-op) | **Phase 3 done Dec 26: playable, for everybody.** **Waits for people to play it,** then Phase 4 (hosts, station) | `SPEC-ugga-ugga.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -28,7 +28,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
-4. **Ugga Ugga,** the dinosaur co-op game (below). Phases 1 and 2 built Dec 26. **Next: the owner plays it with people,** then Phase 3 (the real screens).
+4. **Ugga Ugga,** the dinosaur co-op game (below). Phases 1 to 3 built Dec 26. **Next: people play it,** then Phase 4 (hosts, station, Lily's welcome).
 5. **The UFO game** (below): the owner wants to work on it after the Ugga Ugga spec.
 
 ### Hot Wire: to find out by playing it
@@ -40,25 +40,29 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **Ideas kept for later:** return to sender, betting on who blows up, wire moods (sticky, slippery, golden).
 
 ### Ugga Ugga: the dinosaur co-op game
-**Phases 1 and 2 built Dec 26, dev mode only** (`SPEC-ugga-ugga.md`, section 15, and the build log). The goal: rival Mayday, the crowd favorite.
+**Phases 1 to 3 built Dec 26, in the game list for everybody** (`SPEC-ugga-ugga.md`, section 15, and the build log). The goal: rival Mayday, the crowd favorite.
 - **Space cavemen and space dinosaurs** (the owner's idea). Only the look and the jokes, the rules are the same.
 - **In short:** the tribe runs home to the cave with a T. rex behind it. You see a danger and yell its cave word, and somebody else has the button. 3 to 10 players, 4 to 5 minutes, and it ends with a headcount.
 - **Roles, new every leg:** Shaman (knows the words for the creatures), Torchbearer, Boulder Boss, Hunters.
 - **The boulder** needs exactly the right number of hands, and only the Boss knows how many. Pushing hides your word buttons.
 - **The T. rex grabs people.** They keep yelling from its mouth. Everybody has one throw per game: a rock to free a friend, or meat to buy time.
 - **No phone motion, people only,** `crew` in the mode.
-- **All the rules are in,** with plain screens: jobs, creatures, growls, rocks, meat, Total Panic and Team Panic. No art, no awards, few sounds.
-- **To play it:** crown, "Dev mode", everybody joins, pick Ugga Ugga. Leave Team Panic off. No bots needed from 3 people.
+- **Everything but the hosts is in:** rules, art, sounds, awards, all endings, Total Panic (Full is seven games) and Team Panic. The station is Heavy Boots for now.
+- **To play it:** pick it like any other game. No bots, except in a dev room.
+- **It still needs a version number** and lines in `CHANGELOG.md`. Panic Slide (0.16.0) was unfinished in the same folder, so this commit left both files alone. Players only get an update when the number goes up.
+- **The art** is in `client/src/ugga/figures.jsx`. The T. rex carries a red handbag that isn't hers, for Brenda's story. If Brenda isn't picked, take it out of `Rex`.
+- **Not checked:** sounds by ear, real phones, a pause on the new screens, the ending where everybody gets home, the TV with 3 players.
 - **To ask the owner, before Phase 4:** the station's name and loop (Primal FM), and the hosts (Professor Nigel Fossil and Brenda the T. rex).
 
 **From building Phase 2** (details in the build log)
 - **Tuned with the simulation only:** an average tribe gets home 73 to 82% of the time on Chase, and nobody has played it. The bots' skill is a guess. **If people go extinct every time, play Stroll,** and then turn down `NEAR.miss` and `bite` in `server/modes/ugga-ugga.js`.
 - **One miss at night costs 34 to 44%,** so two or three in a row and it grabs somebody. That's what the target asks for, but it may feel harsh.
-- **In a dev room it's in Total Panic too.** Normal rooms never see it. When it's finished: remove `devOnly` in the mode and `dev` in `games.jsx`.
 - **The owner is worried about the boulder's *exact* number of hands.** Keep the rule for now. If it annoys people, try holding for 1 s instead of 2 first (`HOLD_MS`), then "enough hands is enough".
 - **For Phase 4:** the hosts say nothing over the standings after an extinct tribe, because Lily's line is about a ship (`standingsMoment`).
 
 **To find out by playing it**
+- [ ] Can people tell from the couch what's going on, and who is who?
+- [ ] Are the sounds right, or too much with everybody yelling?
 - [ ] Is yelling cave words fun for four minutes? Can people hear each other with 8 or more?
 - [ ] Is the boulder funny or annoying, with *exactly* the right number of hands?
 - [ ] Is it fun in the mouth, and do people keep yelling?
@@ -98,7 +102,7 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 **Ugga Ugga, after playing it:**
 ```
-Read docs/HANDOFF.md, docs/SPEC-ugga-ugga.md and docs/BUILD-LOG.md. We played Ugga Ugga with <number> people and it went like this: <feedback>. Tune it first, then build Phase 3, following its prompt in section 15 of the spec. Stop when Phase 3 is done.
+Read docs/HANDOFF.md, docs/SPEC-ugga-ugga.md and docs/BUILD-LOG.md. We played Ugga Ugga with <number> people and it went like this: <feedback>. Tune it first, then start Phase 4 (hosts), following its prompt in section 15 of the spec. Show me the script and stop.
 ```
 
 **After people have played:**
@@ -261,7 +265,7 @@ A DJ introduces the game and comments on what happens, on the TV only, with capt
 
 ## Waiting on the owner
 - [ ] Try hosting from the PC. Is the crown easy to find, and does it go away soon enough (3 seconds)?
-All six games are built. Last Rocket Out and High Moon get their real test together:
+All seven games are built. Last Rocket Out and High Moon get their real test together:
 - [ ] Play High Moon. Does everybody get that they are their own shield? Can you find your victim in time with 8 or more? Is the replay fun or too long, is out for firing early too harsh, are there enough fake outs? Is the bell loud enough on the phones, and does it ring everywhere at once? Read the ⏱ lines afterwards.
 - [ ] Do High Moon and Last Rocket Out feel too much alike? Then keep the better one.
 - [ ] Play Last Rocket Out. Does the sudden quiet work as a signal, on the TV and on the phones? Is a slip too harsh, are there too many burps once there are Spectators, is 3 runs the right length? Are nine rocks big enough on a small phone? Read the ⏱ lines afterwards.
@@ -292,7 +296,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 449 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 455 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

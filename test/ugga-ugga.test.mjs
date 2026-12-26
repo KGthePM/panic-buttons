@@ -3,7 +3,7 @@ import { test, mock, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { Room } from '../server/engine/Room.js';
 import { modes } from '../server/modes/index.js';
-import { FAMILIES, drawWords } from '../server/modes/ugga-words.js';
+import { FAMILIES, drawWords, oddPart } from '../server/modes/ugga-words.js';
 import { makeRng } from '../server/engine/rng.js';
 import {
   uggaUggaMode, paceOf, jobsFor, harm, DIFFICULTY, NEAR, START, AFTER_GRAB, GRACE, LATE, OFF_MS, AWAY, HOLD_MS, TICK, BOOK, CREATURE_MORE, EAT_MS, ROCK_GRACE,
@@ -133,8 +133,16 @@ test('the word list keeps its own rules', () => {
   }
 });
 
-test('only a dev room can pick it, also in Total Panic', () => {
+test('it is in the pack: any room can pick it, and Full is seven games', () => {
   const room = new Room({ io: { sockets: { sockets: new Map() }, to: () => ({ emit() {} }) }, modes, roomCode: 'TEST', seed: 1 });
+  for (let i = 0; i < 4; i++) room.newSeat(`P${i}`);
+  room.openTotal();
+  assert.equal(pub({ room }).tour.setup.sizes.full, 7);
+  room.toPicker();
+  assert.ok(!room.pickMode('ugga-ugga').error);
+});
+test('a game that isn’t finished (devOnly): only a dev room can pick it, also in Total Panic', () => {
+  const room = new Room({ io: { sockets: { sockets: new Map() }, to: () => ({ emit() {} }) }, modes: { ...modes, 'ugga-ugga': { ...uggaUggaMode, devOnly: true } }, roomCode: 'TEST', seed: 1 });
   assert.ok(room.pickMode('ugga-ugga').error);
   for (let i = 0; i < 4; i++) room.newSeat(`P${i}`);
   room.openTotal();
@@ -734,6 +742,44 @@ function run(n, { skilled = true, seed = 3, difficulty = 'chase' } = {}) {
   assert.deepEqual(leaked.slice(0, 3), []);
   return { t, state, seen };
 }
+
+test('for the awards: quickest finger, time in the mouth, one hand too many, the closest rescue', () => {
+  const t = leg(make(6));
+  const { room } = t;
+  const stats = (id) => room.gameData.stats[id] ?? {};
+  const [caller, hitter] = t.ids;
+  for (const ms of [1_500, 700, 2_000]) {
+    const d = danger(t, caller, hitter);
+    tick(ms);
+    act(t, hitter, 'word', { word: d.word });
+    tick(LATE + TICK);
+  }
+  assert.ok(stats(hitter).fastest >= 700 && stats(hitter).fastest < 800, `${stats(hitter).fastest}`);
+  boulder(t, 2);
+  const [a, b, c] = t.ids.filter((id) => id !== boss(t));
+  for (const id of [a, b, c]) act(t, id, 'hold');
+  act(t, c, 'still');
+  assert.deepEqual([a, b, c].map((id) => stats(id).tooMany ?? 0), [0, 0, 1], 'only the one too many, and once');
+  assert.equal(pub(t).end, null, 'nobody hears of it before the end');
+  room.gameData.near = 100;
+  tick(TICK);
+  const [eaten] = room.gameData.mouth;
+  tick(2_000);
+  assert.ok(stats(eaten).inside >= 1_900 && stats(eaten).inside < 2_400, `${stats(eaten).inside}`);
+  const thrower = t.ids.find((id) => id !== eaten);
+  throwOf(t, thrower, 'rock');
+  for (let i = 0; i < 100 && !priv(t, eaten).open; i++) tick(TICK);
+  act(t, thrower, 'rock');
+  assert.deepEqual(stats(thrower).rescue, { near: Math.round(near(t)), who: eaten });
+});
+test('at night the phones know which letters tell words apart, on Stroll and by day there is no need', () => {
+  assert.deepEqual(['GRONK', 'BONK', 'SPROYNG', 'ZUBBA'].map(oddPart), [2, 1, 3, 1]);
+  for (const f of FAMILIES) assert.equal(new Set(f.map((w) => w.slice(0, oddPart(w)))).size, f.length, f.join());
+  for (const [round, difficulty, want] of [[1, 'chase', false], [3, 'chase', true], [3, 'stroll', false]]) {
+    const t = leg(make(4, { difficulty }), round);
+    assert.ok(t.ids.every((id) => priv(t, id).words.every((w) => ('odd' in w) === want)), `${round} ${difficulty}`);
+  }
+});
 
 for (const n of [3, 4, 5, 6, 7, 8, 9, 10]) {
   test(`a full game with ${n} players that hear each other: everybody home, and no secret gets out`, () => {

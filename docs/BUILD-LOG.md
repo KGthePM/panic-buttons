@@ -2,6 +2,32 @@
 
 Newest first.
 
+## 2026-12-26: Ugga Ugga, Phase 3
+
+**Done:** the real game. It's in the game list for everybody, on the TV and the host's phone, and Full in Total Panic now has seven games.
+- **The tribe:** ten space cavemen, one look per player color. Fur over a space suit, a fishbowl with a colored rim, a bone for an antenna, a log for an air tank.
+- **The T. rex:** green, in a cream space suit, with a tiny helmet worn like a hat, and a red handbag that isn't hers (a wink at Brenda's story, easy to take out). She grins, sulks, gets hit, and loves meat.
+- **The TV:** day, dusk and night, with a planet sliding in front of the sun. Six dangers and eight creatures. Bushes with feet, the boulder, throws, jumps and tumbles. Jobs are painted on a cave wall.
+- **Endings:** the headcount at the cave with stars and awards, or a museum with the wrong sign.
+- **Phones:** your own caveman, pictures on the cards and in the book, teeth around the screen when you're in its mouth, and your stars and numbers at the end.
+- **Sounds:** all made in code, like the other games. The station is Heavy Boots, because there's no loop yet.
+- **Secrets on the TV:** it never shows what a danger is, the growl's side, the number of hands, or when the mouth is open. Tests cover this.
+
+**Chosen on the way**
+- **Look-alike words** (GLOLLOP and ZOLLOP) have their odd letters in red, at night on Chase and Stampede only. That's the only time they appear.
+- **At most five awards,** so the end screen stays readable.
+- **When one person is missing** the title is "<name> is fine".
+- The dev-only test now uses a copy of the mode, since no real game is dev-only any more.
+- **No new version number.** Panic Slide (0.16.0) was being worked on in the same folder and wasn't committed yet. Ugga Ugga needs its own number and changelog lines.
+
+**Checked:** `npm test`, 455 pass on Node 22. Bot games in Chrome with 8 and 10 players, two phone sizes, no page errors. Both a home ending and an extinct one.
+
+**Not checked:** sounds by ear, real phones, real people, pausing on the new screens, the ending where everybody gets home, the TV with 3 players, and the setting for less motion. The simulation wasn't run again, because the rules didn't change.
+
+**Left:** hosts, station and Lily's welcome (Phase 4). Until then Lily still says "six games".
+
+**To test:** pick Ugga Ugga with 3 or more people. Alone: crown, Dev mode, add bots, pick it.
+
 ## 2026-12-26: Ugga Ugga, Phase 2
 
 **Done:** all the rules, still with plain screens and in dev mode only, so no new version number.

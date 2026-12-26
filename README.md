@@ -4,7 +4,7 @@
 
 ![Four of the games, each on the TV and on a player's phone](docs/images/play.gif)
 
-The TV shows the game and each phone is a controller. Players scan a code and they're in. Six games, a cast of hosts who can't behave, and a radio with its own soap opera. It all runs on one computer, on your own wifi: free, with no accounts and no ads.
+The TV shows the game and each phone is a controller. Players scan a code and they're in. Seven games, a cast of hosts who can't behave, and a radio with its own soap opera. It all runs on one computer, on your own wifi: free, with no accounts and no ads.
 
 **[Try it in your browser: buttons.pinecomputenj.com](https://buttons.pinecomputenj.com)**. Press the big red button, play a tiny version of every game, and turn the radio dial.
 
@@ -47,7 +47,7 @@ git clone https://github.com/KGthePM/panic-buttons.git && cd panic-buttons && ./
 
 **Team Panic** is the other red button: any game, or a whole Total Panic, in two teams. Pick captains, shuffle, or play Humans vs Bots. Everybody wears their team's cape and badge. You can still zap your own teammate, so look before you shoot.
 
-Not enough people? Add bots, in every game but Mayday: that one is all about shouting at each other. As Lily at the door puts it: "No friends, no feelings, and no plans for tomorrow. It'll fit right in."
+Not enough people? Add bots, in every game but Mayday and Ugga Ugga: those are all about shouting at each other. As Lily at the door puts it: "No friends, no feelings, and no plans for tomorrow. It'll fit right in."
 
 **Phones can't connect?** Check that they're on the same wifi and that your firewall allows port 3003. To use another port, set `PORT` before you start.
 
@@ -58,6 +58,7 @@ Not enough people? Add bots, in every game but Mayday: that one is all about sho
 | ![Hot Wire on the TV](docs/images/hot-wire.jpg)<br>**Hot Wire**, 3 to 10 players<br>Pass the live wire before it blows. Nobody can see the fuse.<br>*Hosts: Lefty, The Other Lefty and Roxy Fuse* | ![Sewer Slap on the TV](docs/images/sewer-slap.jpg)<br>**Sewer Slap**, 3 to 8 players<br>Your phone is a manhole. Slap whatever pops up.<br>*Hosts: Kiki Pop, Tank and Nell* |
 | ![Don't Move on the TV](docs/images/dont-move.jpg)<br>**Don't Move**, 3 to 10 players<br>Hold to run at the Watchman. Let go before it turns.<br>*Hosts: Nell, Tank and Sebastian Smooth* | ![High Moon on the TV](docs/images/high-moon.jpg)<br>**High Moon**, 3 to 10 players<br>A quick draw with cowboy aliens. Wait for the bell.<br>*Hosts: Tank, Ruby Nightcap and Dante Sparks* |
 | ![Last Rocket Out on the TV](docs/images/last-rocket-out.jpg)<br>**Last Rocket Out**, 3 to 10 players<br>Tap a rock when the lava calms. There's always one too few.<br>*Hosts: Sunny Burns, Miles Overdue and Sebastian Smooth* | ![Mayday on the TV](docs/images/mayday.jpg)<br>**Mayday**, 3 to 8 players<br>One sinking ship, one loud crew. Win or sink together.<br>*Hosts: Miles Overdue, the Speaking Clock and Lily. In a storm, you do the shouting.* |
+| ![Ugga Ugga on the TV](docs/images/ugga-ugga.jpg)<br>**Ugga Ugga**, 3 to 10 players<br>Space cavemen run home from a T. rex. Yell the cave word, somebody has the button.<br>*No hosts yet. You do the grunting.* | |
 
 ## The hosts
 

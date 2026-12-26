@@ -1,7 +1,6 @@
 // Ugga Ugga. A tribe of space cavemen runs home with a T. rex behind it. You see a
 // danger and its cave word, somebody else has the button for it, so yell.
-// See docs/SPEC-ugga-ugga.md. The rules are all here (Phase 2), the screens are still
-// plain.
+// See docs/SPEC-ugga-ugga.md.
 //
 // How a leg runs:
 // - One loop (tick) moves everything. Every deadline is a server time, so a pause
@@ -20,7 +19,7 @@
 // how many hands the boulder needs, and whether the mouth is open. Each goes only to the
 // phone it's for (privateView). Everyone else sees that a danger is up, who has which
 // job, and who is pushing.
-import { drawWords } from './ugga-words.js';
+import { drawWords, oddPart } from './ugga-words.js';
 
 export const LEGS = ['day', 'dusk', 'night'];
 export const LEG_MS = 60_000;
@@ -103,8 +102,10 @@ const wordsOf = (room, id) => room.roundData.words.filter((w) => w.by === id);
 const holding = (rd, role) => rd.jobs.filter((j) => j.role === role && j.by);
 const bossOf = (rd) => holding(rd, 'boss')[0]?.by ?? null;
 const eating = (room, now = Date.now()) => now < room.roundData.eatUntil;
-const statsOf = (g, id) => (g.stats[id] ??= { hits: 0, calls: 0, wrong: 0, grabbed: 0, freed: 0, bonks: 0 });
-const count = (room, id, what) => { if (room.players.has(id)) statsOf(room.gameData, id)[what] += 1; };
+const statsOf = (g, id) => (g.stats[id] ??= { hits: 0, calls: 0, wrong: 0, grabbed: 0, freed: 0, bonks: 0, inside: 0, tooMany: 0, fastest: null, rescue: null });
+const count = (room, id, what, by = 1) => { if (room.players.has(id)) statsOf(room.gameData, id)[what] += by; };
+// Their best so far: better(new, old) says if this one is.
+const record = (room, id, what, n, better) => { if (!room.players.has(id)) return; const s = statsOf(room.gameData, id); if (s[what] === null || better(n, s[what])) s[what] = n; };
 // While it eats it comes no closer, whatever happens.
 const closer = (room, by) => { if (by > 0 && room.roundData && eating(room)) return; room.gameData.near = Math.min(100, Math.max(0, room.gameData.near + by)); };
 
@@ -131,6 +132,7 @@ function deal(room) {
   const sizes = ids.map((id) => Math.min(MOST_WORDS, words + (special(id) ? 0 : 1)));
   const drawn = drawWords(room.rng, sizes.reduce((a, b) => a + b, 0), { alike: level(room).alike && room.round === LEGS.length, before: g.words });
   g.words.push(drawn);
+  rd.alike = level(room).alike && room.round === LEGS.length;
   const pile = room.rng.shuffle(drawn);
   ids.forEach((id, i) => { for (const word of pile.splice(0, sizes[i])) rd.words.push({ word, owner: id, by: id }); });
   for (const id of ids) if (special(id)) rd.jobs.push({ role: roles.get(id), owner: id, by: id, book: [], sides: [] });
@@ -351,6 +353,7 @@ function answer(room, id, key) {
     closer(room, NEAR.hit);
     count(room, id, 'hits');
     count(room, d.caller, 'calls');
+    record(room, id, 'fastest', now - d.at, (a, b) => a < b);
     rd.log.hits.push(now - d.at);
     room.emitRoom('ugga:hit', { n: d.n, by: id, caller: d.caller, kind: d.kind, pic: d.pic, near: room.gameData.near });
     return {};
@@ -380,6 +383,7 @@ function throwRock(room, id) {
   const now = Date.now();
   const freed = isOpen(room, now, ROCK_GRACE) ? eatenHere(room)[0] : null;
   count(room, id, freed ? 'freed' : 'bonks');
+  if (freed) record(room, id, 'rescue', { near: Math.round(g.near), who: freed }, (a, b) => a.near > b.near);
   room.roundData.log.rocks[freed ? 0 : 1] += 1;
   if (freed) { g.mouth = g.mouth.filter((m) => m !== freed); settle(room, now); }
   room.emitRoom('ugga:rock', { by: id, freed });
@@ -443,6 +447,7 @@ function push(room, id) {
   if (room.timer.paused || !rd.boulder || !freeOnes(room).includes(id)) return SILENT;
   const known = rd.hands.has(id);
   rd.hands.set(id, Date.now());
+  if (!known && rd.hands.size > rd.boulder.need) count(room, id, 'tooMany');
   return known ? SILENT : {};
 }
 const letGo = (room, id) => (room.roundData.hands.delete(id) ? {} : SILENT);
@@ -493,6 +498,7 @@ function tick(room) {
   const now = Date.now();
   const dt = (now - rd.last) / 1000;
   rd.last = now;
+  for (const id of g.mouth) count(room, id, 'inside', dt * 1000);
   let changed = settle(room, now);
   changed = chew(room, now) || changed;
 
@@ -604,6 +610,7 @@ function botsWork(room, now) {
 const newLeg = (ids) => ({
   tribe: ids,
   size: ids.length, // who was here when it was dealt
+  alike: false, // words that sound alike this leg
   jobs: [], // { role, owner, by: who does it now, book: [{ creature, word }], sides }
   words: [], // { word, owner, by: who has the button now, or null }
   dangers: [], // { n, slot, kind, caller, by, reader, word, side, pic, at, end }
@@ -631,7 +638,6 @@ export const uggaUggaMode = {
   minPlayers: 3,
   maxPlayers: 10,
   bots: false, // it's all about yelling at each other, so people only (dev rooms still get bots)
-  devOnly: true, // not finished: only dev rooms have it, also in Total Panic
   // One tribe: the same for all of them. Null if the host ended it.
   crew: (room) => (room.gameData.outcome ? 2 * room.gameData.stars : null),
 
@@ -780,12 +786,14 @@ export const uggaUggaMode = {
     if (room.timer.paused || !['REST', 'LEG'].includes(room.phase)) return out;
     const thing = room.gameData.throws.get(id);
     if (thing && !thing.used) out.throw = thing.what;
-    out.words = wordsOf(room, id).map((w) => ({ word: w.word, lent: w.owner !== id, off: rd.off.get(w.word) ?? null }));
-    out.book = mine.flatMap((j) => j.book);
+    // Words that sound alike: how many letters to look at.
+    const odd = (word) => (rd.alike ? { odd: oddPart(word) } : {});
+    out.words = wordsOf(room, id).map((w) => ({ word: w.word, ...odd(w.word), lent: w.owner !== id, off: rd.off.get(w.word) ?? null }));
+    out.book = mine.flatMap((j) => j.book).map((b) => ({ ...b, ...odd(b.word) }));
     out.torch = SIDES.filter((side) => mine.some((j) => j.sides.includes(side))).map((side) => ({ side, off: rd.off.get(side) ?? null }));
     if (room.phase !== 'LEG') return out;
     // A creature's word is the Shaman's to know.
-    out.cards = rd.dangers.filter((d) => d.caller === id).map(({ n, kind, word, pic, side, at, end }) => ({ n, kind, pic, at, end, ...(kind === 'plain' ? { word } : kind === 'growl' ? { side } : {}) }));
+    out.cards = rd.dangers.filter((d) => d.caller === id).map(({ n, kind, word, pic, side, at, end }) => ({ n, kind, pic, at, end, ...(kind === 'plain' ? { word, ...odd(word) } : kind === 'growl' ? { side } : {}) }));
     if (eaten && rd.jaw?.open) out.open = { at: rd.jaw.at, end: rd.jaw.end };
     // Pushing hides the number: the Boss counts or pushes.
     if (rd.boulder && bossOf(rd) === id && !rd.hands.has(id)) out.need = rd.boulder.need;

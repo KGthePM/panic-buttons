@@ -54,3 +54,12 @@ export function drawWords(rng, n, { alike = false, before = [] } = {}) {
   lines.sort((a, b) => a.used - b.used || b.size - a.size);
   return lines.filter((f) => f.words.length > 1).flatMap((f) => f.words).slice(0, n);
 }
+
+// The front of a word that its family doesn't share: 2 for GRONK, because GLONK, BRONK
+// and BONK all end in ONK too. At night the phones make those letters stand out.
+export function oddPart(word) {
+  const family = FAMILIES.find((f) => f.includes(word));
+  let same = 0;
+  while (same < Math.min(...family.map((w) => w.length)) && family.every((w) => w.at(-1 - same) === word.at(-1 - same))) same += 1;
+  return word.length - same;
+}
