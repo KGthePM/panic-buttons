@@ -71,7 +71,7 @@
 .tm-score > span { display: inline-flex; align-items: center; gap: 8px; background: var(--black); color: var(--white); border-radius: 999px; padding: 4px 18px 4px 6px; }
 .tm-score .tm-badge { width: 46px; height: 46px; }
 .tm-score b { font: 400 38px/1 var(--display); }
-.tm-reveal { position: absolute; inset: 0; z-index: 25; background: var(--yellow); color: var(--black); padding: 44px 90px 60px; display: flex; flex-direction: column; gap: 34px; animation: land 260ms ease-out; }
+.tm-reveal { position: absolute; inset: 0; z-index: 25; background: var(--yellow); color: var(--black); padding: 34px 90px 112px; display: flex; flex-direction: column; gap: 26px; animation: land 260ms ease-out; }
 .tm-reveal h1 { font: 400 100px/1.1 var(--display); text-align: center; white-space: nowrap; }
 .tm-reveal.said h1 { font-size: 150px; line-height: 0.75; animation: slam 420ms cubic-bezier(.2, 1.6, .4, 1); }
 .tm-reveal .tm-sides { gap: 60px; }

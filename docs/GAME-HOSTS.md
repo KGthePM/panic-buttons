@@ -79,5 +79,13 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - She waits for the first click on the page, because browsers have no sound before that.
 - Rules and timing: `client/src/tv/lobby-host.js`, with tests. `useLobbyHost.js` talks.
 
+## What Total Panic and Team Panic added (done Dec 25)
+- **Put a feud on two sides.** There were two teams and two rivals, so Lily and Ruby each coach one. Names of players can't be recorded, but names of teams and what somebody has on their head can.
+- **Say what happens before the silence, not over it.** One line, then nobody talks while they faint.
+- **Give a running joke an ending you have to earn:** Ruby's secret bet comes out only after a Full tournament.
+- **Something that happens on the phones too needs a length both know.** The points pick the line, so nothing has to be sent.
+- **Check "one of you" with teams.** A whole team can win.
+- `client/src/total/show-host.js` and `useShowHost.js` are the example for screens between games.
+
 ## Next
 Perhaps Mayday with Miles Overdue. Only for games that make the final cut.

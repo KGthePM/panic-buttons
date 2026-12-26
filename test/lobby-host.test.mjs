@@ -101,6 +101,15 @@ test('back from a game: only from a finished one, and the visit starts over', ()
   assert.deepEqual(lily.go(10), ['back']);
 });
 
+test('Total Panic is one visit: no "one more game?" between two of its games', () => {
+  const lily = door({ opened: true, first: room(4) });
+  const at = (phase, tour = {}) => lily.see(room(4, { phase, tour }));
+  at('GAME_END'); at('STANDINGS'); at('LOBBY');
+  assert.deepEqual(lily.go(10), []);
+  at('GAME_END'); at('CHAMPION'); at('PICK', null);
+  assert.deepEqual(lily.go(10), ['back']);
+});
+
 test('with the radio off nobody talks from inside it, and the feud needs Ruby\'s own station', () => {
   const off = door({ opened: true, first: room(2), onAir: false });
   const heard = off.go(900);

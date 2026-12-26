@@ -5,6 +5,7 @@ import { useGame } from '../store.js';
 import { serverNow } from '../server-clock.js';
 import { hostBusy, hostNow, hushHost, sayHost } from '../audio/host.js';
 import { playerIn } from '../ui.jsx';
+import { isMate } from '../teams/teams.jsx';
 import { afterBoom, complaint, endMoment, liveTalk, nextStreak, worthStatic } from './host.js';
 
 const GAME = 'hot-wire';
@@ -56,7 +57,9 @@ export function useHost(st) {
     if (phase === 'BOOM' && st.boom) {
       const { boom, maxLives, clutch } = st;
       const left = Object.values(st.lives ?? {}).filter((n) => n > 0).length;
-      m.next = afterBoom({ cut: !!cut, spoke: m.spoke, streak: m.streak, said: m.said, round, boom, left, maxLives, clutch, jammed: st.wire?.jammed, passes: m.passes, before: m.before });
+      const last = m.passes?.at(-1);
+      const ownTeam = !!last && last.to === boom.id && isMate(st, last.from, boom.id);
+      m.next = afterBoom({ ownTeam, cut: !!cut, spoke: m.spoke, streak: m.streak, said: m.said, round, boom, left, maxLives, clutch, jammed: st.wire?.jammed, passes: m.passes, before: m.before });
       m.before = boom.id;
       if (m.next?.moment === 'interrupted') m.next.only = complaint(cut);
       if (on && m.next?.when === 'BOOM') {
@@ -74,7 +77,7 @@ export function useHost(st) {
     }
     if (phase === 'INTRO' && on) sayHost(GAME, st.intro?.again ? 'intro-again' : 'intro', { delay: 900, split: CAPTION });
     if (phase === 'GAME_END' && on) {
-      // With teams it's the team that wins, and they have no lines for that yet.
+      // With teams it's the team that wins: Lily and Ruby have that one (total/show-host.js).
       const moment = st.teams ? null : endMoment(st.end ?? {}, st);
       if (moment) say(moment, { delay: 1_800 });
     }

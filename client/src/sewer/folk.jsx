@@ -126,6 +126,23 @@ export function King({ beaten = false }) {
   );
 }
 
+// Tank's head, with a flat top. His neck is at 0,-70.
+export const TankHead = ({ ouch = false }) => (
+  <>
+    <path d="M-42 -146 Q-44 -178 0 -178 Q44 -178 42 -146 V-108 Q40 -70 0 -70 Q-40 -70 -42 -108 Z" fill="#C98A5E" />
+    <path d="M-45 -144 L-43 -186 H43 L45 -144 Q0 -162 -45 -144 Z" fill="#3A2A20" />
+    <path d="M-42 -112 Q-22 -100 0 -106 Q22 -100 42 -112 Q46 -66 0 -64 Q-46 -66 -42 -112 Z" fill="#3A2A20" />
+    {ouch ? <path d="M-28 -138 l16 9 l-16 9 M28 -138 l-16 9 l16 9" strokeWidth="6" fill="none" /> : (
+      <>
+        <circle cx="-17" cy="-128" r="11" fill="#fff" strokeWidth="5" /><circle cx="17" cy="-128" r="11" fill="#fff" strokeWidth="5" />
+        <circle cx="-15" cy="-126" r="5" fill={INK} stroke="none" /><circle cx="19" cy="-126" r="5" fill={INK} stroke="none" />
+        <path d="M-29 -146 L-10 -150 M29 -146 L10 -150" strokeWidth="6" />
+      </>
+    )}
+    <path className="sw-tank-mouth" d={ouch ? 'M-10 -86 a10 8 0 1 1 20 0 a10 8 0 1 1 -20 0 Z' : 'M-15 -92 Q0 -78 15 -92 Z'} fill="#FFFDF5" strokeWidth="5" />
+  </>
+);
+
 // The radio's Tank, stuck in a manhole up to his belt: he ate the soup. 0,0 is the
 // middle of the hole. out: he got loose, and took the manhole with him.
 export function Tank({ ouch = false, out = false }) {
@@ -137,18 +154,7 @@ export function Tank({ ouch = false, out = false }) {
       {/* shoulders and shirt */}
       <path d="M-72 8 C-82 -44 -70 -78 -34 -82 H34 C70 -78 82 -44 72 8 Q0 26 -72 8 Z" fill="#C98A5E" />
       <path d="M-50 12 V-40 Q-46 -70 -30 -82 Q0 -52 30 -82 Q46 -70 50 -40 V12 Q0 22 -50 12 Z" fill="#FF6A4D" />
-      {/* the head, with a flat top */}
-      <path d="M-42 -146 Q-44 -178 0 -178 Q44 -178 42 -146 V-108 Q40 -70 0 -70 Q-40 -70 -42 -108 Z" fill="#C98A5E" />
-      <path d="M-45 -144 L-43 -186 H43 L45 -144 Q0 -162 -45 -144 Z" fill="#3A2A20" />
-      <path d="M-42 -112 Q-22 -100 0 -106 Q22 -100 42 -112 Q46 -66 0 -64 Q-46 -66 -42 -112 Z" fill="#3A2A20" />
-      {ouch ? <path d="M-28 -138 l16 9 l-16 9 M28 -138 l-16 9 l16 9" strokeWidth="6" fill="none" /> : (
-        <>
-          <circle cx="-17" cy="-128" r="11" fill="#fff" strokeWidth="5" /><circle cx="17" cy="-128" r="11" fill="#fff" strokeWidth="5" />
-          <circle cx="-15" cy="-126" r="5" fill={INK} stroke="none" /><circle cx="19" cy="-126" r="5" fill={INK} stroke="none" />
-          <path d="M-29 -146 L-10 -150 M29 -146 L10 -150" strokeWidth="6" />
-        </>
-      )}
-      <path className="sw-tank-mouth" d={ouch ? 'M-10 -86 a10 8 0 1 1 20 0 a10 8 0 1 1 -20 0 Z' : 'M-15 -92 Q0 -78 15 -92 Z'} fill="#FFFDF5" strokeWidth="5" />
+      <TankHead ouch={ouch} />
       {/* arms on the rim, and the soup bowl, empty */}
       <path d="M-70 -46 C-112 -40 -118 -2 -88 10 L-52 14 L-54 -6 L-80 -10 C-84 -22 -76 -26 -62 -26 Z" fill="#C98A5E" />
       <path d="M70 -46 C112 -40 118 -2 88 10 L52 14 L54 -6 L80 -10 C84 -22 76 -26 62 -26 Z" fill="#C98A5E" />

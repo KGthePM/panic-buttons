@@ -17,3 +17,13 @@
 .host-line.at-door { z-index: 5; bottom: auto; top: 40px; max-width: 1240px; font-size: 36px; }
 .host-line.at-door.picking { top: auto; bottom: 34px; }
 .stage:has(.pick.many) > .host-line.picking { left: 474px; top: 376px; bottom: auto; transform: none; width: auto; max-width: 760px; min-height: 160px; border-radius: 26px; font-size: 33px; } /* over the names, clear of the red buttons */
+/* Total Panic and Team Panic. While people set it up: in the place of the logo. */
+.host-line.at-show { z-index: 6; bottom: auto; top: 44px; max-width: 1400px; font-size: 36px; }
+.lobby:has(> .at-show) .tp-logo { visibility: hidden; }
+.tp-lobby > .at-show, .tm-lobby > .at-show { left: 560px; right: 60px; transform: none; width: fit-content; max-width: none; }
+/* the standings: next to the title. A team won: under the teams. */
+.host-line.at-board { z-index: 6; bottom: auto; top: 40px; left: auto; right: 60px; transform: none; max-width: 1090px; font-size: 34px; }
+.host-line.at-reveal { z-index: 6; bottom: 26px; max-width: 1700px; font-size: 36px; padding-top: 7px; padding-bottom: 7px; }
+/* the winner: under the names, or along the top while there are buttons there */
+.viewport:not(.mouse) .host-line.at-end { bottom: 34px; font-size: 36px; }
+.mouse .host-line.at-end { z-index: 6; bottom: auto; top: 26px; font-size: 32px; }

@@ -2,6 +2,7 @@
 // whatever they grabbed on the way out. All our own. The poses are in figures.css.
 import { PLAYER_COLORS } from '../ui.jsx';
 import { TeamMark } from '../teams/teams.jsx';
+import { TankHead } from '../sewer/folk.jsx';
 
 const INK = '#161310';
 const line = { stroke: INK, strokeWidth: 6.5, strokeLinejoin: 'round', strokeLinecap: 'round' };
@@ -48,10 +49,21 @@ const MOUTHS = {
 };
 const EYES_IN = { cheer: 'happy', down: 'out' };
 
+// Knitted by Tank, with ducks on it. Over somebody who fell over, up to their chin.
+const Duck = ({ x, y }) => <g transform={`translate(${x} ${y}) scale(.62)`} strokeWidth="4.5"><path d="M-14 0 Q-10 12 4 12 Q18 11 16 -4 Q8 0 4 -3 Q8 -8 4 -14 Q-3 -20 -9 -14 L-17 -9 L-10 -6 Q-15 -5 -14 0 Z" fill={YELLOW} /></g>;
+const Blanket = () => (
+  <g className="tf-blanket">
+    <path d="M-24 -52 Q4 -66 34 -57 Q66 -62 88 -44 L94 2 L84 -3 L74 3 L63 -3 L52 3 L41 -3 L30 3 L19 -3 L8 3 L-3 -3 L-14 3 L-28 0 Z" fill="#6FB6FF" />
+    <path d="M-24 -52 Q-14 -58 -6 -59 L-10 1 L-14 3 L-28 0 Z" fill={CREAM} strokeWidth="5" />
+    <Duck x={14} y={-30} /><Duck x={44} y={-22} /><Duck x={72} y={-32} />
+  </g>
+);
+
 // Feet at 0,0, about 180 tall with the hat. seat: their color's number.
 // pose: stand, panic, run, cheer, or down (falls over and stays there).
 // look: their team's (teams/teams.jsx), for the cape and the badge.
-export function Person({ seat = 0, pose = 'stand', look = null }) {
+// tucked: Tank has been by with a blanket.
+export function Person({ seat = 0, pose = 'stand', look = null, tucked = false }) {
   const n = seat % PLAYER_COLORS.length;
   const color = PLAYER_COLORS[n];
   const limb = (d) => <><path d={d} strokeWidth="20" fill="none" /><path d={d} stroke={color} strokeWidth="8" fill="none" /></>;
@@ -79,12 +91,31 @@ export function Person({ seat = 0, pose = 'stand', look = null }) {
           <g transform="translate(22 -56)"><g className="tf-arm-f">{arm}</g></g>
         </g>
       </g>
+      {pose === 'down' && tucked && <Blanket />}
       {pose === 'down' && <g className="tf-stars" strokeWidth="4.5" fill={YELLOW}>{[[34, -88], [66, -100], [94, -84]].map(([x, y]) => <path key={x} d={`M${x} ${y - 11} l3.5 7 8 1 -6 5.5 1.5 8 -7 -4 -7 4 1.5 -8 -6 -5.5 8 -1 Z`} />)}</g>}
     </g>
   );
 }
 
 // One of them on their own. Whoever falls over may stick out a bit.
-export const PersonPic = ({ seat, pose, look, className = '' }) => <svg className={`tf-pic ${className}`} viewBox="-80 -184 160 192" aria-hidden="true"><Person seat={seat} pose={pose} look={look} /></svg>;
+export const PersonPic = ({ seat, pose, look, tucked, className = '' }) => <svg className={`tf-pic ${className}`} viewBox="-80 -184 160 192" aria-hidden="true"><Person seat={seat} pose={pose} look={look} tucked={tucked} /></svg>;
+// Tank from the radio, out of his manhole, with an armful of blankets. Feet at 0,0.
+export const TankPic = ({ talking }) => (
+  <svg viewBox="-110 -290 220 300" aria-hidden="true">
+    <g {...line}>
+      <g className="tk-leg-b"><path d="M-40 -62 H-4 V-8 H-40 Z" fill="#3E5AA8" /><path d="M-50 4 V-10 H-4 V4 Z" fill="#4B4346" /></g>
+      <g className="tk-leg-f"><path d="M4 -62 H40 V-8 H4 Z" fill="#3E5AA8" /><path d="M-6 4 V-10 H40 V4 Z" fill="#4B4346" /></g>
+      <g className="tk-top">
+        <path d="M-70 -62 C-84 -120 -68 -172 -34 -176 H34 C68 -172 84 -120 70 -62 Q0 -46 -70 -62 Z" fill="#FF6A4D" />
+        <g transform="translate(0 -96)"><g className={talking ? 'sw-tank-talks' : ''}><TankHead /></g></g>
+        <g transform="translate(-14 -84)">
+          <path d="M-62 -4 H54 Q62 8 54 20 H-62 Q-70 8 -62 -4 Z" fill="#6FB6FF" /><path d="M-58 -27 H50 Q58 -15 50 -4 H-58 Q-66 -15 -58 -27 Z" fill="#FF8FC8" /><path d="M-60 -50 H48 Q56 -38 48 -27 H-60 Q-68 -38 -60 -50 Z" fill="#6CF5B0" />
+          <Duck x={-8} y={-38} /><Duck x={-8} y={9} />
+        </g>
+        <path d="M70 -150 Q104 -110 66 -74 L-4 -62 Q-14 -76 -2 -84 L46 -98 Q58 -112 50 -128 Z" fill="#C98A5E" />
+      </g>
+    </g>
+  </svg>
+);
 // Just the head, next to a name.
 export const HeadPic = ({ seat }) => <svg className="tf-face" viewBox="-60 -182 130 132" aria-hidden="true"><Person seat={seat} /></svg>;

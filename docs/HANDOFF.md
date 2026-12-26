@@ -20,7 +20,7 @@ The steps for the two new games are in `PLAN-new-games.md`. Both are built, and 
 Everything agreed, and the order, is in `PLAN-total-panic.md`:
 1. **Total Panic,** the tournament: **built Dec 25** (0.7.0), not played by people yet. The defaults chosen while building are in the plan.
 2. **Team Panic,** teams: **built Dec 25** (0.8.0), not played by people yet. The defaults are in the plan too.
-3. Host lines for both.
+3. Host lines for both: **built Dec 25** (0.9.0), all 78 lines kept. Lily and Ruby coach a team each. See the build log.
 4. A vote for the next game.
 
 **To find out by playing Team Panic**
@@ -41,7 +41,7 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 ## Prompt for the next chat
 
 ```
-Read docs/HANDOFF.md and docs/PLAN-total-panic.md. Here's how Team Panic and Total Panic went: <feedback>. Fix that, then write the script for step 3, the host lines, and stop so I can read it.
+Read docs/HANDOFF.md and docs/PLAN-total-panic.md. Here's how Team Panic and Total Panic went: <feedback>. Fix that, then step 4: phones vote for the next game.
 ```
 
 **Still waiting:** hosts for Mayday, with Miles Overdue (recipe in `GAME-HOSTS.md`), and how the backyard test of camping mode and the first night with bar mode went.

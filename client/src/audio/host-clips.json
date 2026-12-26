@@ -4354,6 +4354,59 @@
      }
     ]
    }
+  ],
+  "own-team": [
+   {
+    "file": "hot-wire-own-team-1.mp3",
+    "dj": "Lefty and The Other Lefty",
+    "s": 3.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lefty",
+      "text": "They gave the bomb to their own teammate!"
+     },
+     {
+      "at": 1.67,
+      "who": "The Other Lefty",
+      "text": "That's how I met you."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-own-team-2.mp3",
+    "dj": "Roxy Fuse",
+    "s": 3.92,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Roxy Fuse",
+      "text": "Blowing up your own team. Baby, that's not a mistake. That's a message."
+     }
+    ]
+   },
+   {
+    "file": "hot-wire-own-team-3.mp3",
+    "dj": "The Other Lefty and Lefty",
+    "s": 3.45,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Other Lefty",
+      "text": "Friendly fire."
+     },
+     {
+      "at": 1.14,
+      "who": "Lefty",
+      "text": "Aww! What's it friendly about?"
+     },
+     {
+      "at": 2.47,
+      "who": "The Other Lefty",
+      "text": "They waved."
+     }
+    ]
+   }
   ]
  },
  "high-moon": {
@@ -7062,6 +7115,59 @@
       "at": 2.86,
       "who": "Tank",
       "text": "Shared custody! I get weekends!"
+     }
+    ]
+   }
+  ],
+  "own-team": [
+   {
+    "file": "high-moon-own-team-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "That was your own teammate, darling. I've never been so proud."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-own-team-2.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.68,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "You're on the same team! You've got the same cape!"
+     },
+     {
+      "at": 2.35,
+      "who": "Ruby Nightcap",
+      "text": "Maybe that's what they were fighting about."
+     }
+    ]
+   },
+   {
+    "file": "high-moon-own-team-3.mp3",
+    "dj": "Dante Sparks and Ruby Nightcap",
+    "s": 5.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks",
+      "text": "They shot their own partner!"
+     },
+     {
+      "at": 1.77,
+      "who": "Ruby Nightcap",
+      "text": "You challenged your own horse, Dante."
+     },
+     {
+      "at": 4.01,
+      "who": "Dante Sparks",
+      "text": "He looked at me first!"
      }
     ]
    }
@@ -12556,6 +12662,1251 @@
       "at": 5.32,
       "who": "Ruby Nightcap",
       "text": "I am looking at it, darling. It floats."
+     }
+    ]
+   }
+  ]
+ },
+ "total": {
+  "setup": [
+   {
+    "file": "total-setup-1.mp3",
+    "dj": "Lily",
+    "s": 9.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Welcome to Total Panic! Every game earns you points, the last one counts double, and at the end, everybody faints except the best of you. It's a lovely evening out."
+     }
+    ]
+   },
+   {
+    "file": "total-setup-2.mp3",
+    "dj": "Ruby Nightcap and Lily",
+    "s": 4.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "I'm taking bets."
+     },
+     {
+      "at": 1.5,
+      "who": "Lily",
+      "text": "On who wins?"
+     },
+     {
+      "at": 3.01,
+      "who": "Ruby Nightcap",
+      "text": "On who cries."
+     }
+    ]
+   },
+   {
+    "file": "total-setup-3.mp3",
+    "dj": "Tank and Lily",
+    "s": 6.97,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I'm the referee!"
+     },
+     {
+      "at": 1.08,
+      "who": "Lily",
+      "text": "Do you know the rules, Tank?"
+     },
+     {
+      "at": 3.01,
+      "who": "Tank",
+      "text": "Be nice."
+     },
+     {
+      "at": 3.85,
+      "who": "Lily",
+      "text": "That isn't one of them."
+     },
+     {
+      "at": 5.6,
+      "who": "Tank",
+      "text": "Then I don't know the rules."
+     }
+    ]
+   },
+   {
+    "file": "total-setup-4.mp3",
+    "dj": "Tank and Lily",
+    "s": 5.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I knitted a blanket for everybody who faints."
+     },
+     {
+      "at": 2.41,
+      "who": "Lily",
+      "text": "That's a bit gloomy, Tank."
+     },
+     {
+      "at": 4.33,
+      "who": "Tank",
+      "text": "They've got ducks on them."
+     }
+    ]
+   },
+   {
+    "file": "total-setup-5.mp3",
+    "dj": "Miles Overdue and Lily",
+    "s": 9.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Am I too late for Total Panic?"
+     },
+     {
+      "at": 2.67,
+      "who": "Lily",
+      "text": "Miles! It hasn't even started yet!"
+     },
+     {
+      "at": 5.04,
+      "who": "Miles Overdue",
+      "text": "... So what do people do now?"
+     },
+     {
+      "at": 7.45,
+      "who": "Lily",
+      "text": "They wait."
+     },
+     {
+      "at": 8.59,
+      "who": "Miles Overdue",
+      "text": "For whom?"
+     }
+    ]
+   }
+  ],
+  "standings": [
+   {
+    "file": "total-standings-1.mp3",
+    "dj": "Tank",
+    "s": 3.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Last place is my favorite place. It's where I know everybody."
+     }
+    ]
+   },
+   {
+    "file": "total-standings-2.mp3",
+    "dj": "Lily",
+    "s": 5.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Have a good look at the scores. Now have a good look at your friends. Notice how one of those feels different."
+     }
+    ]
+   },
+   {
+    "file": "total-standings-3.mp3",
+    "dj": "Sebastian Smooth and Lily",
+    "s": 6.48,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "I see I'm not on the board."
+     },
+     {
+      "at": 2.2,
+      "who": "Lily",
+      "text": "You're not playing, Sebastian."
+     },
+     {
+      "at": 4.19,
+      "who": "Sebastian Smooth",
+      "text": "And yet people keep looking for me."
+     }
+    ]
+   },
+   {
+    "file": "total-standings-4.mp3",
+    "dj": "Kiki Pop and Lily",
+    "s": 5.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "I love points! What do they taste like?"
+     },
+     {
+      "at": 2.17,
+      "who": "Lily",
+      "text": "You can't eat them, Kiki."
+     },
+     {
+      "at": 4.09,
+      "who": "Kiki Pop",
+      "text": "Then why did I just swallow one?"
+     }
+    ]
+   },
+   {
+    "file": "total-standings-5.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 7.68,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Ruby, who's your money on?"
+     },
+     {
+      "at": 2.02,
+      "who": "Ruby Nightcap",
+      "text": "I never tell, darling."
+     },
+     {
+      "at": 3.71,
+      "who": "Lily",
+      "text": "Is it somebody in this room?"
+     },
+     {
+      "at": 5.76,
+      "who": "Ruby Nightcap",
+      "text": "Look at you. All curious."
+     }
+    ]
+   },
+   {
+    "file": "total-standings-6.mp3",
+    "dj": "Nell",
+    "s": 5.38,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Some of you are sweating. I can tell from here. I can tell who."
+     }
+    ]
+   }
+  ],
+  "new-leader": [
+   {
+    "file": "total-new-leader-1.mp3",
+    "dj": "Lily",
+    "s": 5.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "We have a new leader! And an old leader, who is taking it beautifully. Don't look. Don't look at them."
+     }
+    ]
+   },
+   {
+    "file": "total-new-leader-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 4.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "First place just changed hands. Enjoy it, sweetheart. It's a rental."
+     }
+    ]
+   }
+  ],
+  "runaway": [
+   {
+    "file": "total-runaway-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 5.77,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "First place is so far ahead! Do they get lonely up there?"
+     },
+     {
+      "at": 3.33,
+      "who": "Ruby Nightcap",
+      "text": "They will. Give the others a minute to talk."
+     }
+    ]
+   },
+   {
+    "file": "total-runaway-2.mp3",
+    "dj": "Lily and Miles Overdue",
+    "s": 6.22,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "One of you is miles ahead."
+     },
+     {
+      "at": 2.21,
+      "who": "Miles Overdue",
+      "text": "I've never been ahead in my life."
+     },
+     {
+      "at": 4.62,
+      "who": "Lily",
+      "text": "Not you, Miles."
+     }
+    ]
+   }
+  ],
+  "close": [
+   {
+    "file": "total-close-1.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 5.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "It's so close at the top, you couldn't fit a playing card in between."
+     },
+     {
+      "at": 3.77,
+      "who": "Ruby Nightcap",
+      "text": "I could. I'd fit four."
+     }
+    ]
+   },
+   {
+    "file": "total-close-2.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 4.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "They're nearly the same! They should hold hands!"
+     },
+     {
+      "at": 2.43,
+      "who": "Ruby Nightcap",
+      "text": "They should check their pockets."
+     }
+    ]
+   }
+  ],
+  "last-won": [
+   {
+    "file": "total-last-won-1.mp3",
+    "dj": "Tank",
+    "s": 5.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "The one at the bottom won! I'm not crying! I'm the referee! Referees don't... I need a minute."
+     }
+    ]
+   },
+   {
+    "file": "total-last-won-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.76,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "Last place just woke up. Funny. I had money on that nap."
+     }
+    ]
+   }
+  ],
+  "rescued": [
+   {
+    "file": "total-rescued-1.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 4.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "You all worked together, and everybody lived!"
+     },
+     {
+      "at": 2.6,
+      "who": "Ruby Nightcap",
+      "text": "Awful. Nobody bets on that."
+     }
+    ]
+   }
+  ],
+  "sunk": [
+   {
+    "file": "total-sunk-1.mp3",
+    "dj": "Lily and Tank",
+    "s": 6.37,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "The whole ship went down, and nobody gets any points."
+     },
+     {
+      "at": 3.04,
+      "who": "Tank",
+      "text": "But you went down together."
+     },
+     {
+      "at": 4.45,
+      "who": "Lily",
+      "text": "That's not a prize, Tank."
+     }
+    ]
+   }
+  ],
+  "final": [
+   {
+    "file": "total-final-1.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 7.42,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "The final game! Everything counts double!"
+     },
+     {
+      "at": 2.51,
+      "who": "Ruby Nightcap",
+      "text": "Double or nothing. My favorite three words."
+     },
+     {
+      "at": 5.45,
+      "who": "Lily",
+      "text": "They were my least favorite."
+     }
+    ]
+   },
+   {
+    "file": "total-final-2.mp3",
+    "dj": "Lily",
+    "s": 4.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "This is it, the last game. If you've been saving your best for later, darling, it's later."
+     }
+    ]
+   },
+   {
+    "file": "total-final-3.mp3",
+    "dj": "Tank",
+    "s": 3.5,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "It's the final. I put the blankets in the dryer, so they're warm."
+     }
+    ]
+   },
+   {
+    "file": "total-final-4.mp3",
+    "dj": "Ruby Nightcap and Lily",
+    "s": 5.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "Last chance to change your bet, Lily."
+     },
+     {
+      "at": 2.37,
+      "who": "Lily",
+      "text": "I didn't make one."
+     },
+     {
+      "at": 3.98,
+      "who": "Ruby Nightcap",
+      "text": "I know. I made one for you."
+     }
+    ]
+   }
+  ],
+  "before-faint": [
+   {
+    "file": "total-before-faint-1.mp3",
+    "dj": "Lily",
+    "s": 4.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "This is the moment. Knees together, everybody. One of you won't need Tank."
+     }
+    ]
+   },
+   {
+    "file": "total-before-faint-2.mp3",
+    "dj": "Lily and Tank",
+    "s": 4.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Who is Panic Proof? Drumroll, please!"
+     },
+     {
+      "at": 2.41,
+      "who": "Tank",
+      "text": "I only brought soup."
+     },
+     {
+      "at": 3.67,
+      "who": "Lily",
+      "text": "Stir it, then!"
+     }
+    ]
+   },
+   {
+    "file": "total-before-faint-3.mp3",
+    "dj": "Nell",
+    "s": 6.01,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "Shhh. This is my favorite part. Listen for the thud."
+     }
+    ]
+   }
+  ],
+  "hat": [
+   {
+    "file": "total-hat-1.mp3",
+    "dj": "Lily",
+    "s": 3.45,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "The one with the saucepan! Nerves of steel. Hat of steel, too."
+     }
+    ]
+   },
+   {
+    "file": "total-hat-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "The traffic cone. All night, everybody had to go around you."
+     }
+    ]
+   },
+   {
+    "file": "total-hat-3.mp3",
+    "dj": "Kiki Pop",
+    "s": 3.11,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Kiki Pop",
+      "text": "The propeller hat! I knew it! That's how my brain feels!"
+     }
+    ]
+   },
+   {
+    "file": "total-hat-4.mp3",
+    "dj": "Tank",
+    "s": 3.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "The duck! The duck won! I told you! I told everybody about the duck!"
+     }
+    ]
+   },
+   {
+    "file": "total-hat-5.mp3",
+    "dj": "Lily",
+    "s": 3.0,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "The chef! You stood the heat, and you never left the kitchen."
+     }
+    ]
+   },
+   {
+    "file": "total-hat-6.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 4.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "The party hat. Somebody came straight from last night, and still beat all of you."
+     }
+    ]
+   },
+   {
+    "file": "total-hat-7.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 5.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "The one in curlers. You weren't even finished getting ready, sweetheart. Imagine if you had been."
+     }
+    ]
+   },
+   {
+    "file": "total-hat-8.mp3",
+    "dj": "Sebastian Smooth",
+    "s": 5.02,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sebastian Smooth",
+      "text": "The snorkel. Everybody else was in over their head. You brought equipment."
+     }
+    ]
+   },
+   {
+    "file": "total-hat-9.mp3",
+    "dj": "Nell",
+    "s": 7.05,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nell",
+      "text": "The pot plant. Quiet. Patient. Always watching. I'd like to take you home."
+     }
+    ]
+   },
+   {
+    "file": "total-hat-10.mp3",
+    "dj": "Lily",
+    "s": 4.39,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "You wore the alarm on your head all night, and you were the only one who never went off!"
+     }
+    ]
+   }
+  ],
+  "shared": [
+   {
+    "file": "total-shared-1.mp3",
+    "dj": "Lily",
+    "s": 2.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "It's a tie! You're all equally unbearable!"
+     }
+    ]
+   }
+  ],
+  "whisker": [
+   {
+    "file": "total-whisker-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 6.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "By a whisker. Somebody at this party is going to be awake at four in the morning, thinking about one button."
+     }
+    ]
+   }
+  ],
+  "blankets": [
+   {
+    "file": "total-blankets-1.mp3",
+    "dj": "Tank",
+    "s": 4.68,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "There you go. And there you go. You did so good. ... This one's snoring already."
+     }
+    ]
+   },
+   {
+    "file": "total-blankets-2.mp3",
+    "dj": "Tank and Lily",
+    "s": 4.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Who wants the big blanket?"
+     },
+     {
+      "at": 1.51,
+      "who": "Lily",
+      "text": "They've fainted, Tank."
+     },
+     {
+      "at": 3.29,
+      "who": "Tank",
+      "text": "I'll put them down for a yes."
+     }
+    ]
+   },
+   {
+    "file": "total-blankets-3.mp3",
+    "dj": "Miles Overdue and Lily and Tank",
+    "s": 9.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'm here! I'm ready to play!"
+     },
+     {
+      "at": 2.26,
+      "who": "Lily",
+      "text": "It's over, Miles."
+     },
+     {
+      "at": 3.9,
+      "who": "Miles Overdue",
+      "text": "Then why is everybody lying down?"
+     },
+     {
+      "at": 5.9,
+      "who": "Tank",
+      "text": "You can have a blanket, too."
+     },
+     {
+      "at": 7.4,
+      "who": "Miles Overdue",
+      "text": "... Oh, that is nice."
+     }
+    ]
+   }
+  ],
+  "betting-slip": [
+   {
+    "file": "total-betting-slip-1.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 8.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Ruby? You dropped your betting slip. It says... Lily."
+     },
+     {
+      "at": 2.73,
+      "who": "Ruby Nightcap",
+      "text": "Give me that."
+     },
+     {
+      "at": 3.94,
+      "who": "Tank",
+      "text": "They all say Lily."
+     },
+     {
+      "at": 5.12,
+      "who": "Ruby Nightcap",
+      "text": "She's a terrible player, sweetheart. Somebody's got to."
+     }
+    ]
+   }
+  ]
+ },
+ "teams": {
+  "making": [
+   {
+    "file": "teams-making-1.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 7.71,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Team Scream is mine. We're loud, we're brave, and we've got the better cape."
+     },
+     {
+      "at": 3.92,
+      "who": "Ruby Nightcap",
+      "text": "Team Sweat, darlings. Come and stand by me. We cheat quietly."
+     }
+    ]
+   },
+   {
+    "file": "teams-making-2.mp3",
+    "dj": "Tank",
+    "s": 4.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I got picked last once. It was just me and a chair. They took the chair."
+     }
+    ]
+   },
+   {
+    "file": "teams-making-3.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 3.81,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Why is your team called Team Sweat?"
+     },
+     {
+      "at": 2.4,
+      "who": "Ruby Nightcap",
+      "text": "Because I don't."
+     }
+    ]
+   },
+   {
+    "file": "teams-making-4.mp3",
+    "dj": "Tank and Lily",
+    "s": 5.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Can I be on both teams?"
+     },
+     {
+      "at": 1.49,
+      "who": "Lily",
+      "text": "You're the referee, Tank. You're on neither."
+     },
+     {
+      "at": 3.87,
+      "who": "Tank",
+      "text": "... That's the smallest team."
+     }
+    ]
+   }
+  ],
+  "captains": [
+   {
+    "file": "teams-captains-1.mp3",
+    "dj": "Lily",
+    "s": 4.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Captains, choose with your head. Friendship is what got you here, and look around you."
+     }
+    ]
+   },
+   {
+    "file": "teams-captains-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 5.62,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "Somebody has to be picked last. It isn't personal, sweetheart. It's just very, very public."
+     }
+    ]
+   }
+  ],
+  "reshuffled": [
+   {
+    "file": "teams-reshuffled-1.mp3",
+    "dj": "Ruby Nightcap and Lily",
+    "s": 5.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "They're shuffling again."
+     },
+     {
+      "at": 1.54,
+      "who": "Lily",
+      "text": "They're looking for the fair one."
+     },
+     {
+      "at": 3.53,
+      "who": "Ruby Nightcap",
+      "text": "They're looking for the one where they win."
+     }
+    ]
+   }
+  ],
+  "humans-bots": [
+   {
+    "file": "teams-humans-bots-1.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 3.5,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "You're coaching the robots?"
+     },
+     {
+      "at": 1.9,
+      "who": "Ruby Nightcap",
+      "text": "They listen, darling."
+     }
+    ]
+   },
+   {
+    "file": "teams-humans-bots-2.mp3",
+    "dj": "Lily",
+    "s": 5.69,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Humans! They don't sleep, they don't sweat, and they can't feel shame! So we've got one advantage. We've got shame!"
+     }
+    ]
+   },
+   {
+    "file": "teams-humans-bots-3.mp3",
+    "dj": "Tank and Ruby Nightcap",
+    "s": 7.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "I gave the robots a pep talk."
+     },
+     {
+      "at": 1.8,
+      "who": "Ruby Nightcap",
+      "text": "What did they say?"
+     },
+     {
+      "at": 3.2,
+      "who": "Tank",
+      "text": "They asked if I was a robot. There were pictures of traffic lights. I failed."
+     }
+    ]
+   }
+  ],
+  "total": [
+   {
+    "file": "teams-total-1.mp3",
+    "dj": "Lily",
+    "s": 6.82,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Total Panic, in teams! If your team wins, you all win. If your team loses, you'll each know exactly whose fault it was."
+     }
+    ]
+   }
+  ],
+  "scream-wins": [
+   {
+    "file": "teams-scream-wins-1.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 6.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Team Scream! That's my team! I taught them everything they know!"
+     },
+     {
+      "at": 3.39,
+      "who": "Ruby Nightcap",
+      "text": "You taught them to scream."
+     },
+     {
+      "at": 5.2,
+      "who": "Lily",
+      "text": "And listen to them!"
+     }
+    ]
+   },
+   {
+    "file": "teams-scream-wins-2.mp3",
+    "dj": "Lily",
+    "s": 4.81,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Team Scream wins! I'm not going to gloat. Ruby. Ruby. Ruby, look at me not gloating."
+     }
+    ]
+   },
+   {
+    "file": "teams-scream-wins-3.mp3",
+    "dj": "Ruby Nightcap and Lily",
+    "s": 6.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "Fine. Team Scream wins."
+     },
+     {
+      "at": 1.82,
+      "who": "Lily",
+      "text": "Say it again, for the people in the back."
+     },
+     {
+      "at": 4.15,
+      "who": "Ruby Nightcap",
+      "text": "There is no back, Lily. It's a living room."
+     }
+    ]
+   }
+  ],
+  "sweat-wins": [
+   {
+    "file": "teams-sweat-wins-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 5.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "Team Sweat wins. I never doubted them. I bet against them. But I never doubted them."
+     }
+    ]
+   },
+   {
+    "file": "teams-sweat-wins-2.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 5.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "Team Sweat. Beautifully done, darlings. Keep your hands where I can see them, and meet me out back."
+     }
+    ]
+   },
+   {
+    "file": "teams-sweat-wins-3.mp3",
+    "dj": "Lily and Tank",
+    "s": 6.77,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "I demand a recount!"
+     },
+     {
+      "at": 1.87,
+      "who": "Tank",
+      "text": "Okay! One. ... Two. ... It's still Team Sweat."
+     },
+     {
+      "at": 4.43,
+      "who": "Lily",
+      "text": "That was very thorough. Thank you, Tank."
+     }
+    ]
+   }
+  ],
+  "human-wins": [
+   {
+    "file": "teams-human-wins-1.mp3",
+    "dj": "Lily",
+    "s": 3.63,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "The humans win! Flesh! Blood! Sticky little fingers! We did it!"
+     }
+    ]
+   },
+   {
+    "file": "teams-human-wins-2.mp3",
+    "dj": "Tank",
+    "s": 4.99,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "The humans won. I'm going to go hug the robots. Somebody check on me. They're really warm."
+     }
+    ]
+   }
+  ],
+  "bot-wins": [
+   {
+    "file": "teams-bot-wins-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 6.27,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "The robots win. No tears, no speeches, and not one of them asked me for a drink. Best team I've ever had."
+     }
+    ]
+   },
+   {
+    "file": "teams-bot-wins-2.mp3",
+    "dj": "Lily and Ruby Nightcap",
+    "s": 6.58,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "You lost to a toaster."
+     },
+     {
+      "at": 1.84,
+      "who": "Ruby Nightcap",
+      "text": "Several toasters."
+     },
+     {
+      "at": 3.37,
+      "who": "Lily",
+      "text": "Working together! Which is more than I can say for you lot!"
+     }
+    ]
+   }
+  ],
+  "close": [
+   {
+    "file": "teams-close-1.mp3",
+    "dj": "Tank and Lily",
+    "s": 5.54,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "That was so close! I closed my eyes!"
+     },
+     {
+      "at": 2.24,
+      "who": "Lily",
+      "text": "You're the referee!"
+     },
+     {
+      "at": 3.85,
+      "who": "Tank",
+      "text": "It was too scary to referee!"
+     }
+    ]
+   }
+  ],
+  "thrashing": [
+   {
+    "file": "teams-thrashing-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.84,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "That wasn't a game. That was a robbery. I should know. I took notes."
+     }
+    ]
+   }
+  ],
+  "level": [
+   {
+    "file": "teams-level-1.mp3",
+    "dj": "Tank and Lily and Ruby Nightcap",
+    "s": 4.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "It's a tie! Everybody hugs!"
+     },
+     {
+      "at": 1.69,
+      "who": "Lily",
+      "text": "Absolutely not."
+     },
+     {
+      "at": 3.22,
+      "who": "Ruby Nightcap",
+      "text": "For once, I'm with her."
+     }
+    ]
+   }
+  ],
+  "proof-scream": [
+   {
+    "file": "teams-proof-scream-1.mp3",
+    "dj": "Lily",
+    "s": 4.05,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Team Scream is Panic Proof! All that noise, and not one of them meant it!"
+     }
+    ]
+   }
+  ],
+  "proof-sweat": [
+   {
+    "file": "teams-proof-sweat-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 5.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "Team Sweat is Panic Proof. Soaking wet, and still standing. I've had marriages like that."
+     }
+    ]
+   }
+  ],
+  "proof-human": [
+   {
+    "file": "teams-proof-human-1.mp3",
+    "dj": "Lily",
+    "s": 6.71,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Team Human is Panic Proof! You panicked the whole way through, and you did it anyway! That's what it is, darlings! That's the whole trick!"
+     }
+    ]
+   }
+  ],
+  "proof-bot": [
+   {
+    "file": "teams-proof-bot-1.mp3",
+    "dj": "Ruby Nightcap",
+    "s": 3.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap",
+      "text": "Team Bot is Panic Proof. Well, yes. It's in the manual."
      }
     ]
    }

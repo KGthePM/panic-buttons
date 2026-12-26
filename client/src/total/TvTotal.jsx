@@ -1,11 +1,14 @@
 // Total Panic on the TV: setting it up, the standings between games, and the winner.
 // The buttons are for whoever is at the mouse; the host's phone has them too.
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PlayerChip, PLAYER_COLORS, RedButton, playerIn } from '../ui.jsx';
 import { fit } from '../words.js';
 import { BackToGames } from '../play/HostRemote.jsx';
 import { playFanfare, playLamp, playSmash, playTick } from '../audio/uiSounds.js';
-import { HeadPic, PersonPic } from './figures.jsx';
+import HostCaption from '../tv/HostCaption.jsx';
+import { useTalking } from '../audio/useTalking.js';
+import { HeadPic, PersonPic, TankPic } from './figures.jsx';
+import { TUCK_MS, useChampionHost, useSetupHost, useStandingsHost } from './useShowHost.js';
 import { Badge, lookOf, looksOf, num, teamOf } from '../teams/teams.jsx';
 import { STANDINGS_STEPS, Setup, champions, finale, gameNamed, isDown, lastWord, next, nth, points, send, useSteps } from './total-ui.jsx';
 
@@ -13,9 +16,11 @@ const color = (r) => PLAYER_COLORS[r.color % PLAYER_COLORS.length];
 
 export function TvSetup({ st, join, radio }) {
   const { setup } = st.tour;
+  useSetupHost(st);
   const host = playerIn(st, st.hostId);
   return (
     <div className="lobby tp-lobby">
+      <HostCaption className="at-show" />
       <div className="lobby-left">{join}{radio}</div>
       <BackToGames className="tv-back">Games</BackToGames>
       <section className="tp-main">
@@ -37,6 +42,7 @@ export function TvSetup({ st, join, radio }) {
 export function TvStandings({ st }) {
   const { tour: total } = st;
   const step = useSteps(STANDINGS_STEPS);
+  useStandingsHost(st);
   useEffect(() => { if (step === 1) playTick(0.8); if (step === 2) playLamp(0.9); }, [step]);
   const up = gameNamed(st.mode);
   const word = lastWord(st);
@@ -45,6 +51,7 @@ export function TvStandings({ st }) {
   const row = Math.min(124, Math.floor(800 / total.table.length));
   return (
     <div className="tp-stand">
+      <HostCaption className="at-board" />
       <section className="tp-board">
         <h1>After {total.at === 1 ? 'one game' : `${total.at} games`}</h1>
         {teams ? <TeamBoard st={st} step={step} /> : <ul style={{ '--row': `${row}px` }}>
@@ -100,12 +107,41 @@ function TeamBoard({ st, step }) {
 
 const CONFETTI = [...Array(60).keys()].map((i) => ({ left: `${(i * 61.8) % 100}%`, background: PLAYER_COLORS[i % 8], animationDelay: `${((i * 37) % 24) / 10}s`, '--spin': `${(i % 2 ? 1 : -1) * (360 + i * 20)}deg` }));
 
+// Tank comes in from the right, past everybody who fainted, and stays by the last one.
+// { from, to, floor, tuck: when he gets to each of them, in ms }
+function useWalk(row, tank) {
+  const [walk, setWalk] = useState(null);
+  useEffect(() => {
+    if (!tank) { setWalk(null); return; }
+    if (tank !== 'in' || !row.current) return;
+    const ul = row.current;
+    const from = ul.offsetParent.offsetWidth + 170;
+    const at = [...ul.children].map((li) => (li.classList.contains('down') ? ul.offsetLeft + li.offsetLeft + li.offsetWidth / 2 : null));
+    const to = Math.min(...at.filter((x) => x !== null)) + ul.lastElementChild.offsetWidth / 2;
+    setWalk({ from, to, floor: ul.offsetTop + ul.offsetHeight - 140, tuck: at.map((x) => (x === null ? 0 : Math.round(Math.min(1, (from - x) / (from - to)) * TUCK_MS))) });
+  }, [tank]);
+  return walk;
+}
+function Tank({ walk, leaving }) {
+  const talking = useTalking('Tank');
+  const [there, setThere] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setThere(true), TUCK_MS); return () => clearTimeout(t); }, []);
+  return (
+    <div className={`tp-tank ${leaving ? 'leaving' : ''} ${there && !leaving ? 'there' : ''}`} style={{ '--from': `${walk.from}px`, '--to': `${walk.to}px`, '--walk': `${TUCK_MS}ms`, top: walk.floor }}>
+      <TankPic talking={talking} />
+    </div>
+  );
+}
+
 // The big moment: everybody in a row, and they faint one by one.
 export function TvChampion({ st }) {
   const { table, teams } = st.tour;
-  const times = finale(table);
+  const times = finale(table, st.radio.djs);
   const step = useSteps(times);
   const over = step >= times.length;
+  const tank = useChampionHost(st, over);
+  const row = useRef(null);
+  const walk = useWalk(row, tank);
   useEffect(() => { if (!step) return; if (over) playFanfare(0.9); else playSmash(0.9); }, [step]);
   const { names, many } = champions(st);
   const wide = table.length ? Math.min(230, Math.floor((teams ? 1600 : 1700) / table.length)) : 230;
@@ -115,17 +151,18 @@ export function TvChampion({ st }) {
   return (
     <div className={`tp-champ ${over ? 'over' : ''}`}>
       {over && <div className="tp-confetti" aria-hidden="true">{CONFETTI.map((c, i) => <i key={i} style={c} />)}</div>}
+      <HostCaption className="at-end" />
       <header>
-        {over && <p style={{ fontSize: fit(names, teams ? 150 : 250, 1700) }}>{names}</p>}
+        {over && <p style={{ fontSize: fit(names, teams ? 140 : 210, 1700) }}>{names}</p>}
         <h1>{over ? `${many ? 'are' : 'is'} Panic Proof!` : teams ? 'Which team is Panic Proof?' : 'Who is Panic Proof?'}</h1>
         {over && teams && st.teams && <h2 className="tm-final">{looksOf(st).map((look, i) => <span key={look.name}><Badge look={look} />{num(teams[i].points)}</span>)}</h2>}
       </header>
-      <ul style={{ '--wide': `${wide}px`, '--room': `${room}px`, '--big': Math.min(1.35, 1.12 + (2 * room) / wide) }}>
+      <ul ref={row} style={{ '--wide': `${wide}px`, '--room': `${room}px`, '--big': Math.min(1.35, 1.12 + (2 * room) / wide) }}>
         {table.map((r, i) => {
           const down = isDown(table, i, step);
           return (
-            <li key={r.id} className={down ? 'down' : over ? 'won' : ''} style={{ '--pc': color(r) }}>
-              <PersonPic seat={r.color} pose={down ? 'down' : over ? 'cheer' : 'panic'} look={lookOf(st, r.id)} />
+            <li key={r.id} className={down ? 'down' : over ? 'won' : ''} style={{ '--pc': color(r), '--tuck': `${walk?.tuck[i] ?? 0}ms` }}>
+              <PersonPic seat={r.color} pose={down ? 'down' : over ? 'cheer' : 'panic'} look={lookOf(st, r.id)} tucked={down && !!walk} />
               <em>{!teams && (down || over) ? r.rank : ''}</em>
               <b style={{ fontSize: Math.max(22, fit(r.name, 38, wide - 14)) }}>{r.name}</b>
               <small>{down || over ? points(r.points) : '\u00a0'}</small>
@@ -133,6 +170,7 @@ export function TvChampion({ st }) {
           );
         })}
       </ul>
+      {walk && <Tank walk={walk} leaving={tank === 'out'} />}
       <div className="tp-again tp-mouse"><button className="btn go" onClick={send('host:total')}>Play Total Panic again</button><BackToGames /></div>
     </div>
   );

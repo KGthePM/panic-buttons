@@ -6,6 +6,8 @@ import { playerIn } from '../ui.jsx';
 import { BackToGames, Bots } from '../play/HostRemote.jsx';
 import { playFanfare, playLamp, playSmash } from '../audio/uiSounds.js';
 import { Crowd, Stander } from './crowd.jsx';
+import HostCaption from '../tv/HostCaption.jsx';
+import { useSetupHost, useTeamHost } from '../total/useShowHost.js';
 import { TeamSettings, pickLine } from './team-setup.jsx';
 import { endTitle, isDecided, looksOf, num, playersOf, scoreWord } from './teams.jsx';
 
@@ -17,11 +19,13 @@ export function TvTeams({ st, join, radio }) {
   const host = playerIn(st, st.hostId);
   const waiting = st.players.filter((p) => !(p.id in teams.of));
   const picking = teams.turn !== null;
+  useSetupHost(st);
   const line = pickLine(st) ?? teams.blocked ?? (host ? `${host.name}, happy with the teams? You can still move people.` : 'First phone in runs the show.');
   const settled = Object.keys(teams.of).length;
   useEffect(() => { if (settled) playLamp(0.6); }, [settled]);
   return (
     <div className="lobby tm-lobby">
+      <HostCaption className="at-show" />
       <div className="lobby-left">{join}{radio}<Bots st={st} /></div>
       <BackToGames className="tv-back">Games</BackToGames>
       <section className="tm-main">
@@ -70,18 +74,23 @@ export function TeamLamps({ st }) {
 }
 
 const REVEAL_MS = 7000;
+const HOST_AT = 3_200; // after the fanfare
 // Right after a game: which team won, before the game's own end screen.
 export function TeamReveal({ st }) {
   const [show, setShow] = useState(isDecided(st));
   const [said, setSaid] = useState(false);
   const { won, scores } = st.teams;
+  const talk = useTeamHost(st, HOST_AT);
   useEffect(() => {
-    const timers = [setTimeout(() => { setSaid(true); if (won !== null) { playSmash(0.9); playFanfare(0.9); } }, 1200), setTimeout(() => setShow(false), REVEAL_MS)];
+    const timers = [setTimeout(() => { setSaid(true); if (won !== null) { playSmash(0.9); playFanfare(0.9); } }, 1200)];
     return () => timers.forEach(clearTimeout);
   }, []);
+  // It stays until the coaches are done.
+  useEffect(() => { const t = setTimeout(() => setShow(false), Math.max(REVEAL_MS, talk)); return () => clearTimeout(t); }, [talk]);
   if (!show || !scores) return null;
   return (
     <div className={`tm-reveal ${said ? 'said' : ''}`}>
+      <HostCaption className="at-reveal" />
       <h1>{said ? endTitle(st) : 'And the winning team is…'}</h1>
       <div className="tm-sides">
         {looksOf(st).map((look, team) => (

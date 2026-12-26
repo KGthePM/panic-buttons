@@ -53,3 +53,22 @@
   .tf.cheer .tf-arm-b { transform: rotate(135deg) scale(1.15, 1.6); }
   .tf.cheer .tf-arm-f { transform: rotate(-135deg) scale(1.15, 1.6); }
 }
+
+/* Tank's blankets. --tuck: when he comes past. */
+.tf-blanket { animation: tf-tuck 420ms cubic-bezier(.3, 1.4, .5, 1) var(--tuck, 0ms) backwards; }
+@keyframes tf-tuck { from { transform: translateY(-120px) rotate(-14deg) scale(0.6); opacity: 0; } 40% { opacity: 1; } }
+.tp-tank { position: absolute; left: 0; z-index: 2; width: 236px; height: 322px; margin: -311px 0 0 -118px; transform: translateX(var(--to)); animation: tk-in var(--walk) linear; pointer-events: none; }
+.tp-tank svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tp-tank.leaving { transform: translateX(var(--from)); transition: transform 2.4s ease-in; animation: none; }
+.tp-tank.leaving svg { transform: scaleX(-1); }
+@keyframes tk-in { from { transform: translateX(var(--from)); } }
+.tp-tank g { transform-box: view-box; }
+.tk-leg-b { animation: tk-step 240ms ease-in-out infinite alternate; }
+.tk-leg-f { animation: tk-step 240ms ease-in-out infinite alternate-reverse; }
+.tk-top { animation: tk-bob 240ms ease-in-out infinite alternate; }
+.tp-tank.there .tk-leg-b, .tp-tank.there .tk-leg-f, .tp-tank.there .tk-top { animation: none; }
+@keyframes tk-step { from { transform: translate(-9px, 0); } to { transform: translate(9px, -9px); } }
+@keyframes tk-bob { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .tf-blanket, .tp-tank, .tk-leg-b, .tk-leg-f, .tk-top { animation: none; }
+}

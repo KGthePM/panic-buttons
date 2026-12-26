@@ -755,6 +755,11 @@
         ["Lefty: They never blew up! Not once!",
          "The Other Lefty: Not a scorch mark. Search their pockets."],
         "Roxy Fuse: Never got burned once. Beautiful. Now I don't trust you at all."
+      ],
+      "own-team": [
+        ["Lefty: They gave the bomb to their own teammate!", "The Other Lefty: That's how I met you."],
+        "Roxy Fuse: Blowing up your own team. Baby, that's not a mistake. That's a message.",
+        ["The Other Lefty: Friendly fire.", "Lefty: Aww! What's it friendly about?", "The Other Lefty: They waved."]
       ]
     },
     "high-moon": {
@@ -1232,6 +1237,11 @@
           "Ruby Nightcap: It's a tie. Too many winners, and only one cow.",
           "Tank: Shared custody! I get weekends!"
         ]
+      ],
+      "own-team": [
+        "Ruby Nightcap: That was your own teammate, darling. I've never been so proud.",
+        ["Tank: You're on the same team! You've got the same cape!", "Ruby Nightcap: Maybe that's what they were fighting about."],
+        ["Dante Sparks: They shot their own partner!", "Ruby Nightcap: You challenged your own horse, Dante.", "Dante Sparks: He looked at me first!"]
       ]
     },
     "last-rocket-out": {
@@ -1997,6 +2007,144 @@
           "Lily: And look what happened!",
           "Ruby Nightcap: I am looking at it, darling. It floats."
         ]
+      ]
+    },
+    "total": {
+      "setup": [
+        "Lily: Welcome to Total Panic! Every game earns you points, the last one counts double, and at the end, everybody faints except the best of you. It's a lovely evening out.",
+        ["Ruby Nightcap: I'm taking bets.", "Lily: On who wins?", "Ruby Nightcap: On who cries."],
+        ["Tank: I'm the referee!", "Lily: Do you know the rules, Tank?", "Tank: Be nice.", "Lily: That isn't one of them.", "Tank: Then I don't know the rules."],
+        ["Tank: I knitted a blanket for everybody who faints.", "Lily: That's a bit gloomy, Tank.", "Tank: They've got ducks on them."],
+        ["Miles Overdue: Am I too late for Total Panic?", "Lily: Miles! It hasn't even started yet!", "Miles Overdue: ... So what do people do now?", "Lily: They wait.", "Miles Overdue: For whom?"]
+      ],
+      "standings": [
+        "Tank: Last place is my favorite place. It's where I know everybody.",
+        "Lily: Have a good look at the scores. Now have a good look at your friends. Notice how one of those feels different.",
+        ["Sebastian Smooth: I see I'm not on the board.", "Lily: You're not playing, Sebastian.", "Sebastian Smooth: And yet people keep looking for me."],
+        ["Kiki Pop: I love points! What do they taste like?", "Lily: You can't eat them, Kiki.", "Kiki Pop: Then why did I just swallow one?"],
+        ["Lily: Ruby, who's your money on?", "Ruby Nightcap: I never tell, darling.", "Lily: Is it somebody in this room?", "Ruby Nightcap: Look at you. All curious."],
+        "Nell: Some of you are sweating. I can tell from here. I can tell who."
+      ],
+      "new-leader": [
+        "Lily: We have a new leader! And an old leader, who is taking it beautifully. Don't look. Don't look at them.",
+        "Ruby Nightcap: First place just changed hands. Enjoy it, sweetheart. It's a rental."
+      ],
+      "runaway": [
+        ["Tank: First place is so far ahead! Do they get lonely up there?", "Ruby Nightcap: They will. Give the others a minute to talk."],
+        ["Lily: One of you is miles ahead.", "Miles Overdue: I've never been ahead in my life.", "Lily: Not you, Miles."]
+      ],
+      "close": [
+        ["Lily: It's so close at the top, you couldn't fit a playing card in between.", "Ruby Nightcap: I could. I'd fit four."],
+        ["Tank: They're nearly the same! They should hold hands!", "Ruby Nightcap: They should check their pockets."]
+      ],
+      "last-won": [
+        "Tank: The one at the bottom won! I'm not crying! I'm the referee! Referees don't... I need a minute.",
+        "Ruby Nightcap: Last place just woke up. Funny. I had money on that nap."
+      ],
+      "rescued": [
+        ["Lily: You all worked together, and everybody lived!", "Ruby Nightcap: Awful. Nobody bets on that."]
+      ],
+      "sunk": [
+        ["Lily: The whole ship went down, and nobody gets any points.", "Tank: But you went down together.", "Lily: That's not a prize, Tank."]
+      ],
+      "final": [
+        ["Lily: The final game! Everything counts double!", "Ruby Nightcap: Double or nothing. My favorite three words.", "Lily: They were my least favorite."],
+        "Lily: This is it, the last game. If you've been saving your best for later, darling, it's later.",
+        "Tank: It's the final. I put the blankets in the dryer, so they're warm.",
+        ["Ruby Nightcap: Last chance to change your bet, Lily.", "Lily: I didn't make one.", "Ruby Nightcap: I know. I made one for you."]
+      ],
+      "before-faint": [
+        "Lily: This is the moment. Knees together, everybody. One of you won't need Tank.",
+        ["Lily: Who is Panic Proof? Drumroll, please!", "Tank: I only brought soup.", "Lily: Stir it, then!"],
+        "Nell: Shhh. This is my favorite part. Listen for the thud."
+      ],
+      "hat": [
+        "Lily: The one with the saucepan! Nerves of steel. Hat of steel, too.",
+        "Ruby Nightcap: The traffic cone. All night, everybody had to go around you.",
+        "Kiki Pop: The propeller hat! I knew it! That's how my brain feels!",
+        "Tank: The duck! The duck won! I told you! I told everybody about the duck!",
+        "Lily: The chef! You stood the heat, and you never left the kitchen.",
+        "Ruby Nightcap: The party hat. Somebody came straight from last night, and still beat all of you.",
+        "Ruby Nightcap: The one in curlers. You weren't even finished getting ready, sweetheart. Imagine if you had been.",
+        "Sebastian Smooth: The snorkel. Everybody else was in over their head. You brought equipment.",
+        "Nell: The pot plant. Quiet. Patient. Always watching. I'd like to take you home.",
+        "Lily: You wore the alarm on your head all night, and you were the only one who never went off!"
+      ],
+      "shared": [
+        "Lily: It's a tie! You're all equally unbearable!"
+      ],
+      "whisker": [
+        "Ruby Nightcap: By a whisker. Somebody at this party is going to be awake at four in the morning, thinking about one button."
+      ],
+      "blankets": [
+        "Tank: There you go. And there you go. You did so good. ... This one's snoring already.",
+        ["Tank: Who wants the big blanket?", "Lily: They've fainted, Tank.", "Tank: I'll put them down for a yes."],
+        ["Miles Overdue: I'm here! I'm ready to play!", "Lily: It's over, Miles.", "Miles Overdue: Then why is everybody lying down?", "Tank: You can have a blanket, too.", "Miles Overdue: ... Oh, that is nice."]
+      ],
+      "betting-slip": [
+        ["Tank: Ruby? You dropped your betting slip. It says... Lily.", "Ruby Nightcap: Give me that.", "Tank: They all say Lily.", "Ruby Nightcap: She's a terrible player, sweetheart. Somebody's got to."]
+      ]
+    },
+    "teams": {
+      "making": [
+        ["Lily: Team Scream is mine. We're loud, we're brave, and we've got the better cape.", "Ruby Nightcap: Team Sweat, darlings. Come and stand by me. We cheat quietly."],
+        "Tank: I got picked last once. It was just me and a chair. They took the chair.",
+        ["Lily: Why is your team called Team Sweat?", "Ruby Nightcap: Because I don't."],
+        ["Tank: Can I be on both teams?", "Lily: You're the referee, Tank. You're on neither.", "Tank: ... That's the smallest team."]
+      ],
+      "captains": [
+        "Lily: Captains, choose with your head. Friendship is what got you here, and look around you.",
+        "Ruby Nightcap: Somebody has to be picked last. It isn't personal, sweetheart. It's just very, very public."
+      ],
+      "reshuffled": [
+        ["Ruby Nightcap: They're shuffling again.", "Lily: They're looking for the fair one.", "Ruby Nightcap: They're looking for the one where they win."]
+      ],
+      "humans-bots": [
+        ["Lily: You're coaching the robots?", "Ruby Nightcap: They listen, darling."],
+        "Lily: Humans! They don't sleep, they don't sweat, and they can't feel shame! So we've got one advantage. We've got shame!",
+        ["Tank: I gave the robots a pep talk.", "Ruby Nightcap: What did they say?", "Tank: They asked if I was a robot. There were pictures of traffic lights. I failed."]
+      ],
+      "total": [
+        "Lily: Total Panic, in teams! If your team wins, you all win. If your team loses, you'll each know exactly whose fault it was."
+      ],
+      "scream-wins": [
+        ["Lily: Team Scream! That's my team! I taught them everything they know!", "Ruby Nightcap: You taught them to scream.", "Lily: And listen to them!"],
+        "Lily: Team Scream wins! I'm not going to gloat. Ruby. Ruby. Ruby, look at me not gloating.",
+        ["Ruby Nightcap: Fine. Team Scream wins.", "Lily: Say it again, for the people in the back.", "Ruby Nightcap: There is no back, Lily. It's a living room."]
+      ],
+      "sweat-wins": [
+        "Ruby Nightcap: Team Sweat wins. I never doubted them. I bet against them. But I never doubted them.",
+        "Ruby Nightcap: Team Sweat. Beautifully done, darlings. Keep your hands where I can see them, and meet me out back.",
+        ["Lily: I demand a recount!", "Tank: Okay! One. ... Two. ... It's still Team Sweat.", "Lily: That was very thorough. Thank you, Tank."]
+      ],
+      "human-wins": [
+        "Lily: The humans win! Flesh! Blood! Sticky little fingers! We did it!",
+        "Tank: The humans won. I'm going to go hug the robots. Somebody check on me. They're really warm."
+      ],
+      "bot-wins": [
+        "Ruby Nightcap: The robots win. No tears, no speeches, and not one of them asked me for a drink. Best team I've ever had.",
+        ["Lily: You lost to a toaster.", "Ruby Nightcap: Several toasters.", "Lily: Working together! Which is more than I can say for you lot!"]
+      ],
+      "close": [
+        ["Tank: That was so close! I closed my eyes!", "Lily: You're the referee!", "Tank: It was too scary to referee!"]
+      ],
+      "thrashing": [
+        "Ruby Nightcap: That wasn't a game. That was a robbery. I should know. I took notes."
+      ],
+      "level": [
+        ["Tank: It's a tie! Everybody hugs!", "Lily: Absolutely not.", "Ruby Nightcap: For once, I'm with her."]
+      ],
+      "proof-scream": [
+        "Lily: Team Scream is Panic Proof! All that noise, and not one of them meant it!"
+      ],
+      "proof-sweat": [
+        "Ruby Nightcap: Team Sweat is Panic Proof. Soaking wet, and still standing. I've had marriages like that."
+      ],
+      "proof-human": [
+        "Lily: Team Human is Panic Proof! You panicked the whole way through, and you did it anyway! That's what it is, darlings! That's the whole trick!"
+      ],
+      "proof-bot": [
+        "Ruby Nightcap: Team Bot is Panic Proof. Well, yes. It's in the manual."
       ]
     }
   }

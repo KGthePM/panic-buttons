@@ -54,12 +54,13 @@ export function specials({ round, boom, left, maxLives, clutch = [], jammed = []
 }
 
 // One reaction to a boom: { when: 'BOOM' | 'BREAK', moment }, or null.
-// cut: the boom interrupted somebody. spoke: somebody talked this round.
-export function afterBoom({ cut = false, spoke = false, streak = 0, said = [], ...what }, rnd = Math.random) {
+// cut: the boom interrupted somebody. ownTeam: a teammate had passed it to them. spoke: somebody talked this round.
+export function afterBoom({ cut = false, spoke = false, streak = 0, said = [], ownTeam = false, ...what }, rnd = Math.random) {
   if (what.left <= 1) return null; // the winner's line is next
   const about = specials(what).filter((m) => !said.includes(m));
   if (about[0] === 'two-left') return { when: 'BREAK', moment: 'two-left' };
   if (cut) return { when: 'BREAK', moment: 'interrupted' };
+  if (ownTeam && !said.includes('own-team')) return { when: 'BREAK', moment: 'own-team' };
   if (streak >= FULL) return null;
   if (about.length) return { when: 'BREAK', moment: about[0] };
   if (spoke) return null;

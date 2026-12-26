@@ -41,12 +41,13 @@ function specials({ steps, sheriff, fastest, gone }, payback) {
 
 // One reaction to a draw: { moment, only }, or null for a quiet one.
 // next: 'draw', 'duel' or 'ride'. faker: who was the fake out. dante: he was zapped
-// in this draw. streak: draws in a row with talking.
-export function afterDraw({ result: r, next, payback = false, faker = null, dante = false, streak = 0, said = [] }, rnd = Math.random) {
+// in this draw. ownTeam: somebody zapped a teammate. streak: draws in a row with talking.
+export function afterDraw({ result: r, next, payback = false, faker = null, dante = false, ownTeam = false, streak = 0, said = [] }, rnd = Math.random) {
   if (!r || next === 'ride') return null; // the cow is next, and that has its own line
   if (r.back.length) return { moment: 'early-all' };
   if (r.fooled === 'host' && SORRY[faker]) return { moment: 'fell-for-it', only: SORRY[faker] };
   if (dante) return { moment: 'dante-jarred' };
+  if (ownTeam && (!said.includes('own-team') || rnd() < 0.3)) return { moment: 'own-team' };
   if (r.sundown) return { moment: 'sundown' };
   if (r.steps.some((s) => s.what === 'miss')) return { moment: 'duel-tie' };
   if (next === 'duel' && !r.duel && (!said.includes('duel') || rnd() < 0.5)) return { moment: 'duel' };

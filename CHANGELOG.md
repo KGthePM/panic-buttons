@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.9.0 (2026-12-25)
+- **Total Panic and Team Panic have hosts,** with 78 new lines. Lily coaches Team Scream, Ruby coaches Team Sweat and takes bets, and Tank is the referee. In Humans vs Bots, Ruby is with the bots.
+- Every character has their own winner's line. Then Tank comes by with blankets for everybody who fainted.
+- Zap your own teammate in High Moon, or blow them up in Hot Wire, and the hosts will bring it up.
+
 ## 0.8.1 (2026-12-25)
 - The space cow in High Moon is a lot quieter, and she has five different moos now instead of one.
 

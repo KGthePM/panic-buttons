@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
 import { playTick } from '../audio/uiSounds.js';
-import { hostBusy, listenHost } from '../audio/host.js';
+import { hostBusy } from '../audio/host.js';
+import { useTalking } from '../audio/useTalking.js';
 import HostCaption from '../tv/HostCaption.jsx';
 import { colorOf, playerIn } from '../ui.jsx';
 import { isHot, momentsOf, stageOf } from './sewer-state.js';
@@ -29,11 +30,6 @@ export default function TvSewerSlap({ st }) {
   return <>{screen}<HostCaption className={`sw-host ${st.phase.toLowerCase()} ${st.roundType ?? ''}`} /></>;
 }
 
-const useTalking = (who) => {
-  const [talking, setTalking] = useState(false);
-  useEffect(() => listenHost((line) => setTalking(line?.who === who)), []);
-  return talking;
-};
 // He's stuck on the far side of the street, all game long, between two lids.
 function StuckTank({ x, big }) {
   const talking = useTalking('Tank');

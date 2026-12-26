@@ -62,7 +62,7 @@ export function PhoneStandings({ st, me, isHost }) {
 // You, on your own phone. You faint together with the you on the TV.
 export function PhoneChampion({ st, me, isHost }) {
   const { table } = st.tour;
-  const times = finale(table);
+  const times = finale(table, st.radio.djs);
   const step = useSteps(times);
   const over = step >= times.length;
   const i = table.findIndex((r) => r.id === me.playerId);

@@ -5,6 +5,7 @@ import { socket } from '../socket.js';
 import { GAMES } from '../games.jsx';
 import { listNames } from '../words.js';
 import { looksOf } from '../teams/teams.jsx';
+import { FAINT_LINES, FAINT_LINE_AT, faintLine } from './show-host.js';
 
 export const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
 export const points = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
@@ -28,11 +29,13 @@ export function useSteps(times) {
 // The standings: the old ones, then the points, then everybody finds their new place.
 export const STANDINGS_STEPS = [1500, 3000];
 // The end: they faint one by one, last place first. Then whoever is left has won: one
-// player, or a whole team (proof).
-export function finale(table) {
+// player, or a whole team (proof). The hosts say a line first (hosted), and the phones
+// have to know how long that takes: so the points decide which one it is.
+export function finale(table, hosted = false) {
   const down = table.filter((r) => !r.proof).length;
   const gap = down > 5 ? 750 : 1000;
-  return [...Array(down).keys()].map((i) => 1800 + i * gap).concat(1800 + down * gap + 700);
+  const from = hosted ? FAINT_LINE_AT + FAINT_LINES[faintLine(table)] + 800 : 1800;
+  return [...Array(down).keys()].map((i) => from + i * gap).concat(from + down * gap + 700);
 }
 export const isDown = (table, i, step) => !table[i].proof && table.length - i <= step;
 export const winners = (table) => table.filter((r) => r.proof);

@@ -6,6 +6,7 @@ import { useGame } from '../store.js';
 import { serverNow } from '../server-clock.js';
 import { hostBusy, hostLine, hushHost, sayHost } from '../audio/host.js';
 import { playerIn } from '../ui.jsx';
+import { isMate } from '../teams/teams.jsx';
 import { TAIL, replayAt, tailFrom } from './moon-state.js';
 import { playJar, playSheriff } from './moonSounds.js';
 import { afterDraw, endMoment, fitsDante, nextStreak, rideMoment, worthBetween } from './host.js';
@@ -67,7 +68,7 @@ export function useHost(st) {
       }
     }
     if (phase === 'GAME_END') {
-      // With teams it's the team that wins, and they have no lines for that yet.
+      // With teams it's the team that wins: Lily and Ruby have that one (total/show-host.js).
       const moment = st.teams ? null : endMoment(st.end ?? {}, st);
       if (moment) say(moment, { delay: 1_900, fits: fitsDante(false) });
     }
@@ -103,7 +104,7 @@ export function useHost(st) {
       const key = `${now.round}/${now.draws}`;
       if (now.phase !== 'REPLAY' || !now.result || m.told === key) return;
       m.told = key;
-      const pick = afterDraw({ result: now.result, next: now.next, payback: useGame.getState().moon.payback.length > 0, faker: m.faker, dante: m.danteNews, streak: m.streak, said: m.said });
+      const pick = afterDraw({ result: now.result, next: now.next, payback: useGame.getState().moon.payback.length > 0, faker: m.faker, dante: m.danteNews, ownTeam: now.result.steps.some((s) => s.what === 'zap' && isMate(now, s.id, s.target)), streak: m.streak, said: m.said });
       m.streak = nextStreak(m.streak, !!pick);
       if (pick?.moment === 'dante-jarred' || now.next === 'ride') m.danteNews = false;
       if (!pick) return;

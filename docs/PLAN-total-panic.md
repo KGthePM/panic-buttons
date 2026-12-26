@@ -6,7 +6,7 @@ Agreed with the owner on Dec 25, 2026, after a playtest of all six games with th
 |---|---|---|
 | 1. Total Panic (built Dec 25, waiting for people to play it) | Lineup, points, standings between games, the big winner screen | A whole tournament plays through with people and with bots |
 | 2. Team Panic (built Dec 25, waiting for people to play it) | Teams for a single game and for Total Panic | All three ways to split up work, and everybody can see who is with whom |
-| 3. Host lines | The hosts talk about both modes. Script and audition first (`GAME-HOSTS.md`) | The owner has listened and approved |
+| 3. Host lines (built Dec 25) | The hosts talk about both modes. Script and audition first (`GAME-HOSTS.md`) | The owner has listened and approved |
 | 4. Vote | Phones choose the next game | |
 
 ## Total Panic (the tournament)
@@ -58,7 +58,7 @@ Players join the lobby once and go through several games to one winner, who is *
 - **Total Panic with teams:** points by place as before, plus 5 for everybody on the team that wins a game (10 in the last one). The best team is Panic Proof, and the other one faints.
 - **Teams stay on** from game to game until the host taps "No teams".
 - **Coming late:** you join the smaller team, or your own kind with Humans vs Bots. In Total Panic you start at your team's average, or at 0 with Sum. Coming back: your old team.
-- **The hosts skip their last line** in a team game: it would name one winner. That's for step 3.
+- **A game's own hosts skip their last line** in a team game: it would name one winner. Lily and Ruby have that one.
 
 **In the code**
 - **Rules:** `server/engine/teams.js`. The phase is `TEAMS`, phones and TV get it as `st.teams`. Who somebody may go after: `room.foes(id, ids)`. Is one team left: `room.oneTeam(ids)`.

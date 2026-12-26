@@ -32,7 +32,7 @@ export function lookAround(st, onAir) {
     hostGone: people.some((p) => p.id === st.hostId && !p.connected) && people.some((p) => p.connected),
     // Everybody but one person has pressed.
     lastButton: st.phase === 'LOBBY' && !st.blocked && here.length >= 3 && here.filter((p) => !p.ready).length === 1,
-    onAir, tune: st.radio.tune,
+    onAir, tune: st.radio.tune, tour: !!st.tour,
   };
 }
 
@@ -51,7 +51,9 @@ export function notice(door, s, now, rnd = Math.random) {
     if (door.said[moment] || door.news?.moment === 'first-phone') return;
     door.news = { moment, until: now + secs * SECOND };
   };
-  if (['GAME_END', 'STANDINGS', 'CHAMPION'].includes(was.phase) && isLobby(s.phase)) {
+  // Total Panic is one long visit: no "one more game?" between two of its games.
+  if (was.phase === 'CHAMPION' && s.tour) Object.assign(door, newVisit(now), { news: null });
+  if (['GAME_END', 'STANDINGS', 'CHAMPION'].includes(was.phase) && isLobby(s.phase) && !s.tour) {
     Object.assign(door, newVisit(now), { news: null });
     tell('back', 15);
   }

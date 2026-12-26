@@ -38,7 +38,7 @@ test('every line in the script is recorded, with its captions', () => {
   assert.deepEqual(Object.keys(CLIPS), Object.keys(SCRIPT));
   const files = [];
   for (const [game, moments] of Object.entries(SCRIPT)) {
-    assert.ok(modes[game] || game === 'lobby', game);
+    assert.ok(modes[game] || ['lobby', 'total', 'teams'].includes(game), game);
     for (const [moment, lines] of Object.entries(moments)) {
       const said = CLIPS[game][moment].map((c) => c.turns.map((t) => `${t.who}: ${t.text}`));
       assert.deepEqual(said, lines.map((l) => [l].flat()), `${game} ${moment}: run scripts/render_djs.py --game ${game}`);

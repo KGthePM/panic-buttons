@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-25: hosts for Total Panic and Team Panic
+
+**Done:** step 3 of `PLAN-total-panic.md`, version 0.9.0. The owner kept all 78 lines.
+- **Who:** Lily and Ruby each coach a team, Tank is the referee. Rules in `client/src/total/show-host.js`, talking in `useShowHost.js`.
+- **When:** setting up, making teams, over the standings, when a team wins, before the faints, for the winner (by hat), and Tank with his blankets. Ruby's betting slip only falls after a Full tournament.
+- **Quiet:** while they faint, over the standings when a team's win was just talked about, and after two standings with talking.
+- **The faints start later with the hosts on,** on the TV and the phones alike. The points decide which line comes first, so both know how long it takes (`finale`, `faintLine`).
+- **Hitting a teammate** has its own lines in High Moon and Hot Wire (`own-team`).
+- **Fixed:** Lily said "one more game?" between two games of a tournament.
+
+**Tested:** `npm test`, and tournaments with bots in a browser: solo, random teams and Humans vs Bots.
+**Not tested:** with people, on real phones, and the teammate lines in a real game (only in code).
+
 ## 2026-12-25: a quieter cow in High Moon
 
 **Done:** version 0.8.1. The moo is less than half as loud and comes in five moods, never the same one twice in a row. After the first bounty she opens with a small one. The moods are in `moonSounds.js`, the volumes in `TvHighMoon.jsx`.
