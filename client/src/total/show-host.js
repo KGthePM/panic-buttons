@@ -83,7 +83,8 @@ export function standingsMoment(tour, { said: before = [], streak = 0, told = fa
   if (tour.last) return 'final';
   const { done } = tour;
   if (!done || done.early) return null;
-  if (done.crew) return tour.table.some((r) => r.gained > 0) ? 'rescued' : 'sunk';
+  // Lily's line about losing is about a ship. Ugga Ugga gets its own in Phase 4.
+  if (done.crew) return tour.table.some((r) => r.gained > 0) ? 'rescued' : done.mode === 'ugga-ugga' ? null : 'sunk';
   if (told || streak >= FULL) return null;
   const special = specials(tour).find((m) => !before.includes(m));
   if (special) return special;

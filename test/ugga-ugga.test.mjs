@@ -6,7 +6,7 @@ import { modes } from '../server/modes/index.js';
 import { FAMILIES, drawWords } from '../server/modes/ugga-words.js';
 import { makeRng } from '../server/engine/rng.js';
 import {
-  uggaUggaMode, paceOf, DIFFICULTY, NEAR, START, AFTER_GRAB, GRACE, LATE, OFF_MS, AWAY, HOLD_MS, TICK,
+  uggaUggaMode, paceOf, jobsFor, harm, DIFFICULTY, NEAR, START, AFTER_GRAB, GRACE, LATE, OFF_MS, AWAY, HOLD_MS, TICK, BOOK, CREATURE_MORE, EAT_MS, ROCK_GRACE,
 } from '../server/modes/ugga-ugga.js';
 
 beforeEach(() => {
@@ -46,6 +46,8 @@ const pub = (t) => t.room.publicSnapshot();
 const near = (t) => t.room.gameData.near;
 const wordsOn = (t, id) => priv(t, id).words.map((w) => w.word);
 const boss = (t) => pub(t).boss;
+const rolesOf = (t, id) => priv(t, id).roles.map((r) => r.role);
+const throwOf = (t, id, what) => t.room.gameData.throws.set(id, { what, used: false });
 
 // In a leg with nothing coming: tests send their own dangers and boulders.
 function leg(t, round = 1) {
@@ -57,10 +59,12 @@ function leg(t, round = 1) {
   room.roundData.boulders = [];
   return t;
 }
-function danger(t, caller, by, i = 0) {
+// More about a danger that isn't a plain one: { kind: 'creature', reader, pic, word } or
+// { kind: 'growl', side }.
+function danger(t, caller, by, i = 0, more = {}) {
   const { room } = t;
   const time = DIFFICULTY[room.settings.difficulty].time[room.round - 1];
-  const d = { n: ++room.gameData.seq, slot: {}, caller, by, word: wordsOn(t, by)[i], pic: 'log', at: now(), end: now() + time, bot: null };
+  const d = { n: ++room.gameData.seq, slot: {}, caller, by, kind: 'plain', reader: null, side: null, word: more.kind === 'growl' ? null : wordsOn(t, by)[i], pic: 'log', at: now(), end: now() + time, bot: null, ...more };
   room.roundData.dangers.push(d);
   // Its place stays empty, so nothing new starts.
   Object.defineProperty(d.slot, 'next', { get: () => null, set() {} });
@@ -73,6 +77,32 @@ function boulder(t, need) {
   if (need) t.room.roundData.boulder.need = need;
 }
 const grab = (t) => { t.room.gameData.near = 100; tick(TICK); return t.of('ugga:grabbed').at(-1).who; };
+// A creature, a growl: whoever has to read or shine, with the first caller that fits.
+function creature(t) {
+  const reader = pub(t).shamans[0];
+  const entry = priv(t, reader).book.find((b) => !wordsOn(t, reader).includes(b.word) && t.ids.some((id) => wordsOn(t, id).includes(b.word)));
+  const by = t.ids.find((id) => wordsOn(t, id).includes(entry.word));
+  const caller = t.ids.find((id) => id !== by && id !== reader);
+  return danger(t, caller, by, 0, { kind: 'creature', reader, pic: entry.creature, word: entry.word });
+}
+function growl(t, side = 'left') {
+  const by = t.ids.find((id) => priv(t, id).torch.some((s) => s.side === side));
+  return danger(t, t.ids.find((id) => !pub(t).torches.includes(id)), by, 0, { kind: 'growl', side, pic: null });
+}
+// Three different people for a creature, two for the rest, and each of them can do it.
+function checkDangers(t) {
+  const { mouth } = t.room.gameData;
+  for (const d of t.room.roundData.dangers) {
+    const who = [d.caller, d.by, ...(d.kind === 'creature' ? [d.reader] : [])];
+    assert.equal(new Set(who).size, who.length, `${d.kind}: ${who}`);
+    assert.ok(!mouth.includes(d.by) && !mouth.includes(d.reader));
+    if (d.kind === 'growl') assert.ok(!pub(t).torches.includes(d.caller));
+    if (t.room.timer.paused) continue;
+    if (d.kind === 'growl') assert.ok(priv(t, d.by).torch.some((s) => s.side === d.side));
+    else assert.ok(wordsOn(t, d.by).includes(d.word));
+    if (d.kind === 'creature') assert.ok(priv(t, d.reader).book.some((b) => b.creature === d.pic && b.word === d.word));
+  }
+}
 // Every word on one free phone at most, nobody with more than 4.
 function checkWords(t) {
   const all = t.ids.flatMap((id) => wordsOn(t, id));
@@ -103,36 +133,50 @@ test('the word list keeps its own rules', () => {
   }
 });
 
-test('only a dev room can pick it, and it is never in Total Panic', () => {
+test('only a dev room can pick it, also in Total Panic', () => {
   const room = new Room({ io: { sockets: { sockets: new Map() }, to: () => ({ emit() {} }) }, modes, roomCode: 'TEST', seed: 1 });
   assert.ok(room.pickMode('ugga-ugga').error);
-  room.dev = true;
   for (let i = 0; i < 4; i++) room.newSeat(`P${i}`);
   room.openTotal();
   room.setTotal({ length: 'full', how: 'pick', toggle: 'ugga-ugga' });
   assert.deepEqual(room.total.picked, []);
   assert.equal(pub({ room }).tour.setup.sizes.full, Object.keys(modes).length - 1);
+  room.dev = true;
+  room.setTotal({ toggle: 'ugga-ugga' });
+  assert.deepEqual(room.total.picked, ['ugga-ugga']);
   room.toPicker();
   assert.ok(!room.pickMode('ugga-ugga').error);
 });
 
-test('the deal: one Boss, words by size, and a new Boss every leg', () => {
+test('the deal: jobs and words by size, and nobody gets the same job twice', () => {
   for (let n = 3; n <= 10; n++) {
     const t = make(n, { seed: n });
     t.room.startGame();
-    const bosses = [];
+    const had = [];
     for (let round = 1; round <= 3; round++) {
       leg(t, round);
-      bosses.push(boss(t));
       const { words } = paceOf(n);
+      const jobs = jobsFor(n).filter((job) => round > 1 || job !== 'torch').sort();
+      assert.deepEqual(t.ids.flatMap((id) => rolesOf(t, id)).filter((r) => r !== 'hunter').sort(), jobs);
+      const view = pub(t);
+      assert.deepEqual([...view.shamans, ...view.torches, view.boss].length, jobs.length);
+      const book = [];
+      const torch = [];
       for (const id of t.ids) {
         const p = priv(t, id);
-        assert.equal(p.role, id === boss(t) ? 'boss' : 'hunter');
-        assert.equal(p.words.length, words + (id === boss(t) ? 0 : 1));
+        assert.equal(p.roles.length, 1);
+        assert.equal(p.words.length, words + (p.roles[0].role === 'hunter' ? 1 : 0));
+        for (const b of p.book) assert.ok(!wordsOn(t, id).includes(b.word), 'the Shaman has to ask somebody else');
+        if (p.roles[0].role !== 'hunter') had.push(`${id} ${p.roles[0].role}`);
+        book.push(...p.book);
+        torch.push(...p.torch.map((s) => s.side));
       }
-      checkWords(t);
+      assert.equal(new Set(book.map((b) => b.creature)).size, BOOK[round - 1]);
+      assert.equal(new Set(book.map((b) => b.word)).size, BOOK[round - 1]);
+      assert.ok(book.every((b) => checkWords(t).includes(b.word)));
+      assert.deepEqual(torch.sort(), round === 1 ? [] : ['left', 'right']);
     }
-    assert.equal(new Set(bosses).size, 3);
+    assert.equal(new Set(had).size, had.length, had.join(', '));
     t.room.destroy();
   }
 });
@@ -159,23 +203,24 @@ test('a miss, a wrong word, and just too late', () => {
   const [a, b] = t.ids;
   const d = danger(t, a, b);
   tick(d.end + GRACE + TICK - now());
-  assert.equal(near(t), START + NEAR.miss);
+  assert.equal(near(t), START + harm(t.room, 'miss'));
   act(t, b, 'word', { word: d.word });
-  assert.equal(near(t), START + NEAR.miss, 'just too late is no crime');
+  assert.equal(near(t), START + harm(t.room, 'miss'), 'just too late is no crime');
   tick(LATE + TICK);
   act(t, b, 'word', { word: d.word });
-  assert.equal(near(t), START + NEAR.miss + NEAR.wrong);
+  assert.equal(near(t), START + harm(t.room, 'miss') + harm(t.room, 'wrong'));
   act(t, b, 'word', { word: d.word });
-  assert.equal(near(t), START + NEAR.miss + NEAR.wrong, 'the button is off');
+  assert.equal(near(t), START + harm(t.room, 'miss') + harm(t.room, 'wrong'), 'the button is off');
   assert.ok(priv(t, b).words.find((w) => w.word === d.word).off > now());
   tick(OFF_MS + TICK);
   act(t, b, 'word', { word: d.word });
-  assert.equal(near(t), START + NEAR.miss + 2 * NEAR.wrong);
+  assert.equal(near(t), START + harm(t.room, 'miss') + 2 * harm(t.room, 'wrong'));
 });
 
 test('the boulder: exactly the right hands, for two seconds, and the clock waits', () => {
   const t = leg(make(6));
   const others = t.ids.filter((id) => id !== boss(t));
+  const had = Object.fromEntries(t.ids.map((id) => [id, wordsOn(t, id)]));
   const eaten = grab(t);
   boulder(t, 2);
   assert.equal(priv(t, boss(t)).need, 2);
@@ -196,7 +241,7 @@ test('the boulder: exactly the right hands, for two seconds, and the clock waits
   assert.deepEqual(t.of('ugga:boulder').at(-1).freed, [eaten]);
   assert.deepEqual(pub(t).mouth, []);
   assert.ok(t.room.timer.endsAt - now() > left - 500, 'no running was lost');
-  assert.equal(wordsOn(t, eaten).length, priv(t, eaten).role === 'boss' ? 2 : 3);
+  assert.deepEqual(wordsOn(t, eaten), had[eaten]);
 });
 
 test('a silent finger lets go, and a Boss who pushes doesn’t see the number', () => {
@@ -246,7 +291,7 @@ test('grabbed: words go to others at once, dangers get their time back, and all 
     const all = t.ids.map((id, i) => danger(t, t.ids[(i + 1) % n], id));
     tick(2_000);
     const eaten = grab(t);
-    assert.deepEqual([wordsOn(t, eaten), priv(t, eaten).role, priv(t, eaten).eaten], [[], null, true]);
+    assert.deepEqual([wordsOn(t, eaten), priv(t, eaten).roles, priv(t, eaten).eaten], [[], [], true]);
     assert.equal(priv(t, eaten).cards.length, 1, 'still yelling');
     const held = checkWords(t);
     const d = all[t.ids.indexOf(eaten)];
@@ -380,7 +425,7 @@ test('in the mouth through a rest: they stay, and get a job once they’re out',
   assert.deepEqual(wordsOn(t, eaten), []);
   t.room.gameData.mouth = [];
   tick(TICK);
-  assert.equal(wordsOn(t, eaten).length, 3);
+  assert.ok(wordsOn(t, eaten).length >= 2);
 });
 
 test('pause: nothing can be read, nothing moves, and all times carry over', () => {
@@ -391,7 +436,7 @@ test('pause: nothing can be read, nothing moves, and all times carry over', () =
   tick(1_000);
   const [was, left] = [near(t), d.end - now()];
   t.room.pauseTimer();
-  for (const id of t.ids) { const p = priv(t, id); assert.deepEqual([p.words, p.cards, p.need], [[], [], undefined]); }
+  for (const id of t.ids) { const p = priv(t, id); assert.deepEqual([p.words, p.cards, p.book, p.torch, p.throw, p.open, p.need], [[], [], [], [], null, null, undefined]); }
   act(t, b, 'word', { word: d.word });
   act(t, b, 'hold');
   tick(60_000);
@@ -405,17 +450,210 @@ test('pause: nothing can be read, nothing moves, and all times carry over', () =
 test('latecomers wait for the next leg; with one left it is over', () => {
   const t = leg(make(3));
   const late = t.join('Lee');
-  assert.deepEqual([priv(t, late).running, priv(t, late).role], [false, null]);
+  assert.deepEqual([priv(t, late).running, priv(t, late).roles, priv(t, late).throw], [false, [], null]);
   leg(t, 2);
-  assert.ok(priv(t, late).running && wordsOn(t, late).length >= 3);
+  assert.ok(priv(t, late).running && wordsOn(t, late).length >= 3 && priv(t, late).throw);
   for (const id of [late, t.ids[0], t.ids[1]]) t.room.removePlayer(id);
   assert.equal(t.room.phase, 'GAME_END');
 });
 
 test('nonsense from phones does nothing', () => {
   const t = leg(make(4));
-  for (const id of t.ids) for (const what of ['word', 'hold', 'still', 'letGo']) for (const payload of [{}, { word: null }, { word: {} }, { word: '__proto__' }]) act(t, id, what, payload);
+  for (const id of t.ids) for (const what of ['word', 'torch', 'rock', 'hold', 'still', 'letGo']) for (const payload of [{}, { word: null, to: null }, { word: {}, to: {} }, { word: '__proto__', to: '__proto__' }]) act(t, id, what, payload);
   assert.equal(near(t), START);
+});
+
+test('a creature: a picture for the caller, the word in the book, and three people', () => {
+  for (let n = 3; n <= 10; n++) {
+    const t = leg(make(n, { seed: n }));
+    const d = creature(t);
+    const [card] = priv(t, d.caller).cards;
+    assert.deepEqual([card.kind, card.pic, card.word], ['creature', d.pic, undefined]);
+    for (const id of t.ids) assert.equal(priv(t, id).book.some((b) => b.word === d.word), id === d.reader);
+    act(t, d.by, 'word', { word: d.word });
+    assert.equal(near(t), START + NEAR.hit);
+    // Whoever has to read it is grabbed: somebody else has the book, or it's gone.
+    const e = creature(t);
+    t.room.gameData.mouth = [e.reader];
+    tick(TICK);
+    checkDangers(t);
+    if (n === 3) assert.deepEqual(pub(t).dangers, [], 'two free people and the caller is one of them');
+    else assert.ok(t.room.roundData.dangers.includes(e) && e.reader !== pub(t).mouth[0]);
+    assert.ok(t.room.roundData.jobs.every((j) => j.by));
+    assert.equal(t.of('ugga:missed').length, 0);
+    t.room.destroy();
+  }
+});
+
+test('creatures get three seconds more, and need three people', () => {
+  const t = leg(make(4));
+  const { slots } = t.room.roundData;
+  const seen = new Map();
+  for (let i = 0; i < 400 && t.room.phase === 'LEG'; i++) {
+    if (!t.room.roundData.dangers.length) slots[0].next = now();
+    tick(TICK);
+    for (const d of t.room.roundData.dangers) { seen.set(d.n, d); act(t, d.by, 'word', { word: d.word }); }
+  }
+  const kinds = [...seen.values()];
+  for (const d of kinds) assert.equal(d.end - d.at, DIFFICULTY.chase.time[0] + (d.kind === 'creature' ? CREATURE_MORE : 0));
+  const share = kinds.filter((d) => d.kind === 'creature').length / kinds.length;
+  assert.ok(share > 0.1 && share < 0.35, `${share}`);
+  assert.ok(!kinds.some((d) => d.kind === 'growl'), 'nothing growls by day');
+  // Two left: no creatures at all.
+  t.drop(t.ids[0]);
+  t.drop(t.ids[1]);
+  leg(t, 3);
+  for (let i = 0; i < 300 && t.room.phase === 'LEG'; i++) {
+    if (!t.room.roundData.dangers.length) t.room.roundData.slots[0].next = now();
+    tick(TICK);
+    for (const d of [...t.room.roundData.dangers]) { assert.notEqual(d.kind, 'creature'); act(t, d.by, d.word ? 'word' : 'torch', { word: d.word, to: d.side }); }
+  }
+});
+
+test('a growl: only the right side of the torch, and the wrong one counts', () => {
+  for (const n of [3, 5, 8, 10]) {
+    const t = leg(make(n), 2);
+    const { torches } = pub(t);
+    assert.equal(torches.length, n >= 7 ? 2 : 1);
+    if (torches.length === 2) for (const id of torches) assert.equal(priv(t, id).torch.length, 1);
+    const d = growl(t);
+    assert.equal(priv(t, d.caller).cards[0].side, 'left');
+    assert.deepEqual(pub(t).dangers.map((x) => [x.growl, 'side' in x]), [[true, false]]);
+    act(t, d.caller, 'torch', { to: 'left' }); // no torch
+    const from = near(t);
+    const right = torches.find((id) => priv(t, id).torch.some((s) => s.side === 'right'));
+    act(t, right, 'torch', { to: 'right' });
+    assert.equal(near(t), from + harm(t.room, 'wrong'));
+    act(t, right, 'torch', { to: 'right' });
+    assert.equal(near(t), from + harm(t.room, 'wrong'), 'off for a second');
+    act(t, d.by, 'torch', { to: 'left' });
+    assert.deepEqual(pub(t).dangers, []);
+    assert.equal(t.of('ugga:hit').at(-1).kind, 'growl');
+    // The torch goes to somebody else, but never to whoever it growls at.
+    const e = growl(t, 'right');
+    t.room.gameData.mouth = [e.by];
+    tick(TICK);
+    checkDangers(t);
+    assert.deepEqual(t.ids.flatMap((id) => priv(t, id).torch.map((s) => s.side)).sort(), ['left', 'right']);
+    t.room.destroy();
+  }
+});
+
+test('one throw each: both kinds, about half of each, and it lasts all game', () => {
+  for (let n = 3; n <= 10; n++) for (let seed = 1; seed <= 5; seed++) {
+    const t = make(n, { seed });
+    t.room.startGame();
+    const dealt = () => t.ids.map((id) => priv(t, id).throw);
+    const first = dealt();
+    const rocks = first.filter((w) => w === 'rock').length;
+    assert.ok(rocks >= 1 && Math.abs(2 * rocks - n) <= 1 && first.every((w) => ['rock', 'meat'].includes(w)));
+    leg(t, 2);
+    assert.deepEqual(dealt(), first);
+    t.room.destroy();
+  }
+});
+
+test('a rock: only while the mouth is open, only those inside see that, longest in is out first', () => {
+  const t = leg(make(8));
+  const [a, b, c, d] = t.ids;
+  for (const id of t.ids) throwOf(t, id, 'rock');
+  act(t, a, 'rock');
+  assert.equal(priv(t, a).throw, 'rock', 'nobody to free: they keep it');
+  const first = grab(t);
+  const second = grab(t);
+  const free = t.ids.filter((id) => ![first, second].includes(id));
+  const opened = () => { for (let i = 0; i < 80 && !priv(t, first).open; i++) tick(TICK); assert.ok(priv(t, first).open); return priv(t, first).open; };
+  if (priv(t, first).open) tick(DIFFICULTY.chase.open + TICK);
+  act(t, free[0], 'rock'); // too early
+  assert.deepEqual(t.of('ugga:rock').at(-1), { by: free[0], freed: null });
+  assert.equal(priv(t, free[0]).throw, null);
+  const { at, end } = opened();
+  assert.equal(end - at, DIFFICULTY.chase.open);
+  assert.ok(priv(t, second).open);
+  for (const id of free) assert.equal(priv(t, id).open, null);
+  act(t, second, 'rock'); // not from in there
+  act(t, free[0], 'rock'); // theirs is gone
+  assert.deepEqual(pub(t).mouth, [first, second]);
+  act(t, free[1], 'rock');
+  assert.deepEqual([pub(t).mouth, t.of('ugga:rock').at(-1)], [[second], { by: free[1], freed: first }]);
+  assert.ok(wordsOn(t, first).length && priv(t, first).throw === 'rock', 'back to work, with their own rock');
+  // Just after it closed still counts, a bit later doesn't.
+  const next = t.room.roundData.jaw;
+  tick(next.end + ROCK_GRACE - 50 - now());
+  assert.equal(priv(t, second).open, null);
+  act(t, free[2], 'rock');
+  assert.deepEqual(pub(t).mouth, []);
+  t.room.gameData.mouth = [d];
+  tick(TICK);
+  for (let i = 0; i < 80 && !priv(t, d).open; i++) tick(TICK);
+  tick(DIFFICULTY.chase.open + ROCK_GRACE + TICK);
+  act(t, free.find((id) => id !== d && priv(t, id).throw), 'rock');
+  assert.deepEqual(pub(t).mouth, [d]);
+  assert.ok([b, c]);
+});
+
+test('the mouth: open again every four to six seconds, also after a pause', () => {
+  const t = leg(make(5, { difficulty: 'stroll' }));
+  const eaten = grab(t);
+  const opened = [];
+  let was = null;
+  for (let i = 0; i < 300; i++) {
+    tick(TICK);
+    const { open } = priv(t, eaten);
+    if (open && open.at !== was) { opened.push(open.at); was = open.at; }
+  }
+  assert.ok(opened.length >= 4);
+  for (let i = 1; i < opened.length; i++) assert.ok(opened[i] - opened[i - 1] >= 4_000 && opened[i] - opened[i - 1] <= 6_000 + TICK);
+  while (!priv(t, eaten).open) tick(TICK);
+  const left = priv(t, eaten).open.end - now();
+  t.room.pauseTimer();
+  throwOf(t, t.ids.find((id) => id !== eaten), 'rock');
+  for (const id of t.ids) act(t, id, 'rock');
+  assert.deepEqual(pub(t).mouth, [eaten]);
+  tick(30_000);
+  t.room.resumeTimer();
+  assert.equal(priv(t, eaten).open.end - now(), left);
+});
+
+test('meat: five seconds in which it comes no closer and nothing new starts', () => {
+  const t = leg(make(6));
+  const [a, b, c, d] = t.ids;
+  for (const id of t.ids) throwOf(t, id, 'meat');
+  danger(t, a, b);
+  boulder(t);
+  tick(DIFFICULTY.chase.time[0] - 1_000);
+  const from = near(t);
+  t.room.roundData.slots[0].next = now();
+  act(t, c, 'meat');
+  assert.equal(pub(t).eating, now() + EAT_MS);
+  act(t, d, 'meat');
+  assert.equal(priv(t, d).throw, 'meat', 'one piece at a time');
+  assert.equal(priv(t, c).throw, null);
+  tick(2_000);
+  t.room.pauseTimer();
+  tick(20_000);
+  t.room.resumeTimer();
+  tick(2_800);
+  assert.equal(t.of('ugga:missed').length, 1);
+  act(t, d, 'word', { word: wordsOn(t, d)[0] });
+  assert.equal(t.of('ugga:wrong').length, 1);
+  assert.equal(near(t), from, 'whatever happens');
+  assert.deepEqual(pub(t).dangers, []);
+  assert.ok(pub(t).boulder, 'the boulder stays');
+  tick(1_500);
+  assert.equal(pub(t).eating, null);
+  assert.ok(near(t) > from);
+  assert.equal(pub(t).dangers.length, 1);
+});
+
+test('for the tournament: two points a star for everybody, nothing if it was ended early', () => {
+  const t = leg(make(5), 3);
+  assert.equal(uggaUggaMode.crew(t.room), null);
+  grab(t);
+  t.room.hostSkip();
+  assert.equal(uggaUggaMode.crew(t.room), 4);
+  Object.assign(t.room.gameData, { outcome: 'extinct', stars: 0 });
+  assert.equal(uggaUggaMode.crew(t.room), 0);
 });
 
 // Plays by what the phones are sent, never by looking at the server.
@@ -440,7 +678,7 @@ function run(n, { skilled = true, seed = 3, difficulty = 'chase' } = {}) {
     const text = JSON.stringify(m.payload);
     if (m.to === 'room') {
       if ([...text.matchAll(/"([A-Z]{4,9})"/g)].some(([, w]) => words.has(w))) leaked.push(`${m.event} has a word: ${text}`);
-      if (/"(need|word|words|cards|lent|role)":/.test(text)) leaked.push(`${m.event} ${text}`);
+      if (/"(need|word|words|cards|lent|roles|side|book|creature|reader|open|throw)":/.test(text)) leaked.push(`${m.event} ${text}`);
       // What a danger was may be told once it's over.
       if (/"(pic|caller)":/.test(text) && !['ugga:hit', 'ugga:missed'].includes(m.event)) leaked.push(`${m.event} ${text}`);
       return;
@@ -448,17 +686,23 @@ function run(n, { skilled = true, seed = 3, difficulty = 'chase' } = {}) {
     if (m.event !== 'player:private' || !room?.roundData) return;
     const rd = room.roundData;
     const p = m.payload;
-    const mine = rd.dangers.filter((d) => d.caller === m.to).map((d) => d.word);
+    const mine = rd.dangers.filter((d) => d.caller === m.to);
     for (const c of p.cards ?? []) {
-      if (!mine.includes(c.word)) leaked.push(`${m.to} got somebody else's danger`);
-      if (p.words.some((w) => w.word === c.word)) leaked.push(`${m.to} can hit their own danger`);
+      const d = mine.find((x) => x.n === c.n);
+      if (c.kind === 'creature' && 'word' in c) leaked.push(`${m.to} got the word for a creature`);
+      if (p.torch.length && c.kind === 'growl') leaked.push(`${m.to} hears the growl and has the torch`);
+      if (p.book.some((b) => b.creature === c.pic)) leaked.push(`${m.to} can read their own creature`);
+      if (!d || (c.kind === 'plain' && c.word !== d.word)) leaked.push(`${m.to} got somebody else's danger`);
+      if (p.words.some((w) => w.word === d?.word)) leaked.push(`${m.to} can hit their own danger`);
     }
     if ((p.words ?? []).some((w) => rd.words.find((x) => x.word === w.word).by !== m.to)) leaked.push(`${m.to} got somebody else's word`);
-    if ('need' in p && p.role !== 'boss') leaked.push(`${m.to} got the number of hands`);
+    if ('need' in p && !p.roles.some((r) => r.role === 'boss')) leaked.push(`${m.to} got the number of hands`);
+    if (p.open && !p.eaten) leaked.push(`${m.to} sees the open mouth`);
+    if (p.book?.length && !p.roles.some((r) => r.role === 'shaman')) leaked.push(`${m.to} got the book`);
   }
   const { room } = t;
   room.startGame();
-  const seen = { cards: new Set(), rolled: 0 };
+  const seen = { cards: new Set(), kinds: new Set() };
   const since = new Map();
   let pushing = [];
   for (let i = 0; i < 6_000 && room.phase !== 'GAME_END'; i++) {
@@ -466,11 +710,20 @@ function run(n, { skilled = true, seed = 3, difficulty = 'chase' } = {}) {
     if (room.phase !== 'LEG') continue;
     for (const id of t.ids) for (const c of view[id].cards) {
       seen.cards.add(id);
+      seen.kinds.add(c.kind);
       if (!since.has(c.n)) since.set(c.n, now());
       if (!skilled || now() - since.get(c.n) < 1_500) continue;
-      const hitter = t.ids.find((q) => view[q].words.some((w) => w.word === c.word));
-      assert.ok(hitter && hitter !== id, 'every danger can be solved');
-      act(t, hitter, 'word', { word: c.word });
+      if (c.kind === 'growl') {
+        const torch = t.ids.find((q) => view[q].torch.some((s) => s.side === c.side));
+        assert.ok(torch && torch !== id, 'every growl can be solved');
+        act(t, torch, 'torch', { to: c.side });
+        continue;
+      }
+      const reader = c.kind === 'creature' ? t.ids.find((q) => view[q].book.some((b) => b.creature === c.pic)) : null;
+      const word = reader ? view[reader].book.find((b) => b.creature === c.pic).word : c.word;
+      const hitter = t.ids.find((q) => view[q].words.some((w) => w.word === word));
+      assert.ok(hitter && ![id, reader].includes(hitter) && reader !== id, 'every danger can be solved');
+      act(t, hitter, 'word', { word });
     }
     if (!skilled || !state.boulder) { pushing = []; continue; }
     const need = view[state.boss].need ?? 0;
@@ -482,13 +735,14 @@ function run(n, { skilled = true, seed = 3, difficulty = 'chase' } = {}) {
   return { t, state, seen };
 }
 
-for (const n of [3, 5, 8, 10]) {
+for (const n of [3, 4, 5, 6, 7, 8, 9, 10]) {
   test(`a full game with ${n} players that hear each other: everybody home, and no secret gets out`, () => {
     for (const difficulty of Object.keys(DIFFICULTY)) {
       const { t, state, seen } = run(n, { difficulty });
       assert.deepEqual([state.outcome, state.stars, state.home.length], ['home', 3, n]);
       assert.equal(state.end.boulders, 4, 'one, one and two');
       assert.equal(seen.cards.size, n, 'everybody yelled');
+      assert.equal(seen.kinds.size, 3, 'words, creatures and growls');
       assert.equal(t.of('ugga:missed').length, 0);
       t.room.destroy();
     }
@@ -512,6 +766,7 @@ test('bots play whole games by themselves, with phones dropping in and out', () 
       const p = t.room.players.get(rng.pick(t.ids));
       if (rng.next() < 0.03) Object.assign(p, p.connected ? { connected: false, goneAt: now() } : { connected: true, goneAt: null });
       for (const s of t.room.seats()) t.room.privateSnapshot(s.id);
+      if (t.room.phase === 'LEG') { const { ids } = t; t.ids = t.room.seats().map((s) => s.id); checkWords(t); checkDangers(t); t.ids = ids; }
       if (i % 700 === 699) { t.room.pauseTimer(); tick(1_000); t.room.resumeTimer(); }
     }
     assert.equal(t.room.phase, 'GAME_END');

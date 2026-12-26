@@ -2,7 +2,7 @@
 // server/engine/total.js.
 import { useEffect, useState } from 'react';
 import { socket } from '../socket.js';
-import { GAMES } from '../games.jsx';
+import { GAMES, gamesFor } from '../games.jsx';
 import { listNames } from '../words.js';
 import { looksOf } from '../teams/teams.jsx';
 import { FAINT_LINES, FAINT_LINE_AT, faintLine } from './show-host.js';
@@ -55,7 +55,8 @@ export function lastWord(st) {
   if (done.bonus && st.teams) return `${looksOf(st)[done.team].name} won ${name}: ${done.bonus} extra for each of them.`;
   if (!done.crew) return null;
   const won = Math.max(0, ...table.map((r) => r.gained));
-  return won ? `Rescued! ${won} points for the whole crew.` : 'The ship sank. No points for anybody.';
+  const { crew } = gameNamed(done.mode); // how a co-op game says it went
+  return won ? `${crew.won} ${won} points for ${crew.all}.` : `${crew.lost} No points for anybody.`;
 }
 
 // How long, which games. On the host's phone, and on the TV for whoever is at its mouse.
@@ -75,7 +76,7 @@ export function Setup({ st }) {
         {seg('Host’s pick', pick, { how: 'pick' }, 'in your order')}
       </div>
       <ul className={`tp-pool ${pick ? 'picking' : ''}`}>
-        {GAMES.filter((g) => !g.soon && !g.dev).map((g) => {
+        {gamesFor(st).filter((g) => !g.soon).map((g) => {
           const why = setup.out[g.id];
           const n = setup.picked.indexOf(g.id) + 1;
           return (

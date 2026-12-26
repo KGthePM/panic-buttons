@@ -2,6 +2,42 @@
 
 Newest first.
 
+## 2026-12-26: Ugga Ugga, Phase 2
+
+**Done:** all the rules, still with plain screens and in dev mode only, so no new version number.
+- **Jobs:** Shaman, Torchbearer, Boulder Boss, and Hunters. New every leg, and nobody gets the same one twice. If somebody is grabbed or drops out, their job is lent out like their words.
+- **Creatures and growls:** a danger has a `kind` (plain, creature, growl). Three different people for a creature, two for a growl. If that stops being possible, it moves or vanishes without harm.
+- **Throws:** a rock only while the mouth is open (plus 0.3 s), meat for 5 seconds. Only phones in the mouth hear when it's open. Meat takes two taps on the phone.
+- **Total Panic:** `crew` gives 2 points a star. A Quick shuffle has at most one co-op game, also after a swap. The host may still pick both.
+- **Team Panic:** a truce, and the texts fit both co-op games. Each game's own words are in `crew` in `games.jsx`.
+
+**Chosen on the way**
+- In a dev room the game is in Total Panic too, so it can be tried there. Normal rooms never see it.
+- The TV says who has which job, and that something growls, never which side.
+- By day whoever would be Torchbearer is shown as a Hunter, because that's what they are.
+- The mouth opens every 4 to 6 seconds counted from the last time it opened.
+- With a rock and nobody in the mouth, a tap does nothing and they keep it.
+- With 3 players the boulder needs one or two hands. It was always two.
+- After an extinct tribe the hosts are quiet over the standings: Lily's line is about a ship.
+
+**Tuned with the simulation** (the numbers are in the box at the top of the spec). Bots play the tribe, and how good they are is a guess. 200 games per size, average tribe, Chase:
+
+| Players | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|
+| Home | 82% | 81% | 76% | 80% | 76% | 76% | 78% | 73% |
+| Everybody home | 59% | 54% | 23% | 28% | 30% | 30% | 23% | 23% |
+| Longest wait by day | 8.5 s | 9.9 s | 8.1 s | 8.9 s | 10.5 s | 12.1 s | 10.1 s | 12.0 s |
+
+- **Differs from the spec:** with 3 or 4 everybody gets home more often than 1 in 4, because only one can be in the mouth. With 9 or 10, creatures are about 1 in 5 dangers overall, because there's only one at a time.
+- They go extinct at night, hardly ever before. A rowdy tribe nearly always goes extinct on Chase, and gets home about 80% of the time on Stroll.
+
+**Tested:** `npm test` (449): full games at every size from 3 to 10 with no secret getting out, phones dropping in and out while every danger stays solvable, both throws, and tournaments with this game in them. In Chrome, with two phones (one small) and bots: a rest, a night with everything at once, a boulder, a rock, meat, the torch, the mouth, pause, extinct, and the standings.
+**Not tested:** with people, on real phones, a whole game on screen from start to end, and the sounds by ear, including the new growl.
+
+**Left:** Phase 3: the art, the real sounds, the awards, the endings, and which letters differ in words that sound alike.
+
+**Try it:** crown, "Dev mode", everybody joins, pick Ugga Ugga. Each leg writes a ⏱ line to the server log.
+
 ## 2026-12-26: Ugga Ugga, Phase 1
 
 **Done:** the core, with plain screens and no art. Only in the game list in dev mode, so no new version number.

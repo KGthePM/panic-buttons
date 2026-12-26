@@ -1,4 +1,4 @@
-// Ugga Ugga on the TV, plain for now (Phase 1): boxes instead of art. It shows that
+// Ugga Ugga on the TV, plain for now (Phase 2): boxes instead of art. It shows that
 // something is up, never what it is, whose it is, or how many hands a boulder needs.
 import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../store.js';
@@ -6,7 +6,7 @@ import { useFrame, useServerTime } from '../useServerTime.js';
 import { PlayerChip, playerIn } from '../ui.jsx';
 import { nameIn } from '../words.js';
 import { homeSteps, journey, leftOf } from './ugga-state.js';
-import { endTitle, fxText, legOf } from './ugga-ui.js';
+import { ROLES, endTitle, fxText, legOf } from './ugga-ui.js';
 
 const FX_MS = 1_900;
 
@@ -23,7 +23,7 @@ function Run({ st }) {
   const now = useServerTime(fx.map((e) => e.at + FX_MS));
   // A hit a moment after a grab mustn't push it off the screen.
   const texts = fx.filter((e) => now < e.at + FX_MS).map((e) => ({ e, text: fxText(st, e) })).filter((x) => x.text);
-  const big = texts.findLast((x) => ['grabbed', 'boulder'].includes(x.e.what)) ?? texts.at(-1);
+  const big = texts.findLast((x) => ['grabbed', 'boulder', 'rock', 'meat'].includes(x.e.what)) ?? texts.at(-1);
   const way = useRef(null);
   useFrame((t) => { if (way.current) way.current.style.left = `${(journey(st, t) * 100).toFixed(2)}%`; });
   const rest = st.phase === 'REST';
@@ -37,7 +37,7 @@ function Run({ st }) {
       <div className="ug-field">
         <div className="ug-gap" data-near={Math.round(near)}>
           <div className={`ug-rex ${near > 75 ? 'close' : ''}`} style={{ left: `${near * 0.62}%` }}>
-            <b>T. rex</b>
+            <b>{st.eating ? 'Munching' : 'T. rex'}</b>
             {st.mouth.length > 0 && <div><small>In its mouth</small><People st={st} ids={st.mouth} /></div>}
           </div>
           <div className="ug-tribe"><b>The tribe</b><div><People st={st} ids={running} /></div></div>
@@ -56,16 +56,17 @@ function Run({ st }) {
 function Rustle({ st, d }) {
   const ring = useRef(null);
   useFrame((t) => { if (ring.current && !st.timer.paused) ring.current.style.setProperty('--left', leftOf(d, t).toFixed(3)); });
-  return <div className="ug-rustle" ref={ring}><b>!</b></div>;
+  return <div className={`ug-rustle ${d.growl ? 'growl' : ''}`} ref={ring}><b>{d.growl ? 'Grr' : '!'}</b></div>;
 }
 
 function Rest({ st }) {
   return (
     <div className="ug-rest">
       <h1>{legOf(st)}</h1>
-      <p>{st.round > 1 ? 'Catch your breath. New words, new Boss!' : 'Run home! Look at your words.'}</p>
-      <h2>Boulder Boss</h2>
-      {st.boss && <People st={st} ids={[st.boss]} />}
+      <p>{st.round > 1 ? 'Catch your breath. New words, new jobs!' : 'Run home! Look at your words.'}</p>
+      {[['shaman', st.shamans], ['torch', st.torches], ['boss', st.boss ? [st.boss] : []]].filter(([, ids]) => ids.length).map(([role, ids]) => (
+        <div key={role} className="ug-role"><h2>{ROLES[role].name}</h2><div><People st={st} ids={ids} /></div></div>
+      ))}
     </div>
   );
 }

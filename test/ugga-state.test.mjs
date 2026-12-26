@@ -2,13 +2,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as state from '../client/src/ugga/ugga-state.js';
-import { PICS as NAMES, LEG_NAMES } from '../client/src/ugga/ugga-ui.js';
+import { PICS as NAMES, CREATURES, LEG_NAMES } from '../client/src/ugga/ugga-ui.js';
 import * as server from '../server/modes/ugga-ugga.js';
 
 const legs = server.LEGS;
 test('the screens know what the server knows', () => {
   assert.equal(state.LEG_MS, server.LEG_MS);
   assert.deepEqual(Object.keys(NAMES).sort(), [...server.PICS].sort());
+  assert.deepEqual(Object.keys(CREATURES).sort(), [...server.CREATURES].sort());
   assert.deepEqual(Object.keys(LEG_NAMES), legs);
 });
 test('the way home: a leg is a third, and nobody gets further at a boulder or in a pause', () => {

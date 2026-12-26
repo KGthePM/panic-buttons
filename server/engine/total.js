@@ -55,12 +55,12 @@ export function whyNot(room, id) {
   const mode = room.modes[id];
   const seats = room.seats();
   if (mode.bots === false && !room.dev && seats.some((p) => p.bot)) return 'People only, no bots';
-  if (room.teams && mode.crew) return 'One ship, so no teams';
+  if (room.teams && mode.crew) return 'Everybody together, so no teams';
   if (seats.length > mode.maxPlayers) return `Up to ${mode.maxPlayers} players`;
   return null;
 }
-// A game that isn't finished (devOnly) is never in it, not even in a dev room.
-const inPack = (room) => Object.keys(room.modes).filter((id) => !room.modes[id].devOnly);
+// A game that isn't finished (devOnly) is only in it in a dev room.
+const inPack = (room) => Object.keys(room.modes).filter((id) => room.dev || !room.modes[id].devOnly);
 const fitting = (room) => inPack(room).filter((id) => !whyNot(room, id));
 const sizes = (room) => { const full = fitting(room).length; return { quick: Math.min(QUICK, full), full }; };
 export const size = (room) => sizes(room)[room.total.length];
@@ -77,6 +77,14 @@ function crewNotLast(room, lineup) {
   const out = [...lineup];
   [out[i], out[end]] = [out[end], out[i]];
   return out;
+}
+
+// A Quick tournament draws at most one crew game, unless there's nothing else left.
+function draw(room) {
+  const all = room.rng.shuffle(fitting(room));
+  if (room.total.length !== 'quick') return all;
+  const extra = all.filter((id) => room.modes[id].crew).slice(1);
+  return [...all.filter((id) => !extra.includes(id)), ...extra].slice(0, size(room));
 }
 
 export function setUp(room, { length, how, toggle }) {
@@ -100,7 +108,7 @@ export function whyNotGo(room) {
 }
 export function drawLineup(room) {
   const t = room.total;
-  t.lineup = crewNotLast(room, t.how === 'pick' ? picked(room) : room.rng.shuffle(fitting(room)).slice(0, size(room)));
+  t.lineup = crewNotLast(room, t.how === 'pick' ? picked(room) : draw(room));
   t.at = 0;
 }
 export const isLast = (t) => t.at === t.lineup.length - 1;
@@ -113,7 +121,10 @@ export function swap(room) {
   t.skipped.add(now);
   const fits = fitting(room).filter((id) => id !== now && !(isLast(t) && room.modes[id].crew));
   const fresh = fits.filter((id) => !t.lineup.includes(id) && !t.skipped.has(id));
-  if (fresh.length) t.lineup[t.at] = room.rng.pick(fresh);
+  // In a Quick one not a second crew game, as when it was drawn.
+  const others = t.lineup.filter((_, i) => i !== t.at);
+  const solo = t.length === 'quick' && others.some((id) => room.modes[id].crew) ? fresh.filter((id) => !room.modes[id].crew) : fresh;
+  if (fresh.length) t.lineup[t.at] = room.rng.pick(solo.length ? solo : fresh);
   else if (!isLast(t)) t.lineup.splice(t.at, 1);
   else {
     const notJustNow = fits.filter((id) => id !== t.lineup[t.at - 1]);

@@ -73,6 +73,7 @@ export const GAMES = [
     LobbyArt: DockLobby,
     listen: listenMayday,
     howTo: howToSail,
+    crew: { won: 'Rescued!', all: 'the whole crew', lost: 'The ship sank.' }, // played together: the words between games
     title: (st) => `Mayday, ${stormTitle(st)}`,
     skipLabel: (st) => (st.phase === 'STORM' ? 'End this storm' : 'Skip ahead'),
     hostExtras: (st) => (unmanned(st).length && !st.timer.paused ? [{ type: 'host:reassign', label: 'Reassign empty stations' }] : []),
@@ -126,6 +127,7 @@ export const GAMES = [
     Tv: TvUgga,
     listen: listenUgga,
     howTo: howToUgga,
+    crew: { won: 'Home!', all: 'the whole tribe', lost: 'Extinct.' },
     title: (st) => `Ugga Ugga, ${uggaTitle(st)}`,
     skipLabel: (st) => (st.phase === 'LEG' ? 'End this leg' : 'Skip ahead'),
   },

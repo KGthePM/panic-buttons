@@ -108,6 +108,31 @@ test('a ninth player arrives: a game for eight makes way when its turn comes', (
   assert.equal(room.total.lineup.length, 3);
 });
 
+test('two crew games: a Quick draw has at most one, also after a swap, but the host may pick both', () => {
+  const using = () => ({ ...toys(), cave: crewToy('cave') });
+  const crews = (room) => room.total.lineup.filter((id) => room.modes[id].crew).length;
+  let some = 0;
+  for (let seed = 1; seed <= 60; seed += 1) {
+    const { room } = make(['A', 'B', 'C'], { using: using(), seed });
+    go(room);
+    assert.equal(room.total.lineup.length, 3);
+    assert.ok(crews(room) <= 1, room.total.lineup.join());
+    some += crews(room);
+    for (let i = 0; i < 3; i += 1) { room.swapTotal(); assert.ok(crews(room) <= 1, room.total.lineup.join()); }
+    const full = make(['A', 'B', 'C'], { using: using(), seed });
+    go(full.room, { length: 'full' });
+    assert.equal(crews(full.room), 2);
+    assert.ok(!full.room.modes[full.room.total.lineup.at(-1)].crew);
+  }
+  assert.ok(some > 10, 'but it does come up');
+  const { room } = make(['A', 'B', 'C'], { using: using() });
+  room.openTotal();
+  room.setTotal({ how: 'pick' });
+  for (const id of ['ship', 'cave', 'a']) room.setTotal({ toggle: id });
+  assert.ok(!room.startTotal().error);
+  assert.deepEqual(room.total.lineup, ['ship', 'cave', 'a']);
+});
+
 test('swapping: another game, and never without a last one', () => {
   const { room } = make([...'ABCDEFGHI']);
   go(room, { length: 'full' });
@@ -213,14 +238,15 @@ test('Hot Wire: places by who lasted longest', () => {
   assert.deepEqual(places(room), [[b, d], [c], [a]]);
 });
 
-// The real thing, with bots in a dev room, so Mayday is in too.
+// The real thing, with bots in a dev room, so Mayday and Ugga Ugga are in too.
 for (const [count, seed] of [[3, 1], [6, 2], [8, 3], [10, 4]]) {
   test(`a full tournament with the real games and ${count} players`, () => {
     const { room } = make(['Kai'], { using: modes, bots: count - 1, dev: true, seed });
     const kai = room.players.get(room.hostId);
     kai.bot = true; kai.socketId = null; // plays along by itself
     go(room, { length: 'full' });
-    assert.equal(room.total.lineup.length, count > 8 ? 4 : 6);
+    assert.equal(room.total.lineup.length, count > 8 ? 5 : 7);
+    assert.ok(room.total.lineup.includes('ugga-ugga'));
     const played = [];
     for (let i = 0; room.phase !== 'CHAMPION'; i += 1) {
       assert.ok(i < 60_000, `stuck in ${room.mode?.id} ${room.phase}`);

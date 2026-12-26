@@ -276,7 +276,7 @@ function Lobby({ st, tv, game, onRadio }) {
       </section>
       <section className="lobby-side">
         {st.tour && <span className={`tp-count ${st.tour.last ? 'last' : ''}`}>{gameCount(st.tour)}</span>}
-        {st.teams?.off && <span className="tp-count">Truce: one ship, no teams</span>}
+        {st.teams?.off && <span className="tp-count">Truce: all in it together</span>}
         <div className="lobby-game">{game.icon}<h1>{game.name}</h1></div>
         <ol>{game.howTo(st).map((l) => <li key={l.b}><b>{l.b}</b> {l.t}</li>)}</ol>
         {game.LobbyArt && <game.LobbyArt st={st} pressed={pressed} />}

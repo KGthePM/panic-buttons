@@ -4,7 +4,7 @@ A co-op mode for the action pack, with space cavemen and space dinosaurs. The tr
 
 Lines marked **[default]** are choices the owner can change. All numbers are first guesses until the simulation (Phase 1) and real people have tried them. Open questions are near the end. **Build phases**, with one prompt per build session, are the last section.
 
-> **Status, Dec 26, 2026: approved by the owner. Phase 1 is built (dev mode only). Phase 2 is next.** The owner plays it with people once it's done. What was chosen while building is in `BUILD-LOG.md`.
+> **Status, Dec 26, 2026: approved by the owner. Phases 1 and 2 are built (dev mode only). Next: people play it, then Phase 3.** What was chosen while building is in `BUILD-LOG.md`.
 >
 > **Decided by the owner**
 > 1. The goal: as fun, interactive and cooperative as Mayday, the crowd favorite.
@@ -17,6 +17,12 @@ Lines marked **[default]** are choices the owner can change. All numbers are fir
 > 8. **Space cavemen and space dinosaurs.** It's the look and the jokes only: no rule changes, and no space words to learn. See "The look" in section 10.
 >
 > **Suggested, and not objected to:** the boulder needs *exactly* the right number of hands, and the throws are dealt at random.
+>
+> **Changed by the simulation in Phase 2.** These win over the tables below:
+> - **A miss costs 25% and a wrong word 12%,** a danger dealt with gives 2% back. Times 1.1 to 1.4 by size (a small tribe misses less), and times 0.5 by day, 1 at dusk, 1.25 at night.
+> - **Dangers at once,** day / dusk / night: 3 players 1/1/2, 4 players 1/2/2, 5-6 2/2/3, 7-8 2/3/3, 9 3/3/4, 10 3/4/4.
+> - **Pauses** are 1 to 2.5 s by day and at dusk, 0.8 to 1.8 s at night, for every size. The day starts with one danger at a time for 7 s, not 10.
+> - **With two people to push** (3 players), the boulder needs one or two hands, so there's something to work out.
 >
 > This replaces an earlier, longer draft with a mammoth hunt. What was left out is in section 13.
 
