@@ -9,8 +9,8 @@ Newest first.
 - `client/src/ugga/host.js` and `useHost.js`: the intro, the two rests, the headcount and the end. An `INTRO` phase in the mode, and `hostWaits` for the three places where they talk.
 - Nigel is on screen: in a bush that's closer every rest, sometimes in her mouth, and once in a while with his glasses on.
 - The painted wall and the museum are a bit smaller, so the captions cover nothing.
-**Checked:** `npm test` (458), and six games with bots in Chrome, with a log of every line and phase: every rest, headcount and intro waited for the last word, and nobody spoke during a leg. Every clip was turned back into text.
-**Not checked:** how the lines sound (no ears here), the owner's yes on the dad's lines, `bag-phone` in a running game, real phones, a room full of people.
+**Checked:** `npm test` (458), and seven games with bots in Chrome, with a log of every line and phase: every rest, headcount and intro waited for the last word, and nobody spoke during a leg. Every clip was turned back into text.
+**Not checked:** how the lines sound (no ears here), real phones, a room full of people.
 
 ## 2026-12-26: Primal FM, version 0.17.0
 

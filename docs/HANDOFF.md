@@ -13,7 +13,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
-| **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0, not pushed). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
+| **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **Spec draft 2, Dec 26.** The owner loves the mockup, Phase 1 is next | `SPEC-ufo.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
@@ -29,7 +29,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
-4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: the owner listens to the ten new lines with Nigel's dad,** and people play it.
+4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: people play it.**
 5. **The UFO game** (below): spec draft 2 written Dec 26, the owner loves the rounds. **Next: Phase 1.**
 
 ### Hot Wire: to find out by playing it
@@ -50,11 +50,11 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **No phone motion, people only,** `crew` in the mode.
 - **Everything is in:** hosts, rules, art, sounds, awards, all endings, Total Panic (Full is seven games) and Team Panic. The station is Primal FM.
 - **To play it:** pick it like any other game. No bots, except in a dev room.
-- **Versions 0.17.0 and 0.18.0** (Dec 26): the game and its station, then the hosts. Not pushed yet, so players aren't offered them.
+- **Versions 0.17.0 and 0.18.0** (Dec 26): the game and its station, then the hosts.
 - **The art** is in `client/src/ugga/figures.jsx`. The T. rex carries a red handbag that isn't hers, for Brenda's story.
 - **Not checked:** sounds by ear, real phones, a pause on the new screens, the ending where everybody gets home, the TV with 3 players.
 - **The station is Primal FM,** with its own instrumental loop (`music-j-loop.mp3`), Nigel at the microphone and Brenda on the phone.
-- **The hosts:** Professor Nigel Fossil and Brenda the T. rex, with Nigel's dad and Sebastian on the phone. 61 lines in the game, 18 on the radio. The voices are the owner's pick, made with **Pocket TTS** (Stuart Bell, Caro Davy and, for the dad, Peter Yearsley); Sebastian and Lily keep their Kokoro voices. **The owner kept the first 69 lines. The 10 with the dad were written after that and wait for a yes.**
+- **The hosts:** Professor Nigel Fossil and Brenda the T. rex, with Nigel's dad and Sebastian on the phone. 61 lines in the game, 18 on the radio. The voices are the owner's pick, made with **Pocket TTS** (Stuart Bell, Caro Davy and, for the dad, Peter Yearsley); Sebastian and Lily keep their Kokoro voices. **The owner kept them all,** and loves Brenda and the dad together ("too good"): more of those two if there's ever a next batch.
 - **The story:** the bag is Nigel's, with his glasses, his phone and his mother's sandwich in it. He only hears roaring. With everybody home there's a small chance (`RARE`, 12%) that he gets it back, and the time after that his phone rings.
 - **When they talk:** `client/src/ugga/host.js` (what a moment is worth) and `useHost.js`. Never during a leg.
 - **The owner tried Phase 3 on Dec 26:** "it looks great!!" Not played with a group yet, as far as we know.
