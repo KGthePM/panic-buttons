@@ -2,6 +2,35 @@
 
 Newest first.
 
+## 2026-12-26: Ugga Ugga, Phase 1
+
+**Done:** the core, with plain screens and no art. Only in the game list in dev mode, so no new version number.
+- **Rules:** `server/modes/ugga-ugga.js`, the words in `ugga-words.js`. Screens in `client/src/ugga/`.
+- **In it:** words and dangers, the Boulder Boss, the boulder, the T. rex and its mouth, three legs with rests, difficulty, the headcount and stars.
+- **`devOnly: true`** in a game's server mode keeps it out of normal rooms and out of Total Panic. The client's side is `dev: true` in `games.jsx`.
+- **Seven games on the TV list:** two rows of four, so the join code stays on screen.
+
+**Chosen on the way, where the spec was open or it differs**
+- The leg clock stops at a boulder: 60 seconds of running plus the boulders.
+- Everybody sees who the Boss is. Only the Boss gets the number of hands, and not while pushing. When it's right, only the Boss is told: "Hold it!"
+- The number is random, from 2 (1 if only one can push) up to all free people but the Boss.
+- If too few are free because people dropped out, the T. rex lets go of whoever it has had the longest.
+- A word up to 150 ms late still counts, for slow wifi, as in Mayday.
+- With a big group a night word can come back from the day, never from dusk.
+- Already in, though listed under Phase 2: a new Boss every leg, latecomers join at the next rest, pause.
+
+**Simulated** (`node scripts/sim-ugga-ugga.mjs [games] [stroll|chase|stampede]`, bot skill is a guess), Chase with an average tribe, 100 games per size:
+- They always get home, in about 4 minutes. Everybody makes it in every game with 3 to 6, 85 to 89% with 7 or 8, and about half with 9 or 10. **Easier than the 65 to 85% in the spec,** but creatures and growls are still missing.
+- Longest wait for something to do in a leg, on average: 11 to 17 s by day, 8 to 12 at dusk, 4 to 7 at night. The worst was 24 s. **The day is slower than the 10 s in the spec.**
+- The numbers are still the spec's. Tuning is Phase 2, after people have played.
+
+**Tested:** `npm test` (432), and in Chrome one full game with two phones and eight bots. Afterwards only the game list and the phone's end screen again, the latter with made-up numbers.
+**Not tested:** with people, on real phones, the three sounds by ear, and pause, dropping out and being extinct on screen (only in code).
+
+**Left:** Phase 2: Shaman and creatures, Torchbearer and growls, rocks and meat, `crew` for Total Panic and Team Panic, tuning. Phase 3 also has to show which letters differ in words that sound alike.
+
+**Try it:** crown, "Dev mode", pick Ugga Ugga. Leave Team Panic off. Each leg writes a ⏱ line to the server log.
+
 ## 2026-12-26: hosts for Mayday
 
 **Done:** version 0.10.0. The owner kept all 46 lines.

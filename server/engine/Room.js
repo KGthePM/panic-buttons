@@ -210,7 +210,7 @@ export class Room {
   // ---------- picking a game ----------
   pickMode(modeId) {
     const mode = Object.hasOwn(this.modes, modeId) ? this.modes[modeId] : null;
-    if (!mode) return err('BAD_INPUT', "That game isn't ready yet.");
+    if (!mode || (mode.devOnly && !this.dev)) return err('BAD_INPUT', "That game isn't ready yet.");
     if (this.inGame()) return err('WRONG_PHASE', 'End this game first.');
     if (this.total) return err('WRONG_PHASE', 'Stop Total Panic first.');
     if (whyNoTeams(this, mode)) return err('BAD_INPUT', `${mode.name} is for people only. Pick other teams first.`);

@@ -75,7 +75,7 @@ export function Setup({ st }) {
         {seg('Host’s pick', pick, { how: 'pick' }, 'in your order')}
       </div>
       <ul className={`tp-pool ${pick ? 'picking' : ''}`}>
-        {GAMES.filter((g) => !g.soon).map((g) => {
+        {GAMES.filter((g) => !g.soon && !g.dev).map((g) => {
           const why = setup.out[g.id];
           const n = setup.picked.indexOf(g.id) + 1;
           return (

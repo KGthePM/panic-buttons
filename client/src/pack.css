@@ -139,6 +139,13 @@ ul, ol { list-style: none; }
 .pick.many .games h2 { font-size: 44px; grid-column: 2 / -1; }
 .pick.many .games p { margin: 8px 0 0; font-size: 27px; }
 .pick.many .games span { position: static; margin-top: 6px; font-size: 26px; }
+/* seven (a dev room, for now): two rows of four */
+.pick.many .games:has(li:nth-child(7)) { grid-template-columns: repeat(8, 1fr); gap: 14px 18px; }
+.pick.many .games:has(li:nth-child(7)) button { padding: 10px 18px; grid-template-columns: 48px 1fr; column-gap: 14px; }
+.pick.many .games:has(li:nth-child(7)) svg { width: 48px; height: 48px; }
+.pick.many .games:has(li:nth-child(7)) h2 { font-size: 38px; }
+.pick.many .games:has(li:nth-child(7)) p { font-size: 24px; margin-top: 4px; }
+.pick.many .games:has(li:nth-child(7)) span { font-size: 23px; margin-top: 2px; }
 .cut path { stroke: var(--white); stroke-width: 5; stroke-linecap: round; fill: none !important; }
 .soon .cut path, .hole { stroke: var(--yellow); }
 .hole { fill: var(--yellow); }

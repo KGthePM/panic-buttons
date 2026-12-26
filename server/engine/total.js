@@ -59,7 +59,9 @@ export function whyNot(room, id) {
   if (seats.length > mode.maxPlayers) return `Up to ${mode.maxPlayers} players`;
   return null;
 }
-const fitting = (room) => Object.keys(room.modes).filter((id) => !whyNot(room, id));
+// A game that isn't finished (devOnly) is never in it, not even in a dev room.
+const inPack = (room) => Object.keys(room.modes).filter((id) => !room.modes[id].devOnly);
+const fitting = (room) => inPack(room).filter((id) => !whyNot(room, id));
 const sizes = (room) => { const full = fitting(room).length; return { quick: Math.min(QUICK, full), full }; };
 export const size = (room) => sizes(room)[room.total.length];
 // The host's own picks, without the ones that no longer fit.
@@ -82,7 +84,7 @@ export function setUp(room, { length, how, toggle }) {
   if (length === 'quick' || length === 'full') t.length = length;
   if (how === 'shuffle' || how === 'pick') t.how = how;
   t.picked = picked(room);
-  if (typeof toggle === 'string' && Object.hasOwn(room.modes, toggle)) {
+  if (inPack(room).includes(toggle)) {
     if (t.picked.includes(toggle)) t.picked = t.picked.filter((id) => id !== toggle);
     else if (!whyNot(room, toggle) && t.picked.length < size(room)) t.picked.push(toggle);
   }
@@ -208,7 +210,7 @@ export function totalView(room) {
     length: t.length, how: t.how,
     at: t.at, count: setup ? size(room) : t.lineup.length, last: !setup && isLast(t),
     games: t.lineup.map((id, i) => (i < open ? id : null)),
-    setup: setup ? { sizes: sizes(room), picked: picked(room), out: Object.fromEntries(Object.keys(room.modes).map((id) => [id, whyNot(room, id)]).filter(([, why]) => why)), blocked: whyNotGo(room), points: POINTS, least: LEAST, bonus: room.teams ? BONUS : 0 } : null,
+    setup: setup ? { sizes: sizes(room), picked: picked(room), out: Object.fromEntries(inPack(room).map((id) => [id, whyNot(room, id)]).filter(([, why]) => why)), blocked: whyNotGo(room), points: POINTS, least: LEAST, bonus: room.teams ? BONUS : 0 } : null,
     early: room.phase === 'GAME_END' && endedEarly(room),
     done: t.last,
     table: t.champion ?? table(room),

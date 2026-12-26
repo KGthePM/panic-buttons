@@ -3,7 +3,7 @@
 // borrows the pieces (tv/PcHost.jsx).
 import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
-import { GAMES } from '../games.jsx';
+import { gamesFor } from '../games.jsx';
 import { colorOf } from '../ui.jsx';
 import { freqText, onBand, stationOf } from '../audio/stations.js';
 import { useGame } from '../store.js';
@@ -28,7 +28,8 @@ export function BackToGames({ children = 'All games', className = '' }) {
 }
 
 export function PickList() {
-  const teams = useGame((s) => s.st?.teams);
+  const st = useGame((s) => s.st);
+  const teams = st?.teams;
   return (
     <>
       <h1 className="p-title">Pick a game</h1>
@@ -37,7 +38,7 @@ export function PickList() {
         <button className="p-total" onClick={send('host:teams')}><span><b>Team Panic</b><small>{teams ? 'It’s on. Tap to change' : 'Two teams, any game'}</small></span></button>
       </div>
       <ul className="p-games">
-        {GAMES.map((g) => (
+        {gamesFor(st).map((g) => (
           <li key={g.id}>
             <button disabled={g.soon || teams?.out.includes(g.id)} onClick={send('host:pick', { mode: g.id })}>
               {g.icon}<span><b>{g.name}</b><small>{g.soon ? 'Coming soon' : teams?.out.includes(g.id) ? 'Not with Humans vs Bots' : g.range}</small></span>

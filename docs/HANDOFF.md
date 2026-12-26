@@ -13,6 +13,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
+| **Ugga Ugga** (dinosaur co-op) | **Phase 1 built Dec 26:** plain screens, dev mode only. Waits for people to play it, then Phase 2 | `SPEC-ugga-ugga.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -27,7 +28,8 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
-4. **The dinosaur game,** a second co-op game (below). Spec first.
+4. **Ugga Ugga,** the dinosaur co-op game (below). Phase 1 built Dec 26. **Next: play it with people.**
+5. **The UFO game** (below): the owner wants to work on it after the Ugga Ugga spec.
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -37,20 +39,29 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Do the Leftys get cut off too often, now that rounds are shorter?
 - **Ideas kept for later:** return to sender, betting on who blows up, wire moods (sticky, slippery, golden).
 
-### A new co-op game: dinosaurs
-**The owner's idea:** co-op like Mayday, with dinosaurs. The team works together to make it back to the cave. The same energy: one person can do something, but somebody else sees what they need for it.
-- **No phone motion** (the owner, Dec 26). Nobody has to move, tilt or hold still a phone. Stick to what works in this pack: reacting to a light or a sound, on the TV or on a phone. Something new is welcome if it's in that vein.
+### Ugga Ugga: the dinosaur co-op game
+**Phase 1 built Dec 26, dev mode only** (`SPEC-ugga-ugga.md`, section 15, and the build log). The goal: rival Mayday, the crowd favorite.
+- **Space cavemen and space dinosaurs** (the owner's idea). Only the look and the jokes, the rules are the same.
+- **In short:** the tribe runs home to the cave with a T. rex behind it. You see a danger and yell its cave word, and somebody else has the button. 3 to 10 players, 4 to 5 minutes, and it ends with a headcount.
+- **Roles, new every leg:** Shaman (knows the words for the creatures), Torchbearer, Boulder Boss, Hunters.
+- **The boulder** needs exactly the right number of hands, and only the Boss knows how many. Pushing hides your word buttons.
+- **The T. rex grabs people.** They keep yelling from its mouth. Everybody has one throw per game: a rock to free a friend, or meat to buy time.
+- **No phone motion, people only,** `crew` in the mode.
+- **Phase 1 is only the words, the boulder and the mouth,** with plain screens. No Shaman, Torchbearer or throws yet.
+- **To play it:** crown, "Dev mode", everybody joins, pick Ugga Ugga. Leave Team Panic off. No bots needed from 3 people.
+- **To ask the owner, before Phase 4:** the station's name and loop (Primal FM), and the hosts (Professor Nigel Fossil and Brenda the T. rex).
 
-**Suggestions, nothing decided**
-- **What makes it more than Mayday in fur:** Mayday is staying put and holding out. This is a journey, with the cave getting closer on the TV and something big getting closer behind.
-- **Senses and hands:** one phone sees the trail, one hears what's coming, one smells which berries are safe. Others steer, hold the torch, throw the meat. Whoever knows can't do it, and whoever can doesn't know.
-- **Footsteps on the phones:** the growl comes out of one phone only, and that's the side it's coming from. Whoever has it yells, and somebody else holds up the torch on that side.
-- **Eyes in the dark:** the TV goes black and two eyes light up. Everybody takes their finger off the screen, together. One finger too late and it has seen you all. Fake outs: fireflies, or a very small dinosaur.
-- **Pass the roar:** a sound goes round the phones, and the crew has to answer in the same order.
-- **Nobody gets left behind:** somebody trips, and two others have to carry them.
-- **Jobs change** at every stop, so nobody is stuck with the dull one.
-- **Watch out for:** people only, like Mayday (`bots: false`), and `crew` in the mode, so Total Panic and Team Panic know about it. It needs its own name, radio station and hosts.
-- **To ask the owner:** how many players, how long, and does it end like Mayday (rescued or sunk) or with how many made it?
+**To find out by playing it, before Phase 2**
+- [ ] Is yelling cave words fun for four minutes? Can people hear each other with 8 or more?
+- [ ] Is the boulder funny or annoying, with *exactly* the right number of hands?
+- [ ] Is it fun in the mouth, and do people keep yelling?
+- [ ] Is the day too slow, and is Chase too easy? The simulation says yes to both. Read the ⏱ lines afterwards.
+- [ ] Do people know what to do without an explanation?
+
+### The UFO game
+The owner has a draft spec, "This UFO Will Blow": everybody defuses their own part of the ship while reading somebody else's instructions, with clues on the TV. It isn't in the repo, so ask for the file. Not reviewed in detail yet. First thoughts from Dec 26:
+- **Strong:** everybody needs somebody and is needed. The TV as a clue board is new for the pack.
+- **Look out for:** a lot of reading aloud for a loud room, people who finish early have to wait, and it's close to Keep Talking and Nobody Explodes.
 
 ## Still to hear: Total Panic and Team Panic
 Everything agreed, and the order, is in `PLAN-total-panic.md`:
@@ -76,6 +87,9 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
+**Ugga Ugga, once people have played it:** the Phase 2 prompt in section 15 of `SPEC-ugga-ugga.md`, with their feedback filled in.
+
+**After people have played:**
 ```
 Read docs/HANDOFF.md and docs/SPEC-hot-wire.md (section 10 wins). Hot Wire with two wires went like this: <feedback>. Mayday with its hosts went like this: <feedback>. Suggest what to do next and stop so I can choose.
 ```
@@ -266,7 +280,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 395 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 432 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

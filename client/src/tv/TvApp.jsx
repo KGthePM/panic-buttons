@@ -17,7 +17,7 @@ import { isLobby } from './lobby-host.js';
 import { useLobbyHost } from './useLobbyHost.js';
 import PcHost, { BarSwitch, CampSwitch, useMouse } from './PcHost.jsx';
 import { Arrow, BackToGames, Bots } from '../play/HostRemote.jsx';
-import { GAMES, gameOf } from '../games.jsx';
+import { GAMES, gameOf, gamesFor } from '../games.jsx';
 import { isBetween } from '../phases.js';
 import { TvChampion, TvSetup, TvStandings } from '../total/TvTotal.jsx';
 import { TeamLamps, TeamReveal, TvTeams } from '../teams/TvTeams.jsx';
@@ -218,8 +218,9 @@ function CampCard({ tv, origin }) {
 // ---------- picking a game ----------
 function Picker({ st, tv, offer, onRadio }) {
   const host = playerIn(st, st.hostId);
+  const games = gamesFor(st);
   return (
-    <div className={`pick ${GAMES.length > 4 ? 'many' : ''}`}>
+    <div className={`pick ${games.length > 4 ? 'many' : ''}`}>
       <JoinCard tv={tv} />
       <section className="pick-main">
         <h1 className="logo">Panic<br />Buttons</h1>
@@ -236,7 +237,7 @@ function Picker({ st, tv, offer, onRadio }) {
       <RedButton onPress={() => socket.emit('host:teams')} className="tm-enter" label="Team Panic: play in two teams">Team Panic{st.teams && <small>is on</small>}</RedButton>
       <div className="net-switches"><BarSwitch /><CampSwitch /></div>
       <ul className="games">
-        {GAMES.map((g) => (
+        {games.map((g) => (
           <li key={g.id} className={g.soon ? 'soon' : ''}>
             <button disabled={g.soon || st.teams?.out.includes(g.id)} onClick={() => socket.emit('host:pick', { mode: g.id })}>
               {g.icon}

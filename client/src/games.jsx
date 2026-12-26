@@ -1,5 +1,6 @@
 // The pack, as the TV and phones show it. To add a game: its server mode in
 // server/modes/, then its screens here. `soon` games are shown but can't be picked.
+// `dev` games aren't finished: only dev rooms show them (devOnly in the server mode).
 import PhoneHotWire from './hotwire/PhoneHotWire.jsx';
 import TvHotWire from './hotwire/TvHotWire.jsx';
 import { listenHotWire } from './hotwire/events.js';
@@ -25,6 +26,10 @@ import PhoneHighMoon from './highmoon/PhoneHighMoon.jsx';
 import TvHighMoon, { TownLobby } from './highmoon/TvHighMoon.jsx';
 import { listenHighMoon } from './highmoon/events.js';
 import { bountyTitle, howToDraw } from './highmoon/moon-ui.js';
+import PhoneUgga from './ugga/PhoneUgga.jsx';
+import TvUgga from './ugga/TvUgga.jsx';
+import { listenUgga } from './ugga/events.js';
+import { howToUgga, uggaTitle } from './ugga/ugga-ui.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -113,5 +118,17 @@ export const GAMES = [
     holdRemote: (st) => ['READY', 'DRAW', 'REPLAY'].includes(st.phase),
     skipLabel: (st) => (st.phase === 'DRAW' ? 'End the wait' : 'Skip ahead'),
   },
+  {
+    id: 'ugga-ugga', name: 'Ugga Ugga', range: '3 to 10 players', dev: true,
+    tag: 'Run from the T. rex. Yell the cave word, somebody has the button.',
+    icon: icon('M14 40 A9 9 0 1 1 12 26 A9 9 0 1 1 26 14 L50 38 A9 9 0 1 1 52 52 A9 9 0 1 1 38 50 Z'),
+    Phone: PhoneUgga,
+    Tv: TvUgga,
+    listen: listenUgga,
+    howTo: howToUgga,
+    title: (st) => `Ugga Ugga, ${uggaTitle(st)}`,
+    skipLabel: (st) => (st.phase === 'LEG' ? 'End this leg' : 'Skip ahead'),
+  },
 ];
+export const gamesFor = (st) => GAMES.filter((g) => !g.dev || st?.dev);
 export const gameOf = (st) => GAMES.find((g) => g.id === st?.mode) ?? null;

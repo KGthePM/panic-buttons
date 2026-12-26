@@ -10,6 +10,7 @@ import './dontmove/dontmove.css';
 import './mayday/mayday.css';
 import './rocket/rocket.css';
 import './highmoon/highmoon.css';
+import './ugga/ugga.css';
 import './total/figures.css';
 import './total/total.css';
 import './teams/teams.css';
