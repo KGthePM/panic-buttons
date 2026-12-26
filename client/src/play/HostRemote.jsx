@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { socket } from '../socket.js';
 import { GAMES } from '../games.jsx';
 import { colorOf } from '../ui.jsx';
-import { STATIONS, stationOf } from '../audio/stations.js';
+import { freqText, onBand, stationOf } from '../audio/stations.js';
 import { useGame } from '../store.js';
 import { isBetween } from '../phases.js';
 import { TeamLists } from '../teams/crowd.jsx';
@@ -125,25 +125,53 @@ const Mix = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h4.5c
 
 // The radio: it plays on the TV, this is its tuner.
 export const tunedTo = ({ radio }) => (radio.on ? stationOf(radio.tune)?.name ?? 'No music' : 'Off');
+export function BandSwitch({ radio }) {
+  return (
+    <div className="band" role="group" aria-label="AM or FM">
+      {[['fm', 'FM', 'DJs'], ['am', 'AM', 'Songs']].map(([id, name, what]) => (
+        <button key={id} aria-pressed={radio.on && radio.band === id} onClick={send('host:radio', { band: id })}><b>{name}</b><small>{what}</small></button>
+      ))}
+    </div>
+  );
+}
+
+// A volume, 0 to 10: [what it's at, change it]. While it's being dragged the room is a step behind, so for
+// a moment it goes by the finger.
+export function useVolume(name, value) {
+  const [mine, setMine] = useState(null);
+  useEffect(() => { if (mine === null) return undefined; const t = setTimeout(() => setMine(null), 700); return () => clearTimeout(t); }, [mine]);
+  return [mine ?? value, (e) => { const v = Number(e.target.value); setMine(v); socket.emit('host:radio', { volume: { [name]: v } }); }];
+}
+function Slider({ label, name, value }) {
+  const [now, change] = useVolume(name, value);
+  return <label><span>{label}</span><input type="range" min="0" max="10" step="1" value={now} onChange={change} /><b>{now}</b></label>;
+}
+export function Volume({ radio }) {
+  return <div className="vols"><Slider label="Everything" name="all" value={radio.volume.all} /><Slider label="Music" name="music" value={radio.volume.music} /></div>;
+}
+
 export function Tuner({ st }) {
-  const { on, djs, shuffle, tune, level, solo } = st.radio;
+  const { on, djs, band, shuffle, tune, level } = st.radio;
+  const am = band === 'am';
   const mixing = on && shuffle;
   return (
     <div className="tuner">
+      <Volume radio={st.radio} />
+      <BandSwitch radio={st.radio} />
       <button className="btn go" role="switch" aria-checked={on} onClick={send('host:radio', { on: !on })}>{on ? 'Turn music off' : 'Turn music on'}</button>
-      {solo && <p>The song has the air to itself: no DJs or hosts.</p>}
-      {on && !solo && <button className="btn" role="switch" aria-checked={djs} onClick={send('host:radio', { djs: !djs })}>{djs ? 'Turn DJs off' : 'Turn DJs on'}</button>}
+      {on && !am && <button className="btn" role="switch" aria-checked={djs} onClick={send('host:radio', { djs: !djs })}>{djs ? 'Turn DJs off' : 'Turn DJs on'}</button>}
+      {on && am && <p>DJs and hosts keep quiet for the songs. A game always starts on FM.</p>}
       {on && level === 'off' && <p>Quiet right now, so you can listen. Music comes back after this.</p>}
       <ul>
         <li className="tuner-mix">
           <button aria-pressed={mixing} onClick={send('host:radio', { shuffle: !mixing })}>
-            <i><Mix /></i><span><b>Shuffle</b><small>{mixing ? `Now: ${stationOf(tune)?.name}` : 'Another station after every song'}</small></span>
+            <i><Mix /></i><span><b>Shuffle</b><small>{mixing ? `Now: ${stationOf(tune)?.name}` : am ? 'The songs in any order' : 'Another station after every song'}</small></span>
           </button>
         </li>
-        {STATIONS.map((s) => (
+        {onBand(band).map((s) => (
           <li key={s.id}>
             <button aria-pressed={on && !shuffle && tune === s.id} onClick={send('host:radio', { tune: s.id })}>
-              <i>{s.freq.toFixed(1)}</i><span><b>{s.name}</b><small>{s.kind}</small></span>
+              <i>{freqText(s)}</i><span><b>{s.name}</b><small>{s.kind}</small></span>
             </button>
           </li>
         ))}

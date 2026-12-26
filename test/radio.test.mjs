@@ -6,7 +6,7 @@ import { Room } from '../server/engine/Room.js';
 import { radioView, songOver, startShuffled, tuneRadio } from '../server/engine/radio.js';
 import { hasHost } from '../server/engine/host.js';
 import { modes } from '../server/modes/index.js';
-import { DIAL, STATIONS, stationOf } from '../client/src/audio/stations.js';
+import { DIALS, STATIONS, nextTo, onBand, stationOf } from '../client/src/audio/stations.js';
 import { drawLine } from '../client/src/audio/dj-bag.js';
 
 const io = { sockets: { sockets: new Map() }, to: () => ({ emit() {} }) };
@@ -16,7 +16,7 @@ const radio = (room) => room.publicSnapshot().radio;
 test('every station has its file and its own place on the dial', () => {
   for (const s of STATIONS) {
     assert.ok(existsSync(new URL(`../client/public/audio/music/${s.file}`, import.meta.url)), s.file);
-    assert.ok(s.freq > DIAL[0] && s.freq < DIAL[1], `${s.name} is on the dial`);
+    assert.ok(s.freq > DIALS[s.band].from && s.freq < DIALS[s.band].to, `${s.name} is on the dial`);
     assert.ok(s.name && s.kind);
   }
   for (const key of ['id', 'freq', 'name', 'file']) assert.equal(new Set(STATIONS.map((s) => s[key])).size, STATIONS.length, key);
@@ -34,7 +34,7 @@ test('each game brings its own station, and the picker has one too', () => {
   const lounge = radio(room).tune;
   assert.ok(stationOf(lounge));
   room.pickMode('hot-wire');
-  assert.deepEqual(radio(room), { on: true, djs: true, shuffle: false, tune: 'cold-sweat', level: 'full' });
+  assert.deepEqual(radio(room), { on: true, djs: true, band: 'fm', shuffle: false, tune: 'cold-sweat', level: 'full', volume: { all: 10, music: 7 } });
   room.toPicker();
   assert.equal(radio(room).tune, lounge);
 });
@@ -58,20 +58,83 @@ test('power is for the whole room, and picking a station turns it on', () => {
   assert.equal(radio(room).on, true);
 });
 
-test('no DJs or hosts over the song, and they come back after it', () => {
+test('AM: no DJs or hosts over the songs, and they come back after it', () => {
   const room = make();
   room.tvSockets.add('tv');
   room.pickMode('hot-wire');
-  tuneRadio(room, { tune: 'panic-fm' });
+  tuneRadio(room, { band: 'am' });
+  assert.equal(radio(room).band, 'am');
   assert.equal(radio(room).djs, false);
-  assert.equal(radio(room).solo, true);
   assert.equal(hasHost(room), false);
   tuneRadio(room, { on: false });
   assert.equal(radio(room).djs, true);
-  tuneRadio(room, { tune: 'sunburn' });
-  assert.equal(radio(room).djs, true);
-  assert.equal(radio(room).solo, undefined);
+  tuneRadio(room, { band: 'fm' });
+  assert.deepEqual([radio(room).on, radio(room).djs, radio(room).tune], [true, true, 'cold-sweat']);
   assert.equal(hasHost(room), true);
+});
+
+test('AM songs follow each other, and each band goes on where it was', () => {
+  const room = make();
+  const songs = onBand('am').map((s) => s.id);
+  tuneRadio(room, { tune: 'sunburn' });
+  tuneRadio(room, { tune: songs[0] });
+  songOver(room, { tune: 'sunburn' }); // late
+  assert.equal(radio(room).tune, songs[0]);
+  songOver(room, { tune: songs[0] });
+  assert.equal(radio(room).tune, songs[1]);
+  tuneRadio(room, { band: 'fm' });
+  assert.equal(radio(room).tune, 'sunburn');
+  tuneRadio(room, { band: 'am' });
+  assert.equal(radio(room).tune, songs[1]);
+  assert.equal(nextTo('am', songs.at(-1)).id, songs[0]);
+  assert.equal(nextTo('fm', 'cold-sweat', -1).id, 'sunburn');
+});
+
+test('a game always starts on FM, and AM is back at the game list', () => {
+  const room = make();
+  tuneRadio(room, { tune: 'panic-proof' });
+  room.pickMode('hot-wire');
+  assert.equal(radio(room).tune, 'cold-sweat');
+  tuneRadio(room, { band: 'am' }); // in the lobby
+  room.setBots(4);
+  assert.deepEqual(room.startGame(), {});
+  assert.equal(radio(room).band, 'fm');
+  tuneRadio(room, { band: 'am' }); // during the game: the host's choice
+  assert.equal(radio(room).band, 'am');
+  room.toPicker();
+  assert.equal(radio(room).band, 'am');
+  room.pickMode('hot-wire');
+  assert.equal(radio(room).band, 'fm');
+});
+
+test('shuffle stays on its band', () => {
+  const room = make();
+  tuneRadio(room, { shuffle: true });
+  for (let i = 0; i < 30; i += 1) { assert.equal(stationOf(radio(room).tune).band, 'fm'); songOver(room, { tune: radio(room).tune }); }
+  const fm = radio(room).tune;
+  tuneRadio(room, { band: 'am' });
+  assert.equal(radio(room).shuffle, false);
+  tuneRadio(room, { shuffle: true });
+  for (let i = 0; i < 10; i += 1) {
+    const now = radio(room).tune;
+    assert.equal(stationOf(now).band, 'am');
+    songOver(room, { tune: now });
+    assert.notEqual(radio(room).tune, now);
+  }
+  tuneRadio(room, { band: 'fm' });
+  assert.deepEqual([radio(room).shuffle, radio(room).tune], [true, fm]);
+});
+
+test('the volume goes from 0 to 10, each knob on its own', () => {
+  const room = make();
+  tuneRadio(room, { volume: { music: 3 } });
+  assert.deepEqual(radio(room).volume, { all: 10, music: 3 });
+  for (const all of [-1, 11, 2.5, '5', null, NaN]) tuneRadio(room, { volume: { all } });
+  tuneRadio(room, { volume: 'loud' });
+  tuneRadio(room, { volume: null });
+  assert.deepEqual(radio(room).volume, { all: 10, music: 3 });
+  tuneRadio(room, { volume: { all: 0 } });
+  assert.deepEqual(radio(room).volume, { all: 0, music: 3 });
 });
 
 test('nonsense from a phone changes nothing', () => {
@@ -106,7 +169,7 @@ test('a game without a music line is silent until the host picks something', () 
 test('every station has DJ lines, and every recording is on the list', () => {
   const clips = JSON.parse(readFileSync(new URL('../client/src/audio/dj-clips.json', import.meta.url)));
   const script = JSON.parse(readFileSync(new URL('../scripts/dj_script.json', import.meta.url)));
-  const voiced = STATIONS.filter((s) => !s.solo); // a solo station has no DJ
+  const voiced = onBand('fm'); // AM has no DJs
   assert.deepEqual(Object.keys(clips).sort(), voiced.map((s) => s.id).sort());
   for (const s of voiced) {
     const count = script.stations[s.id].length + script.stories[s.id].length + script.late[s.id].length;
@@ -178,7 +241,7 @@ test('shuffle: the song plays on, then every station gets a turn, never twice in
   tuneRadio(room, { shuffle: true });
   assert.equal(radio(room).tune, said[0], 'switching it on cuts nothing off');
   for (let i = 1; i < 40; i += 1) { songOver(room, { tune: radio(room).tune }); said.push(radio(room).tune); }
-  assert.equal(new Set(said.slice(0, STATIONS.length)).size, STATIONS.length);
+  assert.equal(new Set(said.slice(0, onBand('fm').length)).size, onBand('fm').length);
   for (let i = 1; i < said.length; i += 1) assert.notEqual(said[i], said[i - 1]);
 });
 

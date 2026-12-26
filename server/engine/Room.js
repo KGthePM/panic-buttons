@@ -12,7 +12,7 @@
 // page can press the same buttons (onHost in index.js), but never sees secrets.
 import { makeRoomCode, makeToken } from './codes.js';
 import { makeRng } from './rng.js';
-import { newRadio, radioView } from './radio.js';
+import { gameOnFm, newRadio, radioView } from './radio.js';
 import { wantsIntro } from './host.js';
 import { BETWEEN } from '../../client/src/phases.js';
 import { HOWS, SCORES, captainPicks, joinTeam, leaveTeam, move, newTeams, split, teamsView, whyNoTeams, whyNotTeams } from './teams.js';
@@ -223,6 +223,7 @@ export class Room {
     return {};
   }
   loadMode(mode) {
+    gameOnFm(this);
     this.mode = mode;
     while (this.seats().length > this.cap() && this.dropBot()); // this game may take fewer
     this.settings = this.savedSettings[mode.id] ??= Object.fromEntries(mode.settings.map((s) => [s.key, s.default]));
@@ -401,6 +402,7 @@ export class Room {
     this.resetGame();
     // A phone that isn't here now is dealt in when it comes back.
     for (const p of this.players.values()) p.pending = !p.connected;
+    gameOnFm(this); // before the intro: its hosts can't talk over a song
     if (wantsIntro(this)) {
       this.introAgain = this.introduced.has(this.mode.id);
       this.introduced.add(this.mode.id);

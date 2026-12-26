@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { Server } from 'socket.io';
 import { createRoom, getRooms, startSweep } from './engine/Room.js';
 import { hostTalks } from './engine/host.js';
-import { songOver, startShuffled, tuneRadio } from './engine/radio.js';
+import { setVolume, songOver, startShuffled, tuneRadio } from './engine/radio.js';
 import { modes } from './modes/index.js';
 import { makeTunnel } from './tunnel.js';
 import { makeCamp } from './camp.js';
@@ -110,13 +110,14 @@ io.on('connection', (socket) => {
     const room = findRoom(roomCode);
     return room && room.tvToken === tvToken ? room : null;
   };
-  // music, djs, shuffle: how this TV had the radio last time.
-  on('tv:create', ({ dev, music, djs, shuffle }) => {
+  // music, djs, shuffle, volume: how this TV had the radio last time.
+  on('tv:create', ({ dev, music, djs, shuffle, volume }) => {
     if (viaTunnel(socket.handshake)) return { error: { code: 'NOT_ALLOWED', message: 'Open the TV page on the computer that runs the game.' } };
     const room = createRoom({ io, modes });
     room.dev = dev === true;
     room.radio.on = music !== false;
     room.radio.djs = djs !== false;
+    setVolume(room, volume);
     if (shuffle === true) startShuffled(room);
     watch(room);
     console.log(`📺 Room ${room.roomCode} opened${room.dev ? ' (dev)' : ''}`);

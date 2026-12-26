@@ -2,6 +2,13 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.13.0 (2026-12-26)
+- **The radio has AM and FM.** FM is the music you know, with its DJs. AM is songs with words, one after another, and nobody talks over them.
+- **A new song on AM:** Panic Proof, a disco anthem for whoever is still standing. The Panic Buttons song moved there too.
+- A game always starts on FM, so its hosts can talk. AM is back when you return to the game list.
+- **Volume,** in the radio on the host's phone and on the TV: one slider for everything, one for just the music. The TV remembers it.
+- **Quicker with a mouse:** point at the radio on the TV and it turns into its own controls: AM or FM, the next station, the volume.
+
 ## 0.12.0 (2026-12-26)
 - **Hot Wire is faster.** The pattern plays quicker, the breaks are shorter, and every round the fuse burns a bit sooner.
 - **Two wires with 6 or more still in.** The second one lights a few seconds after the first. Each has its own fuse, and both blow.

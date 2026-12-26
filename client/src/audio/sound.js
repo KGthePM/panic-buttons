@@ -7,6 +7,8 @@
 
 let ctx = null;
 let master = null;
+let knob = null; // the TV's volume, behind the limiter
+let volume = 1;
 const waiting = new Set();
 
 const resume = () => {
@@ -25,13 +27,21 @@ export function unlockSound() {
     master = ctx.createDynamicsCompressor();
     master.threshold.value = -10;
     master.ratio.value = 12;
-    master.connect(ctx.destination);
+    knob = ctx.createGain();
+    knob.gain.value = volume;
+    master.connect(knob).connect(ctx.destination);
     for (const ev of ['pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(ev, resume, true);
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && resume());
     for (const fn of waiting) fn(ctx, master);
     waiting.clear();
   }
   return ctx.resume().then(() => ctx.state === 'running', () => false);
+}
+
+// How loud everything is, 0 to 1. Only the TV has a knob; phones have their own.
+export function setLoudness(v) {
+  volume = v;
+  knob?.gain.setTargetAtTime(v, ctx.currentTime, 0.03);
 }
 
 // For screens with no "Tap to arm" (the TV): unlock at once if the page has

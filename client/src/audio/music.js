@@ -3,18 +3,20 @@
 // Each track is an <audio> element behind its own fader, and all of them go
 // through the same limiter as the game sounds: a boom pushes the music down
 // instead of clipping on top of it.
+import { VOLUME } from './stations.js';
 import { whenSound } from './sound.js';
 
 // low sits 8 dB or more under the crackle, the slaps and the alerts (measured).
 const LEVEL = { full: 0.3, low: 0.1, off: 0 };
 const TALKING = 0.25; // this much is left while somebody talks
 const FADE_S = 1.2;
-const ENDING_S = FADE_S + 0.3; // shuffle moves on this long before the end, so the songs overlap
+const ENDING_S = FADE_S + 0.3; // shuffle and AM move on this long before the end, so the songs overlap
 
 const tracks = new Map(); // file -> { el, gain, idle }, kept: a station picks up where it left off
 const listeners = new Set();
 let audio = null; // { ctx, out }, once the page has been clicked
 let want = { file: null, level: 'off', songOver: null };
+let loud = 1; // the music's own volume
 let talking = false;
 let over = false; // the shuffled song has ended and the next one is due
 let onAir = false;
@@ -28,7 +30,7 @@ export function listenOnAir(fn) {
 export const musicOnAir = () => onAir;
 function report() {
   const el = tracks.get(want.file)?.el;
-  const now = !!el && !el.paused && !el.error && LEVEL[want.level] > 0;
+  const now = !!el && !el.paused && !el.error && LEVEL[want.level] * loud > 0;
   if (now !== onAir) { onAir = now; for (const fn of listeners) fn(now); }
 }
 
@@ -64,7 +66,7 @@ const fade = (track, to) => track.gain.gain.setTargetAtTime(to, audio.ctx.curren
 
 function update() {
   if (!audio) return;
-  const to = want.file ? LEVEL[want.level] * (talking ? TALKING : 1) : 0;
+  const to = want.file ? LEVEL[want.level] * loud * (talking ? TALKING : 1) : 0;
   if (to > 0) {
     const track = trackFor(want.file);
     clearTimeout(track.idle);
@@ -82,15 +84,20 @@ function update() {
 }
 
 // station: one from stations.js, or null for none. level: full, low or off.
-// songOver: on shuffle, called when the song is over; null keeps it on repeat.
+// songOver: on shuffle and on AM, called when the song is over; null keeps it on repeat.
 export function playRadio(station, level, songOver = null) {
   const file = station?.file ?? null;
   if (file !== want.file || !songOver) over = false;
   // The next song on shuffle starts at its beginning, not where it once stopped.
   // So does a song with words.
-  const next = (station?.solo || (songOver && want.file)) && file !== want.file ? tracks.get(file)?.el : null;
+  const next = (station?.band === 'am' || (songOver && want.file)) && file !== want.file ? tracks.get(file)?.el : null;
   if (next?.paused) next.currentTime = 0;
   want = { file, level, songOver };
+  update();
+}
+// v: 0 to 10. The usual volume leaves room to go louder.
+export function setMusicVolume(v) {
+  loud = (v / VOLUME.music) ** 2;
   update();
 }
 // Turn the music down while somebody talks (the DJs, djs.js).

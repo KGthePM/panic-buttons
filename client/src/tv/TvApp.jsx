@@ -6,10 +6,10 @@ import { socket } from '../socket.js';
 import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
 import { syncClock } from '../server-clock.js';
-import { soundOn, unlockSoundOnGesture } from '../audio/sound.js';
+import { setLoudness, soundOn, unlockSoundOnGesture } from '../audio/sound.js';
 import { playJoin, playLamp, playSiren, playTick } from '../audio/uiSounds.js';
 import { stationOf } from '../audio/stations.js';
-import { playRadio } from '../audio/music.js';
+import { playRadio, setMusicVolume } from '../audio/music.js';
 import { setDj } from '../audio/djs.js';
 import Radio from './Radio.jsx';
 import HostCaption from './HostCaption.jsx';
@@ -32,6 +32,8 @@ const LIVE = 'pb_tv_live'; // this tab was showing a room
 const MUSIC = 'pb_music'; // was the radio on? A new room starts the same way
 const DJS = 'pb_djs'; // and its DJs?
 const SHUFFLE = 'pb_shuffle'; // and shuffle? Off at first
+const VOLUMES = 'pb_volume'; // and how loud
+const volumes = () => { try { return JSON.parse(localStorage.getItem(VOLUMES)) ?? undefined; } catch { return undefined; } };
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const dev = new URLSearchParams(window.location.search).get('dev') === '1';
 
@@ -46,7 +48,7 @@ export default function TvApp() {
     unlockSoundOnGesture();
     const saved = read();
     const refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload' && sessionStorage.getItem(LIVE) === '1';
-    const create = () => socket.emit('tv:create', { dev, music: localStorage.getItem(MUSIC) !== 'off', djs: localStorage.getItem(DJS) !== 'off', shuffle: localStorage.getItem(SHUFFLE) === 'on' });
+    const create = () => socket.emit('tv:create', { dev, music: localStorage.getItem(MUSIC) !== 'off', djs: localStorage.getItem(DJS) !== 'off', shuffle: localStorage.getItem(SHUFFLE) === 'on', volume: volumes() });
     socket.on('connect', () => {
       useGame.setState({ connected: true });
       const mine = useGame.getState().tv;
@@ -151,18 +153,23 @@ function LobbyHost({ st }) {
 const WIN_MS = 9000; // the winner's moment comes before the DJ
 
 // The host tunes, this plays.
-function Music({ radio: { on, djs, shuffle, tune, level, solo }, phase }) {
+function Music({ radio: { on, djs, band, shuffle, tune, level, volume }, phase }) {
   useEffect(() => {
-    playRadio(on ? stationOf(tune) : null, level, shuffle ? () => socket.emit('tv:songOver', { tune }) : null);
+    playRadio(on ? stationOf(tune) : null, level, shuffle || band === 'am' ? () => socket.emit('tv:songOver', { tune }) : null);
     localStorage.setItem(MUSIC, on ? 'on' : 'off');
-  }, [on, shuffle, tune, level]);
+  }, [on, band, shuffle, tune, level]);
+  useEffect(() => {
+    setLoudness((volume.all / 10) ** 2);
+    setMusicVolume(volume.music);
+    localStorage.setItem(VOLUMES, JSON.stringify(volume));
+  }, [volume.all, volume.music]);
   // The DJs talk while people wait: not in a game, and not over the countdown.
   // Nor over the standings and the winner of Total Panic.
   const dj = on && djs && level === 'full' && !['COUNTDOWN', 'STANDINGS', 'CHAMPION'].includes(phase) ? tune : null;
   useEffect(() => { setDj(dj, phase === 'GAME_END' ? WIN_MS : undefined); }, [dj]);
   useEffect(() => () => setDj(null), []);
-  useEffect(() => { if (!solo) localStorage.setItem(DJS, djs ? 'on' : 'off'); }, [djs, solo]);
-  useEffect(() => { localStorage.setItem(SHUFFLE, shuffle ? 'on' : 'off'); }, [shuffle]);
+  useEffect(() => { if (band === 'fm') localStorage.setItem(DJS, djs ? 'on' : 'off'); }, [djs, band]);
+  useEffect(() => { if (band === 'fm') localStorage.setItem(SHUFFLE, shuffle ? 'on' : 'off'); }, [shuffle, band]);
   return null;
 }
 

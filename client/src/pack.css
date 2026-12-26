@@ -145,20 +145,53 @@ ul, ol { list-style: none; }
 .games li:not(.soon) .hole, .p-games button:not(:disabled) .hole { fill: var(--white); stroke: var(--white); }
 
 /* the radio: shows the station, a click on a PC opens the tuner */
-.radio { display: flex; background: var(--black); color: var(--white); border: 0; text-align: left; }
+.radio { cursor: pointer; display: flex; background: var(--black); color: var(--white); border: 0; text-align: left; }
 .radio:not(.small) { position: absolute; right: 72px; top: 34px; width: 330px; flex-direction: column; gap: 14px; border-radius: 34px; padding: 22px 22px 20px; }
 .radio:not(.small) { align-items: stretch; }
 .radio-top { display: flex; align-items: stretch; gap: 14px; }
 .radio-grille { flex: 1; border-radius: 14px; background: radial-gradient(circle, #5c534a 0 4px, transparent 5px) 0 0 / 18px 18px #2b2520; }
+.radio-band { flex: none; align-self: center; font: 400 34px/1 var(--display); color: var(--yellow); }
 .radio-dial { position: relative; height: 62px; border-radius: 14px; background: var(--white); color: var(--black); overflow: hidden; }
 .radio-dial span { position: absolute; bottom: 5px; transform: translateX(-50%); font-weight: 700; font-size: 24px; line-height: 1; }
 .radio-dial i { position: absolute; top: 0; width: 6px; height: 22px; margin-left: -3px; background: var(--black); }
 .radio-dial em { position: absolute; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #1D5BFF; transition: left 700ms cubic-bezier(.22, 1, .36, 1); }
-.radio-name { font: 400 46px/0.95 var(--display); color: var(--yellow); min-height: 1.9em; display: flex; align-items: center; }
+.radio button { border: 0; background: none; color: inherit; text-align: inherit; }
+.radio-name { flex: 1; }
+.radio-row { display: flex; align-items: center; min-height: 88px; }
+.radio-row .radio-name { font: 400 46px/0.95 var(--display); color: var(--yellow); }
+/* the controls: there while the mouse is on the radio, in the room it already has */
+.radio-swap { display: grid; align-items: center; }
+.radio-swap > * { grid-area: 1 / 1; }
+.radio-swap > :last-child { visibility: hidden; }
+.radio .radio-key { display: none; flex: none; width: 52px; height: 52px; place-items: center; border-radius: 14px; background: #2b2520; color: var(--white); font: 400 24px/1 var(--display); }
+.radio svg { display: block; width: 28px; height: 28px; flex: none; fill: currentColor; }
+.radio svg .line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.radio-vol { display: flex; align-items: center; gap: 12px; height: 31px; }
+.radio-vol input { width: 100%; height: 31px; accent-color: var(--yellow); cursor: pointer; }
+.radio .band { border-width: 0; border-radius: 14px; height: 60px; background: #2b2520; }
+.radio .band button { background: none; min-height: 0; font-size: 21px; color: var(--white); border-radius: 14px; }
+.radio .band button[aria-pressed=true] { background: var(--yellow); color: var(--black); }
+.mouse .radio:hover .radio-swap > :first-child, .radio:has(:focus-visible) .radio-swap > :first-child { visibility: hidden; }
+.mouse .radio:hover .radio-swap > :last-child, .radio:has(:focus-visible) .radio-swap > :last-child { visibility: visible; }
+.mouse .radio:hover .radio-key, .radio:has(:focus-visible) .radio-key { display: grid; }
+.mouse .radio:hover .radio-row .radio-name, .radio:has(:focus-visible) .radio-row .radio-name { font-size: 34px; text-align: center; }
+.mouse .radio .radio-key:hover, .mouse .radio .band button:not([aria-pressed=true]):hover { background: #5c534a; }
 .radio-air { flex: none; font-weight: 700; font-size: 26px; line-height: 1; padding: 17px 16px; border-radius: 14px; background: #2b2520; color: #8d8276; }
 .on-air .radio-air { background: var(--white); color: var(--black); }
 .radio p { font-size: 28px; line-height: 1.1; }
 .radio.small { align-items: center; gap: 14px; border-radius: 999px; padding: 10px 24px 10px 18px; font-size: 28px; line-height: 1.1; white-space: nowrap; }
+/* the small one keeps one width under the mouse, so the arrows stay put */
+.radio.small .radio-name { font-weight: 700; }
+.radio.small .radio-key { height: 40px; width: 40px; font-size: 22px; border-radius: 10px; }
+.radio.small .radio-key:not([aria-label^=Switch], :hover) { background: none; }
+.radio.small .radio-key[aria-label^=Switch] { width: 54px; color: var(--yellow); }
+.radio.small .radio-vol { display: none; width: 104px; gap: 6px; }
+.mouse .radio.small:hover, .radio.small:has(:focus-visible) { width: 440px; padding: 5px 16px 5px 8px; gap: 4px; }
+.mouse .radio.small:hover .radio-light, .radio.small:has(:focus-visible) .radio-light { display: none; }
+.mouse .radio.small:hover .radio-vol, .radio.small:has(:focus-visible) .radio-vol { display: flex; }
+.mouse .radio.small:hover .radio-name, .radio.small:has(:focus-visible) .radio-name { font-size: 22px; line-height: 1; white-space: normal; text-align: center; }
+/* in a game it grows to the left, where the name of the pack was: the title stays put */
+.mouse .tv-left:has(.tv-pack) .radio.small:hover, .tv-left:has(.tv-pack) .radio.small:has(:focus-visible) { margin-left: -180px; }
 .radio-light { width: 18px; height: 18px; flex: none; border-radius: 50%; background: #5c534a; }
 .on-air .radio-light { background: var(--yellow); }
 .lobby-left { display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -242,8 +275,12 @@ ul, ol { list-style: none; }
 .stage .tuner ul { display: grid; grid-template-columns: 1fr 1fr; }
 .stage .tuner-mix { grid-column: 1 / -1; }
 .stage .tuner { flex-flow: row wrap; }
-.stage .tuner > .btn { flex: 1; }
-.stage .tuner > :not(.btn) { flex: 0 0 100%; }
+.stage .tuner > .btn, .stage .tuner > .band { flex: 1; }
+.stage .tuner > .band { flex-grow: 2; }
+.stage .tuner .vols { grid-template-columns: 1fr 1fr; gap: 24px; }
+.stage .tuner li button { min-height: 0; padding-block: 3px; }
+.stage .tuner, .stage .tuner ul { gap: 8px; }
+.stage .tuner > :not(.btn, .band) { flex: 0 0 100%; }
 .stage .sheet button:not(:disabled):hover { box-shadow: 0 0 0 3px #1D5BFF; }
 
 /* =========================================================
@@ -307,6 +344,17 @@ ul, ol { list-style: none; }
 .radio-btn { position: fixed; z-index: 20; left: 74px; bottom: max(12px, env(safe-area-inset-bottom)); height: 52px; max-width: calc(100vw - 86px); display: flex; align-items: center; gap: 10px; padding: 0 20px 0 16px; border-radius: 999px; border: 3px solid var(--black); background: var(--yellow); color: var(--black); font-weight: 700; }
 .radio-btn svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
 .radio-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* AM or FM, and how loud: in the tuner and on the PC's quick panel */
+.band { display: grid; grid-template-columns: 1fr 1fr; border: 4px solid var(--black); border-radius: 18px; overflow: hidden; }
+.band button { border: 0; background: var(--white); color: var(--black); padding: 8px; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.band button[aria-pressed=true] { background: var(--black); color: var(--yellow); }
+.band button:focus-visible { outline-offset: -6px; }
+.band b { font: 400 1.6em/1 var(--display); }
+.band small { font-size: 0.9em; }
+.vols { display: grid; gap: 6px; }
+.vols label { display: grid; grid-template-columns: 6em 1fr 1.6em; align-items: center; gap: 12px; font-weight: 700; }
+.vols input { width: 100%; height: 44px; accent-color: var(--black); cursor: pointer; }
+.vols b { text-align: right; }
 .tuner, .tuner ul { display: flex; flex-direction: column; gap: 10px; }
 .tuner li button { width: 100%; min-height: 60px; display: flex; align-items: center; gap: 16px; text-align: left; background: var(--white); color: var(--black); border: 4px solid var(--black); border-radius: 18px; padding: 8px 16px; }
 .tuner li button[aria-pressed=true] { background: var(--black); color: var(--yellow); }

@@ -79,7 +79,9 @@ Everything they say is also on the screen, so it works in a loud room. Had enoug
 
 ## The radio
 
-Nine stations, tuned from the host's phone. Eight have their own DJs, their own callers and a story that goes on one part at a time. The ninth plays the song.
+Tuned from the host's phone, or with a mouse on the TV: point at the radio and it turns into its own controls.
+
+**FM** has eight stations, with their own DJs, their own callers and a story that goes on one part at a time.
 
 | Station | | On air |
 |---|---|---|
@@ -87,13 +89,14 @@ Nine stations, tuned from the host's phone. Eight have their own DJs, their own 
 | **Tick Tock FM** | 91.5 | Miles Overdue is on his way to the beach. He has been for a while. |
 | **Last Call Lounge** | 94.3 | Ruby Nightcap, strong drinks, and a boat that used to be Lily's. |
 | **Sugar Rush** | 97.7 | Kiki Pop has had nine sodas and is dating a vending machine. |
-| **Panic FM** | 99.0 | The Panic Buttons song. No DJs and no hosts talk over it. |
 | **Easy Does It** | 100.3 | Sebastian Smooth is writing a love letter. Kiki ate it. |
 | **Heavy Boots** | 102.9 | Tank and a duck in a tiny hat. |
 | **Night Shift** | 105.5 | Nell has a caller who only breathes. She likes him. |
 | **Sunburn FM** | 108.1 | Sunny Burns rented a planet for the weekend. There's a scratch on it. |
 
 Still playing after midnight? Then the DJs get a little more honest.
+
+**AM** is songs about panic buttons: the theme song, and Panic Proof, a disco anthem. Nobody talks over them. A game always starts on FM, so its hosts get their say.
 
 ## More ways to play
 

@@ -26,7 +26,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 **What's next, in the suggested order**
 1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
-3. **The vote** for the next game, step 4 of `PLAN-total-panic.md`.
+3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **The dinosaur game,** a second co-op game (below). Spec first.
 
 ### Hot Wire: to find out by playing it
@@ -57,7 +57,7 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 1. **Total Panic,** the tournament: **built Dec 25** (0.7.0), feedback still to come. The defaults chosen while building are in the plan.
 2. **Team Panic,** teams: **built Dec 25** (0.8.0), feedback still to come. The defaults are in the plan too.
 3. Host lines for both: **built Dec 25** (0.9.0), all 78 lines kept. Lily and Ruby coach a team each. See the build log.
-4. A vote for the next game.
+4. A vote for the next game: parked Dec 26.
 
 **To find out by playing Team Panic**
 - [ ] Can everybody see who is with whom, on the TV and in the heat of the moment on a phone? Does anybody hit a teammate by accident?
@@ -176,10 +176,13 @@ Shuffle is at the top of the stations, on the phone and the PC. Off at first, an
 ## The music radio (done Dec 22)
 - **The host tunes, the TV plays.** Between games the tuner is the button next to the crown. During a game it's behind the crown. Phones never load music.
 - **Add a station:** put the loop in `client/public/audio/music/` and add one line to `client/src/audio/stations.js`.
-- **Panic FM (99.0)** is the theme song (AI generated, cleared by the owner for commercial use). `solo: true` in `stations.js`: while it's on, `mayTalk` in `server/engine/radio.js` keeps DJs and hosts quiet. It's on shuffle too. Not heard in a room yet.
+- **AM and FM (Dec 26):** `band` in `stations.js`. FM is background music with DJs. AM is songs with words (AI generated, from the owner): `mayTalk` in `server/engine/radio.js` keeps DJs and hosts quiet. AM songs follow each other in the order of the list, or shuffled. Shuffle is per band.
+- **A game always starts on FM** (`gameOnFm`, when it's picked and again when it starts), so its hosts can talk. The host can still switch during a game. The picker remembers AM.
+- **Volume:** `volume` in the room, 0 to 10. `all` is a knob behind the limiter (`sound.js`), `music` only the radio (`music.js`), and 7 is the old loudness. The TV remembers both. Phones' own sounds don't change.
+- **On the TV the radio is its own control** (`Radio.jsx`): under the mouse its face turns into the knobs, in the same place and size. The owner turned down a separate button with a pop-up panel: it covered the games.
 - **What a game plays:** `music: '<station id>'` in its server mode, or leave it out for silence. `quietIn: ['LIVE']` lists phases with no music.
 - **A station the host picks** sticks to that game for as long as the room is open. On/off is for the whole room, and the TV remembers it.
-- **Volume:** `LEVEL` in `client/src/audio/music.js`. Full between games, lower during them.
+- **Loudness per moment:** `LEVEL` in `client/src/audio/music.js`. Full between games, lower during them.
 
 | Where | Station |
 |---|---|
