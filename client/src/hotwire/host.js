@@ -10,10 +10,12 @@
 const FULL = 2;
 const REST = 0.35; // sometimes one round with talking is enough
 const TALK = 0.6; // of the rounds that may have talking while the wire is live
-// ms into the round. Late, so the boom cuts off about 4 in 10 of them, and
-// sometimes comes before they open their mouth.
-const FROM = 18_000;
-const SPREAD = 22_000;
+// ms into the round. Late, so the boom often cuts them off, and sometimes comes
+// before they open their mouth.
+const FROM = 12_500;
+const SPREAD = 15_500;
+// Every round's fuse is a bit shorter than the last: shrink() in server/modes/hot-wire.js.
+const shrink = (round) => Math.max(0.6, 1 - 0.05 * (round - 1));
 // Longer patterns come with a longer fuse, for everybody to know: the same levels
 // as roundLevel and FUSE_MS in server/modes/hot-wire.js.
 const STRETCH = [1, 1.2, 1.35];
@@ -24,7 +26,7 @@ export const nextStreak = ({ streak, spoke }, rnd = Math.random) => (!spoke ? 0 
 
 export function liveTalk({ round, difficulty = 'normal', streak = 0, talked = false }, rnd = Math.random) {
   if (round < 2 || streak >= FULL || rnd() >= TALK) return null;
-  const at = (FROM + rnd() * SPREAD) * stretch(difficulty, round);
+  const at = (FROM + rnd() * SPREAD) * stretch(difficulty, round) * shrink(round);
   if (!talked) return { moment: 'speech', at }; // the first one sets up the joke
   const r = rnd();
   return { moment: r < 0.5 ? 'speech' : r < 0.85 ? 'bicker' : 'live', at };

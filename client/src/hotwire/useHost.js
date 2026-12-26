@@ -34,14 +34,22 @@ export function useHost(st) {
   const pass = wire.pass;
   useEffect(() => { if (pass) mem.current.passes?.push(pass); }, [pass?.n]);
 
+  // Two wires, and one has blown: that cuts them off too. They complain later.
+  const early = phase === 'LIVE' ? st.booms?.length ?? 0 : 0;
   useEffect(() => {
-    const cut = phase === 'BOOM' ? hostNow()?.who : null;
+    if (!early) return;
+    mem.current.cut = hostNow()?.who ?? mem.current.cut;
+    hushHost();
+  }, [early]);
+
+  useEffect(() => {
+    const cut = phase === 'BOOM' ? hostNow()?.who ?? mem.current.cut : null;
     hushHost(); // the boom, or the host skipped ahead: other phases wait for the last word
     if (phase === 'INTRO' || (phase === 'ARM' && round === 1)) mem.current = newGame();
     const m = mem.current;
     if (phase === 'ARM') {
       m.streak = nextStreak(m);
-      Object.assign(m, { spoke: false, planned: false, next: null, passes: [] });
+      Object.assign(m, { spoke: false, planned: false, next: null, passes: [], cut: null });
     }
     if (phase === 'LIVE') {
       const talk = on && liveTalk({ round, difficulty: st.settings.difficulty, streak: m.streak, talked: m.talked });
@@ -57,9 +65,10 @@ export function useHost(st) {
     if (phase === 'BOOM' && st.boom) {
       const { boom, maxLives, clutch } = st;
       const left = Object.values(st.lives ?? {}).filter((n) => n > 0).length;
-      const last = m.passes?.at(-1);
+      const passes = m.passes?.filter((p) => p.w === boom.w) ?? null; // the wire that blew
+      const last = passes?.at(-1);
       const ownTeam = !!last && last.to === boom.id && isMate(st, last.from, boom.id);
-      m.next = afterBoom({ ownTeam, cut: !!cut, spoke: m.spoke, streak: m.streak, said: m.said, round, boom, left, maxLives, clutch, jammed: st.wire?.jammed, passes: m.passes, before: m.before });
+      m.next = afterBoom({ ownTeam, cut: !!cut, spoke: m.spoke, streak: m.streak, said: m.said, round, boom, left, maxLives, clutch, jammed: st.wire?.jammed, passes, before: m.before });
       m.before = boom.id;
       if (m.next?.moment === 'interrupted') m.next.only = complaint(cut);
       if (on && m.next?.when === 'BOOM') {

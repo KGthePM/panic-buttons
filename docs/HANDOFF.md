@@ -7,7 +7,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | Step | Status | Spec |
 |---|---|---|
 | Phase 0: engine | Done | `PLAN-panic-buttons.md` |
-| Hot Wire | **Needs to be faster and more fun, see below.** Playable, copied from the earlier project. The owner played it Dec 23: fun; again by Dec 26: a bit boring. Starts are now random and later rounds longer | `SPEC-hot-wire.md` (section 10 wins) |
+| Hot Wire | **Faster, with a second wire from 6 players (Dec 26).** Waits for people to play it. Before that: fun on Dec 23, a bit boring by Dec 26 | `SPEC-hot-wire.md` (section 10 wins) |
 | **Sewer Slap** | **Phase 2 done: playable.** The owner played it Dec 23: hard for a human, so Yanks are off for now. Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
@@ -25,24 +25,17 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 
 **What's next, in the suggested order**
 1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
-2. **Hot Wire, faster and more fun** (below).
+2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game, step 4 of `PLAN-total-panic.md`.
 4. **The dinosaur game,** a second co-op game (below). Spec first.
 
-### Hot Wire: speed it up and make it more engaging
-**The owner:** speed things up, and think of fun things to add.
-
-**Why it may drag** (from the rules, ask the players):
-- A fuse is 20 to 50 s, and with the pauses around it a round takes about 45 s. Each round costs one life, so 10 players with 2 lives need up to 19 rounds.
-- Only whoever holds the wire has something to do. With 8 players that's one in eight, and the rest watch.
-
-**Suggestions, nothing decided**
-- **First the pace, it's cheap:** shorter fuses that get shorter every round, and shorter pauses. Try the numbers in `scripts/sim-hot-wire.mjs`. Aim for 5 minutes at any size.
-- **A second wire** with 6 or more players, or once a round gets going. Twice as many people busy, and somebody can end up with both. Probably the biggest change for the fun.
-- **Return to sender:** pass it straight back within a second or so and it goes back with a longer pattern. Grudges are half the fun in this pack.
-- **Something to do while you wait:** secretly bet on who blows up, for a point.
-- **A wire with a mood** now and then, for everybody to see: sticky (one more dot), slippery (it picks who's next), or golden (points for every second you dare to hold it).
-- **Must stay true:** the fuse is a secret. Whatever everybody can see (pace, moods, a second wire) may not depend on how much is left. The Leftys' lines and their timing (`hotwire/host.js`) are tuned to today's fuse, so check those too.
+### Hot Wire: to find out by playing it
+Built Dec 26, see spec decisions 17 and 18 and the build log.
+- [ ] Is it still boring? With 6 or more, do two wires keep people busy, or is it confusing?
+- [ ] Do people notice they hold both? Is that fun or unfair?
+- [ ] Too fast now? A late wire is much harder to get rid of. Later rounds are the shortest.
+- [ ] Do the Leftys get cut off too often, now that rounds are shorter?
+- **Ideas kept for later:** return to sender, betting on who blows up, wire moods (sticky, slippery, golden).
 
 ### A new co-op game: dinosaurs
 **The owner's idea:** co-op like Mayday, with dinosaurs. The team works together to make it back to the cave. The same energy: one person can do something, but somebody else sees what they need for it.
@@ -72,7 +65,7 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 - [ ] Captains: is picking on the phones fun or slow? Is Humans vs Bots a fair fight?
 - [ ] Do games end too soon now that they stop with one team left (Hot Wire, High Moon, Last Rocket Out)?
 - [ ] Total Panic with teams: is 5 extra for the winning team right?
-- [ ] Hot Wire with 10 players took over 9 minutes with bots (Dec 25). Too long, mostly in a tournament? Fewer lives would be the easy fix.
+- [ ] Hot Wire with 10 players: over 9 minutes with bots on Dec 25. It should be much shorter since Dec 26 (two wires). Is it?
 - [ ] Is the truce in Mayday clear, or should it be left out with teams?
 
 **To find out by playing Total Panic**
@@ -84,7 +77,7 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 ## Prompt for the next chat
 
 ```
-Read docs/HANDOFF.md and docs/SPEC-hot-wire.md (section 10 wins). Mayday with its hosts went like this: <feedback>. Then "Hot Wire: speed it up and make it more engaging": suggest what to do first and stop so I can choose.
+Read docs/HANDOFF.md and docs/SPEC-hot-wire.md (section 10 wins). Hot Wire with two wires went like this: <feedback>. Mayday with its hosts went like this: <feedback>. Suggest what to do next and stop so I can choose.
 ```
 
 **Still waiting:** how the backyard test of camping mode and the first night with bar mode went.
@@ -270,7 +263,7 @@ All six games are built. Last Rocket Out and High Moon get their real test toget
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 358 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 395 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

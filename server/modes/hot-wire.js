@@ -1,10 +1,11 @@
-// Hot Wire. A live wire jumps from phone to phone on a hidden fuse.
+// Hot Wire. A live wire jumps from phone to phone on a hidden fuse; with a
+// bigger table there are two, each with its own fuse.
 // The holder redraws a short pattern on a 3x3 grid of dots, then picks who gets it. Whoever holds it
 // at the boom loses a life; last one standing wins. See docs/SPEC-hot-wire.md.
 //
 // Two things to know:
-// - The fuse is a secret. It runs on a hidden engine timer, and nothing sent to
-//   a client may carry its length, end time or remaining time.
+// - The fuses are secrets. They run on a hidden engine timer, and nothing sent to
+//   a client may carry a length, end time or remaining time.
 // - Lines and passes are fast. They return SILENT and send small events
 //   (wire:pass, wire:jam to the room; wire:hold to the holder only) instead of
 //   the full room state. The snapshot still has everything a reconnect needs.
@@ -12,25 +13,34 @@
 import { INTRO } from '../engine/host.js';
 
 const MS = {
-  arm: 2_500,
+  arm: 1_500,
   boom: 2_500,
-  break: 4_000,
-  step: 260, // the spark's time from one dot to the next
+  break: 3_000,
+  step: 180, // the spark's time from one dot to the next
   stepSlow: 480,
-  rest: 380, // the whole line stays up this long
+  rest: 200, // the whole line stays up this long
   restSlow: 700,
-  lead: 300, // after the wire lands, before the first dot
+  lead: 150, // after the wire lands, before the first dot
 };
 // Longer patterns take longer to show, draw and redo, so the fuse grows with
 // them: every level should give about as many passes a round as Normal.
 const FUSE_MS = {
-  easy: [20_000, 50_000],
-  normal: [20_000, 50_000],
-  hard: [24_000, 60_000],
-  extra: [27_000, 68_000],
+  easy: [15_000, 35_000],
+  normal: [15_000, 35_000],
+  hard: [18_000, 42_000],
+  extra: [20_000, 47_000],
 };
+// Every round burns a little faster than the one before, down to a floor. Only
+// the round number counts, which everybody can see: the fuse stays a secret.
+const SHRINK = 0.05;
+const SHRINK_FLOOR = 0.6;
+export const shrink = (round) => Math.max(SHRINK_FLOOR, 1 - SHRINK * (Math.max(1, round) - 1));
 const SLOW_FUSE = 1.25; // Slow patterns, at any level that has a pattern
 const CLUTCH_MS = 2_000;
+// With this many still in, a second wire lights a little after the first. Both
+// blow, and each takes a life. A fixed wait, so it says nothing about the fuses.
+export const TWO_WIRES = 6;
+export const SECOND_WIRE_MS = 6_000;
 
 // Speed-up marks, as a share of the fuse. Jittered a little each round: at
 // exactly 60% and 85%, the gap between the two marks would give away the end.
@@ -98,36 +108,66 @@ function dealLives(room) {
   for (const p of players) if (!g.lives.has(p.id)) g.lives.set(p.id, lowest);
 }
 
-// ---------- fuse ----------
-function lightFuse(room) {
+// ---------- fuses ----------
+// Times in here are "round time": ms since the wire went live, not counting
+// pauses. One hidden engine timer runs to whatever happens next (the second wire
+// lights, a wire speeds up or blows), so pause and resume just work.
+function roundTime(room) {
+  const t = room.timer;
+  const left = t.paused ? t.remainingMs ?? 0 : (t.endsAt ?? 0) - Date.now();
+  return room.roundData.until - left;
+}
+function schedule(room, from) {
+  const rd = room.roundData;
+  const next = rd.wires.map((w) => (w.stage < 2 ? w.marks[w.stage] : w.end));
+  if (rd.pending !== null) next.push(rd.pending);
+  rd.until = Math.min(...next);
+  room.startTimer(Math.max(0, rd.until - from), { raw: true, hidden: true });
+}
+function newWire(room, lit) {
+  const rd = room.roundData;
   const { slowPatterns } = room.settings;
   const stretch = slowPatterns && !isEasy(room) ? SLOW_FUSE : 1;
-  const total = room.scaleMs(Math.round(room.rng.int(...FUSE_MS[roundLevel(room)]) * stretch));
-  const [a, b] = MARKS.map((m) => Math.round(total * (m + (room.rng.next() * 2 - 1) * MARK_JITTER)));
-  // One engine timer runs the fuse in three stretches, so pause/resume just works.
-  room.roundData.fuse = { total, stretches: [a, b - a, total - b] };
-  room.roundData.stage = 0;
-  burnStretch(room);
+  const total = room.scaleMs(Math.round(room.rng.int(...FUSE_MS[roundLevel(room)]) * stretch * shrink(room.round)));
+  const marks = MARKS.map((m) => lit + Math.round(total * (m + (room.rng.next() * 2 - 1) * MARK_JITTER)));
+  const wire = {
+    id: ++rd.wireSeq, total, marks, end: lit + total,
+    stage: 0, // 0 calm, 1 after ~60% of the fuse, 2 after ~85%
+    holderId: null, fromId: null, since: 0, n: 0,
+    step: null, // null while it waits behind the holder's other wire
+    pattern: [], openAt: 0, tries: 0,
+    passes: 0, clutch: new Set(),
+  };
+  rd.wires.push(wire);
+  return wire;
 }
-function burnStretch(room) {
-  const { fuse, stage } = room.roundData;
-  room.startTimer(fuse.stretches[stage], { raw: true, hidden: true });
+// A new wire lands on a random living player who isn't holding one, the last
+// loser included: leaving them out makes the start predictable with few players
+// left, and strictly alternating with two.
+function landWire(room, wire) {
+  const alive = living(room);
+  const free = alive.filter((p) => !front(room, p.id));
+  const online = free.filter((p) => p.connected);
+  give(room, wire, room.rng.pick(online.length ? online : free.length ? free : alive).id);
+  if (front(room, wire.holderId) === wire) sendHold(room, wire.holderId, 'landed');
 }
-function fuseLeft(room) {
-  const { fuse, stage } = room.roundData;
-  const t = room.timer;
-  const now = t.paused ? t.remainingMs ?? 0 : (t.endsAt ?? 0) - Date.now();
-  return now + fuse.stretches.slice(stage + 1).reduce((sum, ms) => sum + ms, 0);
+function fuseLeft(room, wire) {
+  return wire.end - roundTime(room);
 }
-function patternLength(room) {
-  const burned = 1 - fuseLeft(room) / room.roundData.fuse.total;
+function patternLength(room, wire) {
+  const burned = 1 - fuseLeft(room, wire) / wire.total;
   const base = burned >= 0.8 ? 6 : burned >= 0.5 ? 5 : 4;
   return base + EXTRA_DOTS[roundLevel(room)];
 }
 
-// ---------- holding the wire ----------
-function dealPattern(room) {
-  const length = patternLength(room);
+// ---------- holding a wire ----------
+// Somebody with both wires deals with one at a time: the one they got first.
+function front(room, playerId) {
+  return room.roundData?.wires.filter((w) => w.holderId === playerId).sort((a, b) => a.since - b.since)[0] ?? null;
+}
+
+function dealPattern(room, wire) {
+  const length = patternLength(room, wire);
   const all = Array.from({ length: DOTS }, (_, dot) => dot);
   for (;;) {
     const out = [room.rng.pick(all)];
@@ -142,18 +182,17 @@ function dealPattern(room) {
 
 // Starts a fresh step for the holder. `n` tags it: a message that carries an
 // older n belongs to a pattern or a hold that is already over.
-function dealHold(room) {
-  const h = room.roundData.hold;
-  h.n = ++room.gameData.holdSeq;
-  h.tries = 0; // lines snapped by a Jam
+function dealHold(room, wire) {
+  wire.n = ++room.gameData.holdSeq;
+  wire.tries = 0; // lines snapped by a Jam
   if (isEasy(room)) {
-    h.step = 'press';
-    h.pattern = [];
-    h.openAt = 0;
+    wire.step = 'press';
+    wire.pattern = [];
+    wire.openAt = 0;
   } else {
-    h.step = 'pattern';
-    h.pattern = dealPattern(room);
-    h.openAt = Date.now() + MS.lead + h.pattern.length * stepMs(room) + restMs(room);
+    wire.step = 'pattern';
+    wire.pattern = dealPattern(room, wire);
+    wire.openAt = Date.now() + MS.lead + wire.pattern.length * stepMs(room) + restMs(room);
   }
 }
 function stepMs(room) {
@@ -163,55 +202,72 @@ function restMs(room) {
   return room.settings.slowPatterns ? MS.restSlow : MS.rest;
 }
 // A Jam snaps the line once it is this many dots long.
-function snapLength(h) {
-  return Math.ceil(h.pattern.length / 2);
+function snapLength(wire) {
+  return Math.ceil(wire.pattern.length / 2);
 }
 
-function giveWire(room, toId, fromId = null) {
-  const rd = room.roundData;
-  rd.hold = { holderId: toId, fromId };
-  dealHold(room);
+// Deals the holder's front wire, if it has been waiting. True if it was.
+function takeUp(room, playerId) {
+  const wire = front(room, playerId);
+  if (!wire || wire.step) return false;
+  dealHold(room, wire);
+  return true;
+}
+function give(room, wire, toId, fromId = null) {
+  Object.assign(wire, { holderId: toId, fromId, step: null, since: ++room.gameData.holdSeq });
+  wire.n = wire.since;
+  takeUp(room, toId);
+}
+// Moves a wire on and tells everybody who needs to know.
+function move(room, wire, toId) {
+  const fromId = wire.holderId;
+  give(room, wire, toId, fromId);
+  room.emitRoom('wire:pass', { w: wire.id, from: fromId, to: toId, n: wire.n });
+  if (front(room, toId) === wire) sendHold(room, toId, 'landed');
+}
+// After a wire has left them: the other one, if they have both.
+function nextWire(room, playerId) {
+  if (takeUp(room, playerId)) sendHold(room, playerId, 'landed');
 }
 
 // Who the holder may pass to: every other living player, whoever just passed it
 // to them included. Hiding that one left so few choices that the next was easy to guess.
-export function passTargets(room) {
-  const { holderId } = room.roundData.hold;
+export function passTargets(room, holderId = room.roundData.wires[0].holderId) {
   const others = living(room).filter((p) => p.id !== holderId);
-  // A dropped phone can't pass, so handing it the wire would freeze the round.
+  // A dropped phone can't pass, so handing it the wire would freeze it there.
   const online = others.filter((p) => p.connected);
   return (online.length ? online : others).map((p) => p.id);
 }
 
-function holdView(room) {
-  const h = room.roundData.hold;
+function holdView(room, wire) {
   return {
-    n: h.n,
-    step: h.step, // 'pattern' | 'press' (Easy) | 'pick'
-    pattern: h.step === 'pattern' ? h.pattern : null,
-    tries: h.tries,
+    w: wire.id,
+    n: wire.n,
+    step: wire.step, // 'pattern' | 'press' (Easy) | 'pick'
+    pattern: wire.step === 'pattern' ? wire.pattern : null,
+    tries: wire.tries,
     // Dots until a waiting Jam snaps the line. A Jam that lands after this was
     // sent snaps it at the last dot instead: the server decides either way.
-    snapAt: h.step === 'pattern' && jamWaiting(room, h.holderId) ? snapLength(h) : null,
+    snapAt: wire.step === 'pattern' && jamWaiting(room, wire.holderId) ? snapLength(wire) : null,
     leadMs: MS.lead,
     stepMs: stepMs(room),
     restMs: restMs(room),
-    targets: h.step === 'pick' ? passTargets(room) : null,
+    targets: wire.step === 'pick' ? passTargets(room, wire.holderId) : null,
   };
 }
 // `why`: 'landed' | 'wrong' | 'jammed' | 'pick', for the phone's sound and motion.
-function sendHold(room, why) {
-  room.privateTo(room.roundData.hold.holderId, 'wire:hold', { why, ...holdView(room) });
+function sendHold(room, playerId, why) {
+  room.privateTo(playerId, 'wire:hold', { why, ...holdView(room, front(room, playerId)) });
 }
 
-// The current hold, only if this message is from the holder, for this step, and
-// in time. Everything else is ignored. A message that reaches us after the fuse
-// ran out loses to the boom even if the timer callback hasn't run yet.
+// The holder's wire, only if this message is for its current step, and in time.
+// Everything else is ignored. A message that reaches us after the fuse ran out
+// loses to the boom even if the timer callback hasn't run yet.
 function liveHold(room, playerId, payload, steps) {
-  const h = room.roundData?.hold;
-  if (!h || h.holderId !== playerId || h.n !== payload?.n || !steps.includes(h.step)) return null;
-  if (room.timer.paused || fuseLeft(room) <= 0) return null;
-  return h;
+  const wire = front(room, playerId);
+  if (!wire || wire.n !== payload?.n || !steps.includes(wire.step)) return null;
+  if (room.timer.paused || fuseLeft(room, wire) <= 0) return null;
+  return wire;
 }
 
 // Spends the player's Jam, if they have one waiting this round.
@@ -244,12 +300,12 @@ function wireTap(room, playerId, payload) {
   noteLag(room, playerId, payload.at);
   // There is no line to snap here: a Jam makes the first Pass tap fizzle.
   if (takeJam(room, playerId)) {
-    dealHold(room);
-    sendHold(room, 'jammed');
+    dealHold(room, h);
+    sendHold(room, playerId, 'jammed');
     return SILENT;
   }
   h.step = 'pick';
-  sendHold(room, 'pick');
+  sendHold(room, playerId, 'pick');
   return SILENT;
 }
 
@@ -266,17 +322,17 @@ function wireDraw(room, playerId, payload) {
   if (right && takeJam(room, playerId)) {
     h.tries += 1;
     noteLag(room, playerId, payload.at);
-    sendHold(room, 'jammed'); // same pattern, drawn again from the start
+    sendHold(room, playerId, 'jammed'); // same pattern, drawn again from the start
     return SILENT;
   }
   if (right && path.length < h.pattern.length) return SILENT;
   noteLag(room, playerId, payload.at);
   if (right) {
     h.step = 'pick';
-    sendHold(room, 'pick');
+    sendHold(room, playerId, 'pick');
   } else {
-    dealHold(room);
-    sendHold(room, 'wrong');
+    dealHold(room, h);
+    sendHold(room, playerId, 'wrong');
   }
   return SILENT;
 }
@@ -284,17 +340,15 @@ function wireDraw(room, playerId, payload) {
 function wirePass(room, playerId, payload) {
   const h = liveHold(room, playerId, payload, ['pick']);
   if (!h) return SILENT;
-  if (!passTargets(room).includes(payload.targetId)) {
-    sendHold(room, 'pick'); // the list changed under them (a drop): show the current one
+  if (!passTargets(room, playerId).includes(payload.targetId)) {
+    sendHold(room, playerId, 'pick'); // the list changed under them (a drop): show the current one
     return SILENT;
   }
   noteLag(room, playerId, payload.at);
-  const rd = room.roundData;
-  if (fuseLeft(room) < CLUTCH_MS) rd.clutch.add(playerId); // kept secret until the boom
-  rd.passes += 1;
-  giveWire(room, payload.targetId, playerId);
-  room.emitRoom('wire:pass', { from: playerId, to: payload.targetId, n: rd.hold.n });
-  sendHold(room, 'landed');
+  if (fuseLeft(room, h) < CLUTCH_MS) h.clutch.add(playerId); // kept secret until the round ends
+  h.passes += 1;
+  move(room, h, payload.targetId);
+  nextWire(room, playerId);
   return SILENT;
 }
 
@@ -314,30 +368,68 @@ function jam(room, playerId, payload) {
 }
 
 // ---------- boom ----------
-function blow(room) {
+function blow(room, wire) {
   const g = room.gameData;
   const rd = room.roundData;
-  const id = rd.hold.holderId;
+  const id = wire.holderId;
   const left = livesOf(room, id) - 1;
   g.lives.set(id, left);
-  rd.boom = { id, livesLeft: left, out: left <= 0 };
-  const jammedBy = [...rd.jamBy].filter(([, targetId]) => targetId === id).map(([sparkId]) => sparkId);
-  g.booms.push({ round: room.round, id, livesLeft: left, passes: rd.passes, jammedBy }); // sent at GAME_END only
+  rd.wires.splice(rd.wires.indexOf(wire), 1);
+  // A Jam scores once, even if its target blows up twice in a round.
+  const again = rd.booms.some((b) => b.id === id);
+  const jammedBy = again ? [] : [...rd.jamBy].filter(([, targetId]) => targetId === id).map(([sparkId]) => sparkId);
+  rd.booms.push({ w: wire.id, id, livesLeft: left, out: left <= 0 });
+  g.booms.push({ round: room.round, id, livesLeft: left, passes: wire.passes, jammedBy }); // sent at GAME_END only
+  for (const pid of wire.clutch) rd.clutch.add(pid);
+  // Jam points wait for the end screen: on the scoreboard now, they would show
+  // the table who jammed whom.
+  for (const sparkId of jammedBy) g.jamPoints[sparkId] = (g.jamPoints[sparkId] ?? 0) + 1;
+}
 
+// The other wire, after one has blown on somebody who had both, or left the round.
+function afterFirstBoom(room, id) {
+  if (livesOf(room, id) > 0) { nextWire(room, id); return; }
+  // Out: whatever else they held jumps on.
+  for (const wire of room.roundData.wires.filter((w) => w.holderId === id)) {
+    move(room, wire, room.rng.pick(passTargets(room, id)));
+  }
+}
+
+function endRound(room) {
+  const g = room.gameData;
+  const rd = room.roundData;
+  const hit = new Set(rd.booms.map((b) => b.id));
   const deltas = {};
   const bump = (pid, n) => { deltas[pid] = (deltas[pid] ?? 0) + n; };
-  for (const p of living(room)) if (p.id !== id) bump(p.id, 1);
+  for (const p of living(room)) if (!hit.has(p.id)) bump(p.id, 1);
   for (const pid of rd.clutch) if (room.players.has(pid)) bump(pid, 1);
   award(room, deltas);
   rd.roundResult = { winner: null, deltas };
   g.roundHistory.push({ round: room.round, winner: null, deltas });
-
-  // Jam points wait for the end screen: on the scoreboard now, they would show
-  // the table who jammed whom.
-  for (const sparkId of jammedBy) g.jamPoints[sparkId] = (g.jamPoints[sparkId] ?? 0) + 1;
-  rd.hold = null;
+  rd.wires = [];
+  rd.pending = null;
   logLag(room);
   return { to: 'BOOM' };
+}
+
+// Whatever is due at this point of the round. `skipped`: the host blew it all now.
+function burn(room, skipped) {
+  const rd = room.roundData;
+  const now = skipped ? Infinity : rd.until;
+  if (!skipped && rd.pending !== null && rd.pending <= now) {
+    landWire(room, newWire(room, rd.pending));
+    rd.pending = null;
+  }
+  for (const wire of [...rd.wires]) {
+    while (wire.stage < 2 && wire.marks[wire.stage] <= now) wire.stage += 1; // the broadcast after this is the "speed up" signal
+    if (wire.end > now) continue;
+    blow(room, wire);
+    if (gameOver(room)) return endRound(room); // nothing left for the other wire to decide
+    afterFirstBoom(room, rd.booms.at(-1).id);
+  }
+  if (skipped || (!rd.wires.length && rd.pending === null)) return endRound(room);
+  schedule(room, now);
+  return null;
 }
 
 function award(room, deltas) {
@@ -431,11 +523,8 @@ export const hotWireMode = {
       room.setPhase('GAME_END');
       return;
     }
-    if (room.roundData?.hold?.holderId === playerId) {
-      const to = room.rng.pick(passTargets(room));
-      giveWire(room, to);
-      room.emitRoom('wire:pass', { from: playerId, to, n: room.roundData.hold.n });
-      sendHold(room, 'landed');
+    for (const wire of (room.roundData?.wires ?? []).filter((w) => w.holderId === playerId)) {
+      move(room, wire, room.rng.pick(passTargets(room, playerId)));
     }
   },
 
@@ -447,9 +536,9 @@ export const hotWireMode = {
       return rd.jamBy.has(playerId) ? null
         : { type: 'player:jam', payload: { targetId: room.rng.pick(room.foes(playerId, living(room).map((p) => p.id))) } };
     }
-    const h = rd.hold;
-    if (h.holderId !== playerId) return null;
-    if (h.step === 'pick') return { type: 'player:wirePass', payload: { n: h.n, targetId: room.rng.pick(room.foes(playerId, passTargets(room))) } };
+    const h = front(room, playerId);
+    if (!h) return null;
+    if (h.step === 'pick') return { type: 'player:wirePass', payload: { n: h.n, targetId: room.rng.pick(room.foes(playerId, passTargets(room, playerId))) } };
     if (h.step === 'press') return { type: 'player:wireTap', payload: { n: h.n } };
     if (Date.now() < h.openAt) return null;
     // Now and then a bot starts on the wrong dot.
@@ -468,15 +557,16 @@ export const hotWireMode = {
         for (const p of room.players.values()) if (p.connected) p.pending = false; // an absent late joiner keeps waiting
         dealLives(room);
         room.roundData = {
-          fuse: null,
-          stage: 0, // 0 calm, 1 after ~60% of the fuse, 2 after ~85%
-          hold: null,
-          passes: 0,
-          clutch: new Set(),
+          two: living(room).length >= TWO_WIRES,
+          wires: [], // the live ones: a blown wire is gone
+          wireSeq: 0,
+          pending: null, // when the second wire lights (round time)
+          until: 0, // the round time the engine timer is running to
+          clutch: new Set(), // of the wires that have blown
           jams: new Map(), // jammed playerId -> { used }
           jamBy: new Map(), // sparkId -> playerId; never public
           lag: new Map(),
-          boom: null,
+          booms: [], // this round's, in order
           roundResult: null,
         };
         room.startTimer(MS.arm);
@@ -489,21 +579,15 @@ export const hotWireMode = {
 
     LIVE: {
       onEnter(room) {
-        lightFuse(room);
-        const alive = living(room);
-        // Fully random, the last loser included: leaving them out makes the start
-        // predictable with few players left, and strictly alternating with two.
-        const online = alive.filter((p) => p.connected);
-        giveWire(room, room.rng.pick(online.length ? online : alive).id);
-        sendHold(room, 'landed');
+        const rd = room.roundData;
+        rd.pending = rd.two ? room.scaleMs(SECOND_WIRE_MS) : null;
+        const wire = newWire(room, 0);
+        schedule(room, 0);
+        landWire(room, wire);
       },
       onTimeout(room) {
         // The host's Skip lands here with the timer still running: blow it now.
-        const skipped = !!room.timerHandle || room.timer.paused;
-        if (skipped || room.roundData.stage >= 2) return blow(room);
-        room.roundData.stage += 1; // the broadcast after this is the "speed up" signal
-        burnStretch(room);
-        return null;
+        return burn(room, !!room.timerHandle || room.timer.paused);
       },
       actions: { 'player:wireTap': wireTap, 'player:wireDraw': wireDraw, 'player:wirePass': wirePass, 'player:jam': jam },
     },
@@ -545,7 +629,7 @@ export const hotWireMode = {
   publicView(room) {
     const g = room.gameData;
     const rd = room.roundData;
-    const out = { lives: null, maxLives: g.maxLives, outIds: [], wire: null, boom: null, clutch: [], roundResult: null, end: null };
+    const out = { lives: null, maxLives: g.maxLives, outIds: [], wire: null, two: false, boom: null, booms: [], clutch: [], roundResult: null, end: null };
     if (room.phase === 'LOBBY' || room.phase === 'COUNTDOWN') return out;
     const seated = room.activePlayers().filter((p) => g.lives.has(p.id));
     out.lives = Object.fromEntries(seated.map((p) => [p.id, livesOf(room, p.id)]));
@@ -557,15 +641,16 @@ export const hotWireMode = {
       return out;
     }
     if (!rd) return out;
+    out.two = rd.two;
     out.wire = {
-      holderId: rd.hold?.holderId ?? null,
-      fromId: rd.hold?.fromId ?? null,
-      n: rd.hold?.n ?? null, // same tag as wire:pass, to drop events older than this snapshot
-      stage: rd.stage,
+      // `n` is the same tag as on wire:pass, to drop events older than this snapshot.
+      list: rd.wires.map((w) => ({ id: w.id, holderId: w.holderId, fromId: w.fromId, n: w.n, stage: w.stage })),
       jammed: [...rd.jams.keys()],
     };
-    if (rd.boom) {
-      out.boom = rd.boom;
+    out.booms = rd.booms;
+    // Not before the round is over: with a wire still live, a clutch or a point would say something about it.
+    if (room.phase === 'BOOM' || room.phase === 'BREAK') {
+      out.boom = rd.booms.at(-1) ?? null;
       out.clutch = [...rd.clutch];
       out.roundResult = rd.roundResult;
     }
@@ -581,14 +666,15 @@ export const hotWireMode = {
     out.lives = livesOf(room, playerId);
     out.spark = isSpark(room, playerId);
     if (!rd) return out;
-    if (rd.hold?.holderId === playerId) out.hold = holdView(room);
+    const wire = front(room, playerId);
+    if (wire) out.hold = holdView(room, wire);
     if (out.spark) {
       const target = rd.jamBy.get(playerId) ?? null;
       out.jam = {
         targetId: target,
         ready: room.phase === 'LIVE' && !target,
         targets: living(room).map((q) => q.id),
-        hit: rd.boom ? rd.boom.id === target : null,
+        hit: rd.booms.some((b) => b.id === target) ? true : room.phase === 'LIVE' || !rd.booms.length ? null : false,
       };
     }
     return out;

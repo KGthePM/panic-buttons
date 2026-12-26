@@ -665,3 +665,16 @@ node test/qa-browser.mjs http://<LAN IP>:3047 /tmp/pb-shots    # about 5 minutes
 2. Screens in `client/src/<game>/`, listed in `client/src/games.jsx` (replace the `soon` entry).
 3. Its music: `music` and `quietIn` in the server mode (see `server/engine/radio.js`).
 4. A test that no secret reaches the TV or the wrong phone.
+
+## 2026-12-26: Hot Wire, faster and with a second wire (0.12.0)
+**Why:** the big playtest found it "a bit boring". Suggested with numbers first; the owner took the suggested pick: speed it up, then a second wire.
+**Done:** spec decisions 17 and 18.
+- Server: the one fuse and hold became a list of wires. One hidden engine timer runs to whatever happens next, in "round time", so pause and Skip still work.
+- `wire:pass` and `wire:hold` carry the wire's id (`w`). The snapshot has `wire.list`, `two` and the round's `booms`. Clutch and points stay hidden until the round is over.
+- Screens: two holders on the TV, the first boom shown while the round goes on, "You have BOTH wires!" on the phone.
+- The Leftys start earlier (12.5-28 s, shrinking with the fuse). The first boom cuts them off too.
+**Modelled, not measured** (average players, Normal): 6, 8 and 10 players go from about 15, 13 and 17 minutes to 7, 6 and 7. 8 players: 85% touch a wire in a round, was 77%.
+**Checked:** `npm test` (395, on Node 22), and one run with a phone and 7 bots: two wires, the first boom and the scoreboard on the TV.
+**Not checked:** real phones, sounds, the "BOTH wires" badge on a screen, the captions over the two names, Team Panic with two wires in a browser.
+**Left for later:** return to sender, betting, wire moods.
+

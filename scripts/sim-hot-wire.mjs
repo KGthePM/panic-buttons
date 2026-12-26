@@ -1,5 +1,6 @@
 // Hot Wire timing simulator: is there time to pass at each difficulty?
-// Drives the real Room + mode on a virtual clock with 5 made-up players.
+// Drives the real Room + mode on a virtual clock with 5 made-up players: one wire
+// (two start at 6), every round a first round, so no shrinking fuse.
 //
 //   node scripts/sim-hot-wire.mjs [rounds=2000]
 //
@@ -31,7 +32,7 @@ function advance(room, ms) {
   clock = target;
 }
 const send = (room, type, payload) => {
-  const h = room.roundData.hold;
+  const h = room.roundData.wires[0];
   room.mode.phases.LIVE.actions[type](room, h.holderId, { n: h.n, i: h.tries, ...payload });
 };
 
@@ -50,14 +51,14 @@ function run(settings, who) {
     clearTimeout(room.timerHandle);
     room.setPhase('LIVE');
     const lit = clock;
-    const { total } = room.roundData.fuse;
+    const { total } = room.roundData.wires[0];
     while (room.phase === 'LIVE') {
       const landed = clock;
       const late = (landed - lit) / total >= 0.8; // the longest patterns
       if (late) out.late += 1;
-      const { n: first } = room.roundData.hold;
-      while (room.phase === 'LIVE' && room.roundData.hold.step !== 'pick') {
-        const h = room.roundData.hold;
+      const { n: first } = room.roundData.wires[0];
+      while (room.phase === 'LIVE' && room.roundData.wires[0].step !== 'pick') {
+        const h = room.roundData.wires[0];
         if (h.step === 'press') { advance(room, who.start); if (room.phase === 'LIVE') send(room, 'player:wireTap'); continue; }
         advance(room, h.openAt - clock);
         if (room.phase !== 'LIVE') break;
@@ -72,7 +73,7 @@ function run(settings, who) {
       advance(room, who.pick);
       if (room.phase !== 'LIVE') break;
       send(room, 'player:wirePass', { targetId: room.rng.pick(passTargets(room)) });
-      if (room.roundData.hold.n === first) throw new Error('the pass did not count');
+      if (room.roundData.wires[0].n === first) throw new Error('the pass did not count');
       out.passes += 1;
       out.holdMs += clock - landed;
       if (late) out.lateOut += 1;

@@ -10,7 +10,7 @@ import { serverNow } from '../server-clock.js';
 import { vibrate } from '../audio/sound.js';
 import { playZap, playBoom, playWrong, playStatic, useCrackle } from './wireSounds.js';
 import WireLock from './WireLock.jsx';
-import { Lives, livesLeft, nameIn } from './hotwire-ui.jsx';
+import { Lives, livesLeft, nameIn, useEarlyBoom } from './hotwire-ui.jsx';
 
 const RESEND_MS = 700; // no answer to a tap by then: let the player try again
 const isEasy = (st) => st.settings?.difficulty === 'easy';
@@ -21,10 +21,14 @@ export default function PhoneHotWire({ st, priv }) {
   const myId = priv?.playerId ?? null;
   const { phase } = st;
   const paused = !!st.timer?.paused;
-  const holding = phase === 'LIVE' && !!myId && wire.holderId === myId && !!wire.hold;
+  const mineNow = wire.wires.filter((w) => w.holderId === myId);
+  const holding = phase === 'LIVE' && !!myId && !!wire.hold && mineNow.some((w) => w.id === wire.hold.w);
+  const stage = Math.max(0, ...mineNow.map((w) => w.stage));
+  const early = useEarlyBoom(st);
+  const hitNow = early?.boom.id === myId ? early : null;
 
-  useCrackle(connected && holding && !paused, wire.stage);
-  useWireCues({ st, wire, myId });
+  useCrackle(connected && holding && !paused, stage);
+  useWireCues({ st, wire, myId, held: phase === 'LIVE' ? mineNow.length : 0, hitNow });
 
   const shell = (cls, body) => (
     <div className={`phone mode-hw ${cls} ${paused ? 'hw-paused' : ''}`} style={{ '--me': colorOf(st, myId) }}>{body}</div>
@@ -45,11 +49,18 @@ export default function PhoneHotWire({ st, priv }) {
 
   if (holding) {
     if (paused) return shell('hw-hot', <div className="hw-hold"><h1 className="hw-hold-title">Paused</h1><p className="hw-hold-sub">You still have the wire. Your pattern starts over when the game does.</p></div>);
-    return shell(`hw-hot s${wire.stage}`, <Hold st={st} hold={wire.hold} lives={priv?.lives} me={myId} />);
+    return shell(`hw-hot s${stage}`, (
+      <>
+        <Hold st={st} hold={wire.hold} lives={priv?.lives} me={myId} both={mineNow.length > 1} />
+        {hitNow && <div key={hitNow.key} className="hw-white" />}
+      </>
+    ));
   }
 
   const boom = phase === 'BOOM' || phase === 'BREAK' ? st.boom : null;
-  if (boom && boom.id === myId) return shell('hw-black', <MyBoom st={st} boom={boom} flash={phase === 'BOOM'} />);
+  const myBoom = boom ? st.booms?.findLast((b) => b.id === myId) : null;
+  if (myBoom) return shell('hw-black', <MyBoom st={st} boom={myBoom} flash={phase === 'BOOM' && boom.id === myId} />);
+  if (hitNow) return shell('hw-black', <MyBoom st={st} boom={hitNow.boom} flash />);
   if (priv?.spark) return shell('hw-grey', <Spark st={st} priv={priv} wire={wire} paused={paused} />);
 
   if (boom) {
@@ -60,19 +71,27 @@ export default function PhoneHotWire({ st, priv }) {
       </Calm>
     ));
   }
-  if (phase === 'ARM' || !wire.holderId) {
-    return shell('', <Calm st={st} myId={myId} title={paused ? 'Paused' : `Round ${st.round}`} text={paused ? 'Back in a moment.' : 'The wire is about to land on someone.'} />);
+  if (phase === 'ARM' || !wire.wires.length) {
+    const soon = st.two ? 'Two wires this round. Watch out.' : 'The wire is about to land on someone.';
+    return shell('', <Calm st={st} myId={myId} title={paused ? 'Paused' : `Round ${st.round}`} text={paused ? 'Back in a moment.' : soon} />);
   }
   const mine = wire.jammed.includes(myId);
   return shell('', (
-    <Calm st={st} myId={myId} title={paused ? 'Paused' : <><span style={{ color: colorOf(st, wire.holderId) }}>{nameIn(st, wire.holderId)}</span> has the wire</>} text={paused ? 'Back in a moment.' : 'Be ready. You could be next.'}>
+    <Calm st={st} myId={myId} title={paused ? 'Paused' : <WhoHas st={st} wires={wire.wires} />} text={paused ? 'Back in a moment.' : 'Be ready. You could be next.'}>
       {mine && <p className="hw-static-note">Static on your line. {isEasy(st) ? 'Your first Pass tap may fizzle.' : 'Your line may snap.'}</p>}
     </Calm>
   ));
 }
 
+function WhoHas({ st, wires }) {
+  const ids = [...new Set(wires.map((w) => w.holderId))];
+  const names = ids.map((id, i) => <span key={id}>{i > 0 && ' and '}<span style={{ color: colorOf(st, id) }}>{nameIn(st, id)}</span></span>);
+  if (ids.length > 1) return <>{names} have the wires</>;
+  return <>{names} has {wires.length > 1 ? 'both wires' : 'the wire'}</>;
+}
+
 // Sound and vibration for things that just happened to this player.
-function useWireCues({ st, wire, myId }) {
+function useWireCues({ st, wire, myId, held, hitNow }) {
   const { hold, pass } = wire;
   useEffect(() => {
     if (hold?.why === 'landed') { playZap(); vibrate([90, 40, 140]); }
@@ -82,6 +101,15 @@ function useWireCues({ st, wire, myId }) {
   useEffect(() => {
     if (pass && pass.from === myId) playZap(0.6);
   }, [pass?.n]);
+  // The other wire landing on top of the one in hand.
+  const had = useRef(held);
+  useEffect(() => {
+    if (held > 1 && had.current === 1) { playZap(); vibrate([90, 40, 90, 40, 140]); }
+    had.current = held;
+  }, [held]);
+  useEffect(() => {
+    if (hitNow) { playBoom(); vibrate([500, 80, 250]); }
+  }, [hitNow?.key]);
   const prev = useRef(null);
   useEffect(() => {
     const was = prev.current;
@@ -128,12 +156,13 @@ function Arcs() {
   );
 }
 
-function Hold({ st, hold, lives, me }) {
+function Hold({ st, hold, lives, me, both }) {
   const burnt = useRef(null);
   return (
     <div className="hw-hold">
       <div className="hw-hold-pulse" />
       <Arcs />
+      {both && <p className="hw-both">You have BOTH wires!</p>}
       {hold.step === 'pattern' && <WireLock key={hold.n} hold={hold} burnt={burnt} />}
       {hold.step === 'press' && <Press key={hold.n} hold={hold} />}
       {hold.step === 'pick' && <Pick key={hold.n} st={st} hold={hold} me={me} />}
@@ -208,7 +237,7 @@ function MyBoom({ st, boom, flash }) {
       <div className="hw-myboom-text">
         <h1>{boom.out ? 'You’re out' : 'You lost a life'}</h1>
         <Lives n={boom.livesLeft} max={st.maxLives} popped={flash} />
-        <p>{boom.out ? 'You’re a Spark now. Next round, jam someone.' : `${livesLeft(boom.livesLeft)}.`}</p>
+        <p>{boom.out ? 'You’re a Spark now. Go jam someone.' : `${livesLeft(boom.livesLeft)}.`}</p>
       </div>
       {flash && <div className="hw-white" />}
     </div>
@@ -236,7 +265,7 @@ function Spark({ st, priv, wire, paused }) {
       <p>{line}</p>
       <ul className="hw-jamlist">
         {alive.map((p) => {
-          const has = live && wire.holderId === p.id;
+          const has = live && wire.wires.some((w) => w.holderId === p.id);
           return (
             <li key={p.id} className={jam.targetId === p.id ? 'mine' : ''} style={{ '--pc': colorOf(st, p.id) }}>
               <TeamBadge st={st} id={p.id} /><span className="hw-jamname">{p.name}{isMate(st, priv.playerId, p.id) && <em className="tm-yours">Your team</em>}{has && <small>has the wire</small>}</span>

@@ -205,7 +205,7 @@ test('Hot Wire: over when one team is out, and that team never wins', () => {
   assert.equal(room.phase, 'LIVE');
   room.gameData.lives = new Map([[a, 1], [b, 2], [c, 1], [d, 0]]);
   room.players.get(c).score = 50;
-  room.roundData.hold.holderId = c;
+  room.roundData.wires[0].holderId = c;
   room.hostSkip(); // boom
   mock.timers.tick(3_000);
   assert.equal(room.phase, 'GAME_END');
@@ -225,7 +225,7 @@ test('bots go for the other team', () => {
   room.pickMode('hot-wire');
   room.startGame();
   mock.timers.tick(3_000);
-  Object.assign(room.roundData.hold, { holderId: bot, step: 'pick' });
+  Object.assign(room.roundData.wires[0], { holderId: bot, step: 'pick' });
   for (let i = 0; i < 20; i += 1) assert.equal(modes['hot-wire'].botAct(room, bot).payload.targetId, a);
 });
 

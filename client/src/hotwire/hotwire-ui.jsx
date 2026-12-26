@@ -1,4 +1,5 @@
 // Hot Wire visuals shared by the TV and the phones.
+import { useEffect, useRef, useState } from 'react';
 
 export const BOLT = 'M14 0 L2 18 H10 L7 32 L20 12 H12 Z';
 
@@ -11,6 +12,24 @@ export function Lives({ n = 0, max = 0, popped = false, className = '' }) {
       ))}
     </span>
   );
+}
+
+const BOOM_SHOW_MS = 2_500;
+// With two wires, the first boom comes while the round goes on. This is that
+// boom for as long as it should be on screen, else null. A reload stays quiet.
+export function useEarlyBoom(st) {
+  const count = st.phase === 'LIVE' ? st.booms?.length ?? 0 : 0;
+  const seen = useRef(count);
+  const [shown, setShown] = useState(null);
+  useEffect(() => {
+    const more = count > seen.current;
+    seen.current = count;
+    if (!more) return undefined;
+    setShown({ boom: st.booms[count - 1], key: `${st.round}-${count}` });
+    const t = setTimeout(() => setShown(null), BOOM_SHOW_MS);
+    return () => clearTimeout(t);
+  }, [count, st.round]);
+  return st.phase === 'LIVE' ? shown : null;
 }
 
 export const reducedMotion = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

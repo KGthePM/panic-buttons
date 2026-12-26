@@ -9,7 +9,7 @@ import { colorOf } from '../ui.jsx';
 import { playZap, playBoom, playStatic, useCrackle } from './wireSounds.js';
 import HostCaption from '../tv/HostCaption.jsx';
 import { useHost } from './useHost.js';
-import { Lives, livesLeft, nameIn, reducedMotion } from './hotwire-ui.jsx';
+import { Lives, livesLeft, nameIn, reducedMotion, useEarlyBoom } from './hotwire-ui.jsx';
 
 const VOL = 0.7; // a little under the phones: the holder's phone should be the loud one
 
@@ -20,7 +20,9 @@ export default function TvHotWire({ st }) {
   const live = st.phase === 'LIVE';
 
   useHost(st);
-  useCrackle(connected && live && !paused, wire.stage, 0.55);
+  const early = useEarlyBoom(st);
+  useEffect(() => { if (early) playBoom(1); }, [early?.key]);
+  useCrackle(connected && live && !paused, Math.max(0, ...wire.wires.map((w) => w.stage)), 0.55);
   const passN = wire.pass?.n;
   useEffect(() => { if (passN) playZap(VOL); }, [passN]);
   const jams = wire.jammed.length;
@@ -39,9 +41,9 @@ export default function TvHotWire({ st }) {
   if (st.phase === 'GAME_END') return <><EndScreen st={st} />{caption}</>;
   return (
     <><div className={`hw-tv ${paused ? 'hw-paused' : ''}`}>
-      {st.phase === 'BREAK' ? <Board st={st} /> : <Arena key={`arena-${st.round}`} st={st} wire={wire} paused={paused} />}
+      {st.phase === 'BREAK' ? <Board st={st} /> : <Arena key={`arena-${st.round}`} st={st} wire={wire} paused={paused} early={early?.boom} />}
       {/* outside the arena, so the shake doesn't show its edges */}
-      {st.phase === 'BOOM' && <div key={`flash-${st.round}`} className="hw-white" />}
+      {(st.phase === 'BOOM' || early) && <div key={early?.key ?? `flash-${st.round}`} className="hw-white" />}
     </div>{caption}</>
   );
 }
@@ -63,17 +65,19 @@ function seatPositions(ids) {
   }));
 }
 
-function Arena({ st, wire, paused }) {
+function Arena({ st, wire, paused, early }) {
   const { phase } = st;
   const seats = st.players.filter((p) => !p.pending);
   const pos = seatPositions(seats.map((p) => p.id));
-  const boom = phase === 'BOOM' ? st.boom : null;
-  const holder = phase === 'LIVE' ? wire.holderId : null;
+  const boom = phase === 'BOOM' ? st.boom : early ?? null;
+  const wires = phase === 'LIVE' ? wire.wires : [];
+  const holders = [...new Set(wires.map((w) => w.holderId))];
+  const holder = holders.length === 1 ? holders[0] : null;
   const out = new Set(st.outIds ?? []);
-  const stage = phase === 'LIVE' ? wire.stage : 0;
-  const big = holder ?? boom?.id;
+  const stage = Math.max(0, ...wires.map((w) => w.stage));
+  const big = boom?.id ?? holder;
   const name = big ? nameIn(st, big) : '';
-  const gone = holder && seats.find((p) => p.id === holder)?.connected === false;
+  const gone = (id) => seats.find((p) => p.id === id)?.connected === false;
 
   return (
     <div className={`hw-arena s${stage} ${boom ? 'booming' : ''}`}>
@@ -81,7 +85,7 @@ function Arena({ st, wire, paused }) {
         phase={phase}
         paused={paused}
         stage={stage}
-        holderId={holder}
+        holderIds={holders}
         pass={phase === 'LIVE' ? wire.pass : null}
         pos={pos}
         alive={seats.filter((p) => !out.has(p.id)).map((p) => p.id)}
@@ -89,11 +93,17 @@ function Arena({ st, wire, paused }) {
       />
       <div className="hw-center">
         {phase === 'INTRO' && <div className="hw-c-big">Hot Wire</div>}
-        {phase === 'ARM' && <><div className="hw-c-big">Round {st.round}</div><div className="hw-c-sub">Phones up. The wire is live.</div></>}
-        {holder && (
+        {phase === 'ARM' && <><div className="hw-c-big">Round {st.round}</div><div className="hw-c-sub">{st.two ? 'Phones up. Two wires.' : 'Phones up. The wire is live.'}</div></>}
+        {!boom && holder && (
           <>
             <div className="hw-c-name" style={{ color: colorOf(st, holder), '--len': Math.max(6, name.length) }}>{name}</div>
-            <div className="hw-c-sub">{gone ? 'has the wire, but is offline' : 'has the wire'}</div>
+            <div className="hw-c-sub">{`has ${wires.length > 1 ? 'BOTH wires' : 'the wire'}${gone(holder) ? ', but is offline' : ''}`}</div>
+          </>
+        )}
+        {!boom && holders.length > 1 && (
+          <>
+            {holders.map((id) => <div key={id} className="hw-c-name two" style={{ color: colorOf(st, id), '--len': Math.max(8, nameIn(st, id).length) }}>{nameIn(st, id)}</div>)}
+            <div className="hw-c-sub">have the wires</div>
           </>
         )}
         {boom && (
@@ -108,7 +118,7 @@ function Arena({ st, wire, paused }) {
         const hit = boom?.id === p.id;
         const cls = [
           'hw-seat',
-          holder === p.id ? 'holder' : '',
+          holders.includes(p.id) && !hit ? 'holder' : '',
           hit ? 'cracked' : '',
           out.has(p.id) && !hit ? 'out' : '',
           wire.jammed.includes(p.id) && phase === 'LIVE' ? 'jammed' : '',
@@ -194,19 +204,19 @@ function WireCanvas(props) {
   const ref = useRef(null);
   const now = useRef(props);
   now.current = props;
-  const flight = useRef(null);
+  const flights = useRef([]);
 
   // A pass that just happened starts a flight (not one from before a refresh).
   const passN = props.pass?.n;
   useEffect(() => {
     if (!passN || reducedMotion()) return;
     const { pass, pos } = now.current;
-    flight.current = { a: pos[pass.from] ?? { x: CX, y: CY }, b: pos[pass.to], color: now.current.colors[pass.to], t: 0 };
+    flights.current.push({ to: pass.to, a: pos[pass.from] ?? { x: CX, y: CY }, b: pos[pass.to], color: now.current.colors[pass.to], t: 0 });
   }, [passN]);
 
   const still = reducedMotion();
   // Reduced motion: one drawing per change instead of a loop.
-  const stillKey = still ? `${props.phase}|${props.holderId}|${props.stage}|${props.alive.length}` : '';
+  const stillKey = still ? `${props.phase}|${props.holderIds}|${props.stage}|${props.alive.length}` : '';
   useEffect(() => {
     const g = ref.current.getContext('2d');
     g.lineCap = 'round';
@@ -218,11 +228,11 @@ function WireCanvas(props) {
     let sparks = [];
 
     const reshape = () => {
-      const { phase, holderId, pos, alive, colors, stage } = now.current;
-      shape = { bolts: [], ring: [] };
+      const { phase, holderIds, pos, alive, colors, stage } = now.current;
+      shape = { bolts: [], ring: [], ends: [] };
       if (phase === 'BOOM') return;
       // the ring round the centre
-      const color = holderId ? colors[holderId] : '#FFC83D';
+      const color = holderIds.length === 1 ? colors[holderIds[0]] : '#FFC83D';
       const wobble = [5, 9, 15][stage];
       for (let i = 0; i <= 72; i++) {
         const a = (i / 72) * Math.PI * 2;
@@ -236,25 +246,27 @@ function WireCanvas(props) {
         const a = pos[alive[(Math.random() * alive.length) | 0]];
         const b = pos[alive[(Math.random() * alive.length) | 0]];
         for (const p of [a, b]) if (p) shape.bolts.push({ pts: boltPath(onRing(p), tileEdge(p), 60), color: '#FFC83D', scale: 0.8 });
-      } else if (holderId && pos[holderId] && !flight.current) {
-        const s = onRing(pos[holderId]);
-        const e = tileEdge(pos[holderId]);
-        shape.end = e;
-        shape.bolts.push({ pts: boltPath(s, e, 34 + stage * 16), color, scale: 1 + stage * 0.3 });
-        for (let i = 0; i < 1 + stage; i++) shape.bolts.push({ pts: boltPath(s, e, 70 + stage * 26), color, scale: 0.45 });
+      } else {
+        for (const id of holderIds) {
+          if (!pos[id] || flights.current.some((f) => f.to === id)) continue; // still in the air
+          const s = onRing(pos[id]);
+          const e = tileEdge(pos[id]);
+          shape.ends.push(e);
+          shape.bolts.push({ pts: boltPath(s, e, 34 + stage * 16), color: colors[id], scale: 1 + stage * 0.3 });
+          for (let i = 0; i < 1 + stage; i++) shape.bolts.push({ pts: boltPath(s, e, 70 + stage * 26), color: colors[id], scale: 0.45 });
+        }
       }
     };
 
     const draw = (dt) => {
-      const { phase, holderId, stage, pos } = now.current;
+      const { phase, stage } = now.current;
       sinceShape += dt;
       if (sinceShape > (phase === 'ARM' || phase === 'INTRO' ? 130 : REDRAW_MS[stage])) { sinceShape = 0; reshape(); }
       g.clearRect(0, 0, W, H);
       if (shape.ring.length) drawBolt(g, shape.ring, shape.ringColor, 0.55 + stage * 0.2);
       for (const b of shape.bolts) drawBolt(g, b.pts, b.color, b.scale);
 
-      const f = flight.current;
-      if (f) {
+      for (const f of flights.current) {
         f.t += dt;
         const p = Math.min(1, f.t / FLIGHT_MS);
         const at = (k) => ({ x: f.a.x + (f.b.x - f.a.x) * k, y: f.a.y + (f.b.y - f.a.y) * k });
@@ -266,10 +278,14 @@ function WireCanvas(props) {
         g.arc(head.x, head.y, 20, 0, Math.PI * 2);
         g.fill();
         for (let i = 0; i < 3; i++) sparks.push(newSpark(head));
-        if (p >= 1) { flight.current = null; sinceShape = 1e9; }
-      } else if (holderId && pos[holderId] && shape.end && !still) {
-        let n = (SPARKS_PER_S[stage] * dt) / 1000;
-        while (n > 0) { if (Math.random() < n) sparks.push(newSpark(shape.end)); n -= 1; }
+        if (p >= 1) { f.done = true; sinceShape = 1e9; }
+      }
+      flights.current = flights.current.filter((f) => !f.done);
+      if (!still) {
+        for (const end of shape.ends) {
+          let n = (SPARKS_PER_S[stage] * dt) / 1000;
+          while (n > 0) { if (Math.random() < n) sparks.push(newSpark(end)); n -= 1; }
+        }
       }
 
       g.lineWidth = 4;
@@ -307,7 +323,8 @@ function WireCanvas(props) {
 
 // ---------- scoreboard ----------
 function Board({ st }) {
-  const boom = st.boom ?? {};
+  const booms = st.booms ?? [];
+  const hit = new Set(booms.map((b) => b.id));
   const deltas = st.roundResult?.deltas ?? {};
   const clutch = (st.clutch ?? []).map((id) => nameIn(st, id));
   const seats = st.players.filter((p) => !p.pending)
@@ -317,15 +334,18 @@ function Board({ st }) {
       {clutch.length > 0 ? (
         <div className="hw-shout"><b>Clutch!</b><span>{clutch.join(' and ')} passed it with under 2 seconds to go. +1</span></div>
       ) : (
-        <div className="hw-shout plain"><b style={{ color: colorOf(st, boom.id) }}>{nameIn(st, boom.id)}</b><span>{boom.out ? 'is out, and comes back as a Spark' : 'blew up'}</span></div>
+        <div className="hw-shout plain">
+          <b>{[...hit].map((id, i) => <span key={id}>{i > 0 && ' & '}<span style={{ color: colorOf(st, id) }}>{nameIn(st, id)}</span></span>)}</b>
+          <span>{booms.length === 1 && booms[0].out ? 'is out, and comes back as a Spark' : booms.length > 1 && hit.size === 1 ? 'blew up twice' : 'blew up'}</span>
+        </div>
       )}
       <div className={`hw-rows ${seats.length > 5 ? 'two' : ''}`} style={{ '--rows': Math.ceil(seats.length / (seats.length > 5 ? 2 : 1)) }}>
         {seats.map((p) => {
           const n = st.lives?.[p.id] ?? 0;
           return (
-            <div key={p.id} className={`hw-row ${n ? '' : 'out'} ${p.id === boom.id ? 'hit' : ''}`} style={{ '--pc': colorOf(st, p.id), '--len': Math.max(9, p.name.length) }}>
+            <div key={p.id} className={`hw-row ${n ? '' : 'out'} ${hit.has(p.id) ? 'hit' : ''}`} style={{ '--pc': colorOf(st, p.id), '--len': Math.max(9, p.name.length) }}>
               <span className="hw-row-name"><TeamBadge st={st} id={p.id} />{p.name}</span>
-              {n ? <Lives n={n} max={st.maxLives} popped={p.id === boom.id} /> : <span className="hw-seat-tag">Spark</span>}
+              {n ? <Lives n={n} max={st.maxLives} popped={hit.has(p.id)} /> : <span className="hw-seat-tag">Spark</span>}
               <span className="hw-row-delta">{deltas[p.id] ? `+${deltas[p.id]}` : ''}</span>
               <span className="hw-row-score">{p.score}</span>
             </div>
@@ -356,7 +376,7 @@ function EndScreen({ st }) {
           {booms.length === 0 && <p className="lead">Nobody blew up.</p>}
           <ol className="hw-replay" style={{ '--cols': booms.length > 20 ? 5 : booms.length > 12 ? 4 : booms.length > 4 ? 3 : 2 }}>
             {booms.map((b, i) => (
-              <li key={b.round} className={b.livesLeft <= 0 ? 'out' : ''} style={{ '--pc': colorOf(st, b.id), '--d': `${i * 90}ms`, '--len': Math.max(6, nameIn(st, b.id).length) }}>
+              <li key={i} className={b.livesLeft <= 0 ? 'out' : ''} style={{ '--pc': colorOf(st, b.id), '--d': `${i * 90}ms`, '--len': Math.max(6, nameIn(st, b.id).length) }}>
                 <span className="hw-rp-n">{b.round}</span>
                 <span className="hw-rp-name">{nameIn(st, b.id)}</span>
                 <span className="hw-rp-note">

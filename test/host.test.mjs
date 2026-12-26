@@ -174,9 +174,9 @@ test('Hot Wire: the first round is quiet, and so is the one after two with talki
   assert.equal(wire.liveTalk({ round: 1 }, () => 0), null);
   assert.equal(wire.liveTalk({ round: 5, streak: 2 }, () => 0), null);
   assert.equal(wire.liveTalk({ round: 2 }, () => 0.9), null);
-  assert.deepEqual(wire.liveTalk({ round: 2 }, () => 0), { moment: 'speech', at: 18_000 });
-  assert.equal(wire.liveTalk({ round: 5 }, () => 0).at, 18_000 * 1.35);
-  assert.equal(wire.liveTalk({ round: 5, difficulty: 'easy' }, () => 0).at, 18_000);
+  assert.deepEqual(wire.liveTalk({ round: 2 }, () => 0), { moment: 'speech', at: 12_500 * 0.95 });
+  assert.equal(wire.liveTalk({ round: 5 }, () => 0).at, 12_500 * 1.35 * 0.8);
+  assert.equal(wire.liveTalk({ round: 5, difficulty: 'easy' }, () => 0).at, 10_000);
   assert.equal(wire.nextStreak({ streak: 1, spoke: false }), 0);
   assert.equal(wire.nextStreak({ streak: 0, spoke: true }, () => 0.9), 1);
   assert.equal(wire.nextStreak({ streak: 0, spoke: true }, () => 0.1), 2);

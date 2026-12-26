@@ -72,11 +72,9 @@ function act(room, id, type, payload = {}) {
   else if (!res?.silent) room.broadcast();
   return res;
 }
-const hold = (room) => room.roundData.hold;
-const left = (room) => {
-  const { fuse, stage } = room.roundData;
-  return room.timer.endsAt - clock + fuse.stretches.slice(stage + 1).reduce((a, b) => a + b, 0);
-};
+const hold = (room) => room.roundData.wires[0]; // the only wire, under 6 players
+const roundTime = (room) => room.roundData.until - (room.timer.endsAt - clock);
+const left = (room, wire = hold(room)) => wire.end - roundTime(room);
 const lives = (room, id) => room.gameData.lives.get(id);
 const setLives = (room, map) => { for (const [id, n] of Object.entries(map)) room.gameData.lives.set(id, n); };
 
@@ -182,8 +180,8 @@ test('no client ever receives the fuse length, end time or time left', () => {
   for (const seed of [1, 2, 3]) {
     const room = makeRoom(4, { seed });
     start(room);
-    const { fuse } = room.roundData;
-    assert.ok(fuse.total >= 20_000 && fuse.total <= 50_000);
+    const fuse = hold(room);
+    assert.ok(fuse.total >= 15_000 && fuse.total <= 35_000);
     const endAt = clock + fuse.total;
     const from = room.sent.length;
     const secrets = new Set([fuse.total, endAt]);
@@ -230,18 +228,18 @@ test('the fuse grows with the pattern: per level, plus 25% with Slow patterns (n
     for (let seed = 1; seed <= 300; seed++) {
       const room = makeRoom(3, { seed, settings });
       start(room);
-      totals.push(room.roundData.fuse.total);
+      totals.push(hold(room).total);
       clearTimeout(room.timerHandle);
     }
     return [Math.min(...totals), Math.max(...totals)];
   };
   for (const [settings, min, max] of [
-    [{}, 20_000, 50_000],
-    [{ difficulty: 'easy', slowPatterns: true }, 20_000, 50_000],
-    [{ difficulty: 'hard' }, 24_000, 60_000],
-    [{ difficulty: 'extra' }, 27_000, 68_000],
-    [{ slowPatterns: true }, 25_000, 62_500],
-    [{ difficulty: 'extra', slowPatterns: true }, 33_750, 85_000],
+    [{}, 15_000, 35_000],
+    [{ difficulty: 'easy', slowPatterns: true }, 15_000, 35_000],
+    [{ difficulty: 'hard' }, 18_000, 42_000],
+    [{ difficulty: 'extra' }, 20_000, 47_000],
+    [{ slowPatterns: true }, 18_750, 43_750],
+    [{ difficulty: 'extra', slowPatterns: true }, 25_000, 58_750],
   ]) {
     const [lo, hi] = range(settings);
     const slack = (max - min) * 0.05;
@@ -271,7 +269,7 @@ test('a pass sends small events, not the room state, and only the holder sees th
   pass(room, target);
   const msgs = room.sent.slice(from);
   assert.ok(!msgs.some((m) => ['room:state', 'player:private'].includes(m.event)));
-  assert.deepEqual(msgs.filter((m) => m.to === 'WIRE').map((m) => m.payload), [{ from: holder, to: target, n: hold(room).n }]);
+  assert.deepEqual(msgs.filter((m) => m.to === 'WIRE').map((m) => m.payload), [{ w: hold(room).id, from: holder, to: target, n: hold(room).n }]);
   assert.ok(msgs.filter((m) => m.event === 'wire:hold').every((m) => [holder, target].includes(m.to)));
   assert.ok(msgs.every((m) => JSON.stringify(m.payload).length < 400));
   assert.ok(!JSON.stringify(room.publicSnapshot()).includes('"pattern"'));
@@ -283,7 +281,7 @@ test('a pass sends small events, not the room state, and only the holder sees th
 for (const [difficulty, want] of [[undefined, [4, 5, 6]], ['normal', [4, 5, 6]], ['hard', [5, 6, 7]], ['extra', [6, 7, 8]]]) test(`${difficulty ?? 'default'}: patterns grow ${want.join(' → ')} dots with the fuse, fixed once dealt, neighbours only, no dot twice`, () => {
   const room = makeRoom(4, { settings: difficulty && { difficulty } });
   start(room);
-  const total = room.roundData.fuse.total;
+  const total = hold(room).total;
   const lengthAt = (burned) => {
     advance(room, left(room) - total * (1 - burned));
     const before = hold(room).pattern;
@@ -295,7 +293,7 @@ for (const [difficulty, want] of [[undefined, [4, 5, 6]], ['normal', [4, 5, 6]],
     assert.ok(pattern.every((d, i) => d >= 0 && d < 9 && (i === 0 || neighbours(d, pattern[i - 1]))));
     return pattern.length;
   };
-  assert.deepEqual([0.2, 0.5, 0.8].map(lengthAt), want);
+  assert.deepEqual([0.2, 0.51, 0.81].map(lengthAt), want);
 });
 
 test('later rounds start on longer patterns, with the fuse to match', () => {
@@ -317,11 +315,14 @@ test('later rounds start on longer patterns, with the fuse to match', () => {
     room.round = round - 1;
     start(room);
     clearTimeout(room.timerHandle);
-    return room.roundData.fuse.total;
+    return hold(room).total;
   }));
-  assert.ok(longest(2) <= 50_000);
-  assert.ok(longest(3) > 50_000 && longest(3) <= 60_000);
-  assert.ok(longest(5) > 60_000 && longest(5) <= 68_000);
+  // The level makes it longer, every round a little shorter, down to 60%.
+  assert.ok(longest(2) > 32_000 && longest(2) <= 33_250);
+  assert.ok(longest(3) > 36_000 && longest(3) <= 37_800);
+  assert.ok(longest(5) > 36_000 && longest(5) <= 37_600);
+  assert.ok(longest(9) > 27_000 && longest(9) <= 28_200);
+  assert.ok(longest(20) > 27_000 && longest(20) <= 28_200);
 });
 
 test('who starts is random every round, the last loser included', () => {
@@ -353,10 +354,10 @@ test('speed-up signals: stage 1 near 60%, stage 2 near 85%', () => {
   for (const seed of [1, 2, 3, 4]) {
     const room = makeRoom(4, { seed });
     start(room);
-    const total = room.roundData.fuse.total;
+    const total = hold(room).total;
     const stageAt = (burned) => {
       advance(room, left(room) - total * (1 - burned));
-      return room.publicSnapshot().wire.stage;
+      return room.publicSnapshot().wire.list[0].stage;
     };
     assert.equal(stageAt(0.54), 0);
     assert.equal(stageAt(0.66), 1);
@@ -403,7 +404,7 @@ test('late, duplicate, early and out-of-turn messages are ignored', () => {
   const n = hold(room).n;
   act(room, holder, 'player:wirePass', msg);
   assert.equal(hold(room).n, n, 'a repeated pass does nothing');
-  assert.equal(room.roundData.passes, 1);
+  assert.equal(hold(room).passes, 1);
 });
 
 test('the boom beats a pass that lands at the same moment, and later ones are ignored', () => {
@@ -435,10 +436,12 @@ test('400 passes raced against the boom on real timers: it always ends one of tw
     room.setPhase('ARM');
     room.setPhase('LIVE');
     const from = hold(room).holderId;
-    hold(room).step = 'pick';
+    const wire = hold(room);
+    wire.step = 'pick';
     const to = passTargets(room)[0];
-    const msg = { n: hold(room).n, targetId: to };
-    room.roundData.stage = 2;
+    const msg = { n: wire.n, targetId: to };
+    Object.assign(wire, { stage: 2, end: 20 });
+    room.roundData.until = 20;
     room.startTimer(20, { raw: true, hidden: true });
     room.sent.length = 0;
     await rest(14 + (seed % 12));
@@ -487,13 +490,16 @@ test('lives: auto by table size, and out at 0', () => {
   assert.equal(room.publicSnapshot().maxLives, 2);
   for (let i = 0; i < 8 && room.phase !== 'GAME_END'; i++) {
     until(room, 'LIVE');
-    const id = hold(room).holderId;
-    const before = lives(room, id);
+    const before = new Map(room.gameData.lives);
     until(room, 'BOOM');
-    assert.equal(lives(room, id), before - 1);
     const snap = room.publicSnapshot();
-    assert.deepEqual(snap.boom, { id, livesLeft: before - 1, out: before === 1 });
-    assert.equal(snap.outIds.includes(id), before === 1);
+    assert.ok(snap.booms.length >= 1);
+    for (const b of snap.booms) {
+      before.set(b.id, before.get(b.id) - 1);
+      assert.equal(b.livesLeft, before.get(b.id));
+      assert.equal(snap.outIds.includes(b.id), lives(room, b.id) === 0);
+    }
+    assert.deepEqual(before, room.gameData.lives);
     until(room, 'BREAK');
   }
 });
@@ -609,7 +615,7 @@ test('a Jam snaps the line halfway at every length, 4 to 8 dots', () => {
       const spark = room.activePlayers().find((p) => p.id !== holder).id;
       setLives(room, { [spark]: 0 });
       openPattern(room);
-      advance(room, left(room) - room.roundData.fuse.total * (1 - burned));
+      advance(room, left(room) - hold(room).total * (1 - burned));
       draw(room, wrongStart(room)); // deals one at this point of the fuse
       act(room, spark, 'player:jam', { targetId: holder });
       const { pattern } = hold(room);
@@ -634,10 +640,10 @@ test('slow patterns: slower spark, longer wait before a line counts', () => {
   };
   const fast = show({});
   const slow = show({ slowPatterns: true });
-  assert.deepEqual([fast.stepMs, slow.stepMs], [260, 480]);
-  assert.equal(slow.wait - fast.wait, 4 * 220 + 320);
+  assert.deepEqual([fast.stepMs, slow.stepMs], [180, 480]);
+  assert.equal(slow.wait - fast.wait, 4 * 300 + 500);
   for (const [difficulty, dots] of [['hard', 5], ['extra', 6]]) {
-    assert.equal(show({ difficulty, slowPatterns: true }).wait - show({ difficulty }).wait, dots * 220 + 320, difficulty);
+    assert.equal(show({ difficulty, slowPatterns: true }).wait - show({ difficulty }).wait, dots * 300 + 500, difficulty);
   }
 });
 
@@ -731,4 +737,163 @@ test('bots alone finish games of 3, 6 and 10', () => {
     assert.equal(room.phase, 'GAME_END');
     assert.ok(room.gameData.winner);
   }
+});
+
+// ---------- two wires ----------
+// The wire that blows first, and the other one.
+function byEnd(room) {
+  until(room, 'LIVE');
+  advance(room, 6_000);
+  assert.equal(room.roundData.wires.length, 2);
+  return room.roundData.wires.toSorted((a, b) => a.end - b.end);
+}
+// Gets this wire to its pick step and passes it to `targetId`.
+function passWire(room, wire, targetId) {
+  const id = wire.holderId;
+  if (wire.step === 'pattern') {
+    if (clock < wire.openAt) advance(room, wire.openAt - clock);
+    act(room, id, 'player:wireDraw', { n: wire.n, i: wire.tries, path: wire.pattern });
+  }
+  assert.equal(wire.step, 'pick');
+  act(room, id, 'player:wirePass', { n: wire.n, targetId });
+  assert.equal(wire.holderId, targetId);
+}
+const firstBoom = (room, first) => advance(room, left(room, first));
+
+test('from 6 players a second wire lights 6 s in, on somebody else; both blow and each costs a life', () => {
+  const small = makeRoom(5);
+  start(small);
+  advance(small, 6_000);
+  assert.equal(small.roundData.wires.length, 1);
+  assert.equal(small.publicSnapshot().two, false);
+
+  for (let seed = 1; seed <= 30; seed++) {
+    const room = makeRoom(6, { seed });
+    start(room);
+    assert.equal(room.publicSnapshot().two, true);
+    advance(room, 5_999);
+    assert.equal(room.publicSnapshot().wire.list.length, 1);
+    advance(room, 1);
+    const [a, b] = room.publicSnapshot().wire.list;
+    assert.notEqual(a.holderId, b.holderId);
+    assert.ok(room.privateSnapshot(b.holderId).hold.pattern);
+    const [first, second] = room.roundData.wires.toSorted((x, y) => x.end - y.end);
+    const hit = [first.holderId, second.holderId];
+    firstBoom(room, first);
+    assert.equal(room.phase, 'LIVE', 'the other one is still burning');
+    assert.deepEqual(room.publicSnapshot().booms.map((x) => x.id), [hit[0]]);
+    assert.equal(room.publicSnapshot().boom, null);
+    assert.deepEqual(room.publicSnapshot().roundResult, null);
+    until(room, 'BOOM');
+    assert.deepEqual(room.publicSnapshot().booms.map((x) => x.id), hit);
+    for (const p of room.activePlayers()) {
+      assert.equal(lives(room, p.id), hit.includes(p.id) ? 2 : 3);
+      assert.equal(p.score, hit.includes(p.id) ? 0 : 1, 'only those who never blew up survived');
+    }
+    room.clearTimer();
+  }
+});
+
+test('both wires in one pair of hands: one at a time, the first one first', () => {
+  const room = makeRoom(7);
+  room.setPhase('ARM');
+  const [first, second] = byEnd(room);
+  const [x, y] = [first.holderId, second.holderId];
+  passWire(room, first, y);
+  assert.equal(first.step, null, 'it waits');
+  assert.equal(room.privateSnapshot(y).hold.w, second.id);
+  assert.ok(passTargets(room, y).includes(x));
+  passWire(room, second, x);
+  assert.equal(room.privateSnapshot(y).hold.w, first.id, 'the waiting one is dealt now');
+  assert.ok(first.pattern.length >= 4);
+  assert.deepEqual(room.sent.filter((m) => m.to === y && m.event === 'wire:hold').at(-1).payload.w, first.id);
+});
+
+test('holding both when one blows: a life gone, the other stays in hand', () => {
+  const room = makeRoom(6);
+  room.setPhase('ARM');
+  const [first, second] = byEnd(room);
+  const y = second.holderId;
+  passWire(room, first, y);
+  firstBoom(room, first);
+  assert.equal(lives(room, y), 2);
+  assert.equal(second.holderId, y);
+  assert.equal(room.privateSnapshot(y).hold.w, second.id);
+});
+
+test('out on the first boom: whatever else they held jumps on, and they are a Spark at once', () => {
+  const room = makeRoom(6);
+  room.setPhase('ARM');
+  const [first, second] = byEnd(room);
+  const y = second.holderId;
+  passWire(room, first, y);
+  setLives(room, { [y]: 1 });
+  firstBoom(room, first);
+  assert.equal(room.phase, 'LIVE');
+  assert.notEqual(second.holderId, y);
+  assert.ok(lives(room, second.holderId) > 0);
+  assert.equal(room.privateSnapshot(y).spark, true);
+  assert.equal(room.privateSnapshot(y).hold, null);
+});
+
+test('the first boom can end the game: the other wire is left alone', () => {
+  const room = makeRoom(6);
+  room.setPhase('ARM');
+  const [first] = byEnd(room);
+  const ids = room.activePlayers().map((p) => p.id);
+  const other = ids.find((id) => id !== first.holderId);
+  setLives(room, Object.fromEntries(ids.map((id) => [id, [first.holderId, other].includes(id) ? 1 : 0])));
+  firstBoom(room, first);
+  assert.equal(room.phase, 'BOOM');
+  assert.equal(room.publicSnapshot().booms.length, 1);
+  until(room, 'GAME_END');
+  assert.equal(room.publicSnapshot().end.winner, other);
+});
+
+test('two wires: a clutch stays secret until both are gone, and nothing tells the fuses', () => {
+  for (const seed of [1, 2, 3]) {
+    const room = makeRoom(8, { seed });
+    start(room);
+    const from = room.sent.length;
+    const [first, second] = byEnd(room);
+    const secrets = new Set([first.total, second.total, first.end, second.end]);
+    const passer = first.holderId;
+    advance(room, left(room, first) - 1_500);
+    passWire(room, first, passTargets(room, passer).find((id) => id !== second.holderId));
+    room.pauseTimer();
+    advance(room, 5_000);
+    room.resumeTimer();
+    firstBoom(room, first);
+    assert.equal(room.phase, 'LIVE');
+    assert.deepEqual(room.publicSnapshot().clutch, []);
+    until(room, 'BOOM');
+    assert.deepEqual(room.publicSnapshot().clutch, [passer]);
+    const live = room.sent.slice(from).filter((m) => m.event !== 'room:state' || m.payload.phase === 'LIVE');
+    for (const m of live) {
+      assert.ok(!/fuse|total|marks|until|openAt/i.test(JSON.stringify(m.payload)), `${m.event} has a fuse field`);
+      JSON.stringify(m.payload, (k, v) => { assert.ok(k === 'serverNow' || v < 1000 || !secrets.has(v), `${m.event} leaked ${v}`); return v; });
+    }
+  }
+});
+
+test('two wires: the host\'s Skip blows both', () => {
+  const room = makeRoom(6);
+  room.setPhase('ARM');
+  byEnd(room);
+  room.hostSkip();
+  assert.equal(room.phase, 'BOOM');
+  assert.equal(room.publicSnapshot().booms.length, 2);
+});
+
+test('two wires: a kicked holder\'s wire moves on and nobody loses a life', () => {
+  const room = makeRoom(7);
+  room.setPhase('ARM');
+  const [first, second] = byEnd(room);
+  const gone = first.holderId;
+  room.removePlayer(gone);
+  assert.equal(room.phase, 'LIVE');
+  assert.notEqual(first.holderId, gone);
+  assert.equal(room.roundData.wires.length, 2);
+  assert.equal(room.gameData.booms.length, 0);
+  assert.ok(second.holderId);
 });

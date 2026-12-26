@@ -73,6 +73,7 @@
 .hw-hold-sub { font-size: 20px !important; max-width: 26ch; margin-bottom: auto; }
 .hw-hold-title:has(+ .hw-hold-sub) { margin-top: auto; font-size: 40px; }
 .hw-hold-lives { font-size: 30px; }
+.hw-both { font: 700 19px/1.2 var(--body); background: var(--bolt); color: var(--ink); border-radius: 99px; padding: 6px 16px; margin-bottom: -6px; }
 .hw-hold-lives path { stroke: rgba(0, 0, 0, 0.5); }
 
 /* The pattern lock. Dots are HTML so they stay round; the wire between them is SVG. */
@@ -178,6 +179,7 @@
 .hw-center { position: absolute; left: 50%; top: 50%; width: 760px; transform: translate(-50%, -50%); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .hw-c-big { font: 400 110px/1 var(--display); }
 .hw-c-name { font: 400 calc(min(118px, 700px / (var(--len) * 0.78)))/1.05 var(--display); white-space: nowrap; }
+.hw-c-name.two { font-size: calc(min(72px, 700px / (var(--len) * 0.78))); }
 .hw-c-sub { font: 600 42px/1.15 var(--body); }
 .hw-c-boom { font: 400 66px/1.05 var(--display); color: #fff; }
 

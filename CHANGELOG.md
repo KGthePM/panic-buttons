@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.12.0 (2026-12-26)
+- **Hot Wire is faster.** The pattern plays quicker, the breaks are shorter, and every round the fuse burns a bit sooner.
+- **Two wires with 6 or more still in.** The second one lights a few seconds after the first. Each has its own fuse, and both blow.
+- You can end up with both. Deal with one, then the other.
+
 ## 0.11.0 (2026-12-26)
 - **Panic FM, 99.0:** the Panic Buttons song is on the radio. No DJs and no hosts talk over it, so listen to the words.
 
