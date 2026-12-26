@@ -13,8 +13,10 @@ export const STATIONS = [
   { id: 'heavy-boots', band: 'fm', freq: 102.9, name: 'Heavy Boots', kind: 'Slow, heavy beat', file: 'music-g-loop.mp3' },
   { id: 'night-shift', band: 'fm', freq: 105.5, name: 'Night Shift', kind: 'Slow and spooky', file: 'music-h-loop.mp3' },
   { id: 'sunburn', band: 'fm', freq: 108.1, name: 'Sunburn FM', kind: 'Beach party', file: 'music-i-loop.mp3' },
-  { id: 'panic-buttons', band: 'am', freq: 880, name: 'Panic Buttons', kind: 'The theme song', file: 'panic-buttons-song.mp3' },
+  { id: 'panic-buttons', band: 'am', freq: 580, name: 'Panic Buttons', kind: 'The theme song', file: 'panic-buttons-song.mp3' },
+  { id: 'panic-rock', band: 'am', freq: 880, name: 'Panic Rock', kind: 'An anthem, with Grandma', file: 'panic-rock-song.mp3' },
   { id: 'panic-proof', band: 'am', freq: 1300, name: 'Panic Proof', kind: 'Disco for survivors', file: 'panic-proof-song.mp3' },
+  { id: 'big-red-button', band: 'am', freq: 1660, name: 'Big Red Button', kind: 'A shanty. Sorry, Dave', file: 'big-red-button-song.mp3' },
 ];
 export const stationOf = (id) => STATIONS.find((s) => s.id === id) ?? null;
 export const onBand = (band) => STATIONS.filter((s) => s.band === band);

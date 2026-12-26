@@ -2,6 +2,9 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.14.0 (2026-12-26)
+- **Two new songs on AM:** Panic Rock, an anthem with Grandma and a zapper, and Big Red Button, a shanty for the whole room. Somebody presses it.
+
 ## 0.13.0 (2026-12-26)
 - **The radio has AM and FM.** FM is the music you know, with its DJs. AM is songs with words, one after another, and nobody talks over them.
 - **A new song on AM:** Panic Proof, a disco anthem for whoever is still standing. The Panic Buttons song moved there too.
