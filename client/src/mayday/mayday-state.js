@@ -35,6 +35,10 @@ export function voyage(st, now) {
   return (Math.max(0, st.round - 1) + done) / st.storms;
 }
 
+// The reels are still turning, so new stations are a surprise. Not after a reload later on.
+export const REEL_FOR = 2_500;
+export const justDealt = (st, now) => st.phase === 'CALM' && !st.timer.paused && now - st.dealtAt < REEL_FOR;
+
 // ---------- stations ----------
 export const jobOf = (key) => key.replace(/\d$/, '');
 // With two of a kind, each has a side.

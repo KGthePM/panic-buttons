@@ -16,6 +16,8 @@ import * as wire from '../client/src/hotwire/host.js';
 import * as moon from '../client/src/highmoon/host.js';
 import * as rocket from '../client/src/rocket/host.js';
 import * as sewer from '../client/src/sewer/host.js';
+import * as mayday from '../client/src/mayday/host.js';
+import { justDealt } from '../client/src/mayday/mayday-state.js';
 import { CHURN, FAKE_MS } from '../server/engine/quick-tap.js';
 import { replayAt } from '../client/src/highmoon/moon-state.js';
 import { pieces } from '../client/src/audio/captions.js';
@@ -546,6 +548,74 @@ test('Sewer Slap: the intro, a break that waits, and a round that never does', (
   hostTalks(room, { phase: 'BREAK', round: 1, ms: 9_000 });
   assert.equal(left(room), 9_000);
   const small = make({ game: 'sewer-slap' });
+  small.startGame();
+  for (const p of small.seats().slice(1)) small.removePlayer(p.id);
+  assert.equal(small.phase, 'GAME_END');
+  assert.doesNotThrow(() => small.publicSnapshot());
+});
+
+// ---------- Mayday ----------
+test('Mayday: what a calm, the finale and the end are worth', () => {
+  const calm = (more, said, rnd = 0.1) => mayday.calmMoment({ round: 2, from: 40, ...more }, said, () => rnd);
+  assert.equal(calm({ round: 1, from: undefined }), null, 'the intro was just now');
+  assert.equal(calm(), 'calm-one');
+  assert.equal(calm({ round: 3 }), 'calm-last');
+  assert.equal(calm({ from: 80 }), 'calm-full');
+  assert.equal(calm({ from: 80 }, [], 0.9), 'calm-one');
+  assert.equal(calm({ from: 80, round: 3 }, ['calm-full']), 'calm-last');
+  assert.equal(calm({ from: 0 }), 'calm-dry');
+  assert.equal(calm({ monsters: 1 }), 'calm-monster');
+  assert.equal(calm({ down: { a: 1, b: 1 } }), 'calm-one');
+  assert.equal(calm({ down: { a: 2 } }), 'calm-knocked');
+
+  const end = (more, rnd = 0.1) => mayday.finaleMoment({ outcome: 'rescued', round: 3, storms: 3, water: 40, difficulty: 'rough', ...more }, () => rnd);
+  assert.equal(end({ outcome: null }), null);
+  assert.equal(end().moment, 'rescued');
+  assert.equal(end({ water: 85, difficulty: 'hurricane' }).moment, 'rescued-barely');
+  assert.equal(end({ difficulty: 'hurricane' }).moment, 'rescued-hurricane');
+  assert.deepEqual(end({ water: 0 }), { moment: 'rescued-dry', only: null });
+  assert.deepEqual(end({ water: 6 }), { moment: 'rescued-dry', only: [0, 1] });
+  assert.equal(end({ outcome: 'sunk', round: 1 }).moment, 'sunk-early');
+  assert.deepEqual(end({ outcome: 'sunk', round: 3 }), { moment: 'sunk', only: null });
+  // Two lines are only true now and then. They're picked by their place in the list.
+  const text = (moment, i) => CLIPS.mayday[moment][i].turns.map((t) => t.text).join(' ');
+  assert.match(text('sunk', 1), /four minutes/);
+  assert.ok(!end({ outcome: 'sunk', round: 2 }).only.includes(1));
+  assert.match(text('rescued-dry', 2), /Not a drop/);
+  assert.match(text('crew', 0), /pumped/);
+  assert.match(text('crew', 1), /lying down/);
+
+  const over = (more, rnd = 0.3) => mayday.endMoment({ outcome: 'rescued', pumped: { ids: ['a'], n: 20 }, down: { ids: ['b'], n: 2 }, ...more }, () => rnd);
+  assert.equal(over({ outcome: null }), null);
+  assert.equal(over({}, 0.05).moment, 'dinner');
+  assert.notEqual(over({ outcome: 'sunk' }, 0.05).moment, 'dinner');
+  assert.deepEqual(over(), { moment: 'crew', only: [0, 1] });
+  assert.deepEqual(over({ down: { ids: ['b', 'c'], n: 2 } }), { moment: 'crew', only: [0] });
+  assert.equal(over({ pumped: null, down: null }), null);
+  assert.equal(over({}, 0.9), null);
+});
+
+test('Mayday: the intro, a calm that waits, and a storm that never does', () => {
+  const room = make({ game: 'mayday' });
+  room.startGame();
+  assert.equal(room.phase, 'INTRO');
+  assert.doesNotThrow(() => { room.publicSnapshot(); room.mode.privateView(room, room.seats()[0].id); });
+  room.removePlayer(room.seats()[3].id);
+  assert.equal(room.phase, 'INTRO');
+  room.hostSkip();
+  assert.equal(room.phase, 'CALM');
+  hostTalks(room, { phase: 'CALM', round: 1, ms: 14_000 });
+  assert.equal(left(room), 14_000);
+  assert.ok(justDealt(room.publicSnapshot(), Date.now()));
+  mock.timers.tick(2_600);
+  assert.ok(!justDealt(room.publicSnapshot(), Date.now()), 'the reels stop on time, also in a longer calm');
+  room.hostSkip();
+  assert.equal(room.phase, 'STORM');
+  const { endsAt } = room.timer;
+  hostTalks(room, { phase: 'STORM', round: 1, ms: 24_000 });
+  hostTalks(room, { phase: 'STORM', round: 1, ms: 90_000 });
+  assert.equal(room.timer.endsAt, endsAt);
+  const small = make({ game: 'mayday' });
   small.startGame();
   for (const p of small.seats().slice(1)) small.removePlayer(p.id);
   assert.equal(small.phase, 'GAME_END');

@@ -87,5 +87,12 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **Check "one of you" with teams.** A whole team can win.
 - `client/src/total/show-host.js` and `useShowHost.js` are the example for screens between games.
 
+## What Mayday added (done Dec 26)
+- **Make the hosts part of what's already on screen.** The rescue boat was there from the start. Now it's Miles, who is always late, and every joke follows from that.
+- **A game about hearing each other gets silent rounds.** Nobody talks during a storm, so the calms and the end carry the whole story.
+- **A line that's only sometimes true** is picked by its place in the list (`only`), and a test checks that it's still that line: "four minutes", "not a drop".
+- **A phase that waits for a punchline has no fixed length.** The slot machine worked out its start from the end of the calm. Now the server says when it started (`dealtAt`).
+- `client/src/mayday/host.js` and `useHost.js` are now the shortest example.
+
 ## Next
-Perhaps Mayday with Miles Overdue. Only for games that make the final cut.
+All six games have hosts.

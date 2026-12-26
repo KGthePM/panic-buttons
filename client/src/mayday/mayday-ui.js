@@ -22,7 +22,7 @@ export const howToSail = () => [
   { b: 'Hands free? Hold to pump.', t: 'At 100% water you sink.' },
   { b: 'Survive 3 storms.', t: 'You win or sink together.' },
 ];
-export const stormTitle = (st) => (['STORM', 'CALM'].includes(st.phase) ? `storm ${st.round} of ${st.storms}` : st.outcome === 'rescued' ? 'rescued' : st.outcome === 'sunk' ? 'sunk' : 'the end');
+export const stormTitle = (st) => (st.phase === 'INTRO' ? 'all aboard' : ['STORM', 'CALM'].includes(st.phase) ? `storm ${st.round} of ${st.storms}` : st.outcome === 'rescued' ? 'rescued' : st.outcome === 'sunk' ? 'sunk' : 'the end');
 
 // What just happened, in a few words for the TV.
 export function fxText(e) {

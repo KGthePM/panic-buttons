@@ -27,7 +27,8 @@
     "Officer Kevin": { "voice": "am_liam", "speed": 1.0, "phone": true },
     "The landlord": { "voice": "em_alex", "speed": 1.0, "phone": true, "lang": "a" },
     "Kiki's doctor": { "voice": "bm_daniel", "speed": 1.0, "phone": true },
-    "The speaking clock": { "voice": "bf_alice", "speed": 0.95, "phone": true }
+    "The speaking clock": { "voice": "bf_alice", "speed": 0.95, "phone": true },
+    "The Speaking Clock": { "voice": "bf_alice", "speed": 0.95 }
   },
   "stations": {
     "cold-sweat": [
@@ -2145,6 +2146,86 @@
       ],
       "proof-bot": [
         "Ruby Nightcap: Team Bot is Panic Proof. Well, yes. It's in the manual."
+      ]
+    },
+    "mayday": {
+      "intro": [
+        "Miles Overdue: Mayday! Mayday! ... Is what you should be saying. This is Miles Overdue, with the rescue boat. Your ship is sinking. Everybody has a job on their phone, but what you need to know is on somebody else's. So talk to each other. Loudly. And when you've got a moment, hold to pump. I'm on my way.",
+        ["The Speaking Clock: At the third stroke, your ship will be sinking.", "Miles Overdue: Don't frighten them, darling. Good evening! I'm your rescue. Look at your phone, shout what you see, and listen for what you need. Hold to pump out the water. Keep her floating until I get there.", "The Speaking Clock: They should know how long that takes.", "Miles Overdue: ... They really shouldn't."],
+        ["Lily: Hello? Coast guard? There's a ship in trouble!", "Miles Overdue: I'm on it! Crew, one of you can see it, and somebody else can fix it. So shout! And hold to pump!", "Lily: Miles? Is that my boat?"]
+      ],
+      "intro-again": [
+        "Miles Overdue: You're sinking again! You remember how it goes. You shout, you pump, I hurry. We've all got our strengths.",
+        ["The Speaking Clock: Your last rescue has only just finished.", "Miles Overdue: And look how well they're doing! They're sinking already!"],
+        ["Miles Overdue: This time, I'm setting off early.", "The Speaking Clock: You are in the bath, Miles.", "Miles Overdue: It's a start. It's water."]
+      ],
+      "calm-one": [
+        ["Miles Overdue: Rescue boat here! Good news. I've found the key.", "The Speaking Clock: And the boat?", "Miles Overdue: One thing at a time, darling."],
+        ["Miles Overdue: I'm making excellent time!", "The Speaking Clock: I make the time, Miles. You are just in it."],
+        ["Lily: Miles, why is my boat moving?", "Miles Overdue: Ruby lent it to me.", "Lily: It isn't hers to lend!", "Miles Overdue: She said you'd say that. She said to wave."],
+        ["Miles Overdue: Hold on, everybody! I can see you! You're the big one with the lights!", "The Speaking Clock: That is a hotel, Miles."],
+        ["Miles Overdue: I'd be there by now, but I stopped to ask for directions.", "Lily: At sea? Who did you ask?", "Miles Overdue: A seagull. Lovely chap. No idea."]
+      ],
+      "calm-last": [
+        ["Miles Overdue: Nearly there!", "The Speaking Clock: He has said nearly there eleven times.", "Miles Overdue: You counted?", "The Speaking Clock: ... I count everything, Miles."],
+        ["Miles Overdue: One more storm, and I'm with you! Put the kettle on!", "Lily: They're underwater, Miles!", "Miles Overdue: Then it's half done!"],
+        ["The Speaking Clock: You could go faster.", "Miles Overdue: I've never gone faster. What happens?", "The Speaking Clock: You arrive.", "Miles Overdue: ... Goodness."],
+        ["Lily: Miles, how's my boat? Is she well?", "Miles Overdue: She's wonderful. She's only got one small hole.", "Lily: Where?", "Miles Overdue: That's what I'm looking for."],
+        "Miles Overdue: I'll be honest with you all. I've never been on time for anything. Not once. But I've got a good feeling about you. Stay up. Please."
+      ],
+      "calm-dry": [
+        ["Miles Overdue: You're dry! You're completely dry! Do you even need me?", "The Speaking Clock: Say yes. He has bought a hat."],
+        "Lily: Look at that! Not a drop! I've been to weddings with worse teamwork. Most of them."
+      ],
+      "calm-full": [
+        "Miles Overdue: That's rather a lot of water. Is it meant to be on the inside?",
+        ["Lily: Is that a ship or a bath?", "Miles Overdue: At this point, darling, it's about who's in it."],
+        "The Speaking Clock: At the third stroke, you will be a submarine."
+      ],
+      "calm-monster": [
+        ["Miles Overdue: Did you just shoot something?", "Lily: It was enormous! It had teeth!", "Miles Overdue: Did it have a little scarf?", "Lily: ... Why?", "Miles Overdue: No reason. I'll ring his wife."],
+        ["Lily: They fired a cannon at it! From my side of the sea!", "Miles Overdue: You haven't got a side of the sea.", "Lily: I had a boat, Miles. I had a side."]
+      ],
+      "calm-knocked": [
+        "Miles Overdue: One of you spends an awful lot of time lying down. I'd like to say, I see you. And I respect it.",
+        "Lily: Somebody on that ship has been on the floor more than the carpet."
+      ],
+      "rescued-dry": [
+        ["Miles Overdue: I'm here! I'm here! ... You're all fine. You've tidied up.", "Lily: They've put flowers out, Miles."],
+        ["The Speaking Clock: At the third stroke, it will be exactly on time.", "Miles Overdue: What will?", "The Speaking Clock: You, Miles.", "Miles Overdue: ... Would you say that again? Slowly?"],
+        ["Lily: Not a drop of water! You are the finest crew I have ever seen! And I once dated a lifeguard!", "Miles Overdue: Sebastian?", "Lily: I said once."]
+      ],
+      "rescued": [
+        ["Miles Overdue: Everybody on board! Mind your heads! Mind the hole!", "Lily: What hole?", "Miles Overdue: Welcome aboard!"],
+        ["Miles Overdue: I made it! I've never been anywhere before the end! What do people do now?", "Lily: You save them, Miles!", "Miles Overdue: Oh! Yes! Hop in!"],
+        "Lily: You're saved! All of you! Now get out of my boat, you're dripping!",
+        ["Miles Overdue: You waited for me. Nobody ever waits for me.", "Lily: They were sinking, Miles. They couldn't go anywhere.", "Miles Overdue: And yet."]
+      ],
+      "rescued-barely": [
+        ["Miles Overdue: I'm here! Where's the rest of the ship?", "Lily: You're standing on it."],
+        "Lily: There was more sea in that ship than there was in the sea! And you made it! You magnificent, soggy idiots!",
+        ["The Speaking Clock: You arrived with one second to spare.", "Miles Overdue: What did you do with it?", "The Speaking Clock: ... I kept it."]
+      ],
+      "rescued-hurricane": [
+        "Lily: In a hurricane! In that? I wouldn't cross the road in that!",
+        "Miles Overdue: A hurricane? I thought it was a bit fresh. I put on a scarf."
+      ],
+      "sunk": [
+        ["Miles Overdue: I'm here! I brought blankets! I brought tea! I brought... Hello?", "The Speaking Clock: Look down, Miles."],
+        ["Miles Overdue: Where did you go? There was a ship here a minute ago!", "The Speaking Clock: It was four minutes.", "Miles Overdue: Oh, I'm so sorry. I'm so sorry. Did they say anything?", "Lily: Mostly, they said pump."],
+        "Lily: Down she goes! With everybody blaming everybody! That's how my cruise ended, too!",
+        ["Miles Overdue: I'll wait here, in case they come back up.", "The Speaking Clock: They will be a while.", "Miles Overdue: That's all right. I'm good at this part."]
+      ],
+      "sunk-early": [
+        ["Miles Overdue: I've just got my shoes on. What did I miss?", "The Speaking Clock: All of it."],
+        "Lily: That was the first storm! That was the little one! I've had soup that was rougher!"
+      ],
+      "crew": [
+        "Lily: One of you pumped half the ocean out of that ship. Somebody buy that person a drink. Not water.",
+        "Miles Overdue: The award for lying down goes to somebody very special. Don't get up."
+      ],
+      "dinner": [
+        ["Miles Overdue: Darling? You've been telling me the time for all these years.", "The Speaking Clock: Yes, Miles.", "Miles Overdue: What do you do when you're off?", "The Speaking Clock: ... Nobody has ever asked.", "Miles Overdue: Would you like dinner? Shall we say, eight?", "The Speaking Clock: I'll say nine. And I'll be there at ten."]
       ]
     }
   }

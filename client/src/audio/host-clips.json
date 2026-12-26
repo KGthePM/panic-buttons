@@ -13911,5 +13911,906 @@
     ]
    }
   ]
+ },
+ "mayday": {
+  "intro": [
+   {
+    "file": "mayday-intro-1.mp3",
+    "dj": "Miles Overdue",
+    "s": 13.98,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Mayday! Mayday! ... Is what you should be saying. This is Miles Overdue, with the rescue boat. Your ship is sinking. Everybody has a job on their phone, but what you need to know is on somebody else's. So talk to each other. Loudly. And when you've got a moment, hold to pump. I'm on my way."
+     }
+    ]
+   },
+   {
+    "file": "mayday-intro-2.mp3",
+    "dj": "The Speaking Clock and Miles Overdue",
+    "s": 16.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Speaking Clock",
+      "text": "At the third stroke, your ship will be sinking."
+     },
+     {
+      "at": 2.74,
+      "who": "Miles Overdue",
+      "text": "Don't frighten them, darling. Good evening! I'm your rescue. Look at your phone, shout what you see, and listen for what you need. Hold to pump out the water. Keep her floating until I get there."
+     },
+     {
+      "at": 12.46,
+      "who": "The Speaking Clock",
+      "text": "They should know how long that takes."
+     },
+     {
+      "at": 14.72,
+      "who": "Miles Overdue",
+      "text": "... They really shouldn't."
+     }
+    ]
+   },
+   {
+    "file": "mayday-intro-3.mp3",
+    "dj": "Lily and Miles Overdue",
+    "s": 10.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Hello? Coast guard? There's a ship in trouble!"
+     },
+     {
+      "at": 2.63,
+      "who": "Miles Overdue",
+      "text": "I'm on it! Crew, one of you can see it, and somebody else can fix it. So shout! And hold to pump!"
+     },
+     {
+      "at": 8.38,
+      "who": "Lily",
+      "text": "Miles? Is that my boat?"
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "mayday-intro-again-1.mp3",
+    "dj": "Miles Overdue",
+    "s": 5.69,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "You're sinking again! You remember how it goes. You shout, you pump, I hurry. We've all got our strengths."
+     }
+    ]
+   },
+   {
+    "file": "mayday-intro-again-2.mp3",
+    "dj": "The Speaking Clock and Miles Overdue",
+    "s": 6.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Speaking Clock",
+      "text": "Your last rescue has only just finished."
+     },
+     {
+      "at": 2.77,
+      "who": "Miles Overdue",
+      "text": "And look how well they're doing! They're sinking already!"
+     }
+    ]
+   },
+   {
+    "file": "mayday-intro-again-3.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 7.0,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "This time, I'm setting off early."
+     },
+     {
+      "at": 2.65,
+      "who": "The Speaking Clock",
+      "text": "You are in the bath, Miles."
+     },
+     {
+      "at": 4.65,
+      "who": "Miles Overdue",
+      "text": "It's a start. It's water."
+     }
+    ]
+   }
+  ],
+  "calm-one": [
+   {
+    "file": "mayday-calm-one-1.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 6.84,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Rescue boat here! Good news. I've found the key."
+     },
+     {
+      "at": 3.26,
+      "who": "The Speaking Clock",
+      "text": "And the boat?"
+     },
+     {
+      "at": 4.45,
+      "who": "Miles Overdue",
+      "text": "One thing at a time, darling."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-one-2.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 5.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'm making excellent time!"
+     },
+     {
+      "at": 2.36,
+      "who": "The Speaking Clock",
+      "text": "I make the time, Miles. You are just in it."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-one-3.mp3",
+    "dj": "Lily and Miles Overdue",
+    "s": 9.3,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Miles, why is my boat moving?"
+     },
+     {
+      "at": 2.19,
+      "who": "Miles Overdue",
+      "text": "Ruby lent it to me."
+     },
+     {
+      "at": 4.27,
+      "who": "Lily",
+      "text": "It isn't hers to lend!"
+     },
+     {
+      "at": 6.25,
+      "who": "Miles Overdue",
+      "text": "She said you'd say that. She said to wave."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-one-4.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 6.22,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Hold on, everybody! I can see you! You're the big one with the lights!"
+     },
+     {
+      "at": 4.15,
+      "who": "The Speaking Clock",
+      "text": "That is a hotel, Miles."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-one-5.mp3",
+    "dj": "Miles Overdue and Lily",
+    "s": 8.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'd be there by now, but I stopped to ask for directions."
+     },
+     {
+      "at": 3.79,
+      "who": "Lily",
+      "text": "At sea? Who did you ask?"
+     },
+     {
+      "at": 5.63,
+      "who": "Miles Overdue",
+      "text": "A seagull. Lovely chap. No idea."
+     }
+    ]
+   }
+  ],
+  "calm-last": [
+   {
+    "file": "mayday-calm-last-1.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 7.29,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Nearly there!"
+     },
+     {
+      "at": 1.36,
+      "who": "The Speaking Clock",
+      "text": "He has said nearly there eleven times."
+     },
+     {
+      "at": 3.94,
+      "who": "Miles Overdue",
+      "text": "You counted?"
+     },
+     {
+      "at": 5.2,
+      "who": "The Speaking Clock",
+      "text": "... I count everything, Miles."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-last-2.mp3",
+    "dj": "Miles Overdue and Lily",
+    "s": 7.29,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "One more storm, and I'm with you! Put the kettle on!"
+     },
+     {
+      "at": 3.39,
+      "who": "Lily",
+      "text": "They're underwater, Miles!"
+     },
+     {
+      "at": 5.42,
+      "who": "Miles Overdue",
+      "text": "Then it's half done!"
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-last-3.mp3",
+    "dj": "The Speaking Clock and Miles Overdue",
+    "s": 7.26,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Speaking Clock",
+      "text": "You could go faster."
+     },
+     {
+      "at": 1.84,
+      "who": "Miles Overdue",
+      "text": "I've never gone faster. What happens?"
+     },
+     {
+      "at": 4.76,
+      "who": "The Speaking Clock",
+      "text": "You arrive."
+     },
+     {
+      "at": 6.02,
+      "who": "Miles Overdue",
+      "text": "... Goodness."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-last-4.mp3",
+    "dj": "Lily and Miles Overdue",
+    "s": 8.72,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Miles, how's my boat? Is she well?"
+     },
+     {
+      "at": 2.36,
+      "who": "Miles Overdue",
+      "text": "She's wonderful. She's only got one small hole."
+     },
+     {
+      "at": 5.78,
+      "who": "Lily",
+      "text": "Where?"
+     },
+     {
+      "at": 6.74,
+      "who": "Miles Overdue",
+      "text": "That's what I'm looking for."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-last-5.mp3",
+    "dj": "Miles Overdue",
+    "s": 7.05,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'll be honest with you all. I've never been on time for anything. Not once. But I've got a good feeling about you. Stay up. Please."
+     }
+    ]
+   }
+  ],
+  "calm-dry": [
+   {
+    "file": "mayday-calm-dry-1.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 5.04,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "You're dry! You're completely dry! Do you even need me?"
+     },
+     {
+      "at": 3.03,
+      "who": "The Speaking Clock",
+      "text": "Say yes. He has bought a hat."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-dry-2.mp3",
+    "dj": "Lily",
+    "s": 4.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Look at that! Not a drop! I've been to weddings with worse teamwork. Most of them."
+     }
+    ]
+   }
+  ],
+  "calm-full": [
+   {
+    "file": "mayday-calm-full-1.mp3",
+    "dj": "Miles Overdue",
+    "s": 3.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "That's rather a lot of water. Is it meant to be on the inside?"
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-full-2.mp3",
+    "dj": "Lily and Miles Overdue",
+    "s": 5.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Is that a ship or a bath?"
+     },
+     {
+      "at": 2.01,
+      "who": "Miles Overdue",
+      "text": "At this point, darling, it's about who's in it."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-full-3.mp3",
+    "dj": "The Speaking Clock",
+    "s": 2.72,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Speaking Clock",
+      "text": "At the third stroke, you will be a submarine."
+     }
+    ]
+   }
+  ],
+  "calm-monster": [
+   {
+    "file": "mayday-calm-monster-1.mp3",
+    "dj": "Miles Overdue and Lily",
+    "s": 10.16,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Did you just shoot something?"
+     },
+     {
+      "at": 2.32,
+      "who": "Lily",
+      "text": "It was enormous! It had teeth!"
+     },
+     {
+      "at": 4.39,
+      "who": "Miles Overdue",
+      "text": "Did it have a little scarf?"
+     },
+     {
+      "at": 6.61,
+      "who": "Lily",
+      "text": "... Why?"
+     },
+     {
+      "at": 7.56,
+      "who": "Miles Overdue",
+      "text": "No reason. I'll ring his wife."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-monster-2.mp3",
+    "dj": "Lily and Miles Overdue",
+    "s": 7.76,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "They fired a cannon at it! From my side of the sea!"
+     },
+     {
+      "at": 3.0,
+      "who": "Miles Overdue",
+      "text": "You haven't got a side of the sea."
+     },
+     {
+      "at": 5.44,
+      "who": "Lily",
+      "text": "I had a boat, Miles. I had a side."
+     }
+    ]
+   }
+  ],
+  "calm-knocked": [
+   {
+    "file": "mayday-calm-knocked-1.mp3",
+    "dj": "Miles Overdue",
+    "s": 5.8,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "One of you spends an awful lot of time lying down. I'd like to say, I see you. And I respect it."
+     }
+    ]
+   },
+   {
+    "file": "mayday-calm-knocked-2.mp3",
+    "dj": "Lily",
+    "s": 3.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Somebody on that ship has been on the floor more than the carpet."
+     }
+    ]
+   }
+  ],
+  "rescued-dry": [
+   {
+    "file": "mayday-rescued-dry-1.mp3",
+    "dj": "Miles Overdue and Lily",
+    "s": 5.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'm here! I'm here! ... You're all fine. You've tidied up."
+     },
+     {
+      "at": 3.38,
+      "who": "Lily",
+      "text": "They've put flowers out, Miles."
+     }
+    ]
+   },
+   {
+    "file": "mayday-rescued-dry-2.mp3",
+    "dj": "The Speaking Clock and Miles Overdue",
+    "s": 8.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Speaking Clock",
+      "text": "At the third stroke, it will be exactly on time."
+     },
+     {
+      "at": 2.94,
+      "who": "Miles Overdue",
+      "text": "What will?"
+     },
+     {
+      "at": 4.03,
+      "who": "The Speaking Clock",
+      "text": "You, Miles."
+     },
+     {
+      "at": 5.35,
+      "who": "Miles Overdue",
+      "text": "... Would you say that again? Slowly?"
+     }
+    ]
+   },
+   {
+    "file": "mayday-rescued-dry-3.mp3",
+    "dj": "Lily and Miles Overdue",
+    "s": 7.73,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Not a drop of water! You are the finest crew I have ever seen! And I once dated a lifeguard!"
+     },
+     {
+      "at": 5.17,
+      "who": "Miles Overdue",
+      "text": "Sebastian?"
+     },
+     {
+      "at": 6.37,
+      "who": "Lily",
+      "text": "I said once."
+     }
+    ]
+   }
+  ],
+  "rescued": [
+   {
+    "file": "mayday-rescued-1.mp3",
+    "dj": "Miles Overdue and Lily",
+    "s": 6.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Everybody on board! Mind your heads! Mind the hole!"
+     },
+     {
+      "at": 3.51,
+      "who": "Lily",
+      "text": "What hole?"
+     },
+     {
+      "at": 4.7,
+      "who": "Miles Overdue",
+      "text": "Welcome aboard!"
+     }
+    ]
+   },
+   {
+    "file": "mayday-rescued-2.mp3",
+    "dj": "Miles Overdue and Lily",
+    "s": 8.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I made it! I've never been anywhere before the end! What do people do now?"
+     },
+     {
+      "at": 4.41,
+      "who": "Lily",
+      "text": "You save them, Miles!"
+     },
+     {
+      "at": 6.11,
+      "who": "Miles Overdue",
+      "text": "Oh! Yes! Hop in!"
+     }
+    ]
+   },
+   {
+    "file": "mayday-rescued-3.mp3",
+    "dj": "Lily",
+    "s": 3.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "You're saved! All of you! Now get out of my boat, you're dripping!"
+     }
+    ]
+   },
+   {
+    "file": "mayday-rescued-4.mp3",
+    "dj": "Miles Overdue and Lily",
+    "s": 6.84,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "You waited for me. Nobody ever waits for me."
+     },
+     {
+      "at": 3.09,
+      "who": "Lily",
+      "text": "They were sinking, Miles. They couldn't go anywhere."
+     },
+     {
+      "at": 5.84,
+      "who": "Miles Overdue",
+      "text": "And yet."
+     }
+    ]
+   }
+  ],
+  "rescued-barely": [
+   {
+    "file": "mayday-rescued-barely-1.mp3",
+    "dj": "Miles Overdue and Lily",
+    "s": 4.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'm here! Where's the rest of the ship?"
+     },
+     {
+      "at": 2.47,
+      "who": "Lily",
+      "text": "You're standing on it."
+     }
+    ]
+   },
+   {
+    "file": "mayday-rescued-barely-2.mp3",
+    "dj": "Lily",
+    "s": 5.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "There was more sea in that ship than there was in the sea! And you made it! You magnificent, soggy idiots!"
+     }
+    ]
+   },
+   {
+    "file": "mayday-rescued-barely-3.mp3",
+    "dj": "The Speaking Clock and Miles Overdue",
+    "s": 5.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The Speaking Clock",
+      "text": "You arrived with one second to spare."
+     },
+     {
+      "at": 2.45,
+      "who": "Miles Overdue",
+      "text": "What did you do with it?"
+     },
+     {
+      "at": 4.04,
+      "who": "The Speaking Clock",
+      "text": "... I kept it."
+     }
+    ]
+   }
+  ],
+  "rescued-hurricane": [
+   {
+    "file": "mayday-rescued-hurricane-1.mp3",
+    "dj": "Lily",
+    "s": 3.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "In a hurricane! In that? I wouldn't cross the road in that!"
+     }
+    ]
+   },
+   {
+    "file": "mayday-rescued-hurricane-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.0,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "A hurricane? I thought it was a bit fresh. I put on a scarf."
+     }
+    ]
+   }
+  ],
+  "sunk": [
+   {
+    "file": "mayday-sunk-1.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 5.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'm here! I brought blankets! I brought tea! I brought... Hello?"
+     },
+     {
+      "at": 3.99,
+      "who": "The Speaking Clock",
+      "text": "Look down, Miles."
+     }
+    ]
+   },
+   {
+    "file": "mayday-sunk-2.mp3",
+    "dj": "Miles Overdue and The Speaking Clock and Lily",
+    "s": 10.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Where did you go? There was a ship here a minute ago!"
+     },
+     {
+      "at": 3.17,
+      "who": "The Speaking Clock",
+      "text": "It was four minutes."
+     },
+     {
+      "at": 4.79,
+      "who": "Miles Overdue",
+      "text": "Oh, I'm so sorry. I'm so sorry. Did they say anything?"
+     },
+     {
+      "at": 8.53,
+      "who": "Lily",
+      "text": "Mostly, they said pump."
+     }
+    ]
+   },
+   {
+    "file": "mayday-sunk-3.mp3",
+    "dj": "Lily",
+    "s": 4.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "Down she goes! With everybody blaming everybody! That's how my cruise ended, too!"
+     }
+    ]
+   },
+   {
+    "file": "mayday-sunk-4.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 7.13,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I'll wait here, in case they come back up."
+     },
+     {
+      "at": 2.85,
+      "who": "The Speaking Clock",
+      "text": "They will be a while."
+     },
+     {
+      "at": 4.49,
+      "who": "Miles Overdue",
+      "text": "That's all right. I'm good at this part."
+     }
+    ]
+   }
+  ],
+  "sunk-early": [
+   {
+    "file": "mayday-sunk-early-1.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 4.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I've just got my shoes on. What did I miss?"
+     },
+     {
+      "at": 2.98,
+      "who": "The Speaking Clock",
+      "text": "All of it."
+     }
+    ]
+   },
+   {
+    "file": "mayday-sunk-early-2.mp3",
+    "dj": "Lily",
+    "s": 4.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "That was the first storm! That was the little one! I've had soup that was rougher!"
+     }
+    ]
+   }
+  ],
+  "crew": [
+   {
+    "file": "mayday-crew-1.mp3",
+    "dj": "Lily",
+    "s": 5.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Lily",
+      "text": "One of you pumped half the ocean out of that ship. Somebody buy that person a drink. Not water."
+     }
+    ]
+   },
+   {
+    "file": "mayday-crew-2.mp3",
+    "dj": "Miles Overdue",
+    "s": 4.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "The award for lying down goes to somebody very special. Don't get up."
+     }
+    ]
+   }
+  ],
+  "dinner": [
+   {
+    "file": "mayday-dinner-1.mp3",
+    "dj": "Miles Overdue and The Speaking Clock",
+    "s": 14.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Darling? You've been telling me the time for all these years."
+     },
+     {
+      "at": 3.68,
+      "who": "The Speaking Clock",
+      "text": "Yes, Miles."
+     },
+     {
+      "at": 5.07,
+      "who": "Miles Overdue",
+      "text": "What do you do when you're off?"
+     },
+     {
+      "at": 6.96,
+      "who": "The Speaking Clock",
+      "text": "... Nobody has ever asked."
+     },
+     {
+      "at": 8.93,
+      "who": "Miles Overdue",
+      "text": "Would you like dinner? Shall we say, eight?"
+     },
+     {
+      "at": 11.57,
+      "who": "The Speaking Clock",
+      "text": "I'll say nine. And I'll be there at ten."
+     }
+    ]
+   }
+  ]
  }
 }

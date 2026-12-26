@@ -70,6 +70,23 @@ export const RescueBoat = () => (
   </g>
 );
 
+// On board of the rescue boat: Miles Overdue at the bow, the Speaking Clock at the stern.
+export const BoatCrew = ({ talking }) => (
+  <g>
+    <g transform="translate(86 -36) scale(.86)"><g className={`md-says ${talking === 'Miles Overdue' ? 'on' : ''}`}>
+      <Sailor color="#BF9068" still="idle" />
+      <path {...line} strokeWidth="5" d="M2 -52 L-13 -60 V-43 Z M2 -52 L17 -60 V-43 Z" fill="#E8434B" />
+    </g></g>
+    <g transform="translate(-84 -40)"><g className={`md-says ${talking === 'The Speaking Clock' ? 'on' : ''}`} {...line}>
+      <path d="M-18 -8 L-26 2 M18 -8 L26 2" />
+      <circle cx="0" cy="-34" r="31" fill="#F3E3B3" />
+      <path d="M0 -34 V-54 M0 -34 L14 -40" strokeWidth="5" />
+      <g stroke="none" fill={INK}><circle cx="-12" cy="-34" r="4" /><circle cx="14" cy="-28" r="4" /></g>
+      <path d="M-9 -20 Q1 -11 11 -19" strokeWidth="5" fill="none" />
+    </g></g>
+  </g>
+);
+
 // ---------- the crew ----------
 // A little person in a slicker and a rain hat of their color. 100 tall, feet at 0,0.
 export function Sailor({ color, parts = { current: {} }, still = null }) {

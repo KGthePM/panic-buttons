@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.10.0 (2026-12-26)
+- **Mayday has hosts,** with 46 new lines. The little rescue boat on the horizon is Miles Overdue. The Speaking Clock is on board, and it's Lily's boat.
+- They talk before the first storm, in the calms and at the end. During a storm it's only you.
+- Look closely at that boat. And if you sink, wait a moment: he does turn up.
+
 ## 0.9.0 (2026-12-25)
 - **Total Panic and Team Panic have hosts,** with 78 new lines. Lily coaches Team Scream, Ruby coaches Team Sweat and takes bets, and Tank is the referee. In Humans vs Bots, Ruby is with the bots.
 - Every character has their own winner's line. Then Tank comes by with blankets for everybody who fainted.

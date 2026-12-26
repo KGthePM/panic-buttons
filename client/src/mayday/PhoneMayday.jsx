@@ -10,7 +10,7 @@ import { makeFinger } from '../finger.js';
 import { vibrate } from '../audio/sound.js';
 import { RedButton, colorOf, playerIn } from '../ui.jsx';
 import { listNames, nameIn } from '../words.js';
-import { BEAT, NO_TAPS, alertsIn, beatsTo, countTo, flameAt, jobOf, leakKey, sideOf, tapColor, tapsFor, undoTap, unmanned } from './mayday-state.js';
+import { BEAT, NO_TAPS, alertsIn, beatsTo, countTo, flameAt, jobOf, justDealt, leakKey, sideOf, tapColor, tapsFor, undoTap, unmanned } from './mayday-state.js';
 import { JOBS, SPOTS, endTitle } from './mayday-ui.js';
 import { BigArrow, CODES, CodeTile, Drop, Flame, Monster, RockArt, Star, StationIcon } from './art.jsx';
 import { Reel, useLanded } from './Reel.jsx';
@@ -25,6 +25,8 @@ export default function PhoneMayday({ st, priv }) {
   const isHost = st.hostId === id;
   let screen;
   if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
+  // The TV is talking. The host may have heard it before.
+  else if (st.phase === 'INTRO') screen = <Still title="Listen to Miles"><p>He’s on the TV. He’s also your rescue boat.</p>{isHost && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}</Still>;
   else if (st.phase === 'FINALE') screen = <Finale st={st} />;
   else if (!priv.aboard) screen = <Still title="The ship is full"><p>You’re in the next game. Help them yell!</p></Still>;
   // One screen for calm and storm, so a finger that's on the pump early counts.
@@ -144,9 +146,8 @@ function Pumping() {
 }
 
 // ---------- the calm: which station? ----------
-const CALM_MS = 10_000;
 function Reveal({ st, priv }) {
-  const fresh = !st.timer.paused && st.timer.endsAt - serverNow() > CALM_MS - 2_500;
+  const fresh = justDealt(st, serverNow());
   const landed = useLanded(fresh ? 1_900 : 0);
   useEffect(() => {
     if (landed) { if (fresh) { playLanded(); vibrate(80); } return undefined; }

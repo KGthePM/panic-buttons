@@ -10,6 +10,8 @@
 // goes only to the phone of the station that may know (privateView). The TV and
 // everyone else see that something is up, and where the leaks are (publicProblems).
 
+import { INTRO } from '../engine/host.js';
+
 const STORMS = 3;
 export const MAX_CREW = 8;
 const MS = { calm: 10_000, storm: 75_000, finale: 6_000 };
@@ -510,6 +512,7 @@ const newRound = (stations) => ({
   sentAt: 0,
   pausedAt: null,
   drained: null,
+  dealtAt: 0, // when the reels start: a calm can get longer, so its end doesn't say
   bots: new Map(),
   log: { patches: [], hits: 0 },
 });
@@ -542,6 +545,7 @@ export const maydayMode = {
   },
 
   firstPhase: 'CALM',
+  hostWaits: ['INTRO', 'CALM', 'FINALE'], // Miles gets to finish, unless there's a storm
 
   // For Total Panic: 2 points a star for everybody, nothing for sinking.
   crew: (room) => (room.gameData.outcome ? 2 * room.gameData.stars : null),
@@ -555,7 +559,10 @@ export const maydayMode = {
     delete g.stats[id];
     delete g.jobs[id];
     if (g.fastest && [g.fastest.patcher, g.fastest.radio].includes(id)) g.fastest = null;
-    if (!rd) return;
+    if (!rd) { // no stations yet, or it's over
+      if (room.phase === 'INTRO' && room.activePlayers().length < 2) room.setPhase('GAME_END');
+      return;
+    }
     rd.pumping.delete(id);
     rd.down.delete(id);
     if (room.phase === 'FINALE') return;
@@ -564,6 +571,8 @@ export const maydayMode = {
   },
 
   phases: {
+    INTRO,
+
     // New stations, and before storms 2 and 3 a chance to breathe.
     CALM: {
       onEnter(room) {
@@ -574,6 +583,7 @@ export const maydayMode = {
           rd.drained = { from: g.water };
           addWater(room, -DRAIN);
         }
+        rd.dealtAt = Date.now();
         room.roundData = rd;
         room.startTimer(MS.calm);
       },
@@ -654,13 +664,14 @@ export const maydayMode = {
   publicView(room) {
     const g = room.gameData;
     const rd = room.roundData;
-    const out = { storms: STORMS, water: g.water ?? 0, stations: [], rudder: 'center', problems: [], pumping: [], down: {}, drained: null, outcome: g.outcome ?? null, stars: g.stars ?? 0, end: null };
+    const out = { storms: STORMS, water: g.water ?? 0, stations: [], rudder: 'center', problems: [], pumping: [], down: {}, drained: null, dealtAt: null, outcome: g.outcome ?? null, stars: g.stars ?? 0, end: null };
     if (room.phase === 'GAME_END') out.end = endView(g);
     if (!rd) return out;
     // by: null means nobody is there, and the host can tap Reassign.
     out.stations = rd.stations.map((s) => ({ key: s.key, owner: s.owner, by: holderOf(room, s) }));
     out.rudder = rd.rudder;
     out.drained = rd.drained;
+    out.dealtAt = rd.dealtAt;
     out.down = Object.fromEntries(rd.down);
     if (room.phase === 'STORM') Object.assign(out, { problems: publicProblems(room), pumping: pumpers(room) });
     return out;

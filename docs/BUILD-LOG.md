@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-26: hosts for Mayday
+
+**Done:** version 0.10.0. The owner kept all 46 lines.
+- **Who:** Miles Overdue is the rescue boat, the Speaking Clock is on board, and it's Lily's boat. Rules in `client/src/mayday/host.js`, talking in `useHost.js`.
+- **When:** an intro, the two calms after a storm, the finale, and now and then over the crew's stats. Never during a storm. The calm and the finale wait for the punchline.
+- **On screen:** Miles and the clock stand on the boat and move when they talk. After a sinking the boat arrives too late, but not if they sank in storm 1: he hadn't left yet.
+- **"It was four minutes"** only plays when they sink in the last storm, "Not a drop" only with 0% water.
+- **Rare:** Miles asks the clock to dinner after about 1 in 8 rescues.
+- **The reels** go by `dealtAt` from the server, because a calm can now be longer than 10 seconds.
+
+**Tested:** `npm test`, and two games with bots in a browser: a rescue with 8 (storms cut short) and a sinking with 3 on Hurricane.
+**Not tested:** with people, on real phones, and the rare lines in a real game (only in code).
+
 ## 2026-12-25: hosts for Total Panic and Team Panic
 
 **Done:** step 3 of `PLAN-total-panic.md`, version 0.9.0. The owner kept all 78 lines.

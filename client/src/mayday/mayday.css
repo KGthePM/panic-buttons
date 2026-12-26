@@ -218,6 +218,11 @@
 .md-caption.good b { color: #FFC61A; }
 .md-caption span { font: 700 38px/1.1 var(--body); background: #161310; padding: 10px 22px; border-radius: 14px; }
 .md-unmanned { position: absolute; left: 0; right: 0; bottom: 26px; margin: 0 auto; width: fit-content; font-weight: 700; font-size: 38px; line-height: 1.1; background: #FFC61A; color: #161310; border: 6px solid #161310; border-radius: 18px; padding: 14px 30px; }
+/* Miles, the clock and Lily talk. Above the note that a station is empty. */
+.md-tv:has(> .md-unmanned) + .md-host { bottom: 128px; }
+.md-says { transform-box: fill-box; transform-origin: center bottom; }
+.md-says.on { animation: md-says 260ms ease-in-out infinite alternate; }
+@keyframes md-says { from { transform: rotate(-5deg); } to { transform: translateY(-5px) rotate(5deg); } }
 .md-big { position: absolute; inset: 14px 0 auto; text-align: center; animation: slam 340ms cubic-bezier(.2, 1.4, .4, 1); }
 .md-big h1 { font: 400 200px/1 var(--display); color: #FFC61A; -webkit-text-stroke: 34px #161310; paint-order: stroke fill; }
 
@@ -254,5 +259,5 @@
 @keyframes md-bob { from { transform: translateY(-2px) rotate(-0.6deg); } to { transform: translateY(3px) rotate(0.6deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-flash, .md-burning, .md-hud .flood, .md-slots.again, .md-moored, .md-caption, .md-big { animation: none; }
+  .md-flash, .md-burning, .md-hud .flood, .md-slots.again, .md-moored, .md-caption, .md-big, .md-says.on { animation: none; }
 }

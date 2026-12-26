@@ -6,13 +6,18 @@ import { useGame } from '../store.js';
 import { useClock } from '../useClock.js';
 import { serverNow } from '../server-clock.js';
 import { useFrame, useServerTime } from '../useServerTime.js';
+import { hostBusy } from '../audio/host.js';
+import { useTalking } from '../audio/useTalking.js';
 import { playTick } from '../audio/uiSounds.js';
+import HostCaption from '../tv/HostCaption.jsx';
 import { colorOf, playerIn } from '../ui.jsx';
 import { fit, listNames, nameIn } from '../words.js';
-import { gameNow, jobOf, leftOf, listOf, placesOf, sideOf, unmanned, voyage } from './mayday-state.js';
+import { gameNow, jobOf, justDealt, leftOf, listOf, placesOf, sideOf, unmanned, voyage } from './mayday-state.js';
 import { JOBS, awardsOf, endTitle, fxText, shortName } from './mayday-ui.js';
-import { CREAM, Drop, FlameArt, INK, MonsterArt, RescueBoat, RockArt, Sailor, Star, poseSailor, wavePath } from './art.jsx';
+import { BoatCrew, CREAM, Drop, FlameArt, INK, MonsterArt, RescueBoat, RockArt, Sailor, Star, poseSailor, wavePath } from './art.jsx';
 import { Reel, useLanded } from './Reel.jsx';
+import { comesLate } from './host.js';
+import { useHost } from './useHost.js';
 import { playBuzz, playCannon, playClunk, playCrackle, playCrunch, playLanded, playPlop, playReel, playRescue, playRumble, playSink, playSizzle, playSplash, playSwoosh, playThunder, useKlaxon, useLastSeconds, useWeather } from './maydaySounds.js';
 
 const W = 1920;
@@ -30,6 +35,8 @@ const AT = {
   patcher: { x: 690, hull: true, tag: 772 }, patcher2: { x: 1210, hull: true, tag: 772 },
 };
 const SPARE = [845, 965, 1235, 595, 510, 680].map((x) => ({ x, y: 488, tag: 492 }));
+// During the intro nobody has a station yet. Room for eight, with every name in sight.
+const WAITING = [...[850, 1020, 680, 1190, 510].map((x) => ({ x, y: 488, tag: 492 })), AT.helm, AT.lookout, AT.lookout2];
 const LEAKS = {
   bow: ['M446 640 Q520 590 590 740', 'M446 640 Q540 620 640 790'],
   middle: ['M960 818 Q950 690 890 790', 'M960 818 Q970 660 1040 790', 'M960 818 V690'],
@@ -38,7 +45,8 @@ const LEAKS = {
 const SEA_PERIODS = [420, 340, 280];
 
 export default function TvMayday({ st }) {
-  return st.phase === 'GAME_END' ? <End st={st} /> : <Sea st={st} />;
+  useHost(st);
+  return <>{st.phase === 'GAME_END' ? <End st={st} /> : <Sea st={st} />}<HostCaption className="md-host" /></>;
 }
 
 // ---------- the sea ----------
@@ -53,13 +61,16 @@ function Sea({ st }) {
   const places = placesOf(st);
   const ids = Object.keys(places);
   // New stations are a surprise until the reels stop.
-  const fresh = calm && !paused && st.timer.endsAt - serverNow() > 7_500;
+  const fresh = justDealt(st, serverNow());
+  // Too late for the ship, but he does turn up.
+  const late = st.phase === 'FINALE' && st.radio.djs && comesLate(st);
 
   const el = useRef({});
   const ref = (name) => (node) => { el.current[name] = node; };
   const crew = useRef({}); // id -> { g, tag, parts }
   const partsOf = (id) => (crew.current[id] ??= { parts: { current: {} } });
-  const shown = useRef({ water: st.water, voyage: 0 });
+  const intro = st.phase === 'INTRO';
+  const shown = useRef({ water: st.water, voyage: 0, low: intro ? 1 : 0 });
   const over = useRef(null); // when the finale began
   const steered = useRef({ rudder: st.rudder, at: 0 });
   if (steered.current.rudder !== st.rudder) steered.current = { rudder: st.rudder, at: serverNow() };
@@ -73,6 +84,7 @@ function Sea({ st }) {
     const age = over.current === null ? 0 : (t - over.current) / 1000;
     const sunk = st.outcome === 'sunk' && age ? Math.min(1, age / 5.5) : 0;
     const saved = st.outcome === 'rescued' && age ? Math.min(1, age / 2.6) : 0;
+    const come = late && age ? Math.min(1, Math.max(0, age - 2.4) / 2.6) : 0;
     const wild = storm ? 0.6 + st.round * 0.35 : 0.45;
 
     // The ship: rolling, leaning when it's full, thrown about by a hit.
@@ -87,7 +99,8 @@ function Sea({ st }) {
       if (!hit.ok) { dx = Math.sin(since * 48) * 26 * k; turn += Math.sin(since * 22) * 5 * k; }
       else if (hit.kind === 'wave') { dy -= Math.sin(Math.PI * (since / 1.1)) * 62; turn += Math.sin(Math.PI * 2 * (since / 1.1)) * 5; }
     }
-    dy += sunk ** 1.6 * 640 + saved * 118; // down a bit, so the title fits above the crow's nest
+    shown.current.low += ((intro ? 1 : 0) - shown.current.low) * 0.07;
+    dy += sunk ** 1.6 * 640 + Math.max(saved, shown.current.low) * 118; // down a bit, so the title fits above the crow's nest
     turn -= sunk * 22;
     e.ship.setAttribute('transform', `translate(${dx} ${dy}) rotate(${turn} 930 700)`);
     const surface = FLOOR - (water / 100) * FULL;
@@ -102,8 +115,8 @@ function Sea({ st }) {
     const far = shown.current.voyage;
     e.boat.setAttribute('transform', `translate(${70 + far * 90} ${606 + Math.sin(t / 800) * 4}) scale(${0.26 + far * 0.3}) rotate(${Math.sin(t / 900) * 3})`);
 
-    e.boat.style.opacity = saved ? 0 : 1;
-    e.rescue?.setAttribute('transform', `translate(${-240 + (1 - (1 - saved) ** 2) * 440} ${868 + Math.sin(t / 700) * 7}) scale(1.4) rotate(${Math.sin(t / 900) * 3})`);
+    e.boat.style.opacity = saved || come ? 0 : 1;
+    e.rescue?.setAttribute('transform', `translate(${-240 + (1 - (1 - (saved || come)) ** 2) * (late ? 1200 : 440)} ${868 + Math.sin(t / 700) * 7}) scale(1.4) rotate(${Math.sin(t / 900) * 3})`);
 
     // What's on its way.
     for (const p of st.problems) {
@@ -120,7 +133,7 @@ function Sea({ st }) {
       const { key, spare } = places[id];
       const c = crew.current[id];
       if (!c?.g) continue;
-      const at = key ? AT[key] : SPARE[spare % SPARE.length];
+      const at = key ? AT[key] : intro ? WAITING[spare % WAITING.length] : SPARE[spare % SPARE.length];
       const y = at.hull ? Math.max(650, Math.min(768, surface + 74)) : at.y;
       c.g.setAttribute('transform', `translate(${at.x} ${y}) scale(${SIZE})`);
       c.tag.setAttribute('transform', `translate(${at.x} ${at.tag})`);
@@ -143,7 +156,7 @@ function Sea({ st }) {
         <rect className="md-sky" width={W} height={H} />
         <g className="md-clouds"><path d={CLOUDS} /></g>
         <path ref={ref('wave0')} className="md-wave far" d={wavePath(610, 9, SEA_PERIODS[0], W, H)} />
-        <g ref={ref('boat')}><RescueBoat /></g>
+        <g ref={ref('boat')}><RescueBoat />{st.radio.djs && <Aboard />}</g>
         {seas.map((p) => <g key={p.n} ref={ref(`art${p.n}`)} transform="translate(960 970)"><path className="md-hump" d="M-620 20 Q-470 -40 -380 -230 Q-240 -500 0 -510 Q240 -500 380 -230 Q470 -40 620 20 Z" /></g>)}
         <path ref={ref('wave1')} className="md-wave mid" d={wavePath(660, 13, SEA_PERIODS[1], W, H)} />
 
@@ -166,7 +179,7 @@ function Sea({ st }) {
 
         {recent.filter((e) => e.what === 'landed').map((e) => <Landed key={e.id} e={e} />)}
         {rocks.map((p) => <g key={p.n} ref={ref(`art${p.n}`)} transform="translate(-50 850)"><RockArt shadow /></g>)}
-        {st.outcome === 'rescued' && <g ref={ref('rescue')} transform="translate(-240 868)"><RescueBoat /></g>}
+        {(st.outcome === 'rescued' || late) && <g ref={ref('rescue')} transform="translate(-240 868)"><RescueBoat />{st.radio.djs && <Aboard />}</g>}
         <path ref={ref('wave2')} className="md-wave near" d={wavePath(872, 14, SEA_PERIODS[2], W, H + 60)} />
         {storm && <path className={`md-rain s${st.round}`} d={RAIN} />}
 
@@ -176,12 +189,20 @@ function Sea({ st }) {
       </svg>
       {storm && st.timer.endsAt && <Hud st={st} />}
       {calm && <Calm key={st.round} st={st} fresh={fresh} />}
+      {intro && <div className="md-big"><h1>Mayday</h1></div>}
       {st.phase === 'FINALE' && <div className="md-big"><h1>{endTitle(st).title}</h1></div>}
       <Caption e={recent.filter((e) => fxText(e)).at(-1)} />
       <Unmanned st={st} />
     </div>
   );
 }
+// Whoever talks on the rescue boat moves.
+function Aboard() {
+  const miles = useTalking('Miles Overdue');
+  const clock = useTalking('The Speaking Clock');
+  return <BoatCrew talking={miles ? 'Miles Overdue' : clock ? 'The Speaking Clock' : null} />;
+}
+
 // Hidden from the first frame of a calm until the reels have stopped.
 function useHidden(fresh, round) {
   const [shownFor, setShownFor] = useState(null);
@@ -324,7 +345,7 @@ function Calm({ st, fresh }) {
     const t = setInterval(() => playReel(0.7), 90);
     return () => clearInterval(t);
   }, [landed]);
-  useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3) playTick(0.8); }, [secondsLeft]);
+  useEffect(() => { if (secondsLeft > 0 && secondsLeft <= 3 && !hostBusy()) playTick(0.8); }, [secondsLeft]);
   const crew = st.players.map((p) => ({ p, keys: st.stations.filter((s) => s.owner === p.id).map((s) => s.key) })).filter((c) => c.keys.length);
   const drained = st.drained ? Math.round(st.drained.from - st.water) : 0;
   return (

@@ -1,13 +1,13 @@
 # Panic Buttons: handoff
 
-Updated Dec 25, 2026. Start here in a new chat. Update this file at the end of every session.
+Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of every session.
 
 ## Progress
 
 | Step | Status | Spec |
 |---|---|---|
 | Phase 0: engine | Done | `PLAN-panic-buttons.md` |
-| Hot Wire | Playable, copied from the earlier project. The owner played it Dec 23: fun. Starts are now random and later rounds longer | `SPEC-hot-wire.md` (section 10 wins) |
+| Hot Wire | **Needs to be faster and more fun, see below.** Playable, copied from the earlier project. The owner played it Dec 23: fun; again by Dec 26: a bit boring. Starts are now random and later rounds longer | `SPEC-hot-wire.md` (section 10 wins) |
 | **Sewer Slap** | **Phase 2 done: playable.** The owner played it Dec 23: hard for a human, so Yanks are off for now. Phase 3 (polish) waits for human testing, after all games are built | `SPEC-sewer-slap.md` (the box at the top wins) |
 | **Don't Move** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, after all games are built | `SPEC-dont-move.md` (the box at the top wins) |
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
@@ -16,10 +16,53 @@ Updated Dec 25, 2026. Start here in a new chat. Update this file at the end of e
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
-## Next: people play Total Panic and Team Panic
+## The big playtest (told Dec 26)
+The owner: "It was a blast!!" They played all six games, some of them several times.
+- **Mayday was the crowd favorite,** twice in a row. A keeper.
+- **Hot Wire felt a bit boring.**
+- **People dug the hosts and the radio.** Somebody made the GTA radio connection. The biggest win, they said: it helps fill the room, and it gives the party something to comment on. Probably not everybody noticed how deep the stories go on the first night, and that's fine: they reward coming back.
+- Not told yet: the open questions about Total Panic and Team Panic further down.
+
+**What's next, in the suggested order**
+1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
+2. **Hot Wire, faster and more fun** (below).
+3. **The vote** for the next game, step 4 of `PLAN-total-panic.md`.
+4. **The dinosaur game,** a second co-op game (below). Spec first.
+
+### Hot Wire: speed it up and make it more engaging
+**The owner:** speed things up, and think of fun things to add.
+
+**Why it may drag** (from the rules, ask the players):
+- A fuse is 20 to 50 s, and with the pauses around it a round takes about 45 s. Each round costs one life, so 10 players with 2 lives need up to 19 rounds.
+- Only whoever holds the wire has something to do. With 8 players that's one in eight, and the rest watch.
+
+**Suggestions, nothing decided**
+- **First the pace, it's cheap:** shorter fuses that get shorter every round, and shorter pauses. Try the numbers in `scripts/sim-hot-wire.mjs`. Aim for 5 minutes at any size.
+- **A second wire** with 6 or more players, or once a round gets going. Twice as many people busy, and somebody can end up with both. Probably the biggest change for the fun.
+- **Return to sender:** pass it straight back within a second or so and it goes back with a longer pattern. Grudges are half the fun in this pack.
+- **Something to do while you wait:** secretly bet on who blows up, for a point.
+- **A wire with a mood** now and then, for everybody to see: sticky (one more dot), slippery (it picks who's next), or golden (points for every second you dare to hold it).
+- **Must stay true:** the fuse is a secret. Whatever everybody can see (pace, moods, a second wire) may not depend on how much is left. The Leftys' lines and their timing (`hotwire/host.js`) are tuned to today's fuse, so check those too.
+
+### A new co-op game: dinosaurs
+**The owner's idea:** co-op like Mayday, with dinosaurs. The team works together to make it back to the cave. The same energy: one person can do something, but somebody else sees what they need for it.
+- **No phone motion** (the owner, Dec 26). Nobody has to move, tilt or hold still a phone. Stick to what works in this pack: reacting to a light or a sound, on the TV or on a phone. Something new is welcome if it's in that vein.
+
+**Suggestions, nothing decided**
+- **What makes it more than Mayday in fur:** Mayday is staying put and holding out. This is a journey, with the cave getting closer on the TV and something big getting closer behind.
+- **Senses and hands:** one phone sees the trail, one hears what's coming, one smells which berries are safe. Others steer, hold the torch, throw the meat. Whoever knows can't do it, and whoever can doesn't know.
+- **Footsteps on the phones:** the growl comes out of one phone only, and that's the side it's coming from. Whoever has it yells, and somebody else holds up the torch on that side.
+- **Eyes in the dark:** the TV goes black and two eyes light up. Everybody takes their finger off the screen, together. One finger too late and it has seen you all. Fake outs: fireflies, or a very small dinosaur.
+- **Pass the roar:** a sound goes round the phones, and the crew has to answer in the same order.
+- **Nobody gets left behind:** somebody trips, and two others have to carry them.
+- **Jobs change** at every stop, so nobody is stuck with the dull one.
+- **Watch out for:** people only, like Mayday (`bots: false`), and `crew` in the mode, so Total Panic and Team Panic know about it. It needs its own name, radio station and hosts.
+- **To ask the owner:** how many players, how long, and does it end like Mayday (rescued or sunk) or with how many made it?
+
+## Still to hear: Total Panic and Team Panic
 Everything agreed, and the order, is in `PLAN-total-panic.md`:
-1. **Total Panic,** the tournament: **built Dec 25** (0.7.0), not played by people yet. The defaults chosen while building are in the plan.
-2. **Team Panic,** teams: **built Dec 25** (0.8.0), not played by people yet. The defaults are in the plan too.
+1. **Total Panic,** the tournament: **built Dec 25** (0.7.0), feedback still to come. The defaults chosen while building are in the plan.
+2. **Team Panic,** teams: **built Dec 25** (0.8.0), feedback still to come. The defaults are in the plan too.
 3. Host lines for both: **built Dec 25** (0.9.0), all 78 lines kept. Lily and Ruby coach a team each. See the build log.
 4. A vote for the next game.
 
@@ -41,10 +84,10 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 ## Prompt for the next chat
 
 ```
-Read docs/HANDOFF.md and docs/PLAN-total-panic.md. Here's how Team Panic and Total Panic went: <feedback>. Fix that, then step 4: phones vote for the next game.
+Read docs/HANDOFF.md and docs/SPEC-hot-wire.md (section 10 wins). Mayday with its hosts went like this: <feedback>. Then "Hot Wire: speed it up and make it more engaging": suggest what to do first and stop so I can choose.
 ```
 
-**Still waiting:** hosts for Mayday, with Miles Overdue (recipe in `GAME-HOSTS.md`), and how the backyard test of camping mode and the first night with bar mode went.
+**Still waiting:** how the backyard test of camping mode and the first night with bar mode went.
 
 ## Versions and the launcher (Dec 24)
 - **At the end of a session that players would notice:** `npm version minor --no-git-tag-version` (`patch` for fixes), and a few plain lines at the top of `CHANGELOG.md`. A test checks that the two match. Players are only offered an update when the number goes up on GitHub's `main`.
