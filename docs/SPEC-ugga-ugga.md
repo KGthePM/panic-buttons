@@ -4,7 +4,7 @@ A co-op mode for the action pack, with space cavemen and space dinosaurs. The tr
 
 Lines marked **[default]** are choices the owner can change. All numbers are first guesses until the simulation (Phase 1) and real people have tried them. Open questions are near the end. **Build phases**, with one prompt per build session, are the last section.
 
-> **Status, Dec 26, 2026: approved by the owner. Phase 1 is built (dev mode only) and waits for people to play it.** What was chosen while building is in `BUILD-LOG.md`.
+> **Status, Dec 26, 2026: approved by the owner. Phase 1 is built (dev mode only). Phase 2 is next.** The owner plays it with people once it's done. What was chosen while building is in `BUILD-LOG.md`.
 >
 > **Decided by the owner**
 > 1. The goal: as fun, interactive and cooperative as Mayday, the crowd favorite.
@@ -347,13 +347,13 @@ This session is Phase 1 only: the core, on the server and with plain screens.
 Run npm test, commit, update the build log and the handoff, and stop. Tell the owner how to try it with people.
 ```
 
-**Then the owner plays it with people** and decides whether to go on.
+**Changed Dec 26:** the owner goes straight on to Phase 2, and plays it with people once it's done.
 
 ### Phase 2: The other roles and the throws
 **Done when:** a full game has all four roles, creatures, growls, rocks and meat, still with plain screens, and the simulation is tuned to section 8.
 
 ```
-Phase 2 of Ugga Ugga. Read docs/HANDOFF.md, docs/SPEC-ugga-ugga.md and docs/BUILD-LOG.md first. Feedback from playing Phase 1: <feedback>.
+Phase 2 of Ugga Ugga. Read docs/HANDOFF.md, docs/SPEC-ugga-ugga.md and docs/BUILD-LOG.md first. Nobody has played Phase 1 yet: tune with the simulation.
 This session is Phase 2 only: the Shaman and the creatures, the Torchbearer and the growls, roles that change every leg (section 4), rocks and meat (section 7), latecomers and pause (section 11).
 - Total Panic and Team Panic (section 12): crew(room), at most one co-op game in a Quick tournament, and texts that fit both co-op games.
 - Extend the simulation and tune the numbers to section 8.

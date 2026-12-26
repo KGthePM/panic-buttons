@@ -13,7 +13,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Mayday** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing | `SPEC-mayday.md` (the box at the top wins) |
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
-| **Ugga Ugga** (dinosaur co-op) | **Phase 1 built Dec 26:** plain screens, dev mode only. Waits for people to play it, then Phase 2 | `SPEC-ugga-ugga.md` |
+| **Ugga Ugga** (dinosaur co-op) | **Phase 1 built Dec 26:** plain screens, dev mode only. **Phase 2 is next** | `SPEC-ugga-ugga.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -28,7 +28,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 1. **Hosts for Mayday: done Dec 26** (0.10.0), all 46 lines kept. Miles is the rescue boat, with the Speaking Clock on board. Waits for people to play it. See the build log.
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
-4. **Ugga Ugga,** the dinosaur co-op game (below). Phase 1 built Dec 26. **Next: play it with people.**
+4. **Ugga Ugga,** the dinosaur co-op game (below). Phase 1 built Dec 26. **Next: Phase 2.** The owner plays it with people once it's done, not between phases.
 5. **The UFO game** (below): the owner wants to work on it after the Ugga Ugga spec.
 
 ### Hot Wire: to find out by playing it
@@ -51,7 +51,14 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **To play it:** crown, "Dev mode", everybody joins, pick Ugga Ugga. Leave Team Panic off. No bots needed from 3 people.
 - **To ask the owner, before Phase 4:** the station's name and loop (Primal FM), and the hosts (Professor Nigel Fossil and Brenda the T. rex).
 
-**To find out by playing it, before Phase 2**
+**For Phase 2, from building Phase 1** (details in the build log)
+- **No feedback from people yet,** so tune with the simulation (`scripts/sim-ugga-ugga.mjs`). Chase is too easy (an average tribe always gets home, the spec wants 65 to 85%), but add creatures and growls before tuning: they make it harder.
+- **The day is too slow:** 11 to 17 s of waiting on average, the spec wants about 10.
+- **Already in:** a new Boss every leg, latecomers at the next rest, pause. Shaman and Torchbearer still have to be dealt the same way.
+- **`crew` is missing,** and `inPack()` in `server/engine/total.js` keeps the game out of Total Panic while it's `devOnly`. Phase 2 has to test tournaments with it in, but it stays dev only until Phase 3.
+- **Still unseen on screen:** pause, dropping out, being extinct.
+
+**To find out by playing it, once it's done**
 - [ ] Is yelling cave words fun for four minutes? Can people hear each other with 8 or more?
 - [ ] Is the boulder funny or annoying, with *exactly* the right number of hands?
 - [ ] Is it fun in the mouth, and do people keep yelling?
@@ -87,7 +94,10 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
-**Ugga Ugga, once people have played it:** the Phase 2 prompt in section 15 of `SPEC-ugga-ugga.md`, with their feedback filled in.
+**Ugga Ugga, next:**
+```
+Read docs/HANDOFF.md, docs/SPEC-ugga-ugga.md and docs/BUILD-LOG.md, then build Phase 2 of Ugga Ugga, following its prompt in section 15 of the spec. Nobody has played Phase 1 yet, I'll test when it's done. Stop when Phase 2 is done.
+```
 
 **After people have played:**
 ```
