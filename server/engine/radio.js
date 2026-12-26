@@ -15,6 +15,11 @@ export const newRadio = () => ({ on: true, djs: true, shuffle: false, song: null
 
 const placeOf = (room) => room.mode?.id ?? 'picker';
 const stationHere = (room) => room.radio.picks[placeOf(room)] ?? (room.mode ? room.mode.music : PICKER) ?? null;
+const tunedIn = (room) => (room.radio.shuffle ? room.radio.song : stationHere(room));
+// Is a song on that nobody talks over?
+const soloOn = (room) => room.radio.on && !!stationOf(tunedIn(room))?.solo;
+// May the DJs and hosts talk? The host's switch, unless a solo station is on.
+export const mayTalk = (room) => room.radio.djs && !soloOn(room);
 
 // Shuffle: random, but every station gets its turn before one comes back, and
 // never the same one twice in a row.
@@ -75,8 +80,9 @@ export function tuneRadio(room, { on, tune, djs, shuffle }) {
 // first, off where the game wants silence.
 // djs: may the DJs talk? They only do between games (TvApp.jsx).
 export function radioView(room) {
-  const { on, djs, shuffle, song } = room.radio;
+  const { on, shuffle } = room.radio;
   let level = room.inGame() ? 'low' : 'full';
   if (room.mode?.quietIn?.includes(room.phase)) level = 'off';
-  return { on, djs, shuffle, tune: shuffle ? song : stationHere(room), level };
+  // solo: djs is only off because of the song, so the TV mustn't remember that.
+  return { on, djs: mayTalk(room), shuffle, tune: tunedIn(room), level, ...(soloOn(room) && { solo: true }) };
 }

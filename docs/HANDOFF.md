@@ -183,6 +183,7 @@ Shuffle is at the top of the stations, on the phone and the PC. Off at first, an
 ## The music radio (done Dec 22)
 - **The host tunes, the TV plays.** Between games the tuner is the button next to the crown. During a game it's behind the crown. Phones never load music.
 - **Add a station:** put the loop in `client/public/audio/music/` and add one line to `client/src/audio/stations.js`.
+- **Panic FM (99.0)** is the theme song (AI generated, cleared by the owner for commercial use). `solo: true` in `stations.js`: while it's on, `mayTalk` in `server/engine/radio.js` keeps DJs and hosts quiet. It's on shuffle too. Not heard in a room yet.
 - **What a game plays:** `music: '<station id>'` in its server mode, or leave it out for silence. `quietIn: ['LIVE']` lists phases with no music.
 - **A station the host picks** sticks to that game for as long as the room is open. On/off is for the whole room, and the TV remembers it.
 - **Volume:** `LEVEL` in `client/src/audio/music.js`. Full between games, lower during them.

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { Room } from '../server/engine/Room.js';
 import { radioView, songOver, startShuffled, tuneRadio } from '../server/engine/radio.js';
+import { hasHost } from '../server/engine/host.js';
 import { modes } from '../server/modes/index.js';
 import { DIAL, STATIONS, stationOf } from '../client/src/audio/stations.js';
 import { drawLine } from '../client/src/audio/dj-bag.js';
@@ -57,6 +58,22 @@ test('power is for the whole room, and picking a station turns it on', () => {
   assert.equal(radio(room).on, true);
 });
 
+test('no DJs or hosts over the song, and they come back after it', () => {
+  const room = make();
+  room.tvSockets.add('tv');
+  room.pickMode('hot-wire');
+  tuneRadio(room, { tune: 'panic-fm' });
+  assert.equal(radio(room).djs, false);
+  assert.equal(radio(room).solo, true);
+  assert.equal(hasHost(room), false);
+  tuneRadio(room, { on: false });
+  assert.equal(radio(room).djs, true);
+  tuneRadio(room, { tune: 'sunburn' });
+  assert.equal(radio(room).djs, true);
+  assert.equal(radio(room).solo, undefined);
+  assert.equal(hasHost(room), true);
+});
+
 test('nonsense from a phone changes nothing', () => {
   const room = make();
   const before = radio(room);
@@ -89,8 +106,9 @@ test('a game without a music line is silent until the host picks something', () 
 test('every station has DJ lines, and every recording is on the list', () => {
   const clips = JSON.parse(readFileSync(new URL('../client/src/audio/dj-clips.json', import.meta.url)));
   const script = JSON.parse(readFileSync(new URL('../scripts/dj_script.json', import.meta.url)));
-  assert.deepEqual(Object.keys(clips).sort(), STATIONS.map((s) => s.id).sort());
-  for (const s of STATIONS) {
+  const voiced = STATIONS.filter((s) => !s.solo); // a solo station has no DJ
+  assert.deepEqual(Object.keys(clips).sort(), voiced.map((s) => s.id).sort());
+  for (const s of voiced) {
     const count = script.stations[s.id].length + script.stories[s.id].length + script.late[s.id].length;
     assert.equal(clips[s.id].length, count, `${s.id}: run scripts/render_djs.py`);
   }

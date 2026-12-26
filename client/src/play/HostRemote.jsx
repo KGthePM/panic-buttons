@@ -126,12 +126,13 @@ const Mix = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h4.5c
 // The radio: it plays on the TV, this is its tuner.
 export const tunedTo = ({ radio }) => (radio.on ? stationOf(radio.tune)?.name ?? 'No music' : 'Off');
 export function Tuner({ st }) {
-  const { on, djs, shuffle, tune, level } = st.radio;
+  const { on, djs, shuffle, tune, level, solo } = st.radio;
   const mixing = on && shuffle;
   return (
     <div className="tuner">
       <button className="btn go" role="switch" aria-checked={on} onClick={send('host:radio', { on: !on })}>{on ? 'Turn music off' : 'Turn music on'}</button>
-      {on && <button className="btn" role="switch" aria-checked={djs} onClick={send('host:radio', { djs: !djs })}>{djs ? 'Turn DJs off' : 'Turn DJs on'}</button>}
+      {solo && <p>The song has the air to itself: no DJs or hosts.</p>}
+      {on && !solo && <button className="btn" role="switch" aria-checked={djs} onClick={send('host:radio', { djs: !djs })}>{djs ? 'Turn DJs off' : 'Turn DJs on'}</button>}
       {on && level === 'off' && <p>Quiet right now, so you can listen. Music comes back after this.</p>}
       <ul>
         <li className="tuner-mix">

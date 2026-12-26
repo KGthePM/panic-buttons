@@ -90,7 +90,7 @@ check((await guest.locator('.radio-btn').count()) === 0, 'only the host has a tu
 await host.tap('.radio-btn');
 await wait(300);
 await shot(host, '03-host-tuner');
-check((await host.locator('.tuner li').count()) === 9, 'shuffle and 8 stations');
+check((await host.locator('.tuner li').count()) === 10, 'shuffle and 9 stations');
 await host.tap('.tuner >> text=Sunburn FM');
 check(await until(async () => (await playing()) === 'music-i-loop.mp3'), 'the TV crossfades to the new station, and the old one stops');
 check(await until(async () => (await tv.textContent('.radio-name')) === 'Sunburn FM'), 'the TV shows it');

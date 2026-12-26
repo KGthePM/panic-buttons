@@ -87,7 +87,8 @@ export function playRadio(station, level, songOver = null) {
   const file = station?.file ?? null;
   if (file !== want.file || !songOver) over = false;
   // The next song on shuffle starts at its beginning, not where it once stopped.
-  const next = songOver && want.file && file !== want.file ? tracks.get(file)?.el : null;
+  // So does a song with words.
+  const next = (station?.solo || (songOver && want.file)) && file !== want.file ? tracks.get(file)?.el : null;
   if (next?.paused) next.currentTime = 0;
   want = { file, level, songOver };
   update();

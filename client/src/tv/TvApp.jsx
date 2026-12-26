@@ -151,7 +151,7 @@ function LobbyHost({ st }) {
 const WIN_MS = 9000; // the winner's moment comes before the DJ
 
 // The host tunes, this plays.
-function Music({ radio: { on, djs, shuffle, tune, level }, phase }) {
+function Music({ radio: { on, djs, shuffle, tune, level, solo }, phase }) {
   useEffect(() => {
     playRadio(on ? stationOf(tune) : null, level, shuffle ? () => socket.emit('tv:songOver', { tune }) : null);
     localStorage.setItem(MUSIC, on ? 'on' : 'off');
@@ -161,7 +161,7 @@ function Music({ radio: { on, djs, shuffle, tune, level }, phase }) {
   const dj = on && djs && level === 'full' && !['COUNTDOWN', 'STANDINGS', 'CHAMPION'].includes(phase) ? tune : null;
   useEffect(() => { setDj(dj, phase === 'GAME_END' ? WIN_MS : undefined); }, [dj]);
   useEffect(() => () => setDj(null), []);
-  useEffect(() => { localStorage.setItem(DJS, djs ? 'on' : 'off'); }, [djs]);
+  useEffect(() => { if (!solo) localStorage.setItem(DJS, djs ? 'on' : 'off'); }, [djs, solo]);
   useEffect(() => { localStorage.setItem(SHUFFLE, shuffle ? 'on' : 'off'); }, [shuffle]);
   return null;
 }

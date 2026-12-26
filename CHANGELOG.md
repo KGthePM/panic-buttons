@@ -2,6 +2,9 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.11.0 (2026-12-26)
+- **Panic FM, 99.0:** the Panic Buttons song is on the radio. No DJs and no hosts talk over it, so listen to the words.
+
 ## 0.10.0 (2026-12-26)
 - **Mayday has hosts,** with 46 new lines. The little rescue boat on the horizon is Miles Overdue. The Speaking Clock is on board, and it's Lily's boat.
 - They talk before the first storm, in the calms and at the end. During a storm it's only you.
