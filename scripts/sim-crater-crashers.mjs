@@ -13,7 +13,7 @@ import { mock } from 'node:test';
 import { Room } from '../server/engine/Room.js';
 import { craterCrashersMode } from '../server/modes/crater-crashers.js';
 import { order } from '../server/modes/crater-race.js';
-import { DRIVE, HELP } from '../client/src/crater/drive.js';
+import { DRIVE, HELP, WARM } from '../client/src/crater/drive.js';
 import { TRACKS } from '../client/src/crater/tracks.js';
 
 const GAMES = Number(process.argv[2]) || 20;
@@ -26,6 +26,23 @@ const drivers = { // limit: how hot they let it get
   timid: { limit: 30, miss: 0.1 }, careful: { limit: 60, miss: 0.1 }, brave: { limit: 93, miss: 0.1 },
   'never lets go': { limit: 200, miss: 0.1 }, 'always jumps': { limit: 80, miss: 1, hops: true },
 };
+// People: they let go when the phone turns red, and that takes them a moment. Now and then
+// they're looking at the TV. Seat 1's limit is drawn again every time they press. Guesses.
+const people = {
+  'waits for red': { react: 350, spread: 90, away: 0.05, late: 700, back: 40, miss: 0.12 },
+  'waits for red, slow': { react: 480, spread: 120, away: 0.08, late: 700, back: 40, miss: 0.15 },
+};
+const PHONE = 100; // ms until the phone knows
+function person(room, me, r, mind) {
+  const { react, spread, away, late, back } = mind.who;
+  const pressed = r.gas && (!mind.gas || (mind.stall && !r.stall));
+  if (pressed) {
+    const bell = Math.sqrt(-2 * Math.log(1 - room.rng.next())) * Math.cos(2 * Math.PI * room.rng.next());
+    const ms = Math.max(120, react + spread * bell) + PHONE + (room.rng.next() < away ? late : 0);
+    room.gameData.bots[me].limit = WARM.red + (DRIVE.heatUp * ms) / 1000;
+  } else if (!r.gas && mind.gas) room.gameData.bots[me].limit = back + 18; // the bots' COOLER
+  Object.assign(mind, { gas: r.gas, stall: r.stall });
+}
 let seed = 1;
 // One Grand Prix. who: how seat 1 drives, the others are the game's own bots.
 function play(n, who, seen) {
@@ -34,7 +51,8 @@ function play(n, who, seen) {
   room.pickMode('crater-crashers');
   const [me] = Array.from({ length: n }, (_, i) => room.newSeat(`P${i}`, { bot: true }).id);
   room.startGame();
-  if (who) room.gameData.bots[me] = { ...who };
+  if (who) room.gameData.bots[me] = { limit: 99, ...who };
+  const mind = who?.react ? { who } : null;
   let half = null;
   let ticks = 0;
   while (room.phase !== 'GAME_END') {
@@ -42,6 +60,7 @@ function play(n, who, seen) {
     if (phase === 'RACE') {
       const { race } = room.roundData;
       if (who?.hops) room.act(me, 'player:jump');
+      if (mind) person(room, me, race.racers.find((r) => r.id === me), mind);
       const [first] = order(race);
       if (first.time === null && ++ticks % 5 === 0) {
         seen.looks += n;
@@ -86,6 +105,8 @@ log('\nSeconds a track, winner and everybody');
 for (const { id, name } of TRACKS) log(`${name.padEnd(16)}${all.map(({ tracks: { [id]: t } }) => `${(t.winner / t.n).toFixed(1)} ${(t.all / t.home).toFixed(1)}`).join('   ')}`);
 head('How they drive, against 5 bots (17% is fair)');
 for (const [name, who] of Object.entries(drivers)) line(name, 6, who);
+head('People, against 5 bots: do they stall? (WARM.red in drive.js)');
+for (const [name, who] of Object.entries(people)) line(name, 6, who);
 head('Without a rule');
 const { hot, rest } = DRIVE;
 DRIVE.hot = 0;

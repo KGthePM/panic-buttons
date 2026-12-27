@@ -11,7 +11,7 @@ import { vibrate } from '../audio/sound.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { TeamBadge, endTitle, lookOf } from '../teams/teams.jsx';
 import { nameIn } from '../words.js';
-import { LANES } from './drive.js';
+import { LANES, WARM } from './drive.js';
 import { ITEMS } from './items.js';
 import { BUGGIES } from './buggies.js';
 import { makeThumb } from './thumb.js';
@@ -116,14 +116,14 @@ const Arrow = ({ down }) => <svg viewBox="0 0 24 12" aria-hidden="true"><path d=
 // What a thumb should feel without looking.
 function useBuzz({ look, warn, item, heat }) {
   const was = useRef({ look, warn, item, hot: false });
-  const hot = heat >= 80 && look === 'go';
+  const hot = heat >= WARM.red && look === 'go';
   useEffect(() => {
     const w = was.current;
     if (look !== w.look && look === 'spin') vibrate(320);
     else if (look !== w.look && look === 'stall') vibrate([90, 60, 90, 60, 90]);
     else if (warn !== w.warn && warn === 'meteor') vibrate([150, 70, 150, 70, 150]);
     else if (item && item !== w.item) vibrate(45);
-    else if (hot && !w.hot) vibrate([30, 40, 30]);
+    else if (hot && !w.hot) { vibrate([30, 40, 30]); if (!navigator.vibrate) playClick(1); } // iPhones can't buzz
     was.current = { look, warn, item, hot };
   }, [look, warn, item, hot]);
 }

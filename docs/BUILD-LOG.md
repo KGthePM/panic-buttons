@@ -2,6 +2,45 @@
 
 Newest first.
 
+## 2026-12-27: Crater Crashers, Phase 3 (0.23.1)
+
+**Done:** polish and a self-playtest, before anybody told us how it plays. No new features.
+
+**Fixed**
+- **The gas pad shrank to a 44 px spinning dot after every crash,** and pressing GAS next to it did nothing. The pack's loading circle is a class called `spin`, and so is a buggy's look. The circle is `div.spin` now. The buggies on the TV had it too.
+- **Red came too late.** From 80 heat to a stall takes 0.6 s, about as long as a person needs to notice and let go. It's 70 now (`WARM.red` in `drive.js`): 0.9 s. How the buggies drive is the same as in the mockup.
+- **iPhones can't buzz,** so with your eyes on the TV you never heard of red. They click once now.
+- **Easier to read from the couch:** bigger names under the buggies and at the edge, long names in the places bar when there's room, and a light rim around the craters on The Dark Side.
+
+**Tuned with the simulator,** which now has people in it too: they let go a moment after the phone turns red, and sometimes look away (`people` in `scripts/sim-crater-crashers.mjs`). How fast they react is a guess. Stalls a track, against 5 bots:
+
+| | Red at 80 | Red at 70 |
+|---|---|---|
+| Waits for red | 2.6 | 1.0 |
+| Waits for red, slow | 9.8 | 1.6 |
+
+- **Whoever lets go at yellow** hardly ever stalls, also before this.
+- **The help for whoever falls behind stays as it is.** Weaker or later help doesn't make the leader much safer, but with people of all kinds in one race it puts more of them off the TV.
+- **Speeds and track lengths stay too:** a track is 59 to 65 s.
+
+**Played** in Chrome, whole Grand Prix with 3, 6 and 10 phones that only go by their own screen: `test/qa-crater.mjs`, new. One phone locks mid-race for 9 seconds and one reloads. With 6 and 10 everybody was home within 5 seconds of the winner. No page errors, nothing sticks out on phones from 320 wide, and the TV ran at 60 frames a second (with 10 phones on the same PC, 1 frame in 100 took twice as long). All ten games start from the menu.
+
+**A phone that locks:** the gas lets go, the buggy rolls out and becomes an arrow at the edge. Unlocked, the wheel is back, and nothing drives until there's a thumb on GAS.
+
+**Not checked:** the sounds by ear, real phones and thumbs, a real lock screen (it was imitated), wifi, real people.
+
+**Ready for game night**
+- [ ] `npm run build-client`, restart the server, and look for 0.23.1 in the footer.
+- [ ] Everybody turns auto-lock up. iPhones: sound on, for the click.
+- [ ] Say it once: left thumb holds GAS, let go at red, right thumb taps and swipes, eyes on the TV.
+- [ ] First Grand Prix without bots, from 3 people. Add bots if you're fewer.
+- [ ] Watch: does anybody look at their phone the whole time? Does anybody stall again and again? Can everybody find their own buggy?
+- [ ] Ask the winner and whoever came last if it felt fair.
+- [ ] Afterwards, keep the ⏱ lines from the server log: stalls, heat and hits for everybody.
+- [ ] **If it's off:** too many stalls, `WARM.red` down or `heatUp` down. Leading feels pointless, `HELP.most` down. All of it is in `client/src/crater/drive.js`.
+
+**Next:** people play it. Then Phase 4, the hosts.
+
 ## 2026-12-27: Crater Crashers, Phase 2 (0.23.0)
 
 **Done:** the screens and the sounds. It's in the game list for everybody, bots too.

@@ -73,7 +73,8 @@ export const ItemPic = ({ id }) => <svg className="cr-item" viewBox="-55 -45 110
 
 // ---------- on the road ----------
 export const CowOnRoad = () => <g transform="translate(0 -18)" {...LINE}><ellipse cy="20" rx="42" ry="7" fill="#00000033" stroke="none" /><Cow /></g>;
-export const Crater = ({ fill }) => <g><ellipse rx="42" ry="15" fill={fill} stroke={INK} strokeWidth="4.5" /><ellipse cy="3" rx="27" ry="8" fill="#00000040" /><path d="M-34 -8Q0 -20 34 -8" fill="none" stroke="#ffffff55" strokeWidth="3" /></g>;
+// rim: a lighter edge, for a road as dark as the hole.
+export const Crater = ({ fill, rim = INK }) => <g><ellipse rx="42" ry="15" fill={fill} stroke={rim} strokeWidth="4.5" /><ellipse cy="3" rx="27" ry="8" fill="#00000040" /><path d="M-34 -8Q0 -20 34 -8" fill="none" stroke="#ffffff55" strokeWidth="3" /></g>;
 export const Box = () => <g className="cr-box"><g transform="scale(1.5) rotate(12)"><path d="M-13 -13H13V13H-13Z" fill="#ffd25a" {...LINE} strokeWidth="3.5" /><text y="6" textAnchor="middle" fontSize="19" fill={INK}>?</text></g></g>;
 // A target on the road, and what's on its way to it. At 0,0; the TV moves the rock.
 export const Ring = ({ wide }) => <g className="cr-ring"><ellipse rx={wide} ry={wide * 0.29} fill="#ff3b4e22" stroke="#ff3b4e" strokeWidth="8" strokeDasharray="18 12" /></g>;

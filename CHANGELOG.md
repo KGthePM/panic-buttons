@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.23.1 (2026-12-27)
+- **Crater Crashers, polished.** Your phone warns you sooner that the engine is too hot, so there's time to let go before you stall. iPhones can't buzz, so they click.
+- **After a crash** the gas pad stays where it is. It used to shrink to a small spinning dot.
+- **On the TV** the names are bigger, and you can see the craters on The Dark Side.
+
 ## 0.23.0 (2026-12-27)
 - **A new game: Crater Crashers,** a moon buggy race for 3 to 10 players, over three tracks. Left thumb: hold the gas. A hot engine is faster, but too hot and you stall, and only you can see how hot it is. Right thumb: tap to jump, swipe to change lanes.
 - **Grab the boxes** for a turbo, a bubble, a space cow to leave behind you, or a meteor for whoever is winning. Home already? Drop a cow from the sky on the rest.

@@ -102,9 +102,9 @@ const Tag = memo(({ color, team, name, say, hold, beside }) => (
         <text className="cr-name" x={team ? beside * 32 : 0} textAnchor={beside < 0 ? 'end' : 'start'} fontSize={30} fill={color}>{name}</text>
       </g>
     ) : (
-      <g transform="translate(0 38)">
-        {team && <TeamMark look={team} x={-(name.length * 6.4 + 18)} y={-8} r={12} />}
-        <text className="cr-name" textAnchor="middle" fontSize={24} fill={color}>{name}</text>
+      <g transform="translate(0 41)">
+        {team && <TeamMark look={team} x={-(name.length * 7.8 + 20)} y={-10} r={14} />}
+        <text className="cr-name" textAnchor="middle" fontSize={30} fill={color}>{name}</text>
       </g>
     )}
     {say && <g key={say.n} className="cr-say" transform="translate(0 -138)"><path d={`M${-say.text.length * 6.6 - 16} -26H${say.text.length * 6.6 + 16}V10H${-say.text.length * 6.6 - 16}Z`} fill="#FFFDF5" {...LINE} /><text textAnchor="middle" fontSize="24" fill={INK}>{say.text}</text></g>}
@@ -124,7 +124,7 @@ const Road = memo(({ track }) => {
         <g transform={`translate(24 ${VIEW.top - 40})`} {...LINE}><path d="M0 0V-130" strokeWidth="9" /><g className="cr-flag"><path d="M0 -130H96V-72H0Z" fill="#fff" /><g fill={INK} stroke="none">{[[0, 0], [2, 0], [1, 1], [3, 1]].map(([x, y]) => <rect key={`${x}${y}`} x={x * 24} y={-130 + y * 29} width="24" height="29" />)}</g></g></g>
       </g>
       {track.herd && <g transform={`translate(${track.herd.at - 130} ${VIEW.top + 4})`} {...LINE}><path d="M0 0V-50" strokeWidth="7" /><path d="M0 -140L46 -94L0 -48L-46 -94Z" fill="#ffd25a" /><g transform="translate(-2 -90) scale(.72)"><CowOnRoad /></g></g>}
-      {onRoad(track, 'O').map((c) => <g key={`${c.x}-${c.lane}`} transform={`translate(${c.x} ${laneY(c.lane)})`}><Crater fill={look.crater} /></g>)}
+      {onRoad(track, 'O').map((c) => <g key={`${c.x}-${c.lane}`} transform={`translate(${c.x} ${laneY(c.lane)})`}><Crater fill={look.crater} rim={look.rim} /></g>)}
     </g>
   );
 });
@@ -151,7 +151,7 @@ function Places({ st, order }) {
     <ol className="cr-places">
       {ids.map((id, i) => {
         const home = st.home.find((h) => h.id === id);
-        const name = cutName(nameIn(st, id), ids.length > 7 ? 7 : 11);
+        const name = cutName(nameIn(st, id), ids.length > 7 ? 7 : ids.length > 5 ? 11 : 16);
         return <li key={id} className={`${home ? 'home' : ''} ${playerIn(st, id).connected ? '' : 'gone'}`} style={{ '--pc': colorOf(st, id), width: wide, transform: `translateX(${i * (wide + 12)}px)` }}><b>{i + 1}</b><span style={{ fontSize: fit(name, 36, wide - 66) }}>{name}</span></li>;
       })}
     </ol>
@@ -283,7 +283,7 @@ function Race({ st }) {
           {bursts.map((b) => <g key={b.n} transform={`translate(${b.x} ${b.y})`}>{BURSTS[b.kind]}</g>)}
           {booms.map((b) => <g key={b.n} transform={`translate(${b.x} ${b.y})`}>{BURSTS.boom}</g>)}
         </g>
-        {scene.places.map((id) => <g key={id} ref={hold(els.edge, id)} className="cr-edge" style={{ display: 'none' }}><path d="M0 0L30 -22V22Z" fill={colorOf(st, id)} {...LINE} /><text y="9" fontSize="28" fill={colorOf(st, id)} className="cr-name">{nameTag(st, id)}</text></g>)}
+        {scene.places.map((id) => <g key={id} ref={hold(els.edge, id)} className="cr-edge" style={{ display: 'none' }}><path d="M0 0L30 -22V22Z" fill={colorOf(st, id)} {...LINE} /><text y="12" fontSize="34" fill={colorOf(st, id)} className="cr-name">{nameTag(st, id)}</text></g>)}
         <g><path d="M40 84H1560" stroke="#161310" strokeWidth="16" strokeLinecap="round" /><path d="M40 84H1560" stroke="#ffffff60" strokeWidth="7" strokeLinecap="round" /><path d="M1560 96V58M1560 58h20v13h-20" fill="#fff" {...LINE} />{[...scene.places].reverse().map((id) => <circle key={id} ref={hold(els.dot, id)} cx="40" cy="84" r="12" fill={colorOf(st, id)} {...LINE} />)}</g>
       </svg>
       <Places st={st} order={scene.places} />

@@ -53,7 +53,7 @@ const LOOKS = {
     mid: [[190, Fence], [430, Barn], [545, Silo], [700, Grazer], [760, Bales, 0.9], [1010, Fence], [1090, Grazer], [1330, Barn, 0.8], [1500, Bales], [1660, Fence], [1870, Silo, 0.85], [1930, Grazer]],
   },
   dark: {
-    road: ['#3f3a58', '#363150'], edge: '#1c1830', crater: '#19152b', pebble: '#524b70',
+    road: ['#3f3a58', '#363150'], edge: '#1c1830', crater: '#0d0a1a', rim: '#a79dd6', pebble: '#524b70',
     sky: <><rect width="1200" height="240" fill="#05030d" /><Stars n={130} h={210} seed={11} />{[[120, 60, 0], [560, 50, 2.1], [930, 70, 3.7]].map(([x, y, s]) => <g key={x} transform={`translate(${x} ${y})`}><g className="cr-shoot" style={{ animationDelay: `${-s}s` }}><path d="M0 0L90 60" stroke="#ff8a3b" strokeWidth="5" strokeLinecap="round" /><circle cx="92" cy="62" r="8" fill="#ff8a3b" stroke={INK} strokeWidth="2" /></g></g>)}</>,
     far: ['M0 170L110 134L200 172L330 120L450 168L590 130L700 174L830 116L960 166L1080 132L1200 170', '#15122a'],
     near: ['M0 200L80 180L150 214L260 164L360 208L480 172L600 214L720 156L840 206L960 176L1080 214L1200 200', '#1e1a33'],

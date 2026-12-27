@@ -16,7 +16,7 @@ Updated Dec 27, 2026. Start here in a new chat. Update this file at the end of e
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
 | **Space Customs** (bluffing) | **All four phases done Dec 27,** hosts included (0.22.0), pushed. **Waits for people to play it** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
-| **Crater Crashers** (racing) | **Phase 2 done Dec 27: playable** (0.23.0), with bots too. Not pushed. **Next: the owner tries it, then Phase 3,** the prompt is below | `SPEC-crater-crashers.md` (the box at the top wins), art in `crater-crashers-art.html` |
+| **Crater Crashers** (racing) | **Phases 1 to 3 done Dec 27** (0.23.1), with bots too. Not pushed. **Next: people play it, then Phase 4, the hosts.** Both prompts are below | `SPEC-crater-crashers.md` (the box at the top wins), art in `crater-crashers-art.html` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -167,11 +167,13 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Are the sounds right? Nobody has heard them yet.
 
 ### Crater Crashers: the racing game
-**Phases 1 and 2 built Dec 27: playable, in the game list for everybody.** What the server sends is at the end of the Phase 1 entry in the build log, the screens are in the Phase 2 entry.
+**Phases 1 to 3 built Dec 27: playable and polished, in the game list for everybody.** Phase 3 was done without the owner's feedback. The game night checklist is in its build log entry. What the server sends is at the end of the Phase 1 entry in the build log, the screens are in the Phase 2 entry.
 - **The code:** `server/modes/crater-race.js` (the race), `crater-crashers.js` (the game around it), `crater-bots.js`. Numbers, items, tracks and all the screens: `client/src/crater/`.
 - **Help for whoever falls behind:** `HELP` in `client/src/crater/drive.js`, `on: false` turns it off. The owner hasn't been asked about this rule on its own.
 - **The heat is a secret:** only that player's phone ever gets it. A test checks it.
 - **Balance:** `node scripts/sim-crater-crashers.mjs [grand prix a line]`.
+- **Red on the phone is at 70 heat, not the mockup's 80** (`WARM.red` in `drive.js`): there's time to let go. The owner hasn't felt it yet.
+- **In a browser:** `node test/qa-crater.mjs [url] [folder] [phones] [bots]` plays a whole Grand Prix and takes pictures.
 - **For the owner:** a Grand Prix is under 4 minutes, not 5. And with 6 or more, whoever leads at half wins only about a quarter of the time. Better judged by playing.
 - **Music:** Sunburn FM, shared with Last Rocket Out. Does it get its own station?
 - **Next to it, later:** a strip on the landing page.
@@ -209,15 +211,18 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
-**Crater Crashers, Phase 3:**
+**Crater Crashers, after playing it:**
 ```
-Panic Buttons: Phase 3 of Crater Crashers. Read docs/HANDOFF.md, docs/BUILD-LOG.md (the two Crater Crashers entries) and the box at the top of docs/SPEC-crater-crashers.md first. I tried it and it went like this: <feedback>.
-This session is polish only, no new features:
-- Fix what I noticed first.
-- Play with 3, 6 and 10 players. Tune heat, speeds and catch-up so races are close, and stalls hurt but are rare for careful drivers.
-- Check the TV with a big spread between first and last, readability across a room, and a phone that locks mid-race.
-- Make sure every game still starts from the menu.
-Update the build log with a game night checklist and the handoff, commit, and stop.
+Read docs/HANDOFF.md, the box at the top of docs/SPEC-crater-crashers.md and docs/BUILD-LOG.md (the Crater Crashers entries). We played Crater Crashers with <number> people and it went like this: <feedback>. Suggest what to tune and stop so I can choose.
+```
+
+**Crater Crashers, Phase 4 (hosts):**
+```
+Panic Buttons: Phase 4 (last) of Crater Crashers. Read docs/HANDOFF.md, docs/BUILD-LOG.md and docs/GAME-HOSTS.md first.
+This session is the hosts only: new characters as race commentators, old favorites as guests.
+- Write the script and show it to me before recording anything. Then an audition page with a few voices.
+- They may talk during the race, but short: a lead change, a meteor on first place, a stall near the flag. Never over a warning sound.
+- Wire in what I keep. Update the build log and the handoff, commit, and stop.
 ```
 
 **Space Customs, after playing it:**
@@ -427,7 +432,7 @@ All seven games are built. Last Rocket Out and High Moon get their real test tog
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 677 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 678 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

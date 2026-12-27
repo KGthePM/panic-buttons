@@ -20,7 +20,9 @@ export const DRIVE = {
   lane: 150, // to the next lane
   silent: 500, // no word from a phone for this long: it let go of the gas
 };
-export const WARM = { yellow: 55, red: 80 }; // the heat bar
+// The heat bar. Red comes early on purpose: a person needs half a second to let go, and 80 to
+// 100 takes only 0.6 s. At 80 whoever waited for it stalled a few times a track, simulated.
+export const WARM = { yellow: 55, red: 70 };
 
 // Help for whoever falls behind. Turn it off here: on: false.
 export const HELP = { on: true, from: 450, full: 950, most: 0.35 }; // behind the leader, and how much faster

@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { VIEW, cameraFor, drawOrder, makeMotion, spread } from '../client/src/crater/motion.js';
+import { DRIVE, WARM } from '../client/src/crater/drive.js';
 import { THUMB, makeThumb } from '../client/src/crater/thumb.js';
 import { awardsOf, countTo, heatWord, nth, padWord, placeOf, standings, winTitle } from '../client/src/crater/crater-ui.js';
 
@@ -101,4 +102,9 @@ test('words: the count, the heat, the pad and the places', () => {
   assert.equal(winTitle(st), 'Ben wins!');
   assert.equal(winTitle({ players, end: { winners: [] } }), 'No winner this time');
   assert.deepEqual(awardsOf(st).map((a) => [a.who, a.value]), [['Ana', 'hit 1 cow']]);
+});
+
+test('red comes early enough to let go: at least 0.8 s before it stalls', () => {
+  assert.ok(((100 - WARM.red) / DRIVE.heatUp) * 1000 >= 800);
+  assert.ok(WARM.yellow < WARM.red);
 });
