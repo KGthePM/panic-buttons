@@ -2,6 +2,40 @@
 
 Newest first.
 
+## 2026-12-27: Crater Crashers, Phase 2 (0.23.0)
+
+**Done:** the screens and the sounds. It's in the game list for everybody, bots too.
+- **TV:** `client/src/crater/TvCrater.jsx` (the race), `TvBoard.jsx` (after a track, the podium, the lobby), `art.jsx` (buggies, items), `scenery.jsx` (the three tracks).
+- **Phone:** `PhoneCrater.jsx`. The right thumb's rules are in `thumb.js`, with the mockup's numbers.
+- **Smoothing and the camera:** `motion.js`, no DOM, tested. The camera is the mockup's.
+- **Sounds:** `craterSounds.js`, all synthesized. **Words:** `crater-ui.js`.
+
+**How the TV stays smooth:** positions skip the store. One loop moves everything on every frame. It goes on from the last two updates for up to 110 ms and never backwards. React only draws when something comes, goes or changes its looks.
+
+**Different from the spec or the art sheet**
+- **Drivers sit lower, under a whole glass dome,** with their Total Panic hat on top. On the sheet the heads float above the buggies.
+- **The look-ahead strip** is the short warning on the jump pad, as agreed.
+- **The host's crown is at the top while driving:** both thumbs are at the bottom. It takes a hold.
+- **Names** are drawn over all buggies, and next to them on the grid.
+
+**Chosen on the way**
+- **Buggy styles:** by color until you pick, so all four are always there. Kept for as long as you have your seat. Picking is `player:buggy` in the lobby, and a game can put its own thing there with `LobbyPick` in `games.jsx`.
+- **After the last track** the TV doesn't show the totals: that would give the podium away.
+- **On a PC** ("Open phone" in a dev room): space is gas, the arrows are lanes and jump, Enter is the item.
+- **The game list** has four in a row from ten games on, and fits twelve. The cards say "3 to 10" without "players".
+
+**Fixed while testing**
+- A lost touch could swallow a jump.
+- Without a word from the server buggies crept too far ahead.
+
+**Checked:** `npm test`, 677 pass. In Chrome with phones that only go by their own screen, whole Grand Prix: 4 phones and 2 bots, 3 phones, and 5 phones and 5 bots in Team Panic with a pause and a phone that reloaded mid-race. Phones from 320x568 up. No page errors in the final runs. With one game on this PC the TV ran at 60 frames a second.
+
+**Not checked:** the sounds by ear, real phones and thumbs, wifi, Total Panic on screen, real people.
+
+**To try it:** build, restart the server, pick it, and add bots with the mouse on the TV.
+
+**Next, Phase 3:** polish and a self-playtest. The prompt is in the handoff.
+
 ## 2026-12-27: Crater Crashers, Phase 1
 
 **Done:** the whole game on the server, with bots, a simulator and tests. No screens, and no game list or dev room has it yet, so no new version number.

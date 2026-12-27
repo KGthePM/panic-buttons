@@ -1,6 +1,8 @@
 // Space Customs' words and small sums, shared by the TV and the phones.
-import { nameIn, listNames } from '../words.js';
+import { cutName, nameIn, listNames } from '../words.js';
 import { ITEMS, classOf, itemOf } from './items.js';
+
+export { cutName };
 
 // The same numbers as MS in server/modes/space-customs.js. A test compares them.
 export const CRATE_MS = 5_000;
@@ -14,15 +16,6 @@ export const howToSmuggle = (st) => [
 ];
 export const customsTitle = (st) => (st.rounds ? `${st.round} of ${st.rounds}` : 'the end');
 export const coinWord = (n) => `${n} ${Math.abs(n) === 1 ? 'coin' : 'coins'}`;
-// For crates and name tags: a long name in small type is no use from the couch.
-// W and M are wide, so they count for more.
-export const cutName = (name, most = 10) => {
-  const size = (text) => text.length + 0.5 * (text.match(/[mw@]/gi)?.length ?? 0);
-  if (size(name) <= most) return name;
-  let end = name.length;
-  while (end > 1 && size(name.slice(0, end)) > most - 1) end -= 1;
-  return `${name.slice(0, end).trimEnd()}…`;
-};
 export const shortName = (st, id) => cutName(nameIn(st, id));
 export const namesOf = (st, ids) => listNames(ids.map((id) => nameIn(st, id)));
 export const isAre = (ids) => (ids.length === 1 ? 'is' : 'are');

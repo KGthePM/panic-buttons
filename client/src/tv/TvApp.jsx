@@ -243,7 +243,7 @@ function Picker({ st, tv, offer, onRadio }) {
               {g.icon}
               <h2>{g.name}</h2>
               <p>{g.tag}</p>
-              <span>{g.soon ? 'Coming soon' : st.teams?.out.includes(g.id) ? 'Not with bots' : g.range}</span>
+              <span>{g.soon ? 'Coming soon' : st.teams?.out.includes(g.id) ? 'Not with bots' : <>{g.range.replace(' players', '')}<em> players</em></>}</span>
             </button>
           </li>
         ))}

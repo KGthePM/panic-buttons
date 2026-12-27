@@ -15,6 +15,7 @@
 //   seconds the others have left. It's also what makes pause and skip work.
 import { TRACKS } from '../../client/src/crater/tracks.js';
 import { LANES } from '../../client/src/crater/drive.js';
+import { firstBuggy, isBuggy } from '../../client/src/crater/buggies.js';
 import { botsDrive } from './crater-bots.js';
 import { allHome, canSkyCow, changeLane, gas, jump, liveOf, meOf, newRace, order, placeOf, racerOf, skyCow, step, useItem } from './crater-race.js';
 
@@ -49,7 +50,16 @@ const ACTIONS = {
   'player:use': drives((race, r) => useItem(race, r)),
   'player:skyCow': drives((race, r, { lane }) => { if (Number.isInteger(lane) && lane >= 0 && lane < LANES && canSkyCow(race, r)) skyCow(race, r, lane); }),
 };
-const IGNORE = Object.fromEntries(Object.keys(ACTIONS).map((type) => [type, ignore]));
+// In the lobby: which buggy. It stays theirs for as long as they have a seat.
+const PICKS = {
+  'player:buggy': (room, id, { buggy }) => {
+    const p = room.players.get(id);
+    if (!isBuggy(buggy) || p.buggy === buggy) return SILENT;
+    p.buggy = buggy;
+    return {};
+  },
+};
+const IGNORE = Object.fromEntries([...Object.keys(ACTIONS), 'player:buggy'].map((type) => [type, ignore]));
 
 // ---------- the loop ----------
 const toTv = (room, event, payload) => { if (room.tvSockets.size) room.io.to([...room.tvSockets]).emit(event, payload); };
@@ -193,6 +203,9 @@ export const craterCrashersMode = {
   },
 
   phases: {
+    LOBBY: { actions: PICKS },
+    COUNTDOWN: { actions: PICKS },
+
     GRID: {
       onEnter(room) {
         toGrid(room);
@@ -219,7 +232,7 @@ export const craterCrashersMode = {
         room.startTimer(room.timer.endsAt - rd.last + MS.grid, { raw: true, hidden: room.timer.hidden });
         loop(room);
       },
-      actions: ACTIONS,
+      actions: { ...IGNORE, ...ACTIONS },
     },
 
     RESULTS: {
@@ -245,6 +258,7 @@ export const craterCrashersMode = {
     const g = room.gameData;
     const rd = room.roundData;
     const out = { track: null, tracks: TRACKS.length, goAt: null, home: [], results: null, races: g.races ?? [], live: null, end: null };
+    out.buggies = Object.fromEntries(room.seats().map((p) => [p.id, p.buggy ?? firstBuggy(p.color, room.roomCode)]));
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], order: g.races.length ? ranking(room) : [], stats: g.stats, awards: awardsOf(g) };
     if (!rd) return out;
     return Object.assign(out, {

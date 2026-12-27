@@ -157,6 +157,17 @@ ul, ol { list-style: none; }
 .pick.many .games:has(li:nth-child(9)) h2 { font-size: 35px; grid-column: 2; white-space: nowrap; }
 .pick.many .games:has(li:nth-child(9)) p { font-size: 26px; line-height: 1.15; margin-top: 2px; grid-column: 2 / -1; grid-row: 2; }
 .pick.many .games:has(li:nth-child(9)) span { font-size: 22px; margin: 0; grid-column: 3; grid-row: 1; align-self: center; }
+/* ten to twelve: three rows of four, in the same height */
+.games span em { font-style: normal; }
+.pick.many .games:has(li:nth-child(10)) { grid-template-columns: repeat(8, 1fr); gap: 12px 14px; }
+.pick.many .games:has(li:nth-child(10)) li { grid-column: span 2; }
+.pick.many .games:has(li:nth-child(10)) li:nth-child(9):nth-last-child(2) { grid-column: 3 / span 2; }
+.pick.many .games:has(li:nth-child(10)) button { padding: 9px 16px; grid-template-columns: 42px 1fr auto; column-gap: 12px; border-radius: 24px; }
+.pick.many .games:has(li:nth-child(10)) svg { width: 42px; height: 42px; grid-row: 1; }
+.pick.many .games:has(li:nth-child(10)) h2 { font-size: 32px; }
+.pick.many .games:has(li:nth-child(10)) p { grid-column: 1 / -1; font-size: 24px; margin-top: 5px; }
+.pick.many .games:has(li:nth-child(10)) span { font-size: 21px; line-height: 1; max-width: 90px; text-align: right; }
+.pick.many .games:has(li:nth-child(10)) span em { display: none; }
 .games li:not(.soon) .hole, .p-games button:not(:disabled) .hole { fill: var(--white); stroke: var(--white); }
 
 /* the radio: shows the station, a click on a PC opens the tuner */

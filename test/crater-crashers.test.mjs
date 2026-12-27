@@ -8,6 +8,7 @@ import { modes } from '../server/modes/index.js';
 import { MS, POINTS, TICK, craterCrashersMode } from '../server/modes/crater-crashers.js';
 import { changeLane, gas, jump, liveOf, meOf, newRace, order, placeOf, racerOf, skyCow, step, useItem } from '../server/modes/crater-race.js';
 import { DRIVE, GRID, HELP, LANES, helpFor } from '../client/src/crater/drive.js';
+import { BUGGIES, isBuggy } from '../client/src/crater/buggies.js';
 import { BOX_BACK, ITEMS, ODDS, SKY_COW, oddsFor } from '../client/src/crater/items.js';
 import { TRACKS, onRoad } from '../client/src/crater/tracks.js';
 
@@ -753,6 +754,27 @@ test('nonsense from a phone changes nothing, and in every phase a thumb is fine'
   t.room.destroy();
 });
 
-test('not in the list yet: there are no screens', () => {
-  assert.equal(modes['crater-crashers'], undefined);
+test('it is in the game list', () => assert.equal(modes['crater-crashers'], craterCrashersMode));
+
+test('a buggy: everybody has one, picks another in the lobby, and keeps it for the next game', () => {
+  const t = make(5);
+  const buggies = () => pub(t).buggies;
+  assert.ok(Object.values(buggies()).every(isBuggy));
+  assert.equal(new Set(t.ids.slice(0, 4).map((id) => buggies()[id])).size, 4); // all four are on the road
+  const [a, b] = t.ids;
+  const other = BUGGIES.find((q) => q.id !== buggies()[a]).id;
+  const others = buggies()[b];
+  act(t, a, 'buggy', { buggy: other });
+  assert.equal(buggies()[a], other);
+  assert.equal(buggies()[b], others);
+  for (const buggy of ['tank', null, 3, {}, '__proto__', undefined]) act(t, a, 'buggy', { buggy });
+  assert.equal(buggies()[a], other);
+  t.room.startGame();
+  toRace(t);
+  assert.ok(!act(t, a, 'buggy', { buggy: others }).error); // a late tap: no complaint, no change
+  assert.equal(buggies()[a], other);
+  t.room.endGame();
+  t.room.toLobby();
+  assert.equal(buggies()[a], other);
+  t.room.destroy();
 });

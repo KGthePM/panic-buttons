@@ -13,6 +13,7 @@ import './highmoon/highmoon.css';
 import './ugga/ugga.css';
 import './ufo/ufo.css';
 import './customs/customs.css';
+import './crater/crater.css';
 import './total/figures.css';
 import './total/total.css';
 import './teams/teams.css';

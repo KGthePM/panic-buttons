@@ -16,7 +16,7 @@ Updated Dec 27, 2026. Start here in a new chat. Update this file at the end of e
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
 | **Space Customs** (bluffing) | **All four phases done Dec 27,** hosts included (0.22.0), pushed. **Waits for people to play it** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
-| **Crater Crashers** (racing) | **Phase 1 done Dec 27:** the race on the server, with bots. No screens, and in no game list yet. The owner tried the driving mockup (`crater/crater.html` in their helper files): "seems awesome". **Next: Phase 2,** the prompt is below | `SPEC-crater-crashers.md` (the box at the top wins), art in `crater-crashers-art.html` |
+| **Crater Crashers** (racing) | **Phase 2 done Dec 27: playable** (0.23.0), with bots too. Not pushed. **Next: the owner tries it, then Phase 3,** the prompt is below | `SPEC-crater-crashers.md` (the box at the top wins), art in `crater-crashers-art.html` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -167,12 +167,23 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Are the sounds right? Nobody has heard them yet.
 
 ### Crater Crashers: the racing game
-**Phase 1 built Dec 27: everything on the server, nothing to see yet.** What the server sends to the TV and the phones is at the end of its entry in the build log.
-- **The code:** `server/modes/crater-race.js` (the race), `crater-crashers.js` (the game around it), `crater-bots.js`. Numbers, items and tracks: `client/src/crater/`.
+**Phases 1 and 2 built Dec 27: playable, in the game list for everybody.** What the server sends is at the end of the Phase 1 entry in the build log, the screens are in the Phase 2 entry.
+- **The code:** `server/modes/crater-race.js` (the race), `crater-crashers.js` (the game around it), `crater-bots.js`. Numbers, items, tracks and all the screens: `client/src/crater/`.
 - **Help for whoever falls behind:** `HELP` in `client/src/crater/drive.js`, `on: false` turns it off. The owner hasn't been asked about this rule on its own.
 - **The heat is a secret:** only that player's phone ever gets it. A test checks it.
 - **Balance:** `node scripts/sim-crater-crashers.mjs [grand prix a line]`.
-- **For the owner:** a Grand Prix is under 4 minutes, not 5. And with 6 or more, whoever leads at half wins only about a quarter of the time. Better judged on the screens.
+- **For the owner:** a Grand Prix is under 4 minutes, not 5. And with 6 or more, whoever leads at half wins only about a quarter of the time. Better judged by playing.
+- **Music:** Sunburn FM, shared with Last Rocket Out. Does it get its own station?
+- **Next to it, later:** a strip on the landing page.
+
+**To find out by playing it**
+- [ ] Can you drive without looking at your phone? Is every swipe and tap what you meant?
+- [ ] Do people get that hot is faster? Do they ride the red, or hold gas until they stall?
+- [ ] Can you find your own buggy, with ten of them or on the dark track?
+- [ ] Is the warning on the jump pad early enough? Do people look at it at all?
+- [ ] Is it fair for the leader, with the help and the meteors?
+- [ ] Is the Sky cow fun, and does it hit anybody?
+- [ ] Are the sounds right, or too much with ten? Nobody has heard them yet.
 
 ## Still to hear: Total Panic and Team Panic
 Everything agreed, and the order, is in `PLAN-total-panic.md`:
@@ -198,15 +209,15 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
-**Crater Crashers, Phase 2** (this one, not the one in the spec: that still has the old buttons):
+**Crater Crashers, Phase 3:**
 ```
-Panic Buttons: Phase 2 of Crater Crashers. Read docs/HANDOFF.md, docs/BUILD-LOG.md (the Phase 1 entry) and docs/SPEC-crater-crashers.md (the box at the top wins, then sections 2, 8b, 9 and 10), and open docs/crater-crashers-art.html for the art. The driving mockup is ~/apps/panic-buttons-dev/crater/page.html: I like how its phone and camera feel.
-This session is Phase 2 only: the screens and sounds.
-- Add it to the game list (check the menu still fits). Lobby: each phone picks a buggy style.
-- TV: the three tracks' scenery with parallax, lanes, the four buggy styles with alien drivers in player colors and every state, craters, boxes, cows, meteor rings, smoke and turbo flames, the pack camera with edge arrows, places bar, standings and podium. Smooth the server's positions, start from client/src/ufo/TvFly.jsx.
-- Phone: left thumb holds GAS, which is also the heat bar with words. Right thumb anywhere on the other half: swipe for lanes, tap to jump, with the short warning on it. ITEM is its own button. Sky cow lane picker after finishing.
-- Sounds: engines, jump, crunch, moo, meteor whistle, stall sputter.
-Play a full Grand Prix in tabs. Fix what you find, update the build log and the handoff, commit, and stop.
+Panic Buttons: Phase 3 of Crater Crashers. Read docs/HANDOFF.md, docs/BUILD-LOG.md (the two Crater Crashers entries) and the box at the top of docs/SPEC-crater-crashers.md first. I tried it and it went like this: <feedback>.
+This session is polish only, no new features:
+- Fix what I noticed first.
+- Play with 3, 6 and 10 players. Tune heat, speeds and catch-up so races are close, and stalls hurt but are rare for careful drivers.
+- Check the TV with a big spread between first and last, readability across a room, and a phone that locks mid-race.
+- Make sure every game still starts from the menu.
+Update the build log with a game night checklist and the handoff, commit, and stop.
 ```
 
 **Space Customs, after playing it:**
@@ -416,7 +427,7 @@ All seven games are built. Last Rocket Out and High Moon get their real test tog
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 669 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 677 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

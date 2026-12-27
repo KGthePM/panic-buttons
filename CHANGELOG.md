@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.23.0 (2026-12-27)
+- **A new game: Crater Crashers,** a moon buggy race for 3 to 10 players, over three tracks. Left thumb: hold the gas. A hot engine is faster, but too hot and you stall, and only you can see how hot it is. Right thumb: tap to jump, swipe to change lanes.
+- **Grab the boxes** for a turbo, a bubble, a space cow to leave behind you, or a meteor for whoever is winning. Home already? Drop a cow from the sky on the rest.
+- **Pick your buggy** in the lobby, on your phone.
+
 ## 0.22.0 (2026-12-27)
 - **Space Customs has hosts, and all three are new.** Officer Beep has been hunting a mastermind for eleven years. Dot sells socks next to the gate, and that's all she does, she says. Slippery Pete lives in space jail, and whatever you get caught with ends up on his bed.
 - **They talk while you pack, after a round and at the end.** At the gate it's only you and your lies. Two people you know drop by, and the stories go on from game to game.

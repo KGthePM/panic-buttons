@@ -161,6 +161,7 @@ function Pick({ st, me, isHost }) {
 }
 
 function Lobby({ st, me, isHost }) {
+  const game = gameOf(st);
   const mine = playerIn(st, me.playerId);
   const counting = st.phase === 'COUNTDOWN';
   const here = st.players.filter((p) => p.connected);
@@ -177,6 +178,7 @@ function Lobby({ st, me, isHost }) {
         <h1 className="p-title">{st.modeName}</h1>
         <MyTeam st={st} id={me.playerId} />
         <RedButton onPress={smash} down={mine?.ready} label="Smash to say you're ready">{counting ? 'Go!' : mine?.ready ? 'Ready' : 'Smash it'}</RedButton>
+        {game?.LobbyPick && <game.LobbyPick st={st} id={me.playerId} />}
         <p aria-live="polite">{counting ? 'Here we go!' : mine?.ready ? st.blocked ?? `${here.filter((p) => p.ready).length} of ${here.length} pressed` : 'Smash the button when you’re ready.'}</p>
       </div>
       {isHost && !counting ? <LobbyTools st={st} /> : <Tip />}

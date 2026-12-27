@@ -39,6 +39,11 @@ import { ROUND_PHASES } from './ufo/ufo-state.js';
 import PhoneCustoms from './customs/PhoneCustoms.jsx';
 import TvCustoms, { CheckpointLobby } from './customs/TvCustoms.jsx';
 import { customsTitle, howToSmuggle } from './customs/customs-ui.js';
+import PhoneCrater, { PickBuggy } from './crater/PhoneCrater.jsx';
+import TvCrater from './crater/TvCrater.jsx';
+import { GridLobby } from './crater/TvBoard.jsx';
+import { listenCrater } from './crater/events.js';
+import { howToRace, craterTitle } from './crater/crater-ui.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -166,6 +171,21 @@ export const GAMES = [
     howTo: howToSmuggle,
     title: (st) => (st.phase === 'INTRO' ? 'Space Customs' : `Space Customs, ${customsTitle(st)}`),
     skipLabel: (st) => (st.phase === 'BELT' ? 'Wave the rest through' : 'Skip ahead'),
+  },
+  {
+    id: 'crater-crashers', name: 'Crater Crashers', range: '3 to 10 players',
+    tag: 'Race across the moon, and meteor whoever is winning.',
+    icon: icon('M4 38 Q4 22 20 22 H36 L44 10 H50 L46 22 Q60 24 60 38 Z M7 47 A9 9 0 1 1 25 47 A9 9 0 1 1 7 47 Z M39 47 A9 9 0 1 1 57 47 A9 9 0 1 1 39 47 Z'),
+    Phone: PhoneCrater,
+    Tv: TvCrater,
+    LobbyArt: GridLobby,
+    LobbyPick: PickBuggy, // on each phone, under the button
+    listen: listenCrater,
+    howTo: howToRace,
+    title: (st) => `Crater Crashers, ${craterTitle(st)}`,
+    // Thumbs are everywhere while you drive, so the crown takes a hold.
+    holdRemote: (st) => ['GRID', 'RACE'].includes(st.phase),
+    skipLabel: (st) => (st.phase === 'RACE' ? 'End this race' : 'Skip ahead'),
   },
 ];
 export const gamesFor = (st) => GAMES.filter((g) => !g.dev || st?.dev);
