@@ -16,6 +16,7 @@ Updated Dec 27, 2026. Start here in a new chat. Update this file at the end of e
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
 | **Space Customs** (bluffing) | **All four phases done Dec 27,** hosts included (0.22.0), pushed. **Waits for people to play it** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
+| **Crater Crashers** (racing) | **Spec reviewed Dec 27, nothing built in the game yet.** A playable driving mockup is in the owner's helper files, `crater/crater.html`. The owner tried it Dec 27: "seems awesome". **Next: Phase 1,** the prompt is in the spec | `SPEC-crater-crashers.md` (the box at the top wins), art in `crater-crashers-art.html` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
