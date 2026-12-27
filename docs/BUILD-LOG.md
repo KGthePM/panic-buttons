@@ -2,6 +2,66 @@
 
 Newest first.
 
+## 2026-12-27: Crater Crashers, Phase 1
+
+**Done:** the whole game on the server, with bots, a simulator and tests. No screens, and no game list or dev room has it yet, so no new version number.
+- **The code:** `server/modes/crater-race.js` (one race, knows nothing about rooms), `crater-crashers.js` (grid, clock, points, who sees what) and `crater-bots.js`.
+- **The numbers:** `client/src/crater/`: `drive.js`, `items.js` (with the odds) and `tracks.js`, because the screens need them too. **Help for whoever falls behind is `HELP.on` in `drive.js`.**
+- **Not in `server/modes/index.js` yet,** as with Space Customs: a dev room's Total Panic could draw it and there would be nothing to show. Phase 2 adds it, and drops the last test in the file.
+- **To take it out:** those files, `scripts/sim-crater-crashers.mjs`, `test/crater-crashers.test.mjs`, and its name in `package.json`.
+
+**Different from the mockup** (same numbers, rewritten)
+- **The tracks are fixed,** not random. Crater Flats is 25,000 long, the other two 24,500.
+- **Swipes add up:** two quick ones are two lanes, one after the other. Before, the second replaced the first.
+- **A stall and a spin run at the same time.** Before, you sat out one after the other.
+- **A meteor with nobody to fall on** stays in your bag.
+- **Places at the flag** go by who crossed first, also within one update.
+
+**Chosen on the way**
+- **The herd:** five cows come in from a random side, over the first three lanes and back out. It sets off when the leader is 1,600 away, so two lanes are always free.
+- **The shower:** three rings on the road every 2.2 s, 1.5 s before they land, near where people in that stretch will be.
+- **The grid is drawn again for every track.** The second row starts 90 back.
+- **After a pause: 3, 2, 1 again.** That's on top of the 15 seconds, so nobody loses any.
+- **A track ends after 2.5 minutes** even if nobody gets to the flag. The host's Skip does the same: places by distance.
+- **A phone that's gone** keeps its buggy, also on the next grid. **Somebody new** starts with the next track.
+- **Exactly level by distance** (only when it's skipped early): they share the place and its points.
+- **Ended by the host before the first track is over:** nobody wins, and no points in Total Panic.
+- **What was in a box** is only on that phone. The TV sees it when it's used.
+- **In teams** a meteor can hit your own first place. Bots wait with theirs until it wouldn't.
+- **Music:** Sunburn FM for now, because Sunny Burns rented this moon. Last Rocket Out has it too.
+
+**Simulated** (`node scripts/sim-crater-crashers.mjs [grand prix a line]`, 60 for each line, so 180 races. How good the bots are is a guess):
+
+| Players | Winner | Everybody | Leader at half wins | Off the TV |
+|---|---|---|---|---|
+| 3 | 61 s | 61 s | 47% | 2% |
+| 6 | 59 s | 60 s | 25% | 6% |
+| 10 | 59 s | 60 s | 27% | 9% |
+
+- **One driver against five normal bots** (17% is fair): brave (93 heat) wins 35%, careful (60) 9%, timid (30) 4%, never letting go 0%. If hot isn't faster, brave wins 26% and timid 13%.
+- **Jumping all the time** wins 9%, and 23% without the 0.6 s wait.
+- **Without the help** 32% of 6 racers are off the TV and 42% of 10.
+- **All three tracks take about the same time.** A whole Grand Prix is under 4 minutes, not the 5 in the spec.
+- **To watch: is leading worth enough?** With 6 or more, whoever leads at half wins only a quarter of the time, and everybody is home within a few seconds. Exciting or random? `HELP.most` is the first number to turn down.
+- **Off the TV** means more than 950 behind the leader, as in the mockup's camera.
+
+**Checked:** `npm test`, 669 pass, 39 of them new: a full Grand Prix with 3, 6 and 10 bots, every item, the herd, the shower, a phone that drops and comes back, a pause, people who leave, ties, and Total Panic with and without teams. For the heat: every message to the TV, and that only the driver's own phone changes when it does. Also once over real sockets on this PC with three phones made of code: 20 updates a second, nothing for the TV on a phone, and one that dropped and came back.
+
+**Not checked:** real phones, wifi, real people, and how it feels at 20 updates a second.
+
+**Next, Phase 2 (screens and sound).** What the server sends:
+- Phases: GRID (3 s), RACE, RESULTS (8 s), GAME_END. The timer in RACE is hidden until the first one is home, then it's the 15 seconds.
+- `room:state`: `track` (its id in `tracks.js`), `tracks` (3), `round` (which one), `goAt` (server time: 3, 2, 1 until then, also after a pause), `home` [{ id, place, time }], `results` [{ id, place, time, points }] (time null: not at the flag; the points are already in the scores), `races` (the results of every track), `live` (as below), `end` { winners, order, stats, awards: [{ award: stalls, cows, landed or streak, n, ids }] }.
+- `crater:live`, only to the TV, 20 times a second: { t, b, c, m, off }.
+  - `b`: the buggies, best first: [id, x, y, height 0 to 1, look, bubble]. `y` is the lane from the top, 0 to 4, with parts of one while it changes. Looks: go, turbo, stall, spin, done.
+  - `c`: cows [n, x, y, still falling 1 to 0]. The herd walks from -1 or 5, so it starts next to the road.
+  - `m`: meteors [n, x, y, ms left, on whom or null for a ring on the road]. `off`: boxes that are gone, by number, row by row.
+  - Craters and boxes don't move: take them from `tracks.js` (`onRoad`).
+- `crater:did`, only to the TV: { what, ... }. jump, stall, box { id }; spin and pop { id, why: crater, cow or meteor, by }; bump { id, on }; turbo, cow, bubble { by }; meteor { by, on }; land { n }; skyCow { by, lane }; herd { x, side, in }; shower; finish { id, place }.
+- `crater:me`, only to that phone, up to 10 times a second and only when something changed: { heat, place, item, look, bubble, air, ready (can jump), warn: meteor, crater, cow, box or null, skyCow (may drop one) }. The same is in `player:private` as `me`, null outside GRID and RACE.
+
+What phones send: `player:hold`, `player:still` every 200 ms while GAS is down, `player:letGo`, `player:jump`, `player:lane` { by: -1 up, 1 down }, `player:use`, `player:skyCow` { lane: 0 to 4 }.
+
 ## 2026-12-27: Space Customs, Phase 4: the hosts (0.22.0)
 
 **Done:** 59 lines, all kept by the owner. That was the last phase, and all nine games have hosts now.
