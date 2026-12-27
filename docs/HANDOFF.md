@@ -15,7 +15,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
-| **Space Customs** (bluffing) | **Spec ready and reviewed Dec 26. Next to build: Phase 1** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
+| **Space Customs** (bluffing) | **Phase 1 done Dec 26: the game on the server, no screens yet.** Next: Phase 2, screens and sound | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -32,7 +32,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: people play it.**
 5. **The UFO game** (below): all six phases built Dec 26. **Next: people play it.**
-6. **Space Customs** (below): the next game to build. **Next: Phase 1.** It doesn't have to wait for the playtests.
+6. **Space Customs** (below): Phase 1 is built. **Next: Phase 2.** It doesn't have to wait for the playtests.
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -139,9 +139,15 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] **The clock:** 90 at the start, 40 more for rounds 2 and 3, 55 for the flight. Where do people blow up, and with how many seconds do they get home? The ⏱ lines say it.
 
 ### Space Customs: the next game
-**The owner's spec, reviewed Dec 26. Nothing is built yet.** Everybody smuggles crates past a robot inspector, and everybody gets a turn as the inspector. The pack's first bluffing game: the others are about reflexes or working together. The owner thinks it could take a top spot.
+**The owner's spec, reviewed Dec 26. Phase 1 is built: the whole game on the server, with bots, but nothing to see yet.** Everybody smuggles crates past a robot inspector, and everybody gets a turn as the inspector. The pack's first bluffing game: the others are about reflexes or working together. The owner thinks it could take a top spot.
 - **Agreed Dec 26:** a catch pays full value and unused searches pay nothing, 5 seconds per crate, two inspectors at one gate from 7 players, a space toaster, and contraband in every hand. The reasons and numbers are in the box at the top of the spec.
-- **No mockup:** the owner wants to go straight to building.
+- **The code:** `server/modes/space-customs.js`, items and coins in `client/src/customs/items.js`. Not in `server/modes/index.js` yet, so no room can pick it.
+- **Balance:** `node scripts/sim-space-customs.mjs [games]`. How good people are is a guess.
+- **Changed while building:** 6 players pack 2 crates each, and contraband is worth more (6, 8, 10 and 14).
+- **Three questions for the owner, before Phase 2:**
+  - [ ] 3 players take 3.5 minutes and 4 take 6. Should everybody inspect twice?
+  - [ ] 7 and 8 players take 7 to 8 minutes. Leave it, or 3 crates each?
+  - [ ] With 7 or 9, whoever inspects alone in the last round earns more than twice as much as each of a pair. Fewer searches for them?
 - **For Phase 2:** it's game nine, and the TV menu is laid out for eight (two rows of four). The toaster still has to be drawn.
 - **Hosts come last,** as Phase 4. The story ideas are in the box too: Ruby's smuggling ring, Tank as the guard, Brisket as the space cow, and Dante's jar next to the black hole.
 - **A premium pack** is a thought for later, nothing to plan for now.
@@ -170,17 +176,17 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
-**Space Customs, Phase 1** (Phases 2 and 3 are at the end of the spec):
+**Space Customs, Phase 2.** Answer the three questions first (under Space Customs above), or say "leave it as it is":
 ```
-Panic Buttons, new mode: Space Customs (bluffing). Read docs/HANDOFF.md, docs/BUILD-LOG.md and docs/SPEC-space-customs.md first (the box at the top wins).
-This session is Phase 1 only: the game on the server, plugged into the Panic Buttons engine, with bots, tests and a simulator. No screens yet.
-- Item data file (section 4), deck, deal 5 and pack 3, auto-pack on timeout.
-- Belt: shuffled crate line, scan zone timing, SEARCH/WAVE with the slow wifi allowance, claims, weights with variation, random wiggles.
-- X-ray (once per round), tip-offs (once per game), coins (section 7), inspector rotation, two inspectors at 7+ players.
-- Each phone gets only its own crates; the TV and inspector never get contents before a crate opens.
-- Bots for smugglers and inspectors (section 10). A simulator that reports average coins for careful, normal and bold smugglers and for inspectors.
-- Tests: full games at 3, 6 and 10 players, a test that no crate contents reach the TV or another phone early, and drop-outs.
-Run all modes' tests, update the build log and the handoff, commit, and stop.
+We're building Space Customs, the bluffing game. Read docs/HANDOFF.md, docs/BUILD-LOG.md (the Space Customs Phase 1 entry says what the server sends) and docs/SPEC-space-customs.md (the box at the top wins). Open docs/space-customs-characters.html for the art.
+My answers to the three questions: <3 and 4 players; 7 and 8 players; the inspector who is alone>.
+This session is Phase 2 only: the screens and sounds.
+- Put it in server/modes/index.js and client/src/games.jsx. It's game nine and the TV menu is laid out for eight, so give the menu a new layout.
+- TV: checkpoint, belt, gate, crates with names, weights and claim bubbles, wiggles, X-RAY and tip banners, the search, space jail, the reveal, final ranking and awards. Two inspectors from 7 players.
+- Phones: hand, crate slots, SEAL, claim buttons at the gate, TIP. Inspector: the big crate, SEARCH, WAVE, the X-ray for one second, searches left, the latest tip.
+- Draw the space toaster. The hats come from HATS in client/src/total/figures.jsx.
+- Sounds: belt hum, thud, siren, sad trombone, moo.
+Keep it in client/src/customs/. Play a full game in Chrome with bots, fix what you find, run npm test, update the build log and the handoff with a prompt for Phase 3, commit, and stop. Don't push.
 ```
 
 **The UFO game, after playing it:**
@@ -385,7 +391,7 @@ All seven games are built. Last Rocket Out and High Moon get their real test tog
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 550 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 618 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

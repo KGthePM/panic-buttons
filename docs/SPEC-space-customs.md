@@ -37,6 +37,17 @@ Pack: Panic Buttons. Built on the Panic Buttons engine. The board game Sheriff o
 > - **Heavy and blocky is always the anvil,** so an X-ray can clear a crate for certain. Probably fine, as a reward for using it.
 > - **Teams with 3 to 6 players** have one inspector, who can still go easy on their own team.
 >
+> **Settled while building Phase 1 (Dec 26)**
+> - **6 players pack 2 crates each too:** 10 crates, 4 searches, about 10 minutes. With 3 it was 13.
+> - **Contraband is worth more:** laser ducks 6, glowing eggs 8, space cow 10, black hole 14. With the old values careful smugglers won far more often than bold ones.
+> - **Weights are per class, not per item:** light 20 kg, medium 45, heavy 90, up to 10% more or less. With its own weight a cow would sometimes be heavier than moon rocks can be.
+> - **Smaller choices** are in the build log.
+>
+> **Questions for the owner**
+> - **3 and 4 players are short:** 3.5 and 6 minutes. Everybody inspects twice?
+> - **7 and 8 players take 7 to 8 minutes,** just under the goal. 3 crates each instead of 2?
+> - **An odd number (7 or 9):** whoever inspects alone in the last round has all the searches, and earns more than twice as much as each of a pair. Fewer searches for them?
+>
 > **Look**
 > - **The hats come from `HATS` in `client/src/total/figures.jsx`,** by player color. The art file has only five, and not all on the right color.
 >

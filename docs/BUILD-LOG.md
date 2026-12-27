@@ -2,6 +2,59 @@
 
 Newest first.
 
+## 2026-12-26: Space Customs, Phase 1
+
+**Done:** the whole game on the server, with bots, a simulator and tests. No screens, and no game list or dev room has it yet, so no new version number.
+- **The rules:** `server/modes/space-customs.js`, numbers at the top. **Items, weights and coins:** `client/src/customs/items.js`, because the screens need them too.
+- **Not in `server/modes/index.js` yet:** a dev room's Total Panic could draw it and there would be nothing to show. Phase 2 adds it.
+- **To take it out:** those two files, `scripts/sim-space-customs.mjs`, `test/space-customs.test.mjs`, and its name in `package.json`.
+
+**Different from the spec:** 2 crates each with 6 players, contraband worth more, and one weight per class. The reasons are in the box at the top of the spec.
+
+**Chosen on the way**
+- **WAVE is final for that inspector,** but the crate rolls on at its own speed. With two inspectors the other one can still search it.
+- **Two inspectors tap the same crate:** the first tap to reach the server gets it.
+- **SEARCH, then 1 second shut, then open for 2.** Nobody gets the contents before it opens, not even the TV.
+- **Coins for crates that roll through come in the reveal,** or the score would say what was in them.
+- **Coins can't go below 0,** so if somebody can't pay, the station does. The other one always gets the full amount.
+- **The first claim counts.** No claim is fine too.
+- **Packing ends early** when everybody has sealed. If the time runs out, what you had picked stays and the rest is random.
+- **A full deck every round.** 46 cards, a third of them contraband.
+- **An inspector's phone drops:** two crates roll past, then the rest goes through at once. Back before that, they go on.
+- **A smuggler's phone drops:** their crates roll with random claims. Still gone at the next deal, they sit that round out.
+- **Away when it's their turn:** somebody else goes first. If only they are left, the game waits only if they left less than 30 seconds ago.
+- **The inspector leaves for good before the belt starts:** new cards and somebody else, in the same round.
+- **Somebody new** starts with 10 coins and gets a turn as the inspector.
+- **The host's Skip** on the belt lets the rest through.
+- **Ended by the host before the first reveal:** nobody wins, and no points in Total Panic.
+- **Bots** don't search their own team much. They only go by what a person there could see.
+
+**Simulated** (`node scripts/sim-space-customs.mjs [games]`, how good people are is a guess):
+
+| Players | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|
+| Minutes | 3.5 | 6.1 | 9.3 | 10.3 | 7.1 | 7.6 | 11.0 | 12.0 |
+
+- **Inspectors who read faces a bit,** coins in their round, with 6 players: search a lot 12, normal 16, a little 14, never 0. By the clues alone it's 8 to 10. With 3 players 3 to 5.
+- **Smugglers** (1.0 is a fair share of the wins): careful 0.6 to 1.4, bold 0.7 to 1.2, whether the inspectors search a lot or a little. If nobody ever searches, bold wins nearly everything, as it should. Careful is a bit safer with 6, bold a bit better with 8.
+- **An odd number:** with 7 players each of a pair earns 8, whoever is alone in the last round 18. With 9 it's 11 and 26.
+- **18 to 40% of crates roll past with no searches left,** most with 8 players. To watch: is that a boring end of a round?
+
+**Checked:** `npm test`, 618 pass, 32 of them new: full games at 3, 6, 7 and 10 with a check of every message for secrets, coins, pauses, skips, phones that drop, people who leave in every phase, and Total Panic with and without teams.
+
+**Not checked:** real sockets, real phones, real people.
+
+**Next, Phase 2 (screens and sound).** What the server sends:
+- Phases: DEAL (5 s, who's the inspector), PACK (30 s), BELT, REVEAL (3 s + 1.2 s per smuggler), GAME_END. The timer in BELT runs to the next thing on the belt.
+- `room:state`: `rounds`, `inspectors` (one or two ids), `smugglers`, `sealed` (ids), `each` (crates per smuggler), `searches` (left), `xrayUsed`, `tips` (how many), `gate`, `coming` (the next 3 crates), `toCome` (how many in all), `past`, `stopped` (the belt, for a search), `coins` { id: won or lost this round }, `lines` (REVEAL: [{ id, coins, crates: [{ n, item, claim, fate }] }]), `jail` [{ item, owner, by }], `end` { winners, order, stats, awards: [{ award: smuggler, inspector, wasted or liar, n, ids }] }.
+- A crate: { n, owner, kg, claim, wiggle, at, until, waved, xrayed, search, fate, item }. `wiggle`: ms after `at`, or null. The scan zone is from `at` to `until` (server time). `waved`: ids. `search`: { by, at, opens }. `fate`: passed, caught, wasted or null. `item` is null until it's open.
+- During a pause `at`, `until` and `opens` stand still. They move when the game goes on.
+- `gate` is null before the first crate, and after a search until the next crate.
+- In REVEAL the coins are already paid. To count up on screen, start from the score minus `lines[].coins`.
+- `player:private`: `role` (smuggler, inspector, or null: sits this one out), `hand` (DEAL and PACK), `picks` (places in the hand), `sealed`, `crates` [{ n, item, kg, claim, fate, ahead }] (`ahead`: 0 is at the gate, null is over), `canTip`. Inspectors: `xray` { n, shape } and `tips` [{ n, to }]. Show the shape for a second only, it stays in the message.
+
+What phones send: `player:pack` { cards } with every change and `player:seal` { cards } (places in the hand), `player:claim` { n, item }, `player:tip` { to }, `player:search`, `player:wave` and `player:xray` { n }. Hide the buttons at `until`: a tap that arrives up to 0.4 s later still counts.
+
 ## 2026-12-26: This UFO Will Blow, Phase 6
 
 **Done:** the hosts, in 0.20.0. All 58 lines are in, the owner cut none. That was the last phase.
