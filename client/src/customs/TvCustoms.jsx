@@ -204,7 +204,8 @@ function Claim({ st, gate }) {
   const { by } = gate.search ?? {};
   if (gate.fate === 'caught' || gate.fate === 'wasted') {
     const item = itemOf(gate.item);
-    return <div className={`cu-says ${gate.fate}`}><small>{gate.fate === 'caught' ? `Busted! ${shortName(st, by)} gets ${coinWord(item.coins)}` : `Oops! ${shortName(st, by)} pays ${shortName(st, gate.owner)}`}</small><strong>{item.name}</strong></div>;
+    const what = gate.fate === 'caught' ? `Busted! ${shortName(st, by)} gets ${coinWord(item.coins)}` : `Oops! ${shortName(st, by)} pays ${shortName(st, gate.owner)}`;
+    return <div className={`cu-says ${gate.fate}`}><small style={{ fontSize: fit(what, 36, 660), whiteSpace: 'nowrap' }}>{what}</small><strong>{item.name}</strong></div>;
   }
   if (by) return <div className="cu-says search"><small>{nameIn(st, by)} says</small><strong>Search it!</strong></div>;
   if (!gate.claim) return <div className="cu-says wait"><small>What’s in the crate,</small><strong style={{ fontSize: fit(`${nameIn(st, gate.owner)}?`, 80, 560) }}>{nameIn(st, gate.owner)}?</strong></div>;

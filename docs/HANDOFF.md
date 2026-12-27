@@ -15,7 +15,7 @@ Updated Dec 27, 2026. Start here in a new chat. Update this file at the end of e
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
-| **Space Customs** (bluffing) | **Phase 2 done Dec 27: playable,** in the list for everybody (0.21.0). Next: Phase 3, polish | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
+| **Space Customs** (bluffing) | **Phases 1 to 3 done Dec 27** (0.21.1). **Waits for people to play it,** then hosts (Phase 4) | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -32,7 +32,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: people play it.**
 5. **The UFO game** (below): all six phases built Dec 26. **Next: people play it.**
-6. **Space Customs** (below): Phases 1 and 2 are built. **Next: Phase 3,** or play it first.
+6. **Space Customs** (below): Phases 1 to 3 are built. **Next: people play it,** then hosts.
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -139,7 +139,7 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] **The clock:** 90 at the start, 40 more for rounds 2 and 3, 55 for the flight. Where do people blow up, and with how many seconds do they get home? The ⏱ lines say it.
 
 ### Space Customs: the next game
-**The owner's spec, reviewed Dec 26. Phases 1 and 2 are built: it's playable, with bots too.** Everybody smuggles crates past a robot inspector, and everybody gets a turn as the inspector. The pack's first bluffing game: the others are about reflexes or working together. The owner thinks it could take a top spot.
+**The owner's spec, reviewed Dec 26. Phases 1 to 3 are built: it's playable, with bots too.** A game night checklist is in the build log. Everybody smuggles crates past a robot inspector, and everybody gets a turn as the inspector. The pack's first bluffing game: the others are about reflexes or working together. The owner thinks it could take a top spot.
 - **Agreed Dec 26:** a catch pays full value and unused searches pay nothing, 5 seconds per crate, a space toaster, and contraband in every hand.
 - **Agreed Dec 27:** one inspector for every three players, all at one gate (the owner's idea), 3 players inspect twice, and a short last round for whoever is alone (7 players). The table is in the box at the top of the spec.
 - **The code:** `server/modes/space-customs.js` and `client/src/customs/`. Items and coins are in `items.js` there.
@@ -180,15 +180,9 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
-**Space Customs, Phase 3 (polish):**
+**Space Customs, after playing it:**
 ```
-We're building Space Customs, the bluffing game. Read docs/HANDOFF.md, docs/BUILD-LOG.md (the two Space Customs entries) and docs/SPEC-space-customs.md (the box at the top wins).
-We played it with <number> people and it went like this: <feedback, or: not played yet>.
-This session is Phase 3 only: polish, no new features.
-- Play it in Chrome with 3, 6 and 10 players, and with Team Panic. Check that names, weights and claims read well from the couch.
-- Check a phone that drops and comes back, as a smuggler and as the inspector.
-- Tune coins, the belt and the deck if the feedback asks for it.
-Fix what you find, run npm test, update the build log (with a short game night checklist) and the handoff, commit, and stop. Don't push.
+Read docs/HANDOFF.md, docs/SPEC-space-customs.md (the box at the top wins) and docs/BUILD-LOG.md. We played Space Customs with <number> people and it went like this: <feedback>. Suggest what to tune, and whether it's time for the hosts (Phase 4, docs/GAME-HOSTS.md: script first, then an audition), and stop so I can choose.
 ```
 
 **The UFO game, after playing it:**

@@ -9,13 +9,21 @@ export const REVEAL = { all: 3_000, line: 1_200 };
 export const howToSmuggle = (st) => [
   { b: 'Pack your crates in secret.', t: 'Contraband pays best.' },
   { b: 'At the gate, say what’s in it.', t: 'Lying is fine.' },
-  { b: 'Caught? You pay.', t: 'Searched for nothing? They pay.' },
+  { b: 'Caught? You pay.', t: 'Innocent? They pay.' },
   { b: st.players.filter((p) => p.connected).length <= 3 ? 'Everybody inspects twice.' : 'Everybody inspects once.', t: 'Most coins wins.' },
 ];
 export const customsTitle = (st) => (st.rounds ? `${st.round} of ${st.rounds}` : 'the end');
 export const coinWord = (n) => `${n} ${Math.abs(n) === 1 ? 'coin' : 'coins'}`;
 // For crates and name tags: a long name in small type is no use from the couch.
-export const shortName = (st, id) => { const name = nameIn(st, id); return name.length > 10 ? `${name.slice(0, 9).trimEnd()}…` : name; };
+// W and M are wide, so they count for more.
+export const cutName = (name, most = 10) => {
+  const size = (text) => text.length + 0.5 * (text.match(/[mw@]/gi)?.length ?? 0);
+  if (size(name) <= most) return name;
+  let end = name.length;
+  while (end > 1 && size(name.slice(0, end)) > most - 1) end -= 1;
+  return `${name.slice(0, end).trimEnd()}…`;
+};
+export const shortName = (st, id) => cutName(nameIn(st, id));
 export const namesOf = (st, ids) => listNames(ids.map((id) => nameIn(st, id)));
 export const isAre = (ids) => (ids.length === 1 ? 'is' : 'are');
 
@@ -31,6 +39,10 @@ export function onBelt(st) {
   const past = st.past.slice(-2);
   return [...past.map((c, i) => ({ c, i: i - past.length })), ...(st.gate ? [{ c: st.gate, i: 0 }] : []), ...st.coming.map((c, i) => ({ c, i: i + 1 }))];
 }
+
+// Who a tip can be about: somebody else with a crate that isn't at the gate yet.
+export const tippable = (st, id) => st.smugglers.filter((q) => q !== id && st.players.some((p) => p.id === q)
+  && [...st.past, ...(st.gate ? [st.gate] : [])].filter((c) => c.owner === q).length < st.each);
 
 // What weighs about this much. Contraband last.
 export const couldBe = (kg) => ITEMS.filter((i) => i.weight === classOf(kg)).sort((a, b) => b.legal - a.legal);

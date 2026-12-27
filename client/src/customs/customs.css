@@ -116,7 +116,7 @@
 .cu-was { width: 132px; padding: 8px 4px 6px; border-radius: 16px; border: 5px solid #161310; background: #CFC3F5; color: #161310; text-align: center; }
 .cu-was.hot { background: #FFB3BD; }
 .cu-was .cu-item { display: block; width: 84px; height: 66px; margin: 0 auto; }
-.cu-was small { font-size: 24px; line-height: 1.1; }
+.cu-was small { font-size: 23px; line-height: 1.1; }
 .cu-was.caught { background: repeating-linear-gradient(90deg, #9AA7D8 0 7px, #FFB3BD 7px 33px); }
 .cu-was.caught small { display: block; background: #161310; color: #FFFDF5; border-radius: 8px; }
 .cu-reveal.two li { gap: 12px; padding: 0 16px 0 10px; }
@@ -130,7 +130,7 @@
 /* the end */
 .cu-end { padding: 30px 60px; display: flex; flex-direction: column; gap: 24px; }
 .cu-end h1 { font: 400 140px/1 var(--display); color: var(--sun); text-align: center; }
-.cu-end-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 560px 1fr 480px; gap: 48px; }
+.cu-end-cols { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 560px 1fr 480px; gap: 48px; }
 .cu-end-who { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
 .cu-end-who > div { flex: 1; min-height: 0; display: flex; justify-content: center; }
 .cu-end-who .cu-pic { height: 100%; min-width: 0; flex: 0 1 280px; }
@@ -139,7 +139,7 @@
 .cu-cell div { min-height: 170px; padding: 14px 10px; display: flex; flex-wrap: wrap; gap: 8px; align-content: center; justify-content: center; }
 .cu-cell .cu-item { width: 70px; height: 62px; }
 .cu-cell p { align-self: center; font-size: 30px; background: #1A1036; padding: 4px 12px; }
-.cu-end ol { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.cu-end ol { min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .cu-end ol li { flex: 0 1 88px; min-height: 0; display: flex; align-items: center; gap: 18px; padding: 0 14px 0 24px; border-radius: 22px; background: #161310; color: var(--pc); font-size: 44px; }
 .cu-end ol i { font: 400 40px/1 var(--display); color: #FFFDF5; width: 50px; }
 .cu-end ol span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -151,8 +151,8 @@
 .cu-end ul small { font-size: 28px; line-height: 1.2; color: #CFC3F5; }
 .cu-end ul b { font-family: var(--display); font-weight: 400; line-height: 1.1; }
 .cu-end ul span { font-size: 28px; line-height: 1.2; }
-.cu-lobby { width: 100%; margin-top: 26px; }
-.lobby:has(.cu-lobby) .lobby-game h1 { font-size: 66px; }
+.cu-lobby { width: 100%; margin-top: 14px; }
+.lobby:has(.cu-lobby) .lobby-game h1 { font-size: 50px; white-space: nowrap; }
 .lobby:has(.cu-lobby) .lobby-side ol { gap: 14px; font-size: 31px; }
 
 /* ---------- phone ---------- */
@@ -184,6 +184,7 @@
 
 .cu-pack, .cu-belt-p, .cu-claim, .cu-tips, .cu-gate { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
 .cu-pack h1 { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; }
+.cu-pack h1 span { min-width: 0; overflow-wrap: anywhere; }
 .cu-pack h1 b { font-weight: 400; font-size: 44px; color: var(--sun); }
 .cu-pack h1 b.late { color: var(--hot); }
 .cu-pack ul { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -227,9 +228,9 @@
 .cu-tips > div { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
 .cu-tips > div button { min-height: 66px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 4px solid #161310; border-radius: 18px; background: var(--pc); color: #161310; font-weight: 700; font-size: 20px; overflow: hidden; }
 
-.cu-info { flex: none; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 18px; }
-.cu-info .cu-dots { gap: 6px; }
-.cu-info .cu-dots i { width: 20px; height: 20px; border-width: 3px; }
+.cu-info { flex: none; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.cu-info .cu-dots { gap: 5px; } /* up to six searches */
+.cu-info .cu-dots i { width: 17px; height: 17px; border-width: 3px; }
 .cu-tip { flex: none; min-height: 40px; display: grid; place-items: center; border-radius: 14px; font-weight: 700; text-align: center; }
 .cu-tip.on { background: #CFC3F5; color: #161310; }
 .cu-tip.now { background: var(--sun); color: #161310; font-size: 20px; }
@@ -264,7 +265,7 @@
 .cu .stat { background: #0004; gap: 2px; padding: 10px; }
 .cu .stat .dim { color: #CFC3F5; font-size: 16px; }
 
-@media (max-height: 640px) {
+@media (max-height: 700px) {
   .phone.cu { gap: 6px; }
   .phone.cu h1 { font-size: 26px; }
   .phone.cu .cu-still h1 { font-size: 34px; }
@@ -273,11 +274,23 @@
   .cu-big.search { min-height: 64px; font-size: 32px; }
   .cu-foot-p { min-height: 60px; }
   .cu-tip { min-height: 28px; }
-  .cu-pack li .cu-item { width: 48px; height: 40px; }
-  .cu-pack li small { font-size: 14px; white-space: nowrap; }
+  .cu-info { font-size: 15px; }
+  .cu-info .cu-dots { gap: 3px; }
+  .cu-info .cu-dots i { width: 14px; height: 14px; }
+  .cu-pack li button { gap: 7px; padding: 0 8px; }
+  .cu-pack li .cu-item { width: 42px; height: 36px; }
+  .cu-pack li span b { font-size: 17px; line-height: 1; }
+  .cu-pack li small { font-size: 13px; white-space: nowrap; }
+  .cu-pack li i { width: 28px; height: 28px; }
+  .cu-owner { padding: 1px; border-width: 4px; }
+  .cu-crate > p { padding: 3px 10px; }
   .cu-crate { padding: 6px; gap: 4px; }
-  .phone.cu .cu-heard { font-size: 21px; }
-  .cu-weigh strong { font-size: 28px; }
+  .phone.cu .cu-heard { font-size: 18px; white-space: nowrap; }
+  .cu-weigh { padding: 3px 4px; }
+  .cu-weigh strong { font-size: 24px; margin-right: 6px; }
+  .cu-weigh > small { font-size: 13px; }
+  .cu-weigh > div { margin-top: 2px; }
+  .cu-weigh figure { padding: 2px 1px; }
   .cu-weigh .cu-item { width: 34px; height: 28px; }
   .cu-weigh figcaption { font-size: 12px; }
   .cu-claims .cu-item { width: 36px; height: 30px; }

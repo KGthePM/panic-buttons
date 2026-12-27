@@ -4,6 +4,7 @@
 import { HATS } from '../total/figures.jsx';
 import { fit } from '../words.js';
 import { itemOf } from './items.js';
+import { cutName } from './customs-ui.js';
 
 export const INK = '#161310';
 const CREAM = '#FFFDF5';
@@ -55,6 +56,7 @@ export const SmugglerPic = ({ color, seat, pose, className = '' }) => <svg class
 // Feet at 0,0, about 205 tall. The gate is to his right.
 // mood: idle, xray, caught or wasted. The visor is in the inspector's color.
 export function Beep({ color = '#6CF5B0', name = '', mood = 'idle', waved = false }) {
+  const tag = cutName(name || 'BEEP', 7); // small, so only the start of a long name
   const visor = mood === 'wasted' ? '#FF5D73' : color;
   const light = { caught: '#FF3B4E', wasted: '#8A8AA0', xray: '#6CF5B0' }[mood] ?? (waved ? '#6CF5B0' : '#FFD25A');
   const arm = (d) => <><path d={d} strokeWidth="19" fill="none" /><path d={d} stroke="#7B88C4" strokeWidth="9" fill="none" /></>;
@@ -66,8 +68,8 @@ export function Beep({ color = '#6CF5B0', name = '', mood = 'idle', waved = fals
         {mood === 'xray' && <path className="cu-beam" d="M58 -98 L250 -150 V10 Z" fill="#6CF5B0" fillOpacity=".4" stroke="none" />}
         <path d="M-36 -106 H36 L30 -14 H-30 Z" fill="#7B88C4" />
         <path d="M-24 -30 H24 M-22 -40 H22" strokeWidth="4" />
-        <rect x="-31" y="-90" width="62" height="28" rx="5" fill={CREAM} strokeWidth="4" />
-        <text className="cu-tag" y="-69" textAnchor="middle" fontSize={fit(name || 'BEEP', 21, 54)}>{name || 'BEEP'}</text>
+        <rect x="-35" y="-91" width="70" height="30" rx="5" fill={CREAM} strokeWidth="4" />
+        <text className="cu-tag" y="-69" textAnchor="middle" fontSize={fit(tag, 22, 66)}>{tag}</text>
         {mood === 'xray' ? <>{arm('M36 -92 L52 -96')}<rect x="48" y="-112" width="22" height="28" rx="5" fill="#C9D3D6" /></>
           : mood === 'caught' ? <>{arm('M36 -92 L56 -136')}<g transform="rotate(12 62 -152)"><rect x="46" y="-168" width="34" height="26" rx="3" fill="#FF5D73" strokeWidth="4" /><path d="M54 -159 H72 M54 -151 H66" stroke={CREAM} strokeWidth="4" /></g></>
             : arm('M36 -92 L50 -56')}

@@ -2,6 +2,33 @@
 
 Newest first.
 
+## 2026-12-27: Space Customs, Phase 3 (0.21.1)
+
+**Done:** polish and a self-playtest. No new features, no rules or numbers changed.
+
+**Fixed**
+- **The final ranking with 10 players** ran off the bottom of the TV.
+- **Small phones:** the pictures of what a crate could be were cut off for the inspector when there was a tip, and long item names while packing. The small layout now starts at 700 px high, not 640.
+- **The inspector's top row** fits six searches.
+- **Long names:** W and M count as wide (`cutName`), and an inspector's badge shows only the start of the name, bigger. "Busted!" stays on one line.
+- **Tips:** the list only has people with a crate still to come (`tippable`).
+- **The lobby** is shorter, so Lily's caption doesn't cover the game's icon with 10 players.
+
+**Left alone:** coins, belt and deck. In the simulator careful and bold smugglers win about equally often, a wasted search costs 3 of about 50 to 75 winning coins, and only never searching makes bold win everything.
+
+**Checked:** `npm test`. In Chrome, whole games at real speed with phones that only go by their own screen: 3 players, 6 in Team Panic, and 10 (6 phones and 4 bots) again after the fixes. Phones from 320x568 up. Dropped and came back: a smuggler while packing, at the belt and in the reveal; an inspector at the deal, at the belt, and for so long that the next round had started. No errors in any tab. A game took 5 minutes with 6 and 8 with 10. With 3 also 5, but one was away for a round; the simulator says 7.
+
+**Not checked:** sounds by ear, real phones, real people.
+
+**Ready for game night**
+- [ ] Restart the server, so it has 0.21.1 (the footer says so).
+- [ ] TV sound on: the siren, the trombone and the moo do half the work.
+- [ ] Say it once before you start: "Say out loud what's in your crate. You may lie." The game is in the talking.
+- [ ] 5 or 6 people is a good first group. With 3 everybody inspects twice.
+- [ ] Phones out of sight of the inspector: they show what's really in the crate.
+- [ ] Somebody's phone falls asleep: open it again, they keep their crates and their coins.
+- [ ] Afterwards: the questions under Space Customs in the handoff. The ⏱ lines in the server's log have every round.
+
 ## 2026-12-27: Space Customs, Phase 2 (0.21.0)
 
 **Done:** the screens and sounds. The game is in the list for everybody, and bots can play.

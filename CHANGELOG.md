@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.21.1 (2026-12-27)
+- **Space Customs, polished.** With 10 players everybody fits on the final ranking, and long names are easier to read on the TV.
+- **On small phones** the inspector sees everything a crate could be, also with a tip on screen, and nothing is cut off while you pack.
+- **A tip** can only be about somebody who still has a crate to come.
+
 ## 0.21.0 (2026-12-27)
 - **A new game: Space Customs,** for 3 to 10 players, and the first one about lying. Pack your crates in secret: boring socks, or a space cow that pays five times as much. At the gate you say out loud what's in there. It doesn't have to be true.
 - **Everybody gets to be the inspector,** with a few searches, one X-ray and an anonymous tip or two. Catch somebody and you get the coins. Open a crate of socks and you pay.

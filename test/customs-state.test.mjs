@@ -1,7 +1,7 @@
 // What the screens of Space Customs work out themselves.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CRATE_MS, REVEAL, beltAt, coinsShown, couldBe, lineText, lineTimes, linesShown, onBelt, placeOf, shortName } from '../client/src/customs/customs-ui.js';
+import { CRATE_MS, REVEAL, beltAt, coinsShown, couldBe, lineText, lineTimes, linesShown, onBelt, placeOf, shortName, tippable, cutName } from '../client/src/customs/customs-ui.js';
 import { ITEMS, WEIGHTS } from '../client/src/customs/items.js';
 import { MS } from '../server/modes/space-customs.js';
 
@@ -32,9 +32,15 @@ test('the reveal: line by line, and the score never says it first', () => {
   assert.equal(coinsShown(st, { id: 'c', score: 9 }, 0), 9, 'an inspector');
   assert.deepEqual(lines.map((l) => lineText(l).pose), ['away', 'busted']);
 });
+test('a tip is only about somebody with a crate still to come', () => {
+  const st = { each: 2, players: ['a', 'b', 'c', 'd'].map((id) => ({ id })), smugglers: ['a', 'b', 'c', 'd', 'left'], past: [{ owner: 'b' }, { owner: 'c' }], gate: { owner: 'b' } };
+  assert.deepEqual(tippable(st, 'a'), ['c', 'd']);
+  assert.deepEqual(tippable({ ...st, gate: null }, 'a'), ['b', 'c', 'd']);
+});
 test('small things: weights, places and long names', () => {
   for (const kg of Object.values(WEIGHTS)) assert.ok(couldBe(kg).some((i) => i.legal) && couldBe(kg).some((i) => !i.legal));
   assert.equal(Object.values(WEIGHTS).flatMap(couldBe).length, ITEMS.length);
   assert.deepEqual(['a', 'b', 'c', 'd', 'x'].map((id) => placeOf({ end: { order: [['a', 'b'], ['c'], ['d']] } }, id)), [1, 1, 3, 4, null]);
   assert.equal(shortName({ players: [{ id: 'a', name: 'Anastasia-Maria' }] }, 'a'), 'Anastasia…');
+  assert.deepEqual(['Christina', 'Maximiliano', 'Wwwwwwwwwwww'].map((n) => cutName(n)), ['Christina', 'Maximili…', 'Wwwwww…']);
 });

@@ -11,7 +11,7 @@ import { TeamBadge, endTitle, isMate } from '../teams/teams.jsx';
 import { fit, nameIn, signed } from '../words.js';
 import { ITEMS, classOf, itemOf } from './items.js';
 import { BeepPic, ItemPic, ShapePic, SmugglerPic } from './art.jsx';
-import { FATES, beltAt, coinWord, couldBe, isAre, namesOf, placeOf, shortName, winTitle } from './customs-ui.js';
+import { FATES, beltAt, coinWord, couldBe, isAre, namesOf, placeOf, shortName, tippable, winTitle } from './customs-ui.js';
 import { playCoins, playScan, playSiren, playStamp, playTip, playTrombone, playWave, playWin, playYours } from './customsSounds.js';
 
 const send = (what, payload) => { if (socket.connected) socket.emit(`player:${what}`, payload); };
@@ -109,14 +109,14 @@ function MyCrates({ st, priv }) {
   }, [mine?.n, gate?.fate]);
   if (mine && (gate.search || now < gate.until)) return <AtTheGate st={st} gate={gate} mine={mine} id={priv.playerId} />;
   const left = priv.crates.filter((c) => c.ahead !== null).length;
-  if (tipping && priv.canTip) return <Tip st={st} id={priv.playerId} onClose={() => setTipping(false)} />;
+  if (tipping && priv.canTip && tippable(st, priv.playerId).length) return <Tip st={st} id={priv.playerId} onClose={() => setTipping(false)} />;
   return (
     <div className="cu-belt-p">
       <h1>{left ? 'Your crates' : 'All yours are past the gate'}</h1>
       <ul>{[...priv.crates].sort((a, b) => a.n - b.n).map((c) => (
         <li key={c.n} className={`${c.ahead === null ? `done ${c.fate}` : c.ahead <= 1 ? 'next' : ''}`}><ItemPic id={c.item} /><span><b>{itemOf(c.item).name}</b><small>{c.ahead === null ? FATES[c.fate] ?? 'Through' : c.ahead <= 1 ? 'Up next. Get your story straight!' : `${c.ahead - 1} before it`}</small></span></li>
       ))}</ul>
-      <footer className="cu-foot-p">{priv.canTip ? <button type="button" className="cu-big tip" disabled={!st.toCome} onClick={tap(() => setTipping(true))}>Tip off the inspector<small>Once a game. Nobody knows it was you</small></button> : <p>You’ve used your tip. Shout instead.</p>}</footer>
+      <footer className="cu-foot-p">{priv.canTip ? <button type="button" className="cu-big tip" disabled={!tippable(st, priv.playerId).length} onClick={tap(() => setTipping(true))}>Tip off the inspector<small>Once a game. Nobody knows it was you</small></button> : <p>You’ve used your tip. Shout instead.</p>}</footer>
     </div>
   );
 }
@@ -149,12 +149,12 @@ function useBar(st) {
 }
 
 function Tip({ st, id, onClose }) {
-  const all = st.smugglers.filter((q) => q !== id && playerIn(st, q));
+  const all = tippable(st, id);
   const list = [...all.filter((q) => !isMate(st, id, q)), ...all.filter((q) => isMate(st, id, q))];
   return (
     <div className="cu-tips">
       <h1>Check whose next crate?</h1>
-      <div>{list.map((q) => <button key={q} type="button" style={{ '--pc': colorOf(st, q) }} onClick={tap(() => { playTip(0.7); send('tip', { to: q }); onClose(); })}><TeamBadge st={st} id={q} />{nameIn(st, q)}</button>)}</div>
+      <div>{list.map((q) => <button key={q} type="button" style={{ '--pc': colorOf(st, q) }} onClick={tap(() => { playTip(0.7); send('tip', { to: q }); onClose(); })}><TeamBadge st={st} id={q} />{shortName(st, q)}</button>)}</div>
       <footer className="cu-foot-p"><button type="button" className="cu-big plain" onClick={onClose}>Never mind</button></footer>
     </div>
   );
