@@ -13,6 +13,20 @@ export const LEVELS = {
 };
 export const levelOf = (settings) => LEVELS[settings?.difficulty] ?? LEVELS.captain;
 
+// ---------- the opening ----------
+// Somebody presses the button. From the start of the phase: a hand comes creeping, and
+// then it's down. The server uses ms too.
+export const PRESS = { ms: 8_000, reach: 1_500, down: 3_900 };
+// Which part of it is on: 0 everybody looks, 1 the hand, 2 it's pressed.
+export function pressStage(st, now) {
+  const t = PRESS.ms - (st.timer.paused ? st.timer.remainingMs ?? 0 : (st.timer.endsAt ?? now) - now);
+  return t >= PRESS.down ? 2 : t >= PRESS.reach ? 1 : 0;
+}
+
+// ---------- how bad it is ----------
+// The less time is left, the more the ship falls apart: 0 is fine, 3 is the last seconds.
+export const dangerOf = (ms) => (ms <= HOT_MS ? 3 : ms <= 30_000 ? 2 : ms <= 50_000 ? 1 : 0);
+
 // ---------- the store's part ----------
 export const NO_UFO = { fx: [], seq: 0 };
 export function onSnapshot(s, st) {

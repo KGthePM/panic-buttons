@@ -12,7 +12,7 @@
 // - A rocket whose phone is gone flies along with the others. Holes and cannons only go to
 //   people who are here. Somebody who drops out or comes back needs no code of their own.
 // - After the last gap everybody has the red button: press on the 1, all together.
-import { SILENT, isHere, isOn, pay, tell } from './ufo-shared.js';
+import { SILENT, count, isHere, isOn, pay, tell } from './ufo-shared.js';
 import { levelOf } from '../../client/src/ufo/ufo-state.js';
 import { BEAT_MS, GLOW, HOLD_HOLE, HOLES, SHIP, SPEED, WINDOW, colX, gunAt, shipAt, sideX, swing } from '../../client/src/ufo/fly-state.js';
 
@@ -179,7 +179,7 @@ export function fire(room, id, { at } = {}) {
   if (i < 0 || room.timer.paused || holeOf(rd, id) || rd.t - (rd.fired.get(id) ?? -RELOAD) < RELOAD) return SILENT;
   rd.fired.set(id, rd.t);
   const a = (swing(when(rd, at) - SEEN, i) * Math.PI) / 180;
-  rd.shots.push({ n: ++rd.seq, ...gunAt(rd.y, i), vx: Math.cos(a) * SHOT, vy: Math.sin(a) * SHOT });
+  rd.shots.push({ n: ++rd.seq, by: id, ...gunAt(rd.y, i), vx: Math.cos(a) * SHOT, vy: Math.sin(a) * SHOT });
   rd.log.shots += 1;
   tell(room, 'shot', { by: id });
   return SILENT;
@@ -276,7 +276,7 @@ function shoot(room, dt) {
       if (!g) continue;
       rd.glows = rd.glows.filter((q) => q !== g);
       rd.log.smashed += 1;
-      tell(room, 'smash', { x: Math.round(colX(g.at, rd.far)), y: g.y });
+      tell(room, 'smash', { by: b.by, x: Math.round(colX(g.at, rd.far)), y: g.y });
       return false;
     }
     b.x += b.vx * s;
@@ -343,6 +343,7 @@ function landing(room) {
   rd.log.off.push(off.filter((o) => o !== undefined).map((o) => o).join(' '));
   if (off.every((o) => o !== undefined && Math.abs(o) <= WINDOW)) { land.open = 'straight'; return true; }
   land.tries += 1;
+  for (const id of on) if (land.presses.get(id) < -WINDOW) count(room, id, 'early');
   pay(room, MISS.cost);
   // Too early is worth a joke, too late is just late.
   tell(room, 'missed', { cost: MISS.cost, early: off.some((o) => o < -WINDOW) });

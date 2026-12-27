@@ -3,6 +3,7 @@ import { test, mock, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { Room } from '../server/engine/Room.js';
 import { modes } from '../server/modes/index.js';
+import { PRESS, pressStage } from '../client/src/ufo/ufo-state.js';
 import { AWAY, CLOCK, COST, FLY_MS, FUSE, MOST_WAITING, OVEN, TICK, VENT, VENT_BONUS, WORKS, botSkill, machinesFor, needFor, recipesFor, ufoMode, ventersFor } from '../server/modes/ufo.js';
 
 const usual = { ...botSkill };
@@ -66,10 +67,8 @@ function check(t) {
   assert.ok(!(t.room.roundData.vent && parts.some((p) => p.bomb)), 'never a vent with a bomb out');
 }
 
-test('it is only in dev rooms for now', () => {
+test('it is in the pack: any room can pick it', () => {
   const room = new Room({ io: { sockets: { sockets: new Map() }, to: () => ({ emit() {} }) }, modes, roomCode: 'TEST', seed: 1 });
-  assert.ok(room.pickMode('ufo').error);
-  room.dev = true;
   assert.ok(!room.pickMode('ufo').error);
 });
 
@@ -89,9 +88,43 @@ test('machines, repairs and recipes by the number of players', () => {
   assert.deepEqual([3, 4, 5, 10].map(ventersFor), [2, 2, 3, 3]);
 });
 
+test('somebody presses the button, and then it begins', () => {
+  const who = new Set();
+  for (let seed = 1; seed <= 25; seed++) {
+    const t = make(4, { seed });
+    t.room.startGame();
+    assert.equal(t.room.phase, 'PRESS');
+    assert.ok(t.ids.includes(pub(t).presser));
+    who.add(t.ids.indexOf(pub(t).presser));
+    assert.equal(pub(t).stats, null, 'the awards are for the end');
+    assert.equal(pressStage(pub(t), now()), 0);
+    tick(PRESS.reach);
+    assert.equal(pressStage(pub(t), now()), 1);
+    t.room.pauseTimer();
+    tick(5_000);
+    assert.equal(pressStage(pub(t), now()), 1, 'a pause holds the hand still');
+    t.room.resumeTimer();
+    tick(PRESS.down - PRESS.reach);
+    assert.equal(pressStage(pub(t), now()), 2);
+    until(t.room, 'REST');
+    assert.equal(pub(t).presser, null);
+    t.room.destroy();
+  }
+  assert.equal(who.size, 4, 'it can be anybody');
+});
+test('whoever was going to press it leaves: then it is somebody else', () => {
+  const t = make(4);
+  t.room.startGame();
+  const was = pub(t).presser;
+  t.room.removePlayer(was);
+  assert.equal(t.room.phase, 'PRESS');
+  assert.ok(pub(t).presser !== was && t.ids.includes(pub(t).presser));
+});
+
 test('the rest shows your machine, then the clock starts', () => {
   const t = make(4);
   t.room.startGame();
+  until(t.room, 'REST');
   assert.equal(t.room.phase, 'REST');
   assert.equal(new Set(pub(t).units.map((u) => u.by)).size, 4);
   until(t.room, 'REPAIR');

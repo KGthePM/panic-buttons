@@ -2,6 +2,28 @@
 
 Newest first.
 
+## 2026-12-26: This UFO Will Blow, Phase 5
+
+**Done:** the real screens and sounds. The game is in the list for everybody, as the eighth, in 0.19.0. It has no hosts yet.
+- **The opening** (`PRESS`, 8 seconds, before the first rest): everybody stands around the red button, somebody's arm creeps over, and the alarm goes. The server picks who. Only the TV and phones in this phase and at the end know who it was.
+- **The lobby:** everybody who joins stands in the ship in their pajamas, around the button and its sign.
+- **The ship gets worse as the clock runs down:** at 50, 30 and 15 seconds it shakes more, with cracks, steam and red light (`dangerOf` in `ufo-state.js`).
+- **Six real machines** in round 1 (`machines.jsx`), and new backgrounds and smoke for the flight.
+- **Both endings:** the driveway with a neighbour at the window, and a boom with everybody in a bubble.
+- **Awards:** at most four, and always one for whoever pressed the button. Your own is on your phone too.
+- **Sounds:** the creeping arm, the press, the cow, a groaning ship, the big boom, a pop for each bubble, the stars, and engines you hear while the rockets burn.
+- **Code:** `TvPress.jsx`, `TvEnd.jsx`, `Room.jsx` (shaking and damage) and `machines.jsx` in `client/src/ufo/`.
+
+**Different from the spec:** the red button's award is called "It said DO NOT PRESS". It goes to whoever pressed it in the opening.
+
+**The light that changes, round 3:** its test now plays 40 games instead of 12. Measured over 200 games it works out 83% of the time, before and after this phase. The small sample was just luck.
+
+**Checked:** `npm test`, 582 pass. In Chrome with bots: whole games to the driveway with 3, 6 and 9 players, and booms with 6 and 10. No page errors. Phone screens looked at in one of them.
+
+**Not checked:** any sound by ear, real phones, real people, a pause on the new screens, the sideways landing, the screen when the host ends it, and Cadet and Commander.
+
+**Still wrong:** Lily's welcome at the door says "Seven games". It needs a new recording, which comes with the hosts in Phase 6.
+
 ## 2026-12-26: This UFO Will Blow, Phase 4
 
 **Done:** round 4, fly it home, and the landing. A whole game now plays from the first part to the driveway, or to a boom. Still only in dev rooms, so no new version number.

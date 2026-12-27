@@ -1,5 +1,6 @@
 // This UFO Will Blow, round 4: fly it home (docs/SPEC-ufo.md, sections 6 and 7), on a
 // virtual clock.
+import { awardsOf } from '../client/src/ufo/ufo-ui.js';
 import { test, mock, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { Room } from '../server/engine/Room.js';
@@ -420,8 +421,19 @@ for (const n of [3, 6, 10]) test(`a whole game with ${n}: four rounds, one clock
   t.room.startGame();
   const phases = [];
   until(t, () => { if (phases.at(-1) !== t.room.phase) phases.push(t.room.phase); return t.room.phase === 'GAME_END'; }, 600_000);
-  assert.deepEqual(phases, ['REST', 'REPAIR', 'OVER', 'REST', 'HANDS', 'OVER', 'REST', 'START', 'OVER', 'REST', 'FLY', 'OVER', 'GAME_END']);
+  assert.deepEqual(phases, ['PRESS', 'REST', 'REPAIR', 'OVER', 'REST', 'HANDS', 'OVER', 'REST', 'START', 'OVER', 'REST', 'FLY', 'OVER', 'GAME_END']);
   const st = t.room.publicSnapshot();
   assert.equal(st.outcome, 'home');
   assert.ok(st.stars >= 1 && ufoMode.crew(t.room) === 2 * st.stars);
+  // The awards, from what really happened in all four rounds.
+  const sum = (key) => Object.values(st.stats).reduce((a, s) => a + (s[key] ?? 0), 0);
+  assert.equal(sum('pages'), st.tally.started);
+  assert.equal(sum('shots'), st.tally.smashed);
+  assert.equal(sum('holes'), st.tally.holes);
+  assert.equal(sum('burnt'), st.tally.burnt);
+  assert.equal(sum('ouch'), st.tally.ouch);
+  assert.ok(sum('works') > 0);
+  const list = awardsOf(st);
+  assert.ok(list.length >= 3 && list.length <= 5);
+  assert.equal(list.at(-1).ids[0], st.presser);
 });

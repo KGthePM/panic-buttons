@@ -1,4 +1,6 @@
 // This UFO Will Blow: words shared by the TV and the phones.
+import { listNames, nameIn } from '../words.js';
+
 export const NAMES = { hammer: 'Hammer', oven: 'Oven', drill: 'Drill', paint: 'Paint', engine: 'Engine', airlock: 'Airlock' };
 // In the rest: what your first machine wants from you.
 export const JOBS = {
@@ -19,7 +21,7 @@ export const howToFix = () => [
   { b: 'A bomb? To the airlock, quick!', t: '' },
 ];
 export const ROUNDS = ['The repair line', 'All hands', 'Start the ship', 'Fly it home'];
-export const ufoTitle = (st) => (st.phase === 'GAME_END' ? 'the end' : (ROUNDS[st.round - 1] ?? ROUNDS[0]).toLowerCase());
+export const ufoTitle = (st) => (st.phase === 'GAME_END' ? 'the end' : st.phase === 'PRESS' ? 'do not press' : (ROUNDS[st.round - 1] ?? ROUNDS[0]).toLowerCase());
 
 // ---------- all hands ----------
 // On the machine: what has to happen.
@@ -56,8 +58,34 @@ export function endTitle(st) {
   if (st.outcome === 'boom') return { title: 'Boom!', sub: "Everybody’s fine. They’re floating around in their pajamas." };
   return { title: 'Everybody stop', sub: 'The game was ended early.' };
 }
-export function tallyOf(st) {
-  const t = st.tally;
-  if (!t) return [];
-  return [[t.fixed, 'fixed'], [t.burnt, 'burnt'], [t.out, t.out === 1 ? 'bomb thrown out' : 'bombs thrown out'], [t.floor, 'on the floor'], [t.boom, 'went boom'], [t.jobs ?? 0, t.jobs === 1 ? 'machine job done' : 'machine jobs done'], [t.ouch ?? 0, t.ouch === 1 ? 'hand squashed' : 'hands squashed'], [t.started ?? 0, t.started === 1 ? 'part started' : 'parts started'], [t.wrong ?? 0, 'wrong'], [t.smashed ?? 0, t.smashed === 1 ? 'rock shot' : 'rocks shot'], [t.crashes ?? 0, t.crashes === 1 ? 'crash' : 'crashes'], [t.holes ?? 0, t.holes === 1 ? 'hole closed' : 'holes closed']].filter(([n], i) => !i || n > 0);
+// For the whole crew, and nobody wins. At most five, and only what really happened. The
+// last one is always whoever pressed the button.
+export function awardsOf(st) {
+  const all = Object.entries(st.stats ?? {}).filter(([id]) => st.players.some((p) => p.id === id));
+  const top = (label, key, value, least = 1) => {
+    const best = Math.max(0, ...all.map(([, s]) => s[key] ?? 0));
+    if (best < least) return null;
+    const ids = all.filter(([, s]) => s[key] === best).map(([id]) => id);
+    return { label, ids, who: ids.length > 2 ? `${ids.length} of you` : listNames(ids.map((id) => nameIn(st, id))), value: value(best) };
+  };
+  const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+  const list = [
+    top('Best hands', 'works', (n) => `${n} ${n === 1 ? 'part' : 'parts'} worked on`, 3),
+    top('Likes it well done', 'burnt', (n) => `${n} burnt`),
+    top('Squashed fingers', 'ouch', times),
+    top('Never lets go', 'hold', (ms) => `held the lid for ${Math.round(ms / 1000)} s`, 3_000),
+    top('Best reader', 'pages', (n) => `${n} ${n === 1 ? 'page' : 'pages'} read out`, 2),
+    top('Best shot', 'shots', (n) => `${n} ${n === 1 ? 'rock' : 'rocks'}`, 2),
+    top('Plugged a hole with a thumb', 'holes', times, 2),
+    top('Couldn’t wait', 'early', (n) => `too early, ${times(n)}`),
+  ].filter(Boolean);
+  // Too many: first the ones for somebody who has none yet, and not half the room at once.
+  const has = new Set();
+  const picked = new Set();
+  const take = (ok) => { for (const a of list) if (picked.size < 4 && !picked.has(a) && ok(a)) { picked.add(a); for (const id of a.ids) has.add(id); } };
+  take((a) => a.ids.length < 3 && a.ids.some((id) => !has.has(id)));
+  take((a) => a.ids.length < 3);
+  take(() => true);
+  const presser = st.players.some((p) => p.id === st.presser) ? [{ label: 'It said DO NOT PRESS', ids: [st.presser], who: nameIn(st, st.presser), value: 'pressed it' }] : [];
+  return [...list.filter((a) => picked.has(a)), ...presser];
 }

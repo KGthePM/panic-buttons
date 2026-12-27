@@ -14,7 +14,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
-| **This UFO Will Blow** (co-op) | **Phases 1 to 4 done Dec 26: the whole game plays, in dev rooms only.** Try it with people, then Phase 5 | `SPEC-ufo.md` |
+| **This UFO Will Blow** (co-op) | **Phases 1 to 5 done Dec 26: in the list for everybody (0.19.0), no hosts yet.** Waits for people to play it. Next: Phase 6, the hosts | `SPEC-ufo.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -30,7 +30,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: people play it.**
-5. **The UFO game** (below): Phases 1 to 4 built Dec 26. **Next: play a whole game with people, then Phase 5.**
+5. **The UFO game** (below): Phases 1 to 5 built Dec 26. **Next: Phase 6, the hosts, and play it with people.**
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -77,7 +77,7 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Do people know what to do without an explanation?
 
 ### The UFO game
-**Phases 1 to 4 built Dec 26: all four rounds, the landing, stars and difficulty, in dev rooms only. The spec is `SPEC-ufo.md`, and the owner loves the rounds.** The name is the owner's: This UFO Will Blow.
+**Phases 1 to 5 built Dec 26: the whole game, with its real screens and sounds, in the list for everybody since 0.19.0. The spec is `SPEC-ufo.md`, and the owner loves the rounds.** The name is the owner's: This UFO Will Blow.
 - **In short:** co-op for 3 to 10. Round 1, every phone is a machine and you flick parts to each other until they fit the engine. Round 2, everybody's hand is on the TV: hold the lid while somebody reaches in. Round 3, you read somebody the rule for their part while somebody else reads you yours, with the clues on the TV. Round 4, everybody is a rocket or crew, and you fly the ship home.
 - **A playable mockup** of all four rounds is in the owner's helper files, `ufo/rounds.html`. The owner: "awesome! I love them, teamwork and interactive are great".
 - **Turned down:** charades with a puppet on the TV. No acting things out, and people have to get it in a few seconds.
@@ -88,9 +88,19 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **Hands skip the normal room updates:** they go to the TV only, as `ufo:live`, 20 times a second.
 - **Add or change a rule** for round 3 in `ufo-rules.js`. A test reads the words and checks the answer, so a new kind of sentence needs a line there too (`holds` in `test/ufo-start.test.mjs`).
 - **Balance:** `node scripts/sim-ufo.mjs [games] [difficulty]` plays whole games with bots.
-- **Next:** Phase 5, the real screens and sounds. The prompt is below.
+- **The opening** is its own phase, `PRESS`, before the first rest. The times are in `PRESS` in `ufo-state.js`. A host's `INTRO` can go in front of it.
+- **The end** is `TvEnd.jsx`, awards are `awardsOf` in `ufo-ui.js`, and what they count is in `gameData.stats`. Shaking and damage: `Room.jsx`, the seconds in `dangerOf`.
+- **Lily's welcome still says "Seven games".** The new line, without a number, is part of Phase 6.
+- **Bots are for dev rooms only.** In a normal room it needs 3 people.
+- **Next:** Phase 6, the hosts. The script comes first, and the owner cuts lines before anything is recorded with Pocket TTS.
 
-**To try it:** build, restart the server, then on the TV: crown, "Dev mode", everybody joins, pick it. Bots can fill up, but they play well: leave them out if there are enough people.
+**To try it:** build, restart the server and pick it. To fill up with bots, turn on "Dev mode" first (the crown on the TV). They play well: leave them out if there are enough people.
+
+**To find out about the opening, the end and the sounds**
+- [ ] Is it funny to be the one who pressed it? Is 8 seconds too long the third time?
+- [ ] Do the sounds fit, and are any too loud? Nobody has heard them yet.
+- [ ] Does the shaking make people nervous, or just make it hard to read?
+- [ ] Do people read the awards?
 
 **To find out by playing round 1**
 - [ ] Do people get it without an explanation? Do they yell for each other's machines?
@@ -149,9 +159,9 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
-**The UFO game, Phase 5:**
+**The UFO game, Phase 6:**
 ```
-Phase 5 of This UFO Will Blow. Read docs/HANDOFF.md, docs/SPEC-ufo.md (sections 7, 8 and 10) and docs/BUILD-LOG.md first. Then do Phase 5 only, following its prompt in section 12 of the spec. Playing it went like this: <feedback, or: not tried yet>.
+Phase 6 of This UFO Will Blow: the hosts. Read docs/HANDOFF.md, docs/GAME-HOSTS.md and docs/SPEC-ufo.md (section 10) first. The script is in the owner's helper files, hosts/script-ufo.md. These lines go: <lines, or: all fine>. Record the rest with Pocket TTS, make the audition page, and stop so I can listen and cut. Playing the game went like this: <feedback, or: not tried yet>.
 ```
 
 **Ugga Ugga, after playing it:**

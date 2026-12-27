@@ -9,21 +9,27 @@ import { serverNow } from '../server-clock.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { nameIn } from '../words.js';
-import { H, W, clockText, flight, machinesOf, stations } from './ufo-state.js';
-import { NAMES, bubble, endTitle, tallyOf } from './ufo-ui.js';
+import { H, W, flight, machinesOf, stations } from './ufo-state.js';
+import { bubble, endTitle } from './ufo-ui.js';
 import { Cow, INK, Icon, LINE, Lump, Needs, Part, Person, T } from './art.jsx';
+import { Machine } from './machines.jsx';
 import { Banner, Clock, Lamps, useBangs } from './TvHud.jsx';
 import { Ship } from './Ship.jsx';
+import { Alert, Room, useDanger } from './Room.jsx';
+import TvPress from './TvPress.jsx';
+import { Boom, Home, Stopped } from './TvEnd.jsx';
 import TvHands, { HandsRest, Snake } from './TvHands.jsx';
 import TvStart, { StartRest } from './TvStart.jsx';
-import TvFly, { FlyRest, Home } from './TvFly.jsx';
-import { playBoom, playRuns } from './ufoSounds.js';
+import TvFly, { FlyRest } from './TvFly.jsx';
+import { playRuns } from './ufoSounds.js';
 
 const BUBBLE_MS = 1_500;
 
 export default function TvUfo({ st }) {
-  if (['OVER', 'GAME_END'].includes(st.phase) && st.outcome === 'home') return <Home st={st} />;
-  if (st.phase === 'GAME_END' || (st.phase === 'OVER' && st.outcome === 'boom')) return <End st={st} />;
+  if (st.phase === 'PRESS') return <TvPress st={st} />;
+  if (['OVER', 'GAME_END'].includes(st.phase) && st.outcome === 'home') return <Home key={st.phase} st={st} />;
+  if (['OVER', 'GAME_END'].includes(st.phase) && st.outcome === 'boom') return <Boom key={st.phase} st={st} />;
+  if (st.phase === 'GAME_END') return <Stopped st={st} />;
   if (st.phase === 'HANDS') return <TvHands st={st} />;
   if (st.phase === 'START') return <TvStart st={st} />;
   if (st.phase === 'FLY') return <TvFly st={st} />;
@@ -46,13 +52,10 @@ function Machines({ st, spots, fx }) {
   const now = useServerTime(fx.map((e) => e.at + 450));
   return places(st, spots).map((u) => {
     const busy = fx.some((e) => ['worked', 'fixed', 'out'].includes(e.what) && e.by === u.by && u.kinds.includes(e.kind ?? { fixed: 'engine', out: 'airlock' }[e.what]) && now - e.at < 450);
-    const two = u.kinds.length > 1;
     return (
       <g key={u.u} className="uf-machine" style={{ transform: `translate(${u.x}px, 440px) scale(${u.size})` }}>
         <g className={busy ? 'uf-busy' : ''}>
-          <rect x="-122" y="-130" width="244" height="262" rx="34" fill="#2B2B45" stroke={INK} strokeWidth="14" />
-          {u.kinds.map((k, i) => <g key={k} transform={`translate(${two ? (i ? 58 : -58) : 0} -30) scale(${two ? 1.25 : 1.85})`}><Icon kind={k} /></g>)}
-          {u.kinds.map((k, i) => <T key={k} x={two ? (i ? 58 : -58) : 0} y={98} size={two ? 32 : 46} width={two ? 108 : 210}>{NAMES[k]}</T>)}
+          <Machine kinds={u.kinds} busy={busy} />
         </g>
       </g>
     );
@@ -144,19 +147,21 @@ function Line({ st }) {
   const hit = fx.filter((e) => e.cost > 0 && now - e.at < 380).at(-1);
   const how = (id) => (over ? 'cheer' : st.vent?.hands.includes(id) || st.parts.some((p) => p.at === id) ? 'work' : 'idle');
   useEffect(() => { if (over) playRuns(0.9); }, [over]);
+  const level = useDanger(st);
   return (
     <div className="uf-tv">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="The repair line">
         <g className={hit ? 'uf-shake' : ''}>
-          <Ship />
+          <Room level={level} plain={!over || st.round === 1} />
           {over && st.round === 2 && <Snake />}
           {st.crew.length < 5 && <g transform="translate(1840 742) scale(.62)"><Cow /></g>}
-          <Machines st={st} spots={spots} fx={fx} />
+          {st.units.length > 0 && <Machines st={st} spots={spots} fx={fx} />}
           <Crew st={st} spots={spots} how={how} />
           {!over && Object.entries(spots).map(([id, spot]) => <Held key={id} st={st} id={id} spot={spot} paused={paused} />)}
           {!over && st.parts.filter((p) => p.fly).map((p) => <Flying key={`${p.n} ${p.fly.at}`} p={p} spots={spots} paused={paused} />)}
           <Bubbles fx={fx} spots={spots} />
         </g>
+        <Alert level={level} />
         {!over && <Wants st={st} />}
         <Lamps st={st} />
         <Clock st={st} sound />
@@ -176,7 +181,7 @@ function Rest({ st }) {
   return (
     <div className="uf-tv">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Before the repair line">
-        <Ship />
+        <Ship plain />
         <T x={960} y={92} size={92} edge={16}>1. The repair line</T>
         <T x={960} y={156} size={48} edge={12}>Do your bit. Flick it to the next!</T>
         <rect x="400" y="178" width="1210" height="162" rx="40" fill="#FFFDF5" {...LINE} strokeWidth="9" />
@@ -191,33 +196,3 @@ function Rest({ st }) {
   );
 }
 
-// ---------- the end ----------
-// Everybody floats in a bubble of their own. Or the host ended it. For home: TvFly.jsx.
-function End({ st }) {
-  const boom = st.outcome === 'boom';
-  const { title, sub } = endTitle(st);
-  useEffect(() => { if (st.phase === 'OVER') playBoom(1); }, []);
-  const ids = (st.crew.length ? st.crew : st.players.filter((p) => !p.pending).map((p) => p.id)).filter((id) => playerIn(st, id));
-  const spots = stations(ids);
-  return (
-    <div className={`uf-tv end ${boom ? 'boom' : ''}`}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
-        {boom ? <Space /> : <Ship />}
-        {ids.map((id, i) => {
-          const { x, size, step } = spots[id];
-          const k = size * 1.15;
-          return boom
-            ? <g key={id} transform={`translate(${x} ${i % 2 ? 735 : 650})`}><g className="uf-float" style={{ animationDelay: `${-i * 0.9}s` }}><g transform={`rotate(${(i * 47) % 50 - 25}) scale(${(k * 0.9).toFixed(3)}) translate(0 90)`}><Person color={colorOf(st, id)} look={lookOf(st, id)} how="float" /></g><circle r={128 * k} fill="#CFF4F2" fillOpacity=".2" stroke="#CFF4F2" strokeWidth="6" /><T y={128 * k + 40} size={36} width={step - 10} edge={9} fill={colorOf(st, id)}>{nameIn(st, id)}</T></g></g>
-            : <g key={id} transform={`translate(${x} 880)`}><g transform={`scale(${k})`}><g className="uf-hop" style={{ animationDelay: `${-i * 0.13}s` }}><Person color={colorOf(st, id)} look={lookOf(st, id)} how={st.outcome ? 'cheer' : 'idle'} /></g></g><T y={52} size={40} width={step - 14} edge={10} fill={colorOf(st, id)}>{nameIn(st, id)}</T></g>;
-        })}
-        {boom && <g transform="translate(1660 470) rotate(-18) scale(.8)"><Cow /></g>}
-      </svg>
-      <section>
-        <h1>{title}</h1>
-        {st.outcome === 'fixed' && <p className="uf-left"><b>{clockText(st.left)}</b> left on the clock</p>}
-        {st.phase === 'GAME_END' && <><p>{sub}</p><ul className="uf-tally">{tallyOf(st).map(([n, what]) => <li key={what}><b>{n}</b> {what}</li>)}</ul></>}
-      </section>
-    </div>
-  );
-}
-const Space = () => <g><rect width={W} height={H} fill="#1B1B3A" /><g fill="#fff">{Array.from({ length: 60 }, (_, i) => <circle key={i} cx={(i * 397) % W} cy={(i * 211) % H} r={2 + (i % 3)} opacity=".7" />)}</g></g>;

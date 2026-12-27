@@ -133,11 +133,11 @@ test('the word list keeps its own rules', () => {
   }
 });
 
-test('it is in the pack: any room can pick it, and Full is seven games', () => {
+test('it is in the pack: any room can pick it, and Full is every game', () => {
   const room = new Room({ io: { sockets: { sockets: new Map() }, to: () => ({ emit() {} }) }, modes, roomCode: 'TEST', seed: 1 });
   for (let i = 0; i < 4; i++) room.newSeat(`P${i}`);
   room.openTotal();
-  assert.equal(pub({ room }).tour.setup.sizes.full, 7);
+  assert.equal(pub({ room }).tour.setup.sizes.full, Object.keys(modes).length);
   room.toPicker();
   assert.ok(!room.pickMode('ugga-ugga').error);
 });

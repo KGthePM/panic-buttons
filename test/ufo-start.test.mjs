@@ -232,7 +232,7 @@ test('nonsense from phones does nothing', () => {
 
 test('halfway one light changes: the old answer still counts for a moment, then only the new one', () => {
   let tried = 0;
-  for (let seed = 1; seed <= 12; seed++) {
+  for (let seed = 1; seed <= 40; seed++) {
     const t = make(4, { seed });
     const was = { ...t.rd.board };
     for (let i = 0; i < 3; i++) { t.solve(t.ids[i % 2]); tick(NEXT + 300); }
@@ -255,7 +255,7 @@ test('halfway one light changes: the old answer still counts for a moment, then 
     assert.equal(t.did('lights').length, CHANGES);
     t.room.destroy();
   }
-  assert.ok(tried >= 8, 'and it nearly always matters to somebody');
+  assert.ok(tried >= 27, 'and it nearly always matters to somebody');
 });
 
 test('several free at once: they change partners, and it stays a good circle', () => {

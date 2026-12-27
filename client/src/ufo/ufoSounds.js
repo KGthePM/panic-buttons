@@ -1,8 +1,8 @@
 // This UFO Will Blow's sounds, all synthesized (no files). The TV has the big ones: the
 // clang, the hiss, the slam. A phone only makes its own small ones.
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { playable } from '../audio/sound.js';
-import { hiss, tone } from '../audio/synth.js';
+import { buffer, hiss, tone } from '../audio/synth.js';
 
 const with_ = (fn) => (vol = 1) => { const a = playable(); if (a) fn(a.ctx, a.out, vol); };
 const steps = (list) => (vol = 1) => { for (const [ms, fn] of list) setTimeout(() => with_(fn)(vol), ms); };
@@ -63,4 +63,56 @@ export function useBomb(on, left) {
     beep();
     return () => clearTimeout(t);
   }, [on]);
+}
+
+// ---------- before and after ----------
+// A hand on tiptoe.
+export const playCreep = steps([[0, 196], [340, 220], [680, 247], [1_020, 233], [1_330, 262], [1_640, 294], [1_880, 277], [2_120, 330]].map(([ms, hz]) => [ms, (c, o, v) => { tone(c, o, 'triangle', hz, hz * 0.98, 0.13, 0.5 * v); tone(c, o, 'sine', hz * 2, hz * 1.96, 0.07, 0.16 * v); }]));
+// Click. A moment of nothing. And then the alarm.
+const whoop = (c, o, v) => { tone(c, o, 'sawtooth', 330, 920, 0.5, 0.26 * v); tone(c, o, 'square', 165, 460, 0.5, 0.1 * v); };
+export const playPressed = steps([
+  [0, (c, o, v) => { tone(c, o, 'sine', 180, 46, 0.3, 1 * v); tone(c, o, 'square', 340, 90, 0.07, 0.26 * v); hiss(c, o, 'lowpass', 2600, 260, 0.12, 0.7 * v); }],
+  [700, whoop], [1_300, whoop], [1_900, whoop], [2_500, whoop],
+  [760, (c, o, v) => { tone(c, o, 'sine', 70, 34, 1.4, 0.8 * v); hiss(c, o, 'lowpass', 500, 90, 1.4, 0.6 * v); }], // the whole ship shudders
+]);
+export const playMoo = with_((c, o, v) => { tone(c, o, 'sawtooth', 128, 176, 0.3, 0.2 * v); tone(c, o, 'triangle', 128, 176, 0.3, 0.5 * v); setTimeout(() => { const a = playable(); if (a) { tone(a.ctx, a.out, 'sawtooth', 176, 104, 0.85, 0.2 * v); tone(a.ctx, a.out, 'triangle', 176, 104, 0.85, 0.5 * v); } }, 230); });
+// The hull doesn't like this.
+export const playGroan = with_((c, o, v) => { tone(c, o, 'sawtooth', 58 + Math.random() * 18, 41, 0.9, 0.3 * v); tone(c, o, 'triangle', 205 + Math.random() * 60, 128, 0.6, 0.14 * v); hiss(c, o, 'lowpass', 340, 90, 1.1, 0.55 * v); });
+// A big soft one: a thump, a long rumble, and bits of the ship coming by.
+export const playBigBoom = steps([
+  [0, (c, o, v) => { tone(c, o, 'sine', 140, 24, 1.5, 1 * v); hiss(c, o, 'lowpass', 3200, 60, 1.6, 1 * v); }],
+  [160, (c, o, v) => { tone(c, o, 'triangle', 80, 30, 1.2, 0.6 * v); hiss(c, o, 'bandpass', 900, 160, 1.5, 0.5 * v); }],
+  ...[620, 830, 1_120, 1_330].map((ms, i) => [ms, (c, o, v) => tone(c, o, 'triangle', 1_250 - i * 170, 1_190 - i * 170, 0.22, 0.12 * v)]),
+]);
+export const playPop = (i, vol = 1) => with_((c, o, v) => tone(c, o, 'sine', 300 + i * 42, 760 + i * 60, 0.12, 0.6 * v))(vol); // a bubble
+export const playStar = (i, vol = 1) => with_((c, o, v) => { const hz = [659, 784, 1_047][i] ?? 1_047; tone(c, o, 'triangle', hz, hz, 0.5, 0.5 * v); tone(c, o, 'sine', hz * 2, hz * 2, 0.35, 0.2 * v); })(vol);
+
+// The rockets, for as long as the flight takes. how: a function, how many of them are on, 0 to 1.
+const QUIET = 0.02; // the ship hums
+export function useRockets(how) {
+  const now = useRef(how);
+  now.current = how;
+  useEffect(() => {
+    let on = null;
+    const t = setInterval(() => {
+      const a = playable();
+      if (!a) return;
+      if (!on) {
+        const s = a.ctx.createBufferSource();
+        const f = a.ctx.createBiquadFilter();
+        const g = a.ctx.createGain();
+        s.buffer = buffer(a.ctx, 'rockets', 3, (d) => { let v = 0; for (let i = 0; i < d.length; i++) { v = (v + 0.05 * (Math.random() * 2 - 1)) / 1.02; d[i] = v * 5; } for (let i = 0; i < 2_000; i++) { d[i] *= i / 2_000; d[d.length - 1 - i] *= i / 2_000; } });
+        s.loop = true;
+        f.type = 'lowpass';
+        g.gain.value = 0.0001;
+        s.connect(f).connect(g).connect(a.out);
+        s.start();
+        on = { s, f, g, ctx: a.ctx };
+      }
+      const k = now.current() || 0;
+      on.g.gain.setTargetAtTime(QUIET + k * 0.26, on.ctx.currentTime, 0.06);
+      on.f.frequency.setTargetAtTime(170 + k * 520, on.ctx.currentTime, 0.08);
+    }, 60);
+    return () => { clearInterval(t); if (on) { on.g.gain.setTargetAtTime(0.0001, on.ctx.currentTime, 0.12); on.s.stop(on.ctx.currentTime + 0.7); } };
+  }, []);
 }

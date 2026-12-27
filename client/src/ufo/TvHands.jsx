@@ -14,6 +14,7 @@ import { JOB } from './ufo-ui.js';
 import { Cow, Hand, INK, LINE, Person, T } from './art.jsx';
 import { Banner, Clock, Lamps, useBangs } from './TvHud.jsx';
 import { Ship } from './Ship.jsx';
+import { Alert, Room, useDanger } from './Room.jsx';
 import { live } from './events.js';
 
 const lookOf = (st, id) => playerIn(st, id)?.color ?? 0;
@@ -231,6 +232,7 @@ export default function TvHands({ st }) {
   const m = useMotion(st);
   useBangs(fx);
   const now = useServerTime(fx.map((e) => e.at + 380));
+  const level = useDanger(st);
   const hit = fx.some((e) => e.cost > 0 && now - e.at < 380);
   const { jobs, home, two, snake, bays } = st.hands;
   const here = st.crew.filter((id) => playerIn(st, id) && home[id] !== undefined);
@@ -238,7 +240,7 @@ export default function TvHands({ st }) {
     <div className="uf-tv">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="All hands">
         <g className={hit ? 'uf-shake' : ''}>
-          <Ship />
+          <Room level={level} />
           {!two && !snake && <g transform="translate(180 800) scale(.9)"><Cow /></g>}
           {two && !snake && bays.map((b, i) => b.free && !jobs.some((j) => j.bay === i) && <g key={i} transform={`translate(${middles(true)[i]} 600)`}><circle r="120" fill="#6CF5B0" {...LINE} strokeWidth="12" /><path d="M-54 4L-14 46L58 -42" fill="none" stroke={INK} strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" /></g>)}
           {jobs.map((job) => { const Job = JOBS[job.kind]; return <Job key={job.id} st={st} job={{ ...START, ...job }} m={m} />; })}
@@ -246,6 +248,7 @@ export default function TvHands({ st }) {
           {here.map((id) => <Fist key={id} st={st} id={id} m={m} />)}
           <Says fx={fx} m={m} />
         </g>
+        <Alert level={level} />
         <Lamps st={st} />
         <Clock st={st} sound />
         <Banner fx={fx} />

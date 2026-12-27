@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as server from '../server/modes/ufo.js';
-import { DABS, DAB_R, KINDS, NO_UFO, OVEN, R, WORKS, W, aim, clockOf, clockText, fits, layout, machineFor, nextFor, onDid, onSnapshot, stations, targetsFor, trayX, turn, turnsOf } from '../client/src/ufo/ufo-state.js';
+import { awardsOf } from '../client/src/ufo/ufo-ui.js';
+import { dangerOf, DABS, DAB_R, KINDS, NO_UFO, OVEN, R, WORKS, W, aim, clockOf, clockText, fits, layout, machineFor, nextFor, onDid, onSnapshot, stations, targetsFor, trayX, turn, turnsOf } from '../client/src/ufo/ufo-state.js';
 
 test('the phone and the server agree on the oven and the machines', () => {
   assert.deepEqual(OVEN, server.OVEN);
@@ -82,4 +83,23 @@ test('what just happened: a few at a time, and gone with a new game', () => {
   assert.equal(onSnapshot(s, { mode: 'ufo', phase: 'REPAIR' }), s);
   assert.deepEqual(onSnapshot(s, { mode: 'ufo', phase: 'LOBBY' }).fx, []);
   assert.equal(onSnapshot(s, { mode: 'mayday', phase: 'STORM' }), NO_UFO);
+});
+
+test('the ship gets worse, never better, as the clock runs down', () => {
+  let was = 0;
+  for (let ms = 120_000; ms >= 0; ms -= 500) { const is = dangerOf(ms); assert.ok(is >= was); was = is; }
+  assert.deepEqual([dangerOf(90_000), dangerOf(0)], [0, 3]);
+});
+
+test('awards: at most five, spread over people, and the button comes last', () => {
+  const players = ['a', 'b', 'c', 'd'].map((id) => ({ id, name: id.toUpperCase() }));
+  const of = (stats, presser = 'd') => awardsOf({ players, stats, presser });
+  // One person is the best at everything, and the others still get something.
+  const list = of({ a: { works: 20, burnt: 5, ouch: 4, hold: 9_000, pages: 6, shots: 7, holes: 3, early: 2 }, b: { ouch: 4 }, c: { early: 2 } });
+  assert.equal(list.length, 5);
+  assert.ok(list.some((a) => a.ids.includes('b')) && list.some((a) => a.ids.includes('c')));
+  assert.deepEqual(list.at(-1).ids, ['d']);
+  assert.deepEqual(of({}, null), [], 'nothing happened, no awards');
+  assert.equal(of({ a: { burnt: 1 }, gone: { burnt: 9 } })[0].who, 'A', 'only people who are still here');
+  assert.equal(of({ a: { burnt: 1 }, b: { burnt: 1 }, c: { burnt: 1 } })[0].who, '3 of you');
 });

@@ -19,7 +19,7 @@ import { AWAY, SILENT, clockLeft, crewHere, isHere, isOn, pay, tell } from './uf
 import { HANDS_TICK, handsView, move, newHands, startHands, tap, tickHands } from './ufo-hands.js';
 import { START_TICK, newStart, startLog, startPrivate, startStart, startView, tickStart, tryIt } from './ufo-start.js';
 import { FLY_TICK, fire, flyLog, flyView, holdFly, letGoFly, newFly, press, resumeFly, startFly, tickFly } from './ufo-fly.js';
-import { LEVELS, levelOf } from '../../client/src/ufo/ufo-state.js';
+import { LEVELS, PRESS, levelOf } from '../../client/src/ufo/ufo-state.js';
 
 export { AWAY };
 export const CLOCK = LEVELS.captain.clock; // the first round, and every one after it
@@ -525,10 +525,18 @@ const newLine = (crew) => ({
   log: { burnt: 0, out: 0, boom: 0, lost: 0, floor: 0, vents: [0, 0], wait: 0 },
 });
 
+// Somebody who's really here, if there is anybody. The one it was stays, if they still are.
+function pickPresser(room) {
+  const g = room.gameData;
+  const all = room.activePlayers().map((p) => p.id);
+  if (all.includes(g.presser)) return;
+  const on = all.filter((id) => isOn(room, id));
+  g.presser = room.rng.pick(on.length ? on : all) ?? null;
+}
+
 export const ufoMode = {
   id: 'ufo',
   name: 'This UFO Will Blow',
-  devOnly: true, // until it's finished
   music: 'sugar-rush',
   minPlayers: 3,
   maxPlayers: 10,
@@ -549,10 +557,12 @@ export const ufoMode = {
       stars: 0,
       landed: null, // straight or sideways
       tally: null,
+      presser: null, // who pressed the button that said DO NOT PRESS
+      stats: {}, // id -> what they did, for the awards (ufo-shared.js)
     };
   },
 
-  firstPhase: 'REST',
+  firstPhase: 'PRESS',
 
   onPlayerDisconnected(room, id) {
     room.roundData?.vent?.hands?.delete(id);
@@ -560,10 +570,24 @@ export const ufoMode = {
   onPlayerKicked(room) {
     if (room.phase === 'OVER') return;
     if (room.activePlayers().length < 2) { room.setPhase('GAME_END'); return; }
+    if (room.phase === 'PRESS') pickPresser(room);
     if (room.roundData?.units) settle(room, Date.now());
   },
 
+  quietIn: ['PRESS'], // the radio goes quiet too, and then the alarm
+
   phases: {
+    // There's a button that says DO NOT PRESS. One of them presses it, and nobody finds
+    // out why. When what happens is in PRESS (ufo-state.js).
+    PRESS: {
+      onEnter(room) {
+        pickPresser(room);
+        room.startTimer(PRESS.ms, { raw: true });
+      },
+      onTimeout: () => ({ to: 'REST' }),
+      actions: IGNORE_TOUCH,
+    },
+
     // What comes next, and your first machine or side. The clock stands still.
     REST: {
       onEnter(room) {
@@ -687,6 +711,8 @@ export const ufoMode = {
     const g = room.gameData;
     const rd = room.roundData;
     const out = { outcome: g.outcome ?? null, stars: g.stars ?? 0, landed: g.landed ?? null, left: g.clock ?? 0, tally: g.tally ?? null, crew: rd?.crew ?? [], units: [], parts: [], wants: [], done: rd?.done ?? 0, need: rd?.need ?? 0, swapped: !!rd?.swapped, vent: null };
+    out.presser = ['PRESS', 'GAME_END'].includes(room.phase) ? g.presser ?? null : null;
+    out.stats = room.phase === 'GAME_END' ? g.stats ?? {} : null;
     out.hands = rd?.hands instanceof Map ? handsView(room) : null;
     out.start = rd?.board ? startView(room) : null;
     out.fly = rd?.fly ? flyView(room) : null;

@@ -32,6 +32,7 @@ import { listenUgga } from './ugga/events.js';
 import { howToUgga, uggaTitle } from './ugga/ugga-ui.js';
 import PhoneUfo from './ufo/PhoneUfo.jsx';
 import TvUfo from './ufo/TvUfo.jsx';
+import { SaucerLobby } from './ufo/TvPress.jsx';
 import { listenUfo } from './ufo/events.js';
 import { howToFix, ufoTitle } from './ufo/ufo-ui.js';
 import { ROUND_PHASES } from './ufo/ufo-state.js';
@@ -138,11 +139,12 @@ export const GAMES = [
     skipLabel: (st) => (st.phase === 'LEG' ? 'End this leg' : 'Skip ahead'),
   },
   {
-    id: 'ufo', name: 'This UFO Will Blow', range: '3 to 10 players', dev: true,
+    id: 'ufo', name: 'This UFO Will Blow', range: '3 to 10 players',
     tag: 'Your phone is a machine. Fix the ship together before it blows.',
     icon: icon('M18 26 Q20 8 32 8 Q44 8 46 26 Q60 29 60 36 Q60 46 32 46 Q4 46 4 36 Q4 29 18 26 Z M14 49 L21 50 L15 61 H7 Z M29 51 H35 V62 H29 Z M43 50 L50 49 L57 61 H49 Z', <g className="cut"><path d="M20 28 Q32 33 44 28" /></g>),
     Phone: PhoneUfo,
     Tv: TvUfo,
+    LobbyArt: SaucerLobby,
     listen: listenUfo,
     howTo: howToFix,
     crew: { won: 'Home!', all: 'the whole crew', lost: 'The ship blew up.' },

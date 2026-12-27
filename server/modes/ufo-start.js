@@ -9,7 +9,7 @@
 // - The one secret: a page only ever goes to its reader (startPrivate). Not to the TV, and
 //   not to the player it's for.
 // - Everything goes by the round's own time (rd.t), so a pause stops it all by itself.
-import { SILENT, isHere, pay, tell } from './ufo-shared.js';
+import { SILENT, isHere, pay, tell, count } from './ufo-shared.js';
 import { KINDS, RULES, answer, makePart, newBoard, nextLights, pageOf, possible, same } from './ufo-rules.js';
 import { LEVELS, levelOf } from '../../client/src/ufo/ufo-state.js';
 
@@ -162,6 +162,7 @@ export function tryIt(room, id, { n, v }) {
   }
   p.v = v;
   rd.log.times.push(rd.t - p.from);
+  if (rd.reader.get(id) !== id) count(room, rd.reader.get(id), 'pages'); // well read
   rd.before.set(id, rd.reader.get(id));
   rd.reader.delete(id);
   rd.nextAt.set(id, rd.t + NEXT);

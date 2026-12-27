@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.19.0 (2026-12-26)
+- **A new game: This UFO Will Blow,** for 3 to 10 players. You're on a flying saucer in your pajamas, and one of you just pressed the button that said DO NOT PRESS. Fix the ship together, clear out the machine, start it up and fly it home, on one clock.
+- **Four rounds, four ways to help:** flick parts to each other, hold the lid while a friend reaches in, read each other the rules, and steer together.
+- **Three difficulties,** up to three stars, and awards at the end. One of them is for whoever pressed the button.
+
 ## 0.18.0 (2026-12-26)
 - **Ugga Ugga has hosts.** Professor Nigel Fossil films you from a bush, and he has lost his bag, with his glasses in it. Brenda, the T. rex, would like to give somebody a bag back. Nigel's dad keeps calling it.
 - They talk before you run, in the rests and at the end. While you run it's only you.

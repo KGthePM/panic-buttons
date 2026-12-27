@@ -13,7 +13,7 @@
 //
 // From 6 players there are two machines (bays). Both have two jobs of their own, and
 // then there's one long snake through both.
-import { SILENT, isHere, isOn, pay, tell } from './ufo-shared.js';
+import { SILENT, isHere, isOn, longest, pay, tell } from './ufo-shared.js';
 import { LEVELS, levelOf } from '../../client/src/ufo/ufo-state.js';
 import { BIN, CRATE, HAND_Y, MAGNET, PULL, SLOT, gripsX, homes, inside, middles, reach, slotAt, socketAt, under } from '../../client/src/ufo/hands-state.js';
 
@@ -262,7 +262,7 @@ export function tap(room, id) {
     if (mine) { mine.for = s.for; s.for = id; }
   }
   s.by = id;
-  if (s.k === 'h') s.lift = Math.max(0, job.lid - 0.1);
+  if (s.k === 'h') { s.lift = Math.max(0, job.lid - 0.1); s.since = rd.t; }
   if (s.k === 'tail') s.tug = 0;
   if (s.k === 'bat') follow(rd, id);
   tell(room, 'grab', { by: id });
@@ -299,6 +299,7 @@ function lid(room, job, dt) {
   const held = handles.filter((s) => s.by);
   const strong = held.length > 0 && held.length >= liftersFor(handles.length);
   // A phone that just dropped keeps holding: letting go slowly beats a slam.
+  for (const s of held) if (job.up) longest(room, s.by, 'hold', rd.t - s.since);
   for (const s of held) if (isOn(room, s.by)) s.lift = clamp(s.lift - (SAG[job.strain > rd.hold.tired ? 1 : 0] * dt) / 1000, 0, 1);
   const to = !handles.length ? 1 : strong ? held.reduce((a, s) => a + s.lift, 0) / held.length : 0;
   job.lid = go(job.lid, to, ((to > job.lid ? 3 : strong ? 1.5 : 5) * dt) / 1000);

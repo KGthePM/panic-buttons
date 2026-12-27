@@ -4,7 +4,7 @@ A co-op mode for the action pack. You've been abducted, and one of you pressed t
 
 Lines marked **[default]** are choices the owner can change. All numbers are first guesses until people have tried them. **Build phases**, with one prompt per build session, are the last section.
 
-> **Status, Dec 26, 2026: draft 2. The owner loves the rounds. Phases 1 to 4 are built** (all four rounds and both endings, dev rooms only). What was chosen while building is in `BUILD-LOG.md`. Different from section 4: about 60% of the hands are enough for the lid, the magnet and the snake, and a dropped magnet costs nothing. Different from section 5: pages only change readers when several people are free at once. Different from sections 2 and 7: the clock numbers, see there.
+> **Status, Dec 26, 2026: draft 2. The owner loves the rounds. Phases 1 to 5 are built** (the whole game, in the list for everybody since 0.19.0). Hosts are next. What was chosen while building is in `BUILD-LOG.md`. Different from section 4: about 60% of the hands are enough for the lid, the magnet and the snake, and a dropped magnet costs nothing. Different from section 5: pages only change readers when several people are free at once. Different from sections 2 and 7: the clock numbers, see there.
 >
 > **Decided by the owner**
 > 1. Co-op like Mayday, inspired by the co-op bomb game *Bombanana!*, with aliens and a UFO. We take the spirit only: our own puzzles, art and names.

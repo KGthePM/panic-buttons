@@ -8,7 +8,7 @@ import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { socket } from '../socket.js';
 import { useGame } from '../store.js';
 import { serverNow } from '../server-clock.js';
-import { useFrame } from '../useServerTime.js';
+import { useFrame, useServerTime } from '../useServerTime.js';
 import { useFingerEvents } from '../useFingerEvents.js';
 import { makeFinger } from '../finger.js';
 import { vibrate } from '../audio/sound.js';
@@ -17,9 +17,9 @@ import { listNames, nameIn } from '../words.js';
 import PhoneHands from './PhoneHands.jsx';
 import PhoneStart, { FirstPage } from './PhoneStart.jsx';
 import PhoneFly, { FirstSeat } from './PhoneFly.jsx';
-import { Stars3 } from './TvFly.jsx';
-import { BEAT, DABS, DAB_R, R, aim, clockText, fits, holdersOf, isDone, layout, machineFor, machinesOf, nextFor, ovenOf, targetsFor, trayX, turn, turnsOf, works } from './ufo-state.js';
-import { DO, JOBS, NAMES, endTitle, tallyOf } from './ufo-ui.js';
+import { Stars3 } from './TvEnd.jsx';
+import { BEAT, DABS, DAB_R, PRESS, R, aim, clockText, fits, holdersOf, isDone, layout, machineFor, machinesOf, nextFor, ovenOf, pressStage, targetsFor, trayX, turn, turnsOf, works } from './ufo-state.js';
+import { DO, JOBS, NAMES, awardsOf, endTitle } from './ufo-ui.js';
 import { Hand, INK, Icon, LINE, Lump, Needs, Part, Person, T, doneOf } from './art.jsx';
 import { playBoom, playDing, playNope, playPlop, playReady, playRuns, playTink, playWhoosh, useBomb } from './ufoSounds.js';
 
@@ -30,7 +30,8 @@ const HINTS = 7; // flicks with a hint where to
 export default function PhoneUfo({ st, priv }) {
   const id = priv.playerId;
   let screen;
-  if (st.phase === 'GAME_END' || st.phase === 'OVER') screen = <End st={st} id={id} />;
+  if (st.phase === 'PRESS') screen = <Opening st={st} id={id} />;
+  else if (st.phase === 'GAME_END' || st.phase === 'OVER') screen = <End st={st} id={id} />;
   else if (!priv.working) screen = <Still title="They’re already fixing it"><Me st={st} id={id} /><p>You join at the next round. Yell along!</p></Still>;
   else if (st.phase === 'REST' && st.fly) screen = <Still title="Fly it home"><FirstSeat st={st} id={id} /></Still>;
   else if (st.phase === 'FLY') screen = <PhoneFly st={st} id={id} send={send} />;
@@ -45,6 +46,21 @@ export default function PhoneUfo({ st, priv }) {
 
 const Still = ({ title, children }) => <div className="uf-still"><h1>{title}</h1>{children}</div>;
 const Me = ({ st, id, how }) => <svg className="uf-me" viewBox="-80 -200 160 210" aria-hidden="true"><Person color={colorOf(st, id)} look={playerIn(st, id)?.color ?? 0} how={how} /></svg>;
+
+// The opening. It's all on the TV: the phone only says whose finger it was, afterwards.
+function Opening({ st, id }) {
+  const starts = (st.timer.endsAt ?? 0) - PRESS.ms;
+  const now = useServerTime([starts + PRESS.reach, starts + PRESS.down]);
+  const pressed = pressStage(st, now) === 2;
+  const me = st.presser === id;
+  useEffect(() => { if (pressed) { vibrate(me ? 900 : [90, 70, 90, 70, 400]); if (me) playTink(1); } }, [pressed]);
+  return (
+    <Still title={!pressed ? 'Don’t press anything' : me ? 'That was you' : `${nameIn(st, st.presser)} pressed it!`}>
+      <Me st={st} id={id} how={!pressed || me ? 'idle' : 'panic'} />
+      <p>{!pressed ? 'Look at the TV.' : me ? 'It said DO NOT PRESS. You can read, right?' : 'Remember that name.'}</p>
+    </Still>
+  );
+}
 
 // The rest: your first machine.
 function First({ st, id }) {
@@ -394,13 +410,14 @@ function End({ st, id }) {
   const over = st.phase === 'OVER';
   const home = st.outcome === 'home';
   const won = home || st.outcome === 'fixed';
+  const mine = over ? [] : awardsOf(st).filter((a) => a.ids.includes(id));
   useEffect(() => { if (over) { (won ? playRuns : playBoom)(0.5); vibrate(won ? [80, 60, 80, 60, 240] : 700); } }, []);
   return (
     <Still title={title}>
       <Me st={st} id={id} how={won ? 'cheer' : 'float'} />
       {home && <Stars3 n={st.stars} />}
       {won && <p className="uf-left"><b>{clockText(st.left)}</b> left on the clock</p>}
-      {!over && <><p>{sub}</p><ul className="uf-tally">{tallyOf(st).map(([n, what]) => <li key={what}><b>{n}</b> {what}</li>)}</ul></>}
+      {!over && (mine.length ? mine.map((a) => <div key={a.label} className="uf-prize"><b>{a.label}</b>{a.value}</div>) : <p>{sub}</p>)}
     </Still>
   );
 }

@@ -18,7 +18,7 @@ const ICONS = {
   oven: <g {...LINE}><rect x="-38" y="-38" width="76" height="76" rx="12" fill="#E3201B" /><rect x="-26" y="-14" width="52" height="40" rx="8" fill="#3A1410" /><path d="M-12 24Q-18 8 -6 -4Q-2 6 4 -8Q18 8 10 24Z" fill="#FFC61A" stroke="none" /><path d="M-22 -26H22" strokeWidth="5" /></g>,
   drill: <g {...LINE}><path d="M-26 -38H26V-12H-26Z" fill="#FFB547" /><path d="M-16 -12H16L12 4H-12Z" fill="#5A6076" /><path d="M-10 4H10L0 42Z" fill="#DDE2EC" /><path d="M-7 14L7 18M-4 26L4 30" strokeWidth="4" /></g>,
   paint: <g {...LINE}><rect x="-36" y="-38" width="62" height="30" rx="10" fill="#FF8FC8" /><path d="M26 -24H38V2H4V12" fill="none" /><rect x="-5" y="10" width="18" height="32" rx="6" fill="#C98A4B" /></g>,
-  engine: <g {...LINE}><circle r="38" fill="#6FB6FF" /><path d="M-18 -13H18V13H-18Z" fill={INK} /></g>,
+  engine: <g {...LINE}><circle r="38" fill="#6FB6FF" /><circle r="25" fill="#2B2B45" /><g fill="#CFF4F2" stroke="none">{[0, 60, 120, 180, 240, 300].map((a) => <path key={a} transform={`rotate(${a})`} d="M-4 -8L-7 -21Q0 -25 7 -21L4 -8Z" />)}</g><circle r="8" fill="#FFC61A" strokeWidth="4" /></g>,
   airlock: <g {...LINE}><circle r="38" fill="#C5C9DA" /><circle r="24" fill="#1B1B3A" /><g fill="#fff" stroke="none"><circle cx="-8" cy="-6" r="3" /><circle cx="8" cy="4" r="2.5" /><circle cx="-2" cy="12" r="2" /></g></g>,
 };
 export const Icon = ({ kind, k = 1 }) => <g transform={`scale(${k})`}>{ICONS[kind]}</g>;
@@ -97,19 +97,28 @@ const CUTS = [
   'M-32 -136L-38 -164L-20 -160L-12 -182L2 -164L18 -182L22 -160L40 -162L32 -136Q0 -154 -32 -136Z', // spikes
   'M-33 -132Q-58 -146 -40 -164Q-34 -190 -8 -178Q14 -194 28 -174Q54 -166 40 -146Q44 -134 32 -132Q14 -152 -33 -132Z', // curls
 ];
-// look: their seat's number, so everybody looks different. how: idle, work, cheer or float.
+// What's on their pajamas: stripes, dots, or stars and a moon.
+const PAJAMAS = [
+  <g fill="none" stroke="#fff" strokeWidth="5" opacity=".75"><path d="M-28 -84H28M-29 -66H29" /></g>,
+  <g fill="#fff" stroke="none" opacity=".85"><circle cx="-17" cy="-86" r="4.5" /><circle cx="17" cy="-86" r="4.5" /><circle cx="-20" cy="-64" r="4.5" /><circle cx="20" cy="-64" r="4.5" /></g>,
+  <g fill="#fff" stroke="none" opacity=".9"><path d="M-17 -92l3 6l7 1l-5 5l1 7l-6 -3l-6 3l1 -7l-5 -5l7 -1ZM24 -70A9 9 0 1 1 14 -80A7 7 0 0 0 24 -70Z" /></g>,
+];
+// look: their seat's number, so everybody looks different. how: idle, work, cheer, float or panic.
 export const Person = memo(({ color, look = 0, how = 'idle' }) => {
-  const arms = { idle: 'M-27 -84Q-46 -66 -40 -44M27 -84Q46 -66 40 -44', work: 'M-27 -86Q-50 -96 -46 -122M27 -86Q50 -96 46 -122', cheer: 'M-27 -88Q-56 -112 -50 -150M27 -88Q56 -112 50 -150', float: 'M-27 -86Q-58 -92 -62 -118M27 -86Q58 -74 64 -96' }[how];
+  const arms = { idle: 'M-27 -84Q-46 -66 -40 -44M27 -84Q46 -66 40 -44', work: 'M-27 -86Q-50 -96 -46 -122M27 -86Q50 -96 46 -122', cheer: 'M-27 -88Q-56 -112 -50 -150M27 -88Q56 -112 50 -150', float: 'M-27 -86Q-58 -92 -62 -118M27 -86Q58 -74 64 -96', panic: 'M-27 -88Q-62 -100 -44 -148M27 -88Q62 -100 44 -148' }[how];
+  const wide = how === 'panic';
   return (
     <g {...LINE}>
       <path d={arms} fill="none" strokeWidth="27" /><path d={arms} fill="none" stroke={color} strokeWidth="15" />
       <path d="M-15 -8V-50M15 -8V-50" strokeWidth="31" /><path d="M-15 -8V-50M15 -8V-50" stroke={color} strokeWidth="19" />
       <ellipse cx="-18" cy="-4" rx="18" ry="9" fill="#fff" /><ellipse cx="18" cy="-4" rx="18" ry="9" fill="#fff" />
       <path d="M-30 -50Q-36 -108 0 -108Q36 -108 30 -50Z" fill={color} />
+      {PAJAMAS[look % PAJAMAS.length]}
       <circle cy="-134" r="31" fill={SKIN[look % SKIN.length]} />
       <path d={CUTS[look % CUTS.length]} fill={HAIR[(look * 5 + 1) % HAIR.length]} />
-      <g fill={INK} stroke="none"><circle cx="-10" cy="-132" r="4" /><circle cx="11" cy="-132" r="4" /><circle cy="-90" r="4" /><circle cy="-72" r="4" /></g>
-      <path d={how === 'cheer' ? 'M-9 -120Q0 -108 10 -120Z' : 'M-7 -118Q1 -112 9 -118'} fill={how === 'cheer' ? INK : 'none'} strokeWidth="4" />
+      <g fill={INK} stroke="none">{!wide && <><circle cx="-10" cy="-132" r="4" /><circle cx="11" cy="-132" r="4" /></>}<circle cy="-90" r="4" /><circle cy="-72" r="4" /></g>
+      {wide && <g strokeWidth="4"><circle cx="-11" cy="-136" r="9" fill="#fff" /><circle cx="12" cy="-136" r="9" fill="#fff" /><g fill={INK} stroke="none"><circle cx="-11" cy="-135" r="3.5" /><circle cx="12" cy="-135" r="3.5" /></g><ellipse cy="-115" rx="8" ry="10" fill={INK} /></g>}
+      {!wide && <path d={how === 'cheer' ? 'M-9 -120Q0 -108 10 -120Z' : 'M-7 -118Q1 -112 9 -118'} fill={how === 'cheer' ? INK : 'none'} strokeWidth="4" />}
     </g>
   );
 });

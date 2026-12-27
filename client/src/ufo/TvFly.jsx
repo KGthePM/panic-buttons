@@ -12,12 +12,12 @@ import { colorOf, playerIn } from '../ui.jsx';
 import { nameIn } from '../words.js';
 import { ease } from './hands-state.js';
 import { BEAT_MS, EDGE, GLOW, ROCK, SHIP, WINDOW, colX, countAt, glide, gunAt, shipAt, tilt } from './fly-state.js';
-import { H, W, clockText, stations } from './ufo-state.js';
-import { endTitle, tallyOf } from './ufo-ui.js';
+import { H, W, clockText } from './ufo-state.js';
 import { Cow, INK, LINE, Person, T } from './art.jsx';
 import { Banner, Clock, Lamps, useBangs } from './TvHud.jsx';
 import { live } from './events.js';
-import { playHome } from './ufoSounds.js';
+import { Alert, useDanger } from './Room.jsx';
+import { useRockets } from './ufoSounds.js';
 
 const lookOf = (st, id) => playerIn(st, id)?.color ?? 0;
 const put = (el, x, y, more = '') => el?.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})${more}`);
@@ -50,17 +50,29 @@ function useMotion(st) {
 const STARS = Array.from({ length: 54 }, (_, i) => ({ x: (i * 397) % W, y: (i * 211) % H, r: 2 + (i % 3), slow: i % 2 }));
 const Stars = ({ slow }) => [0, W].map((dx) => <g key={dx} transform={`translate(${dx} 0)`}>{STARS.filter((s) => s.slow === slow).map((s) => <circle key={s.x} cx={s.x} cy={s.y} r={s.r} />)}</g>);
 const Earth = () => <g {...LINE} strokeWidth="9"><circle r="560" fill="#6FB6FF" /><path d="M-430 -250Q-330 -420 -120 -440Q-20 -360 -110 -270Q-210 -190 -330 -170ZM40 -500Q210 -520 330 -410Q400 -300 300 -250Q170 -210 120 -330Q30 -380 40 -500Z" fill="#6BC76B" /><path d="M-300 -330Q-180 -380 -60 -330M130 -240Q260 -290 380 -230" fill="none" stroke="#fff" strokeWidth="26" opacity=".85" /></g>;
+// Slowly going by, far behind the rocks: clouds, a ringed one, and a moon somebody lives on.
+const Deep = () => (
+  <g>
+    <g fill="#33306B"><path d="M120 160Q260 40 460 120Q640 60 700 190Q620 300 440 260Q250 320 120 160Z" /><path d="M1020 700Q1180 580 1400 660Q1600 620 1640 760Q1520 880 1330 830Q1120 880 1020 700Z" /><path d="M1900 220Q2080 90 2280 190Q2440 160 2450 290Q2300 390 2120 340Q1950 370 1900 220Z" /></g>
+    <g fill="#40306B"><path d="M260 190Q360 110 480 170Q560 200 480 230Q360 260 260 190Z" /><path d="M1200 720Q1320 650 1440 710Q1500 760 1400 780Q1280 800 1200 720Z" /></g>
+    <g transform="translate(1540 250)" {...LINE}><circle r="70" fill="#FFB547" /><path d="M-62 -26Q0 -6 62 -26M-68 16Q0 36 66 20" fill="none" stroke="#E08A2B" strokeWidth="11" /><path d="M-128 34Q-150 12 -66 -14M66 14Q150 -34 128 -44Q100 -56 58 -36M-128 34Q-90 62 66 14" fill="none" stroke="#FFE3A8" strokeWidth="13" /></g>
+    <g transform="translate(2150 720)" {...LINE}><circle r="58" fill="#C9C9DC" /><circle cx="-18" cy="-14" r="13" fill="#A2A2BC" stroke="none" /><circle cx="22" cy="18" r="10" fill="#A2A2BC" stroke="none" /><path d="M-16 -56V-84H18V-54" fill="#E3201B" /><rect x="-7" y="-76" width="14" height="14" fill="#FFC61A" strokeWidth="4" /></g>
+    <g transform="translate(1795 560)" {...LINE}><circle r="34" fill="#FF8FC8" /><circle cx="-10" cy="-8" r="7" fill="#D9649E" stroke="none" /></g>
+  </g>
+);
 function Space({ m }) {
+  const deep = useRef(null);
   const far = useRef(null);
   const near = useRef(null);
   const earth = useRef(null);
   useFrame(() => {
     const at = m.step().far;
+    put(deep.current, -at * 0.055, 0);
     put(far.current, -((at * 0.12) % W), 0);
     put(near.current, -((at * 0.3) % W), 0);
     put(earth.current, Math.max(1_120, 3_050 - at * 0.17), 1_230);
   });
-  return <g><rect width={W} height={H} fill="#1B1B3A" /><g fill="#fff" opacity=".7"><g ref={far}><Stars slow={1} /></g><g ref={near}><Stars slow={0} /></g></g><g ref={earth} transform="translate(3050 1230)"><Earth /></g></g>;
+  return <g><rect width={W} height={H} fill="#1B1B3A" /><g ref={deep}><Deep /></g><g fill="#fff" opacity=".7"><g ref={far}><Stars slow={1} /></g><g ref={near}><Stars slow={0} /></g></g><g ref={earth} transform="translate(3050 1230)"><Earth /></g></g>;
 }
 
 // ---------- rocks ----------
@@ -83,7 +95,8 @@ const Bits = ({ e }) => <g transform={`translate(${e.x} ${e.y})`}><g className="
 const FLAME = <g className="uf-flame"><path d="M-24 0Q-30 60 0 104Q30 60 24 0Z" fill="#FF6A2B" /><path d="M-11 0Q-14 34 0 58Q14 34 11 0Z" fill="#FFC61A" stroke="none" /></g>;
 const rocketX = (s, four) => (s.side === 'l' ? -1 : 1) * (SHIP.half + (four ? (s.i ? 40 : -40) : 0));
 // flames: gets the element of every flame, by seat. The TV switches them on and off.
-export function Saucer({ st, seats, flames = null, on = false, holes = null }) {
+// level: how bad it is (dangerOf). Cracks in the glass, and smoke.
+export function Saucer({ st, seats, flames = null, on = false, holes = null, level = 0, cow = true }) {
   const four = seats.length > 2;
   const inside = st.crew.filter((id) => playerIn(st, id)).slice(0, 2);
   return (
@@ -91,8 +104,14 @@ export function Saucer({ st, seats, flames = null, on = false, holes = null }) {
       {seats.map((s, k) => <g key={k} transform={`translate(${rocketX(s, four)} 46)`}><g transform="translate(0 28)" ref={flames ? (el) => { flames.current[k] = el; } : null} style={{ display: on ? '' : 'none' }}>{FLAME}</g><rect x="-32" y="-22" width="64" height="54" rx="12" fill={s.by ? colorOf(st, s.by) : '#8C8CA6'} /></g>)}
       <path d="M-94 -20Q-88 -124 0 -124Q88 -124 94 -20Z" fill="#CFF4F2" />
       {inside.map((id, i) => <g key={id} transform={`translate(${-44 + i * 42} -22) scale(.44)`}><Person color={colorOf(st, id)} look={lookOf(st, id)} how="work" /></g>)}
-      <g transform="translate(56 -22) scale(.36)"><Cow /></g>
+      {cow && <g transform="translate(56 -22) scale(.36)"><Cow /></g>}
+      <path d="M-66 -74Q-54 -104 -26 -112" fill="none" stroke="#fff" strokeWidth="8" opacity=".8" />
+      {level > 0 && <path d="M40 -116L30 -92L48 -76L36 -56M30 -92L12 -84" fill="none" strokeWidth="5" />}
+      <path d="M0 -124V-150" strokeWidth="7" /><circle className={level > 1 ? 'uf-hot' : 'uf-bulb'} cy="-156" r="10" fill="#FF8FC8" />
       <path d="M-240 10Q-210 -38 0 -42Q210 -38 240 10Q200 58 0 62Q-200 58 -240 10Z" fill="#F0E4C4" />
+      <path d="M-226 22Q-150 52 0 54Q150 52 226 22" fill="none" stroke="#D3C39A" strokeWidth="9" />
+      {level > 1 && <g><path d="M-196 -6L-166 -26L-150 2L-176 14Z" fill="#8E5A50" /><g className="uf-puff" fill="#B9B9CC" stroke="none"><circle cx="-178" cy="-46" r="17" /><circle cx="-196" cy="-74" r="24" /></g></g>}
+      {level > 2 && <g className="uf-puff" fill="#8C8CA6" stroke="none" style={{ animationDelay: '-.35s' }}><circle cx="170" cy="-44" r="19" /><circle cx="190" cy="-76" r="27" /></g>}
       <g fill="#FFC61A">{[-150, -75, 0, 75, 150].map((x) => <circle key={x} cx={x} cy="12" r="11" />)}</g>
       {holes}
     </g>
@@ -100,7 +119,7 @@ export function Saucer({ st, seats, flames = null, on = false, holes = null }) {
 }
 const HoleArt = ({ h }) => <g transform={`translate(${h.x} 4)`}><g className="uf-puff" fill="#fff" stroke="none"><circle cx="-14" cy="-54" r="15" /><circle cx="12" cy="-78" r="20" /></g><path d="M-30 4L-20 -16L-4 -22L12 -18L28 -4L22 16L2 22L-18 18Z" fill={INK} /><path d="M-30 4l-16 -6M28 -4l16 -8M2 22l4 14" /></g>;
 
-function TheShip({ st, m }) {
+function TheShip({ st, m, level }) {
   const { seats, guns, holes, auto } = st.fly;
   const four = seats.length > 2;
   const g = useRef(null);
@@ -121,7 +140,7 @@ function TheShip({ st, m }) {
   });
   return (
     <g>
-      <g ref={g}><Saucer st={st} seats={seats} flames={flames} holes={holes.map((h) => <HoleArt key={h.n} h={h} />)} /></g>
+      <g ref={g}><Saucer st={st} seats={seats} flames={flames} level={level} holes={holes.map((h) => <HoleArt key={h.n} h={h} />)} /></g>
       {guns.map((id, i) => <Gun key={id} st={st} id={id} i={i} m={m} off={holes.some((h) => h.by === id)} />)}
       {seats.map((s, k) => <g key={k} ref={(el) => { names.current[k] = el; }}><T size={42} width={230} edge={11} fill={s.by ? colorOf(st, s.by) : '#C9C9E6'}>{s.by ? nameIn(st, s.by) : 'autopilot'}</T></g>)}
       {holes.map((h, k) => <g key={h.n} ref={(el) => { tags.current[k] = el; }}><rect x="-120" y="-36" width="240" height="50" rx="18" fill={h.since ? '#6CF5B0' : '#FF5A45'} {...LINE} /><T y={1} size={32} width={220} fill={INK}>{h.by ? `${nameIn(st, h.by)}: hole!` : 'Hole!'}</T></g>)}
@@ -212,6 +231,8 @@ export default function TvFly({ st }) {
   const fx = useGame((s) => s.ufo.fx);
   const m = useMotion(st);
   useBangs(fx);
+  const level = useDanger(st);
+  useRockets(() => (m.paused || st.fly.land ? 0 : m.f.filter((f) => f === 1).length / m.f.length));
   const now = useServerTime(fx.flatMap((e) => [e.at + 380, e.at + 450]));
   const hit = fx.some((e) => ['crash', 'bump'].includes(e.what) && now - e.at < 380);
   const { cols, glows, swapAt, land } = st.fly;
@@ -224,8 +245,9 @@ export default function TvFly({ st }) {
           {glows.map((g) => <Glow key={g.n} g={g} m={m} />)}
           <Shots m={m} />
           {fx.filter((e) => e.what === 'smash' && now - e.at < 450).map((e) => <Bits key={e.id} e={e} />)}
-          <TheShip st={st} m={m} />
+          <TheShip st={st} m={m} level={level} />
         </g>
+        <Alert level={level} />
         {swapAt && <Swap st={st} />}
         {land && <RedButton st={st} />}
         <Lamps st={st} />
@@ -247,7 +269,7 @@ export function FlyRest({ st }) {
   return (
     <div className="uf-tv">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Before fly it home">
-        <rect width={W} height={H} fill="#1B1B3A" /><g fill="#fff" opacity=".7"><Stars slow={1} /><Stars slow={0} /></g>
+        <rect width={W} height={H} fill="#1B1B3A" /><Deep /><g fill="#fff" opacity=".7"><Stars slow={1} /><Stars slow={0} /></g>
         <T x={960} y={92} size={92} edge={16}>4. Fly it home</T>
         <T x={960} y={156} size={48} edge={12}>Hold: your side goes up. Keep it level!</T>
         <g transform="translate(1660 100)"><circle r="68" fill={INK} stroke="#FFC61A" strokeWidth="9" /><T y={34} size={94} fill="#FFC61A">{Math.max(1, secondsLeft ?? 1)}</T></g>
@@ -260,38 +282,3 @@ export function FlyRest({ st }) {
   );
 }
 
-// ---------- home ----------
-const STAR = 'M0 -44L13 -14L45 -12L20 9L29 41L0 23L-29 41L-20 9L-45 -12L-13 -14Z';
-export const Stars3 = ({ n }) => <svg className="uf-stars" viewBox="-160 -52 320 104" role="img" aria-label={`${n} of 3 stars`}>{[0, 1, 2].map((i) => <path key={i} d={STAR} transform={`translate(${(i - 1) * 106} 0)`} fill={i < n ? '#FFC61A' : '#6B6450'} {...LINE} />)}</svg>;
-const Street = () => (
-  <g>
-    <rect width={W} height={H} fill="#2C2F63" /><rect y="430" width={W} height="300" fill="#4B4487" />
-    <g fill="#fff" opacity=".7">{STARS.map((s) => <circle key={s.x} cx={s.x} cy={s.y * 0.6} r={s.r} />)}</g><circle cx="1700" cy="150" r="70" fill="#FFF3C4" {...LINE} />
-    <path d={`M-20 720H${W + 20}V${H + 20}H-20Z`} fill="#4F9A5B" {...LINE} strokeWidth="9" />
-    <g {...LINE} strokeWidth="9"><path d="M110 400H620V730H110Z" fill="#F0E4C4" /><path d="M60 410L365 220L670 410Z" fill="#A3473A" /><rect x="170" y="470" width="120" height="110" rx="8" fill="#FFC61A" /><path d="M230 470V580M170 525H290" /><rect x="360" y="510" width="110" height="220" rx="8" fill="#6FB6FF" /><circle cx="446" cy="626" r="8" fill={INK} /></g>
-    <path d="M660 726H1290L1500 990H560Z" fill="#8C8CA6" {...LINE} strokeWidth="9" />
-    <g {...LINE}><path d="M1530 760V650" strokeWidth="16" /><path d="M1480 610H1560Q1584 610 1584 634V662H1480Z" fill="#E3201B" /></g>
-  </g>
-);
-const Chute = () => <g {...LINE} strokeWidth="8"><path d="M-150 -170L-70 -40M150 -170L70 -40M0 -170V-90" fill="none" /><path d="M-190 -170Q-190 -340 0 -340Q190 -340 190 -170Q150 -200 126 -170Q94 -204 62 -170Q30 -204 0 -170Q-30 -204 -62 -170Q-94 -204 -126 -170Q-150 -200 -190 -170Z" fill="#FF8FC8" /></g>;
-export function Home({ st }) {
-  const over = st.phase === 'OVER';
-  const { title, sub } = endTitle(st);
-  useEffect(() => { if (over) playHome(0.9); }, []);
-  const ids = (st.crew.length ? st.crew : st.players.filter((p) => !p.pending).map((p) => p.id)).filter((id) => playerIn(st, id));
-  const spots = stations(ids);
-  const crooked = st.landed === 'sideways' ? 74 : 13;
-  const seats = [{ side: 'l', i: 0 }, { side: 'r', i: 0 }];
-  return (
-    <div className="uf-tv end home">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
-        <Street />
-        <g transform="translate(985 662)"><g className={over ? 'uf-down' : ''}><g transform={`rotate(${crooked})`}><Saucer st={{ ...st, crew: over ? ids : [] }} seats={seats} />{over && <Chute />}</g></g></g>
-        {!over && <g transform="translate(1760 722) scale(.8)"><Cow /></g>}
-        {!over && ids.map((id, i) => { const { x, size, step } = spots[id]; return <g key={id} transform={`translate(${x} 890)`}><g transform={`scale(${(size * 1.05).toFixed(3)})`}><g className="uf-hop" style={{ animationDelay: `${-i * 0.13}s` }}><Person color={colorOf(st, id)} look={lookOf(st, id)} how="cheer" /></g></g><T y={52} size={40} width={step - 14} edge={10} fill={colorOf(st, id)}>{nameIn(st, id)}</T></g>; })}
-        {over && <T x={390} y={170} size={150} edge={22}>{title}</T>}
-      </svg>
-      {!over && <section><h1>{title}</h1><Stars3 n={st.stars} /><p className="uf-left"><b>{clockText(st.left)}</b> left on the clock. {sub}</p><ul className="uf-tally">{tallyOf(st).map(([n, what]) => <li key={what}><b>{n}</b> {what}</li>)}</ul></section>}
-    </div>
-  );
-}

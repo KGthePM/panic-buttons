@@ -37,8 +37,8 @@
 .uf-first b { display: block; font: 400 26px/1.1 var(--display); }
 .uf-side b { color: #FFC61A; }
 .uf-left b { font: 400 1.7em/1 var(--display); color: #FFC61A; }
-.uf-tally { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
-.uf-tally b { font: 400 1.4em/1 var(--display); color: #FFC61A; }
+.uf-prize { width: 100%; max-width: 330px; background: #242433; border: 5px solid var(--me); border-radius: 24px; padding: 12px 18px; }
+.uf-prize b { display: block; font: 400 27px/1.1 var(--display); color: #FFC61A; }
 
 /* ---------- TV ---------- */
 .uf-tv { position: absolute; inset: 0; overflow: hidden; }
@@ -69,9 +69,63 @@
 .uf-tv.end p { max-width: 1300px; }
 .uf-tv.end.boom section { color: #FFFDF5; }
 .uf-tv.end:not(.boom) section b { color: #A3170F; }
-.uf-tv.end .uf-tally { gap: 6px 56px; }
 .uf-float { animation: uf-float 4.5s ease-in-out infinite alternate; }
 @keyframes uf-float { from { transform: translateY(-20px) rotate(-7deg); } to { transform: translateY(22px) rotate(7deg); } }
+
+/* the lobby and the opening */
+.uf-lobby { width: 100%; margin-top: 26px; }
+.lobby:has(.uf-lobby) .lobby-game h1 { font-size: 62px; }
+.lobby:has(.uf-lobby) .lobby-side ol { gap: 14px; font-size: 31px; }
+.uf-sway { animation: uf-sway 3.4s ease-in-out infinite alternate; transform-origin: 0 -120px; }
+@keyframes uf-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.uf-loose { animation: uf-loose 1.5s ease-out both; transform-origin: -222px -120px; }
+@keyframes uf-loose { 0% { transform: none; } 30% { transform: rotate(34deg); } 55% { transform: rotate(13deg); } 78% { transform: rotate(26deg); } 100% { transform: rotate(20deg); } }
+.uf-jolt { animation: uf-shake 90ms linear 700ms 14; }
+
+/* the machines */
+.uf-smoke { animation: uf-puff 1.6s ease-out infinite; }
+.uf-fire { animation: uf-flame 260ms ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.uf-fire.late { animation-delay: -130ms; }
+.uf-fan { animation: uf-iris 9s linear infinite; }
+.uf-on .uf-fan { animation-duration: 700ms; }
+.uf-core { animation: uf-beam 900ms ease-in-out infinite alternate; }
+.uf-on .uf-ram { animation: uf-ram 130ms ease-in 4 alternate; }
+@keyframes uf-ram { to { transform: translateY(52px); } }
+.uf-on .uf-bit { animation: uf-bit 90ms linear 5 alternate; }
+@keyframes uf-bit { from { transform: translate(-3px, 6px); } to { transform: translate(3px, 15px); } }
+.uf-on .uf-roll { animation: uf-roll 160ms ease-in-out 4 alternate; }
+@keyframes uf-roll { to { transform: translate(-22px, 26px); } }
+.uf-on .uf-lever { animation: uf-pulled 420ms ease-in-out; }
+@keyframes uf-pulled { 40% { transform: translateY(64px); } }
+
+/* the less time, the worse it gets */
+.uf-crack { animation: uf-seen 200ms ease-out; }
+@keyframes uf-seen { from { opacity: 0; } }
+.uf-jet { animation: uf-jet 960ms ease-out infinite; opacity: 0; }
+@keyframes uf-jet { from { transform: none; opacity: 0.85; } to { transform: translateY(190px) scale(2.5); opacity: 0; } }
+.uf-room.d1 { animation: uf-rumble 6s linear infinite; }
+.uf-room.d2 { animation: uf-rumble 2.6s linear infinite; }
+.uf-room.d3 { animation: uf-shiver 160ms linear infinite; }
+@keyframes uf-rumble { 0%, 84%, 100% { transform: none; } 86%, 92% { transform: translate(5px, -3px); } 89%, 95% { transform: translate(-5px, 4px); } }
+@keyframes uf-shiver { 25% { transform: translate(4px, -2px); } 75% { transform: translate(-4px, 3px); } }
+.uf-room.d3 .uf-bulb { fill: #FF5A45; }
+.uf-hot { animation: uf-pull 300ms steps(1) infinite; }
+.uf-alert { animation: uf-alert 1s ease-in-out infinite alternate; opacity: 0.08; }
+@keyframes uf-alert { from { opacity: 0.02; } to { opacity: 0.22; } }
+
+/* home, and boom */
+.uf-out { animation: uf-out 720ms cubic-bezier(0.3, 0.6, 0.5, 1) both; }
+@keyframes uf-out { from { transform: translate(var(--dx), -260px) scale(0.3); opacity: 0; } 15% { opacity: 1; } 55% { transform: translate(calc(var(--dx) * 0.4), -330px) scale(0.8); } }
+.uf-peek { animation: uf-peek 7s ease-in-out infinite; }
+@keyframes uf-peek { 0%, 30% { transform: translateY(70px); } 40%, 88% { transform: none; } 97%, 100% { transform: translateY(70px); } }
+.uf-dust { animation: uf-dust 900ms ease-out 3.3s both; }
+@keyframes uf-dust { from { opacity: 0; transform: scale(0.4); } 20% { opacity: 0.9; } to { opacity: 0; transform: scale(1.5, 1.1) translateY(-30px); } }
+.uf-blast { animation: uf-blast 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) both; }
+@keyframes uf-blast { from { transform: scale(0.05); } 55% { transform: scale(1.5) rotate(8deg); opacity: 1; } to { transform: scale(2) rotate(14deg); opacity: 0; } }
+.uf-cloud { animation: uf-cloud 1.6s ease-out both; }
+@keyframes uf-cloud { from { transform: translateX(40px) scale(0.2); } 60% { opacity: 1; } to { transform: translateX(820px) scale(1.5); opacity: 0; } }
+.uf-burst { animation: uf-burst 1.6s cubic-bezier(0.15, 0.75, 0.3, 1) 0.35s both; }
+@keyframes uf-burst { from { transform: translate(var(--dx), var(--dy)) scale(0.1) rotate(-160deg); opacity: 0; } 12% { opacity: 1; } }
 
 /* the ship itself */
 .uf-bulb { animation: uf-bulb 1.5s steps(1) infinite; }
@@ -151,8 +205,23 @@
 @keyframes uf-down { from { transform: translate(-260px, -720px) rotate(-22deg); } 35% { transform: translate(60px, -430px) rotate(14deg); } 70% { transform: translate(-50px, -140px) rotate(-10deg); } 92% { transform: none; } 96% { transform: translateY(-14px); } }
 .uf-stars { flex: none; width: 210px; }
 .uf-tv.end .uf-stars { width: 300px; }
-.uf-tv.end.home section { top: 24px; gap: 8px; padding: 16px 60px 20px; font-size: 32px; }
-.uf-tv.end.home h1 { font-size: 104px; }
+.uf-tv.end.home section { left: 1012px; top: 26px; gap: 4px; padding: 12px 52px 16px; font-size: 32px; max-width: 800px; }
+.uf-tv.end.home h1 { font-size: 100px; }
+.uf-tv.end .uf-stars { width: 290px; overflow: visible; }
+.uf-tv.end.boom section { right: 480px; top: 40px; }
+.uf-tv.end.boom section.late { right: 0; top: 60px; animation: uf-late 500ms ease-out 1s both; }
+.uf-tv.end.boom section.late h1 { font-size: 260px; }
+@keyframes uf-late { from { opacity: 0; transform: scale(0.3); } }
+.uf-tv.end.boom h1, .uf-tv.end.boom p { paint-order: stroke; -webkit-text-stroke: 14px #161310; }
+.uf-tv.end.boom p { -webkit-text-stroke-width: 9px; }
+.uf-awards { position: absolute; right: 36px; top: 28px; width: 420px; display: flex; flex-direction: column; gap: 9px; }
+.uf-awards li { background: #161310; border-radius: 26px 20px 28px 18px; padding: 7px 24px 9px; animation: uf-award 320ms ease-out both; }
+@keyframes uf-award { from { transform: translateX(470px); } }
+.uf-awards span { display: block; font-weight: 700; font-size: 25px; line-height: 1.1; }
+.uf-awards b { display: block; font: 400 42px/1.08 var(--display); overflow-wrap: anywhere; }
+.uf-awards i { display: block; font: 400 27px/1.05 var(--display); color: #FFC61A; }
+.uf-star { animation: uf-star 420ms cubic-bezier(0.3, 1.8, 0.5, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes uf-star { from { transform: scale(0) rotate(-120deg); } }
 .uf-seat { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; gap: 12px; padding: calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px); touch-action: none; }
 .phone.uf.host .uf-seat { padding-bottom: calc(max(12px, env(safe-area-inset-bottom)) + 62px); }
 .uf-seat > h1 { font: 400 clamp(30px, 9.6vw, 40px)/1.05 var(--display); text-align: center; color: #FFC61A; text-wrap: balance; }
@@ -176,6 +245,9 @@
   .uf-flame, .uf-puff, .uf-down { animation: none; }
   .uf-bulb, .uf-blink, .uf-beam, .uf-bubble, .uf-iris, .uf-tired { animation: none; }
   .uf-shake, .uf-hop, .uf-float, .uf-busy, .uf-title, .uf-wipe, .uf-up, .uf-hint { animation: none; }
+  .uf-room, .uf-jolt, .uf-sway, .uf-loose, .uf-smoke, .uf-fire, .uf-fan, .uf-core, .uf-peek, .uf-alert, .uf-hot { animation: none !important; }
+  .uf-loose { transform: rotate(20deg); }
+  .uf-alert { opacity: 0.14; }
   .uf-steam i { animation-duration: 14s; }
 }
 

@@ -29,7 +29,7 @@ const Goo = ({ x }) => (
 // A round hatch with an iris in it.
 const Hatch = ({ x, y, children }) => <g transform={`translate(${x} ${y})`} {...LINE}><circle r="104" fill="#F0E4C4" /><circle r="80" fill="#2B2B45" />{Array.from({ length: 8 }, (_, i) => <circle key={i} cx={92 * Math.cos((i * Math.PI) / 4)} cy={92 * Math.sin((i * Math.PI) / 4)} r="5" fill={INK} stroke="none" />)}{children}</g>;
 
-export const Ship = memo(() => (
+export const Ship = memo(({ plain = false }) => (
   <g>
     <defs>
       <linearGradient id="uf-round"><stop offset="0" stopColor="#1F5C4C" stopOpacity=".6" /><stop offset=".28" stopColor="#1F5C4C" stopOpacity="0" /><stop offset=".72" stopColor="#1F5C4C" stopOpacity="0" /><stop offset="1" stopColor="#1F5C4C" stopOpacity=".6" /></linearGradient>
@@ -49,10 +49,10 @@ export const Ship = memo(() => (
     <path d={`${arc(RIM)}V${H}H-20Z`} fill="#BFE6D3" />
     <g fill="none" strokeLinecap="round">{RIBS.map((x) => <g key={x}><path d={rib(x)} stroke="#7FBFA6" strokeWidth="26" /><path d={rib(x)} stroke="#D9F3E7" strokeWidth="9" /></g>)}</g>
     <path d={arc({ side: 610, mid: 590 })} fill="none" stroke="#9AD0BA" strokeWidth="12" />
-    <Hatch x={305} y={470}><g className="uf-iris">{[0, 60, 120, 180, 240, 300].map((a) => <path key={a} d="M0 -78L30 -20L0 0Z" transform={`rotate(${a})`} fill="#6CF5B0" strokeWidth="4" />)}</g></Hatch>
+    {!plain && <><Hatch x={305} y={470}><g className="uf-iris">{[0, 60, 120, 180, 240, 300].map((a) => <path key={a} d="M0 -78L30 -20L0 0Z" transform={`rotate(${a})`} fill="#6CF5B0" strokeWidth="4" />)}</g></Hatch>
     <Hatch x={1615} y={470}><g className="uf-iris">{[0, 60, 120, 180, 240, 300].map((a) => <path key={a} d="M0 -78L30 -20L0 0Z" transform={`rotate(${a})`} fill="#FF8FC8" strokeWidth="4" />)}</g></Hatch>
     <g><rect x="560" y="384" width="184" height="78" rx="22" fill="#2B2B45" {...LINE} /><Glyphs x={600} y={423} list={[0, 1, 3]} color="#6CF5B0" /></g>
-    <g><rect x="1176" y="384" width="184" height="78" rx="22" fill="#2B2B45" {...LINE} /><Glyphs x={1216} y={423} list={[4, 2, 0]} color="#FFC61A" /></g>
+    <g><rect x="1176" y="384" width="184" height="78" rx="22" fill="#2B2B45" {...LINE} /><Glyphs x={1216} y={423} list={[4, 2, 0]} color="#FFC61A" /></g></>}
     <path d={`${arc(RIM)}V${H}H-20Z`} fill="url(#uf-round)" />
     <Goo x={44} /><Goo x={W - 44} />
     {/* the rim, all around */}

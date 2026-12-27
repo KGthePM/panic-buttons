@@ -13,6 +13,7 @@ import { PARTS } from './ufo-ui.js';
 import { INK, LINE, PartIcon, Person, Sign, T } from './art.jsx';
 import { Banner, Clock, Lamps, useBangs } from './TvHud.jsx';
 import { Ship } from './Ship.jsx';
+import { Room, useDanger } from './Room.jsx';
 
 const lookOf = (st, id) => playerIn(st, id)?.color ?? 0;
 const RAYS = [0, 45, 90, 135, 180, 225, 270, 315];
@@ -70,6 +71,7 @@ export default function TvStart({ st }) {
   const fx = useGame((s) => s.ufo.fx);
   useBangs(fx);
   const now = useServerTime(fx.map((e) => e.at + 380));
+  const level = useDanger(st);
   const hit = fx.some((e) => e.cost > 0 && now - e.at < 380);
   const { board, parts } = st.start;
   const spots = stations(st.crew.filter((id) => playerIn(st, id)));
@@ -78,7 +80,7 @@ export default function TvStart({ st }) {
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Start the ship">
         {/* Nothing else may blink here: people look for lights that do. */}
         <g className={`uf-calm ${hit ? 'uf-shake' : ''}`}>
-          <Ship />
+          <Room level={level} calm />
           <Crew st={st} spots={spots} how={(id) => (parts[id]?.ok ? 'cheer' : 'work')} />
           {Object.entries(spots).map(([id, spot]) => <PartCard key={id} st={st} id={id} spot={spot} />)}
         </g>
