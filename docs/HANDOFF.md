@@ -161,7 +161,7 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 **The UFO game, Phase 6:**
 ```
-Phase 6 of This UFO Will Blow: the hosts. Read docs/HANDOFF.md, docs/GAME-HOSTS.md and docs/SPEC-ufo.md (section 10) first. The script is in the owner's helper files, hosts/script-ufo.md. These lines go: <lines, or: all fine>. Record the rest with Pocket TTS, make the audition page, and stop so I can listen and cut. Playing the game went like this: <feedback, or: not tried yet>.
+Phase 6 of This UFO Will Blow: the hosts. Read docs/HANDOFF.md, docs/GAME-HOSTS.md and docs/SPEC-ufo.md (section 10) first. The script is in the owner's helper files, hosts/script-ufo.md. I read the script and like it, very playful. These lines go: <numbers, or: none>. Record the rest: Pamela and Nigel's dad with Pocket TTS, with a few voices to choose from for Pamela, and Dante and Lily in the voices they already have. Then make the audition page, and stop so I can listen and cut. Playing the game went like this: <feedback, or: not tried yet>.
 ```
 
 **Ugga Ugga, after playing it:**
