@@ -114,7 +114,7 @@ export function StartRest({ st }) {
           <path d="M206 0H280M256 -26L284 0L256 26" fill="none" stroke={INK} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
           <g transform="translate(388 6)"><PartIcon kind="lever" k={2} /></g>
         </g>
-        {arrows.map(([to, by]) => {
+        <g transform="translate(0 -46)">{arrows.map(([to, by]) => {
           const [a, b] = [spots[by].x, spots[to].x];
           const dir = Math.sign(b - a);
           const up = Math.abs(b - a) > spots[to].step * 1.5; // the one that closes the circle goes over the top
@@ -122,7 +122,7 @@ export function StartRest({ st }) {
           const y = up ? 500 : 620;
           return <g key={to} fill="none" stroke={colorOf(st, by)} strokeWidth="13" strokeLinecap="round" strokeLinejoin="round">{[INK, null].map((c, i) => <path key={i} {...(c ? { stroke: c, strokeWidth: 25 } : {})} d={`M${x1} 676C${x1} ${y} ${x2} ${y} ${x2} 672M${x2 - 18} 652L${x2} 676L${x2 + 18} 652`} />)}</g>;
         })}
-        <Crew st={st} spots={spots} how={() => 'idle'} />
+        <Crew st={st} spots={spots} how={() => 'idle'} /></g>
       </svg>
     </div>
   );

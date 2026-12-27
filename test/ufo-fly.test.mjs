@@ -421,7 +421,7 @@ for (const n of [3, 6, 10]) test(`a whole game with ${n}: four rounds, one clock
   t.room.startGame();
   const phases = [];
   until(t, () => { if (phases.at(-1) !== t.room.phase) phases.push(t.room.phase); return t.room.phase === 'GAME_END'; }, 600_000);
-  assert.deepEqual(phases, ['PRESS', 'REST', 'REPAIR', 'OVER', 'REST', 'HANDS', 'OVER', 'REST', 'START', 'OVER', 'REST', 'FLY', 'OVER', 'GAME_END']);
+  assert.deepEqual(phases, ['INTRO', 'PRESS', 'REST', 'REPAIR', 'OVER', 'REST', 'HANDS', 'OVER', 'REST', 'START', 'OVER', 'REST', 'FLY', 'OVER', 'GAME_END']);
   const st = t.room.publicSnapshot();
   assert.equal(st.outcome, 'home');
   assert.ok(st.stars >= 1 && ufoMode.crew(t.room) === 2 * st.stars);

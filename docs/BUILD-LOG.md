@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 2026-12-26: This UFO Will Blow, Phase 6
+
+**Done:** the hosts, in 0.20.0. All 58 lines are in, the owner cut none. That was the last phase.
+- **The cast:** Pamela, the ship's computer (Pocket TTS, Azelma, the owner's pick), Dante in his jar and Lily in their own voices, Brisket the cow with High Moon's moos, and Nigel's dad on the phone.
+- **When:** an intro before the button, all four rests, the landing or the boom, and over the awards. Never during a round or while somebody creeps up to the button. A rest and the end wait for the last word.
+- **What about:** `host.js`. A short clock, burnt parts, a bomb, squashed fingers or no accidents at all each come at most once a game. Otherwise the story goes on.
+- **The rare ones:** from the third game in one evening Dante may ask Pamela how she is. After that, only when they get home: what the button is for, and then why he's still in the jar. After that it starts over.
+- **On screen** (`Hosts.jsx`): Pamela is a screen with a polite smile, which shows a phone when somebody calls. The jar is on a shelf and slides when it's shaky. At the end he stands on top of her screen.
+- **Moved for the captions:** people and names in the four rests, 46 up.
+
+**Checked:** `npm test`, 586 pass. In Chrome with bots: driveways with 3, 5, 6 and 10 players and booms with 6 and 9, with every line and phase logged. No page errors.
+
+**Not checked:** by ear in the game itself, with real people, and the three rare lines on screen (their order has a test).
+
 ## 2026-12-26: This UFO Will Blow, Phase 5
 
 **Done:** the real screens and sounds. The game is in the list for everybody, as the eighth, in 0.19.0. It has no hosts yet.

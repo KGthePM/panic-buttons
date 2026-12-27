@@ -241,10 +241,32 @@
 .uf-one[data-kind="red"].on { background: #FF5A45; box-shadow: 0 4px 0 #8E0D0A; }
 .uf-one b.n { font-size: clamp(80px, 34vw, 150px); }
 
+/* ---------- the hosts ---------- */
+/* captions: under everybody's names. In the intro over the button, at the end in the sky */
+.host-line.uf-host { bottom: 8px; padding-top: 7px; padding-bottom: 7px; }
+.host-line.uf-host.in-intro { bottom: auto; top: 522px; }
+.host-line.uf-host.in-game_end { left: 28px; right: auto; top: 128px; bottom: auto; transform: none; width: 610px; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 22px 14px 12px; font-size: 36px; }
+.host-line.uf-host.in-game_end.boom { left: auto; right: 36px; top: 690px; width: 420px; font-size: 34px; } /* under the awards */
+.uf-hosts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.uf-pam-mouth { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; }
+.uf-pam.on .uf-pam-smile { opacity: 0; }
+.uf-pam.on .uf-pam-mouth { opacity: 1; animation: uf-talk 210ms ease-in-out infinite alternate; }
+@keyframes uf-talk { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+.uf-pam-eyes { animation: uf-blinks 4.6s steps(1) infinite; transform-box: fill-box; transform-origin: 50% 80%; }
+@keyframes uf-blinks { 96% { transform: scaleY(0.15); } }
+.uf-pam-call { animation: uf-new 700ms steps(1) infinite; }
+.uf-pam.on .uf-pam-lamp { fill: #FF5A45; }
+.uf-chat { animation: uf-chat 240ms ease-in-out infinite alternate; }
+@keyframes uf-chat { from { transform: rotate(-3deg); } to { transform: translateY(-7px) rotate(3deg); } }
+/* his shelf isn't level when the ship isn't */
+.uf-slides { animation: uf-slides 1.5s ease-in-out infinite alternate; }
+@keyframes uf-slides { from { transform: translateX(-12px) rotate(-3deg); } to { transform: translateX(34px) rotate(4deg); } }
+.uf-late { animation: uf-late 500ms ease-out 1.4s both; }
+
 @media (prefers-reduced-motion: reduce) {
   .uf-flame, .uf-puff, .uf-down { animation: none; }
   .uf-bulb, .uf-blink, .uf-beam, .uf-bubble, .uf-iris, .uf-tired { animation: none; }
-  .uf-shake, .uf-hop, .uf-float, .uf-busy, .uf-title, .uf-wipe, .uf-up, .uf-hint { animation: none; }
+  .uf-shake, .uf-hop, .uf-float, .uf-chat, .uf-slides, .uf-pam-eyes, .uf-pam-call, .uf-busy, .uf-title, .uf-wipe, .uf-up, .uf-hint { animation: none; }
   .uf-room, .uf-jolt, .uf-sway, .uf-loose, .uf-smoke, .uf-fire, .uf-fan, .uf-core, .uf-peek, .uf-alert, .uf-hot { animation: none !important; }
   .uf-loose { transform: rotate(20deg); }
   .uf-alert { opacity: 0.14; }

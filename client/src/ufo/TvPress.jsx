@@ -75,7 +75,7 @@ export function sides(ids) {
 export default function TvPress({ st }) {
   const starts = (st.timer.endsAt ?? 0) - PRESS.ms;
   const now = useServerTime([starts + PRESS.reach, starts + PRESS.down]);
-  const stage = pressStage(st, now);
+  const stage = st.phase === 'INTRO' ? 0 : pressStage(st, now);
   const ids = st.players.filter((p) => !p.pending).map((p) => p.id);
   const spots = sides(ids);
   const who = spots[st.presser] ? st.presser : null;

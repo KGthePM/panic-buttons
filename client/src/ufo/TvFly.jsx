@@ -276,7 +276,7 @@ export function FlyRest({ st }) {
         <g transform="translate(270 96)"><rect x="-170" y="-60" width="340" height="120" rx="28" fill={INK} stroke="#FFC61A" strokeWidth="9" /><T y={-14} size={32}>Saved time</T><T y={42} size={54} fill="#FFC61A">{clockText(st.left)}</T></g>
         <g transform="translate(960 420) scale(1.5)"><Saucer st={st} seats={seats} on /></g>
         {seats.map((s, k) => s.by && <T key={k} x={at(s)[0] * (four ? 1 : 1)} y={at(s)[1] + 20} size={50} width={330} edge={12} fill={colorOf(st, s.by)}>{nameIn(st, s.by)}</T>)}
-        {guns.length > 0 && <g><T x={960} y={808} size={44} edge={11}>On the cannons: shoot what glows!</T>{guns.map((id, i) => <g key={id} transform={`translate(${960 + (i - (guns.length - 1) / 2) * step} 880)`}><rect x={-step / 2 + 8} y="-40" width={step - 16} height="72" rx="24" fill={colorOf(st, id)} {...LINE} /><T y={12} size={40} width={step - 44} fill={INK}>{nameIn(st, id)}</T></g>)}</g>}
+        {guns.length > 0 && <g transform="translate(0 -44)"><T x={960} y={808} size={44} edge={11}>On the cannons: shoot what glows!</T>{guns.map((id, i) => <g key={id} transform={`translate(${960 + (i - (guns.length - 1) / 2) * step} 880)`}><rect x={-step / 2 + 8} y="-40" width={step - 16} height="72" rx="24" fill={colorOf(st, id)} {...LINE} /><T y={12} size={40} width={step - 44} fill={INK}>{nameIn(st, id)}</T></g>)}</g>}
       </svg>
     </div>
   );

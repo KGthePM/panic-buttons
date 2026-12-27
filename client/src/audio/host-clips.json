@@ -12102,12 +12102,12 @@
    {
     "file": "lobby-open-1.mp3",
     "dj": "Lily",
-    "s": 20.74,
+    "s": 20.72,
     "turns": [
      {
       "at": 0,
       "who": "Lily",
-      "text": "Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? Seven games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!"
+      "text": "Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? A pile of games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!"
      }
     ]
    },
@@ -15936,6 +15936,1118 @@
       "at": 9.89,
       "who": "Nigel Fossil",
       "text": "... Very tall."
+     }
+    ]
+   }
+  ]
+ },
+ "ufo": {
+  "intro": [
+   {
+    "file": "ufo-intro-1.mp3",
+    "dj": "Pamela",
+    "s": 16.98,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Welcome aboard. I'm Pamela, your ship's computer. You have been abducted. We hope you're enjoying it. In a moment, one of you will press the button that says, do not press. Then you'll fix the ship together, and fly it home. If you don't, it explodes. Your explosion is important to us."
+     }
+    ]
+   },
+   {
+    "file": "ufo-intro-2.mp3",
+    "dj": "Pamela and Dante Sparks, in a jar",
+    "s": 16.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Welcome aboard. There is one rule. Please don't press the button."
+     },
+     {
+      "at": 4.1,
+      "who": "Dante Sparks, in a jar",
+      "text": "What does it do?"
+     },
+     {
+      "at": 5.49,
+      "who": "Pamela",
+      "text": "It says, do not press."
+     },
+     {
+      "at": 7.54,
+      "who": "Dante Sparks, in a jar",
+      "text": "So somebody's going to press it."
+     },
+     {
+      "at": 9.8,
+      "who": "Pamela",
+      "text": "Somebody always does. Then you all fix the ship together, before the clock runs out. I've put out some snacks."
+     }
+    ]
+   },
+   {
+    "file": "ufo-intro-3.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 11.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "This is your captain speaking!"
+     },
+     {
+      "at": 2.15,
+      "who": "Pamela",
+      "text": "That is a jar."
+     },
+     {
+      "at": 3.32,
+      "who": "Dante Sparks, in a jar",
+      "text": "This is your captain, in a jar! Fix the ship, yell at your friends, and get us home before it blows!"
+     },
+     {
+      "at": 8.74,
+      "who": "Pamela",
+      "text": "That was correct. I'm as surprised as you are."
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "ufo-intro-again-1.mp3",
+    "dj": "Pamela",
+    "s": 4.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Welcome back. Last time, you pressed the button. We've made the sign bigger."
+     }
+    ]
+   },
+   {
+    "file": "ufo-intro-again-2.mp3",
+    "dj": "Pamela",
+    "s": 6.61,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Welcome back. You've been abducted again. That makes you a member. Members explode at no extra charge."
+     }
+    ]
+   },
+   {
+    "file": "ufo-intro-again-3.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela and Brisket",
+    "s": 6.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "They came back for me!"
+     },
+     {
+      "at": 1.69,
+      "who": "Pamela",
+      "text": "They came back for the cow."
+     },
+     {
+      "at": 3.23,
+      "who": "Brisket",
+      "text": "Moo."
+     },
+     {
+      "at": 4.18,
+      "who": "Pamela",
+      "text": "She says, don't tell him."
+     }
+    ]
+   }
+  ],
+  "repair": [
+   {
+    "file": "ufo-repair-1.mp3",
+    "dj": "Pamela",
+    "s": 12.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Thank you for pressing the button. Your engine has now been removed. To put it back, everybody gets a machine. If a part isn't for you, give it to somebody else. That's also how our complaints department works."
+     }
+    ]
+   },
+   {
+    "file": "ufo-repair-2.mp3",
+    "dj": "Pamela and Dante Sparks, in a jar",
+    "s": 9.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Somebody pressed the button. I'm not angry. I've written it down."
+     },
+     {
+      "at": 3.81,
+      "who": "Dante Sparks, in a jar",
+      "text": "Who was it?"
+     },
+     {
+      "at": 5.19,
+      "who": "Pamela",
+      "text": "I can't say. It's private. ... They're wearing pajamas."
+     }
+    ]
+   },
+   {
+    "file": "ufo-repair-3.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 7.24,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "I'd help you fix it, but I'm in a jar."
+     },
+     {
+      "at": 2.54,
+      "who": "Pamela",
+      "text": "You've mentioned the jar."
+     },
+     {
+      "at": 3.83,
+      "who": "Dante Sparks, in a jar",
+      "text": "I'd be amazing, though."
+     },
+     {
+      "at": 5.8,
+      "who": "Pamela",
+      "text": "You've mentioned that too."
+     }
+    ]
+   },
+   {
+    "file": "ufo-repair-4.mp3",
+    "dj": "Brisket and Pamela and Dante Sparks, in a jar",
+    "s": 10.97,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brisket",
+      "text": "Moo."
+     },
+     {
+      "at": 0.85,
+      "who": "Pamela",
+      "text": "She says it's the second engine from the left. The blue pipe is loose. It has been loose since Tuesday, and she did tell somebody."
+     },
+     {
+      "at": 7.8,
+      "who": "Dante Sparks, in a jar",
+      "text": "She said all that?"
+     },
+     {
+      "at": 9.47,
+      "who": "Pamela",
+      "text": "I left out the swearing."
+     }
+    ]
+   }
+  ],
+  "hands": [
+   {
+    "file": "ufo-hands-1.mp3",
+    "dj": "Pamela",
+    "s": 6.77,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Next, please put your hands inside the machine. One of you keeps the lid open. Choose somebody who likes you."
+     }
+    ]
+   },
+   {
+    "file": "ufo-hands-2.mp3",
+    "dj": "Pamela and Dante Sparks, in a jar",
+    "s": 8.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Our lid has had no accidents in four hundred years. We've also had no visitors."
+     },
+     {
+      "at": 4.75,
+      "who": "Dante Sparks, in a jar",
+      "text": "So nobody's ever tested it?"
+     },
+     {
+      "at": 7.09,
+      "who": "Pamela",
+      "text": "You're all very brave."
+     }
+    ]
+   },
+   {
+    "file": "ufo-hands-3.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 8.2,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "Pamela. You've got a beautiful voice."
+     },
+     {
+      "at": 2.45,
+      "who": "Pamela",
+      "text": "Thank you. I've opened a ticket."
+     },
+     {
+      "at": 4.49,
+      "who": "Dante Sparks, in a jar",
+      "text": "For what?"
+     },
+     {
+      "at": 5.7,
+      "who": "Pamela",
+      "text": "I don't know. There wasn't a box for it."
+     }
+    ]
+   },
+   {
+    "file": "ufo-hands-4.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 8.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "How did I even get here?"
+     },
+     {
+      "at": 1.85,
+      "who": "Pamela",
+      "text": "You were posted. Ruby Nightcap, one jar, fragile. She crossed out \"fragile\"."
+     }
+    ]
+   },
+   {
+    "file": "ufo-hands-5.mp3",
+    "dj": "Nigel's dad, on the phone and Pamela",
+    "s": 5.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel's dad, on the phone",
+      "text": "Hello. It's about my kettle."
+     },
+     {
+      "at": 2.01,
+      "who": "Pamela",
+      "text": "This is a flying saucer."
+     },
+     {
+      "at": 3.59,
+      "who": "Nigel's dad, on the phone",
+      "text": "No, no. The saucer is fine."
+     }
+    ]
+   }
+  ],
+  "start": [
+   {
+    "file": "ufo-start-1.mp3",
+    "dj": "Pamela",
+    "s": 7.16,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "To start the ship, please read the manual. Your page is with somebody else. We found that people never read their own."
+     }
+    ]
+   },
+   {
+    "file": "ufo-start-2.mp3",
+    "dj": "Pamela",
+    "s": 4.52,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "You'll now read to each other. It's just like bedtime, but if you fall asleep, we explode."
+     }
+    ]
+   },
+   {
+    "file": "ufo-start-3.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 7.03,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "What do you do all day, Pamela?"
+     },
+     {
+      "at": 2.19,
+      "who": "Pamela",
+      "text": "I wait for somebody to call."
+     },
+     {
+      "at": 3.75,
+      "who": "Dante Sparks, in a jar",
+      "text": "Does anybody?"
+     },
+     {
+      "at": 5.33,
+      "who": "Pamela",
+      "text": "A man called about a kettle."
+     }
+    ]
+   },
+   {
+    "file": "ufo-start-4.mp3",
+    "dj": "Brisket and Pamela and Dante Sparks, in a jar",
+    "s": 13.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brisket",
+      "text": "Moo."
+     },
+     {
+      "at": 2.0,
+      "who": "Pamela",
+      "text": "She says a relationship is like a spaceship. One of you reads, the other one listens, and nobody touches the lever until you've both agreed."
+     },
+     {
+      "at": 9.35,
+      "who": "Dante Sparks, in a jar",
+      "text": "... That's really good."
+     },
+     {
+      "at": 11.64,
+      "who": "Pamela",
+      "text": "She's been married twice."
+     }
+    ]
+   },
+   {
+    "file": "ufo-start-5.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 9.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "I've been in here for four years."
+     },
+     {
+      "at": 2.4,
+      "who": "Pamela",
+      "text": "The lid turns to the left."
+     },
+     {
+      "at": 4.01,
+      "who": "Dante Sparks, in a jar",
+      "text": "Everybody keeps saying that!"
+     },
+     {
+      "at": 6.17,
+      "who": "Pamela",
+      "text": "... Have you tried it?"
+     },
+     {
+      "at": 7.72,
+      "who": "Dante Sparks, in a jar",
+      "text": "I'm building up to it."
+     }
+    ]
+   }
+  ],
+  "fly": [
+   {
+    "file": "ufo-fly-1.mp3",
+    "dj": "Pamela",
+    "s": 5.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "The ship can fly. Some of you are now a rocket. If you wanted to be something else, there's a form."
+     }
+    ]
+   },
+   {
+    "file": "ufo-fly-2.mp3",
+    "dj": "Pamela",
+    "s": 4.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "There are rocks ahead. We used to fly around them. Then we had budget cuts."
+     }
+    ]
+   },
+   {
+    "file": "ufo-fly-3.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 7.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "Pamela, if we don't make it, I want you to know something."
+     },
+     {
+      "at": 3.2,
+      "who": "Pamela",
+      "text": "Is it about the jar?"
+     },
+     {
+      "at": 4.49,
+      "who": "Dante Sparks, in a jar",
+      "text": "... It was going to start with the jar."
+     }
+    ]
+   },
+   {
+    "file": "ufo-fly-4.mp3",
+    "dj": "Pamela",
+    "s": 5.62,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "We'll be landing in somebody's driveway. I've sent them a card. It says, sorry about your driveway."
+     }
+    ]
+   },
+   {
+    "file": "ufo-fly-5.mp3",
+    "dj": "Brisket and Pamela and Dante Sparks, in a jar",
+    "s": 6.9,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brisket",
+      "text": "Moo."
+     },
+     {
+      "at": 1.3,
+      "who": "Pamela",
+      "text": "She says she can see her house from here."
+     },
+     {
+      "at": 3.42,
+      "who": "Dante Sparks, in a jar",
+      "text": "She lives in space!"
+     },
+     {
+      "at": 5.25,
+      "who": "Pamela",
+      "text": "She says you never listen."
+     }
+    ]
+   }
+  ],
+  "low": [
+   {
+    "file": "ufo-low-1.mp3",
+    "dj": "Pamela",
+    "s": 6.24,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "You have very little time left. To save time, I've started your goodbye letters. Everybody's says, it wasn't me."
+     }
+    ]
+   },
+   {
+    "file": "ufo-low-2.mp3",
+    "dj": "Pamela",
+    "s": 5.69,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "You're about to explode. Would you say you are satisfied, very satisfied, or on fire?"
+     }
+    ]
+   }
+  ],
+  "early": [
+   {
+    "file": "ufo-early-1.mp3",
+    "dj": "Pamela",
+    "s": 3.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "You're ahead of schedule. I don't have a message for that. I've never needed one."
+     }
+    ]
+   },
+   {
+    "file": "ufo-early-2.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 4.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "They're good! I trained them!"
+     },
+     {
+      "at": 1.98,
+      "who": "Pamela",
+      "text": "You've been asleep."
+     },
+     {
+      "at": 3.12,
+      "who": "Dante Sparks, in a jar",
+      "text": "It's a method!"
+     }
+    ]
+   }
+  ],
+  "burnt": [
+   {
+    "file": "ufo-burnt-1.mp3",
+    "dj": "Pamela",
+    "s": 5.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "I've counted the burnt parts. That's an oven. It isn't a place to forget your problems."
+     }
+    ]
+   },
+   {
+    "file": "ufo-burnt-2.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 6.48,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "Something smells amazing."
+     },
+     {
+      "at": 2.2,
+      "who": "Pamela",
+      "text": "That's the engine."
+     },
+     {
+      "at": 3.43,
+      "who": "Dante Sparks, in a jar",
+      "text": "I'd eat that."
+     },
+     {
+      "at": 4.96,
+      "who": "Pamela",
+      "text": "I'll put you down for one."
+     }
+    ]
+   }
+  ],
+  "bomb": [
+   {
+    "file": "ufo-bomb-1.mp3",
+    "dj": "Pamela",
+    "s": 6.01,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "One of you received a bomb, and kept it. That's very polite. Next time, please don't be."
+     }
+    ]
+   }
+  ],
+  "squashed": [
+   {
+    "file": "ufo-squashed-1.mp3",
+    "dj": "Pamela",
+    "s": 4.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "The lid came down on somebody's fingers. We've looked into it. It was a friend."
+     }
+    ]
+   },
+   {
+    "file": "ufo-squashed-2.mp3",
+    "dj": "Brisket and Pamela",
+    "s": 3.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brisket",
+      "text": "Moo."
+     },
+     {
+      "at": 0.95,
+      "who": "Pamela",
+      "text": "She says that's why she has hooves."
+     }
+    ]
+   }
+  ],
+  "clean": [
+   {
+    "file": "ufo-clean-1.mp3",
+    "dj": "Pamela",
+    "s": 6.66,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "No accidents so far. I've bought balloons. I'll keep them in the box. Let's not get ahead of ourselves."
+     }
+    ]
+   }
+  ],
+  "home": [
+   {
+    "file": "ufo-home-1.mp3",
+    "dj": "Pamela and Brisket",
+    "s": 10.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "You're home. Thank you for flying with us. Please take all your belongings, and one cow."
+     },
+     {
+      "at": 5.57,
+      "who": "Brisket",
+      "text": "Moo."
+     },
+     {
+      "at": 7.18,
+      "who": "Pamela",
+      "text": "She says she's been more comfortable in a washing machine."
+     }
+    ]
+   },
+   {
+    "file": "ufo-home-2.mp3",
+    "dj": "Pamela and Dante Sparks, in a jar",
+    "s": 7.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "You've landed. On a scale from one to ten, how likely are you to be abducted again?"
+     },
+     {
+      "at": 4.82,
+      "who": "Dante Sparks, in a jar",
+      "text": "A ten!"
+     },
+     {
+      "at": 6.05,
+      "who": "Pamela",
+      "text": "You were posted."
+     }
+    ]
+   },
+   {
+    "file": "ufo-home-3.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 6.77,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "We made it! Kiss me, Pamela!"
+     },
+     {
+      "at": 2.31,
+      "who": "Pamela",
+      "text": "I'm a ship."
+     },
+     {
+      "at": 3.28,
+      "who": "Dante Sparks, in a jar",
+      "text": "I'm in a jar!"
+     },
+     {
+      "at": 4.81,
+      "who": "Pamela",
+      "text": "... I'll see if there's a form."
+     }
+    ]
+   },
+   {
+    "file": "ufo-home-4.mp3",
+    "dj": "Nigel's dad, on the phone and Pamela",
+    "s": 5.07,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Nigel's dad, on the phone",
+      "text": "Somebody has parked a flying saucer in my driveway."
+     },
+     {
+      "at": 2.65,
+      "who": "Pamela",
+      "text": "We're so sorry."
+     },
+     {
+      "at": 3.92,
+      "who": "Nigel's dad, on the phone",
+      "text": "Has it got my kettle?"
+     }
+    ]
+   }
+  ],
+  "home-stars": [
+   {
+    "file": "ufo-home-stars-1.mp3",
+    "dj": "Pamela",
+    "s": 5.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Three stars. I've never given three stars. I had to look up what the third one looks like."
+     }
+    ]
+   }
+  ],
+  "home-barely": [
+   {
+    "file": "ufo-home-barely-1.mp3",
+    "dj": "Pamela",
+    "s": 5.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "You made it, with hardly a second to spare. I'd already sent the flowers. Please keep them."
+     }
+    ]
+   }
+  ],
+  "quiet": [
+   {
+    "file": "ufo-quiet-1.mp3",
+    "dj": "Pamela and Dante Sparks, in a jar",
+    "s": 7.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Everybody has gone home. It's very quiet."
+     },
+     {
+      "at": 2.87,
+      "who": "Dante Sparks, in a jar",
+      "text": "I'm still here."
+     },
+     {
+      "at": 4.44,
+      "who": "Pamela",
+      "text": "... Yes. You are, aren't you?"
+     }
+    ]
+   }
+  ],
+  "boom": [
+   {
+    "file": "ufo-boom-1.mp3",
+    "dj": "Pamela",
+    "s": 4.75,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "You have exploded. We're sorry to see you go. In several directions."
+     }
+    ]
+   },
+   {
+    "file": "ufo-boom-2.mp3",
+    "dj": "Pamela and Dante Sparks, in a jar",
+    "s": 8.41,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Your explosion was important to us. Please stay on the line, and rate your explosion."
+     },
+     {
+      "at": 4.72,
+      "who": "Dante Sparks, in a jar",
+      "text": "Five stars!"
+     },
+     {
+      "at": 6.27,
+      "who": "Pamela",
+      "text": "Thank you. That's very kind."
+     }
+    ]
+   },
+   {
+    "file": "ufo-boom-3.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 7.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "We blew up! And my jar's fine! Not a scratch!"
+     },
+     {
+      "at": 3.15,
+      "who": "Pamela",
+      "text": "They're very good jars."
+     },
+     {
+      "at": 4.72,
+      "who": "Dante Sparks, in a jar",
+      "text": "... I wanted to get out."
+     }
+    ]
+   },
+   {
+    "file": "ufo-boom-4.mp3",
+    "dj": "Brisket and Pamela",
+    "s": 3.84,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Brisket",
+      "text": "Moo."
+     },
+     {
+      "at": 2.0,
+      "who": "Pamela",
+      "text": "She says it was the blue pipe."
+     }
+    ]
+   },
+   {
+    "file": "ufo-boom-5.mp3",
+    "dj": "Pamela",
+    "s": 4.36,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "The ship is gone. The sign is fine. We're so proud of the sign."
+     }
+    ]
+   }
+  ],
+  "boom-first": [
+   {
+    "file": "ufo-boom-first-1.mp3",
+    "dj": "Pamela",
+    "s": 6.37,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "That was quick. I hadn't even finished the safety video. The ending is, please don't explode."
+     }
+    ]
+   }
+  ],
+  "boom-flight": [
+   {
+    "file": "ufo-boom-flight-1.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 4.57,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "I could see the driveway!"
+     },
+     {
+      "at": 1.99,
+      "who": "Pamela",
+      "text": "So could the driveway. It looked worried."
+     }
+    ]
+   }
+  ],
+  "crew": [
+   {
+    "file": "ufo-crew-1.mp3",
+    "dj": "Pamela",
+    "s": 5.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "One of you pressed the button. The sign had three words. I'd like to know which one was the problem."
+     }
+    ]
+   },
+   {
+    "file": "ufo-crew-2.mp3",
+    "dj": "Pamela",
+    "s": 4.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "One of you burnt nearly everything. We've named the smoke alarm after you."
+     }
+    ]
+   },
+   {
+    "file": "ufo-crew-3.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 5.96,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "One of you did all the work! That's what I'd have done!"
+     },
+     {
+      "at": 3.06,
+      "who": "Pamela",
+      "text": "It's in the jar's report. He wrote, me too."
+     }
+    ]
+   },
+   {
+    "file": "ufo-crew-4.mp3",
+    "dj": "Pamela",
+    "s": 6.58,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "One of you has a lovely reading voice. If you're ever looking for work, I've been on this shift for four hundred years."
+     }
+    ]
+   },
+   {
+    "file": "ufo-crew-5.mp3",
+    "dj": "Dante Sparks, in a jar",
+    "s": 5.09,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "Whoever was on that cannon, that's how you shoot! And you waited! How do you do that? The waiting?"
+     }
+    ]
+   }
+  ],
+  "how": [
+   {
+    "file": "ufo-how-1.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 11.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "Pamela? How are you?"
+     },
+     {
+      "at": 1.78,
+      "who": "Pamela",
+      "text": "Your question is important to us. Please hold. ..."
+     },
+     {
+      "at": 5.84,
+      "who": "Dante Sparks, in a jar",
+      "text": "Pamela?"
+     },
+     {
+      "at": 6.97,
+      "who": "Pamela",
+      "text": "I'm sorry. Nobody has ever asked. I'm looking for the answer."
+     }
+    ]
+   }
+  ],
+  "button": [
+   {
+    "file": "ufo-button-1.mp3",
+    "dj": "Dante Sparks, in a jar and Pamela",
+    "s": 12.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dante Sparks, in a jar",
+      "text": "So what's the button really for?"
+     },
+     {
+      "at": 2.33,
+      "who": "Pamela",
+      "text": "It calls customer service."
+     },
+     {
+      "at": 4.12,
+      "who": "Dante Sparks, in a jar",
+      "text": "That's you."
+     },
+     {
+      "at": 5.41,
+      "who": "Pamela",
+      "text": "Yes."
+     },
+     {
+      "at": 6.17,
+      "who": "Dante Sparks, in a jar",
+      "text": "So every time somebody presses it..."
+     },
+     {
+      "at": 8.64,
+      "who": "Pamela",
+      "text": "I think, somebody wants to talk to me. And then everybody screams."
+     }
+    ]
+   }
+  ],
+  "lid": [
+   {
+    "file": "ufo-lid-1.mp3",
+    "dj": "Pamela and Dante Sparks, in a jar",
+    "s": 11.91,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pamela",
+      "text": "Dante. The lid turns to the left. You could go home."
+     },
+     {
+      "at": 4.23,
+      "who": "Dante Sparks, in a jar",
+      "text": "I know. I tried it on Tuesday. It opened."
+     },
+     {
+      "at": 7.26,
+      "who": "Pamela",
+      "text": "Then why are you still in there?"
+     },
+     {
+      "at": 8.83,
+      "who": "Dante Sparks, in a jar",
+      "text": "... Somebody's got to answer when you call."
      }
     ]
    }

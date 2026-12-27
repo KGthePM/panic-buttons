@@ -274,7 +274,7 @@ export function HandsRest({ st }) {
         {middles(two).map((x, i) => {
           const mine = bays[i].crew;
           return (
-            <g key={x} transform={`translate(${x} 0)`}>
+            <g key={x} transform={`translate(${x} -40)`}>
               <rect x="-190" y="440" width="380" height="220" rx="28" fill="#FF8A6B" stroke={INK} strokeWidth="12" /><rect x="-150" y="466" width="300" height="168" rx="20" fill="#2B2B45" {...LINE} />
               <g transform="translate(0 556) scale(.9)"><Battery /></g>
               <g transform="translate(0 396)" {...LINE}><rect x="-206" y="-8" width="412" height="36" rx="14" fill="#E3201B" /></g>
@@ -283,7 +283,7 @@ export function HandsRest({ st }) {
           );
         })}
         {two && <path d="M960 380V900" stroke={INK} strokeWidth="8" strokeDasharray="26 22" />}
-        {Object.entries(spots).map(([id, { x, size, step }]) => <g key={id} transform={`translate(${x} 880)`}><g transform={`scale(${size})`}><Person color={colorOf(st, id)} look={lookOf(st, id)} how="work" /></g><T y={52} size={40} width={step - 14} edge={10} fill={colorOf(st, id)}>{nameIn(st, id)}</T></g>)}
+        {Object.entries(spots).map(([id, { x, size, step }]) => <g key={id} transform={`translate(${x} 834)`}><g transform={`scale(${size})`}><Person color={colorOf(st, id)} look={lookOf(st, id)} how="work" /></g><T y={52} size={40} width={step - 14} edge={10} fill={colorOf(st, id)}>{nameIn(st, id)}</T></g>)}
       </svg>
     </div>
   );

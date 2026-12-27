@@ -34,7 +34,9 @@
     "Nigel's dad, on the phone": { "engine": "pocket", "voice": "peter_yearsley", "phone": true },
     "Brenda, mouth full": { "engine": "pocket", "voice": "caro_davy", "mouth": true },
     "Nigel Fossil, in the mouth": { "engine": "pocket", "voice": "stuart_bell", "inside": true },
-    "Brenda, on the phone": { "engine": "pocket", "voice": "caro_davy", "phone": true }
+    "Brenda, on the phone": { "engine": "pocket", "voice": "caro_davy", "phone": true },
+    "Pamela": { "engine": "pocket", "voice": "azelma", "clean": true },
+    "Brisket": { "engine": "moo" }
   },
   "stations": {
     "primal": [
@@ -1920,7 +1922,7 @@
     },
     "lobby": {
       "open": [
-        "Lily: Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? Seven games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!",
+        "Lily: Hello, hello, hello, and welcome to the show! This is Panic Buttons, the party game where your phone is your buzzer, and your nerves are the only thing on the line. Scan the code, take your controller, and choose your poison. Will it be Don't Move, where one tiny twitch gets you caught red-handed? Or something faster, and meaner, and far more dramatic? A pile of games, one telly, ten players, and only one of you can keep your cool. Ready, steady, don't panic!",
         "Lily: Good evening, and welcome to Panic Buttons! I'm Lily, and I run the door. Scan the code, come on in, and wipe your thumbs. Somebody always forgets to wipe their thumbs.",
         [
           "Lily: Hello, hello, and welcome to Panic Buttons! I'm Lily, your host!",
@@ -2373,6 +2375,111 @@
       ],
       "bag-phone": [
         ["Nigel Fossil: My phone! Forty missed calls! Hello, Father.", "Nigel's dad, on the phone: Nigel. Are you still in that bush?", "Nigel Fossil: I've met somebody.", "Nigel's dad, on the phone: At last. What's she like?", "Nigel Fossil: ... Very tall."]
+      ]
+    },
+    "ufo": {
+      "intro": [
+        "Pamela: Welcome aboard. I'm Pamela, your ship's computer. You have been abducted. We hope you're enjoying it. In a moment, one of you will press the button that says, do not press. Then you'll fix the ship together, and fly it home. If you don't, it explodes. Your explosion is important to us.",
+        ["Pamela: Welcome aboard. There is one rule. Please don't press the button.", "Dante Sparks, in a jar: What does it do?", "Pamela: It says, do not press.", "Dante Sparks, in a jar: So somebody's going to press it.", "Pamela: Somebody always does. Then you all fix the ship together, before the clock runs out. I've put out some snacks."],
+        ["Dante Sparks, in a jar: This is your captain speaking!", "Pamela: That is a jar.", "Dante Sparks, in a jar: This is your captain, in a jar! Fix the ship, yell at your friends, and get us home before it blows!", "Pamela: That was correct. I'm as surprised as you are."]
+      ],
+      "intro-again": [
+        "Pamela: Welcome back. Last time, you pressed the button. We've made the sign bigger.",
+        "Pamela: Welcome back. You've been abducted again. That makes you a member. Members explode at no extra charge.",
+        ["Dante Sparks, in a jar: They came back for me!", "Pamela: They came back for the cow.", "Brisket: Moo.", "Pamela: She says, don't tell him."]
+      ],
+      "repair": [
+        "Pamela: Thank you for pressing the button. Your engine has now been removed. To put it back, everybody gets a machine. If a part isn't for you, give it to somebody else. That's also how our complaints department works.",
+        ["Pamela: Somebody pressed the button. I'm not angry. I've written it down.", "Dante Sparks, in a jar: Who was it?", "Pamela: I can't say. It's private. ... They're wearing pajamas."],
+        ["Dante Sparks, in a jar: I'd help you fix it, but I'm in a jar.", "Pamela: You've mentioned the jar.", "Dante Sparks, in a jar: I'd be amazing, though.", "Pamela: You've mentioned that too."],
+        ["Brisket: Moo.", "Pamela: She says it's the second engine from the left. The blue pipe is loose. It has been loose since Tuesday, and she did tell somebody.", "Dante Sparks, in a jar: She said all that?", "Pamela: I left out the swearing."]
+      ],
+      "hands": [
+        "Pamela: Next, please put your hands inside the machine. One of you keeps the lid open. Choose somebody who likes you.",
+        ["Pamela: Our lid has had no accidents in four hundred years. We've also had no visitors.", "Dante Sparks, in a jar: So nobody's ever tested it?", "Pamela: You're all very brave."],
+        ["Dante Sparks, in a jar: Pamela. You've got a beautiful voice.", "Pamela: Thank you. I've opened a ticket.", "Dante Sparks, in a jar: For what?", "Pamela: I don't know. There wasn't a box for it."],
+        ["Dante Sparks, in a jar: How did I even get here?", "Pamela: You were posted. Ruby Nightcap, one jar, fragile. She crossed out \"fragile\"."],
+        ["Nigel's dad, on the phone: Hello. It's about my kettle.", "Pamela: This is a flying saucer.", "Nigel's dad, on the phone: No, no. The saucer is fine."]
+      ],
+      "start": [
+        "Pamela: To start the ship, please read the manual. Your page is with somebody else. We found that people never read their own.",
+        "Pamela: You'll now read to each other. It's just like bedtime, but if you fall asleep, we explode.",
+        ["Dante Sparks, in a jar: What do you do all day, Pamela?", "Pamela: I wait for somebody to call.", "Dante Sparks, in a jar: Does anybody?", "Pamela: A man called about a kettle."],
+        ["Brisket: Moo.", "Pamela: She says a relationship is like a spaceship. One of you reads, the other one listens, and nobody touches the lever until you've both agreed.", "Dante Sparks, in a jar: ... That's really good.", "Pamela: She's been married twice."],
+        ["Dante Sparks, in a jar: I've been in here for four years.", "Pamela: The lid turns to the left.", "Dante Sparks, in a jar: Everybody keeps saying that!", "Pamela: ... Have you tried it?", "Dante Sparks, in a jar: I'm building up to it."]
+      ],
+      "fly": [
+        "Pamela: The ship can fly. Some of you are now a rocket. If you wanted to be something else, there's a form.",
+        "Pamela: There are rocks ahead. We used to fly around them. Then we had budget cuts.",
+        ["Dante Sparks, in a jar: Pamela, if we don't make it, I want you to know something.", "Pamela: Is it about the jar?", "Dante Sparks, in a jar: ... It was going to start with the jar."],
+        "Pamela: We'll be landing in somebody's driveway. I've sent them a card. It says, sorry about your driveway.",
+        ["Brisket: Moo.", "Pamela: She says she can see her house from here.", "Dante Sparks, in a jar: She lives in space!", "Pamela: She says you never listen."]
+      ],
+      "low": [
+        "Pamela: You have very little time left. To save time, I've started your goodbye letters. Everybody's says, it wasn't me.",
+        "Pamela: You're about to explode. Would you say you are satisfied, very satisfied, or on fire?"
+      ],
+      "early": [
+        "Pamela: You're ahead of schedule. I don't have a message for that. I've never needed one.",
+        ["Dante Sparks, in a jar: They're good! I trained them!", "Pamela: You've been asleep.", "Dante Sparks, in a jar: It's a method!"]
+      ],
+      "burnt": [
+        "Pamela: I've counted the burnt parts. That's an oven. It isn't a place to forget your problems.",
+        ["Dante Sparks, in a jar: Something smells amazing.", "Pamela: That's the engine.", "Dante Sparks, in a jar: I'd eat that.", "Pamela: I'll put you down for one."]
+      ],
+      "bomb": [
+        "Pamela: One of you received a bomb, and kept it. That's very polite. Next time, please don't be."
+      ],
+      "squashed": [
+        "Pamela: The lid came down on somebody's fingers. We've looked into it. It was a friend.",
+        ["Brisket: Moo.", "Pamela: She says that's why she has hooves."]
+      ],
+      "clean": [
+        "Pamela: No accidents so far. I've bought balloons. I'll keep them in the box. Let's not get ahead of ourselves."
+      ],
+      "home": [
+        ["Pamela: You're home. Thank you for flying with us. Please take all your belongings, and one cow.", "Brisket: Moo.", "Pamela: She says she's been more comfortable in a washing machine."],
+        ["Pamela: You've landed. On a scale from one to ten, how likely are you to be abducted again?", "Dante Sparks, in a jar: A ten!", "Pamela: You were posted."],
+        ["Dante Sparks, in a jar: We made it! Kiss me, Pamela!", "Pamela: I'm a ship.", "Dante Sparks, in a jar: I'm in a jar!", "Pamela: ... I'll see if there's a form."],
+        ["Nigel's dad, on the phone: Somebody has parked a flying saucer in my driveway.", "Pamela: We're so sorry.", "Nigel's dad, on the phone: Has it got my kettle?"]
+      ],
+      "home-stars": [
+        "Pamela: Three stars. I've never given three stars. I had to look up what the third one looks like."
+      ],
+      "home-barely": [
+        "Pamela: You made it, with hardly a second to spare. I'd already sent the flowers. Please keep them."
+      ],
+      "quiet": [
+        ["Pamela: Everybody has gone home. It's very quiet.", "Dante Sparks, in a jar: I'm still here.", "Pamela: ... Yes. You are, aren't you?"]
+      ],
+      "boom": [
+        "Pamela: You have exploded. We're sorry to see you go. In several directions.",
+        ["Pamela: Your explosion was important to us. Please stay on the line, and rate your explosion.", "Dante Sparks, in a jar: Five stars!", "Pamela: Thank you. That's very kind."],
+        ["Dante Sparks, in a jar: We blew up! And my jar's fine! Not a scratch!", "Pamela: They're very good jars.", "Dante Sparks, in a jar: ... I wanted to get out."],
+        ["Brisket: Moo.", "Pamela: She says it was the blue pipe."],
+        "Pamela: The ship is gone. The sign is fine. We're so proud of the sign."
+      ],
+      "boom-first": [
+        "Pamela: That was quick. I hadn't even finished the safety video. The ending is, please don't explode."
+      ],
+      "boom-flight": [
+        ["Dante Sparks, in a jar: I could see the driveway!", "Pamela: So could the driveway. It looked worried."]
+      ],
+      "crew": [
+        "Pamela: One of you pressed the button. The sign had three words. I'd like to know which one was the problem.",
+        "Pamela: One of you burnt nearly everything. We've named the smoke alarm after you.",
+        ["Dante Sparks, in a jar: One of you did all the work! That's what I'd have done!", "Pamela: It's in the jar's report. He wrote, me too."],
+        "Pamela: One of you has a lovely reading voice. If you're ever looking for work, I've been on this shift for four hundred years.",
+        "Dante Sparks, in a jar: Whoever was on that cannon, that's how you shoot! And you waited! How do you do that? The waiting?"
+      ],
+      "how": [
+        ["Dante Sparks, in a jar: Pamela? How are you?", "Pamela: Your question is important to us. Please hold. ...", "Dante Sparks, in a jar: Pamela?", "Pamela: I'm sorry. Nobody has ever asked. I'm looking for the answer."]
+      ],
+      "button": [
+        ["Dante Sparks, in a jar: So what's the button really for?", "Pamela: It calls customer service.", "Dante Sparks, in a jar: That's you.", "Pamela: Yes.", "Dante Sparks, in a jar: So every time somebody presses it...", "Pamela: I think, somebody wants to talk to me. And then everybody screams."]
+      ],
+      "lid": [
+        ["Pamela: Dante. The lid turns to the left. You could go home.", "Dante Sparks, in a jar: I know. I tried it on Tuesday. It opened.", "Pamela: Then why are you still in there?", "Dante Sparks, in a jar: ... Somebody's got to answer when you call."]
       ]
     }
   }

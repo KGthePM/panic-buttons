@@ -30,7 +30,8 @@ const HINTS = 7; // flicks with a hint where to
 export default function PhoneUfo({ st, priv }) {
   const id = priv.playerId;
   let screen;
-  if (st.phase === 'PRESS') screen = <Opening st={st} id={id} />;
+  if (st.phase === 'INTRO') screen = <Still title="Listen to Pamela"><p>She’s the ship’s computer, on the TV. She’s very polite about it.</p>{st.hostId === id && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}</Still>;
+  else if (st.phase === 'PRESS') screen = <Opening st={st} id={id} />;
   else if (st.phase === 'GAME_END' || st.phase === 'OVER') screen = <End st={st} id={id} />;
   else if (!priv.working) screen = <Still title="They’re already fixing it"><Me st={st} id={id} /><p>You join at the next round. Yell along!</p></Still>;
   else if (st.phase === 'REST' && st.fly) screen = <Still title="Fly it home"><FirstSeat st={st} id={id} /></Still>;

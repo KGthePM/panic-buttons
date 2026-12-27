@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.20.0 (2026-12-26)
+- **This UFO Will Blow has hosts.** Pamela is the ship's computer, and your explosion is important to her. Dante is still in his jar, and tells everybody he's the captain. Brisket is a cow, and the smartest one on board. And somebody keeps calling about a kettle.
+- They talk before the button, between the rounds and at the end. While you work it's only you. Play a few games in one evening, and their story goes on.
+- **Lily has a new welcome** at the door.
+
 ## 0.19.0 (2026-12-26)
 - **A new game: This UFO Will Blow,** for 3 to 10 players. You're on a flying saucer in your pajamas, and one of you just pressed the button that said DO NOT PRESS. Fix the ship together, clear out the machine, start it up and fly it home, on one clock.
 - **Four rounds, four ways to help:** flick parts to each other, hold the lid while a friend reaches in, read each other the rules, and steer together.

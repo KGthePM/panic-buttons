@@ -14,7 +14,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
-| **This UFO Will Blow** (co-op) | **Phases 1 to 5 done Dec 26: in the list for everybody (0.19.0), no hosts yet.** Waits for people to play it. Next: Phase 6, the hosts | `SPEC-ufo.md` |
+| **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -30,7 +30,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: people play it.**
-5. **The UFO game** (below): Phases 1 to 5 built Dec 26. **Next: Phase 6, the hosts, and play it with people.**
+5. **The UFO game** (below): all six phases built Dec 26. **Next: people play it.**
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -90,9 +90,10 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **Balance:** `node scripts/sim-ufo.mjs [games] [difficulty]` plays whole games with bots.
 - **The opening** is its own phase, `PRESS`, before the first rest. The times are in `PRESS` in `ufo-state.js`. A host's `INTRO` can go in front of it.
 - **The end** is `TvEnd.jsx`, awards are `awardsOf` in `ufo-ui.js`, and what they count is in `gameData.stats`. Shaking and damage: `Room.jsx`, the seconds in `dangerOf`.
-- **Lily's welcome still says "Seven games".** The new line, without a number, is part of Phase 6.
 - **Bots are for dev rooms only.** In a normal room it needs 3 people.
-- **Next:** Phase 6, the hosts. The script comes first, and the owner cuts lines before anything is recorded with Pocket TTS.
+- **The hosts (Phase 6, done Dec 26, 0.20.0):** Pamela the ship's computer (Pocket TTS, Azelma: "perfect", "a smoky computer voice"), Dante in his jar, Brisket the cow and Nigel's dad. All 58 lines, the owner cut none. What a moment is worth: `client/src/ufo/host.js`. When: `useHost.js`. How they look: `Hosts.jsx`. The recordings, and the script that puts them in the game, are in the owner's helper files, `hosts/audition-ufo/`.
+- **Pamela and Dante's story** takes an evening: the TV remembers it in `pb_ufo_story` (localStorage).
+- **Next:** people play it. Maybe later a station of their own, Crop Circle FM: the idea is at the end of the script.
 
 **To try it:** build, restart the server and pick it. To fill up with bots, turn on "Dev mode" first (the crown on the TV). They play well: leave them out if there are enough people.
 
@@ -159,9 +160,9 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
-**The UFO game, Phase 6:**
+**The UFO game, after playing it:**
 ```
-Phase 6 of This UFO Will Blow: the hosts. Read docs/HANDOFF.md, docs/GAME-HOSTS.md and docs/SPEC-ufo.md (section 10) first. The script is in the owner's helper files, hosts/script-ufo.md. I read the script and like it, very playful. These lines go: <numbers, or: none>. Record the rest: Pamela and Nigel's dad with Pocket TTS, with a few voices to choose from for Pamela, and Dante and Lily in the voices they already have. Then make the audition page, and stop so I can listen and cut. Playing the game went like this: <feedback, or: not tried yet>.
+Read docs/HANDOFF.md, docs/SPEC-ufo.md and docs/BUILD-LOG.md. We played This UFO Will Blow with <number> people and it went like this: <feedback>. These host lines fell flat: <lines, or: none>. Suggest what to tune and stop so I can choose.
 ```
 
 **Ugga Ugga, after playing it:**

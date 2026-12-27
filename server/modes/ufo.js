@@ -19,6 +19,7 @@ import { AWAY, SILENT, clockLeft, crewHere, isHere, isOn, pay, tell } from './uf
 import { HANDS_TICK, handsView, move, newHands, startHands, tap, tickHands } from './ufo-hands.js';
 import { START_TICK, newStart, startLog, startPrivate, startStart, startView, tickStart, tryIt } from './ufo-start.js';
 import { FLY_TICK, fire, flyLog, flyView, holdFly, letGoFly, newFly, press, resumeFly, startFly, tickFly } from './ufo-fly.js';
+import { INTRO } from '../engine/host.js';
 import { LEVELS, PRESS, levelOf } from '../../client/src/ufo/ufo-state.js';
 
 export { AWAY };
@@ -429,7 +430,7 @@ function close(room, outcome, more) {
 function finish(room, outcome) {
   const { log, crew, done, need } = room.roundData;
   console.log(`⏱ UFO ${room.roomCode} repair line (${crew.length} players): ${outcome} with ${(clockLeft(room) / 1000).toFixed(0)}s left, ${done} of ${need} fixed, burnt ${log.burnt}, bombs ${log.out} out and ${log.boom} off, thrown away ${log.lost}, on the floor ${log.floor}, vents ${log.vents[0]} held and ${log.vents[1]} not, longest wait ${(log.wait / 1000).toFixed(1)}s`);
-  return close(room, outcome, { fixed: done, need, burnt: log.burnt, out: log.out, boom: log.boom, floor: log.floor });
+  return close(room, outcome, { fixed: done, need, burnt: log.burnt, out: log.out, boom: log.boom, floor: log.floor, steam: log.vents[1] });
 }
 function finishHands(room, outcome) {
   const { log, crew, done, need } = room.roundData;
@@ -563,6 +564,7 @@ export const ufoMode = {
   },
 
   firstPhase: 'PRESS',
+  hostWaits: ['INTRO', 'REST', 'OVER'], // nobody talks while they work
 
   onPlayerDisconnected(room, id) {
     room.roundData?.vent?.hands?.delete(id);
@@ -577,6 +579,8 @@ export const ufoMode = {
   quietIn: ['PRESS'], // the radio goes quiet too, and then the alarm
 
   phases: {
+    INTRO,
+
     // There's a button that says DO NOT PRESS. One of them presses it, and nobody finds
     // out why. When what happens is in PRESS (ufo-state.js).
     PRESS: {

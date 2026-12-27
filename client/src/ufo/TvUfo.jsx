@@ -21,13 +21,21 @@ import { Boom, Home, Stopped } from './TvEnd.jsx';
 import TvHands, { HandsRest, Snake } from './TvHands.jsx';
 import TvStart, { StartRest } from './TvStart.jsx';
 import TvFly, { FlyRest } from './TvFly.jsx';
+import HostCaption from '../tv/HostCaption.jsx';
+import Hosts, { isDad, useSpeaker } from './Hosts.jsx';
+import { useHost } from './useHost.js';
 import { playRuns } from './ufoSounds.js';
 
 const BUBBLE_MS = 1_500;
 
 export default function TvUfo({ st }) {
-  if (st.phase === 'PRESS') return <TvPress st={st} />;
-  if (['OVER', 'GAME_END'].includes(st.phase) && st.outcome === 'home') return <Home key={st.phase} st={st} />;
+  useHost(st);
+  const who = useSpeaker();
+  return <><Screen st={st} who={who} /><Hosts st={st} who={who} /><HostCaption className={`uf-host in-${st.phase.toLowerCase()} ${st.outcome ?? ''}`} /></>;
+}
+function Screen({ st, who }) {
+  if (['INTRO', 'PRESS'].includes(st.phase)) return <TvPress st={st} />;
+  if (['OVER', 'GAME_END'].includes(st.phase) && st.outcome === 'home') return <Home key={st.phase} st={st} calls={isDad(who)} />;
   if (['OVER', 'GAME_END'].includes(st.phase) && st.outcome === 'boom') return <Boom key={st.phase} st={st} />;
   if (st.phase === 'GAME_END') return <Stopped st={st} />;
   if (st.phase === 'HANDS') return <TvHands st={st} />;
@@ -189,8 +197,8 @@ function Rest({ st }) {
         {[0, 1, 2].map((i) => <g key={i}>{arrow(645 + i * 250)}</g>)}
         <g transform="translate(1270 258) scale(1.2)"><Icon kind="engine" /></g>
         <g transform="translate(1500 252)"><circle r="68" fill={INK} stroke="#FFC61A" strokeWidth="9" /><T y={34} size={94} fill="#FFC61A">{Math.max(1, secondsLeft ?? 1)}</T></g>
-        <g transform="translate(0 50)"><Machines st={st} spots={spots} fx={[]} /></g>
-        <Crew st={st} spots={spots} how={(id) => (machinesOf(st, id).length > 1 ? 'work' : 'idle')} />
+        <g transform="translate(0 30)"><Machines st={st} spots={spots} fx={[]} /></g>
+        <g transform="translate(0 -46)"><Crew st={st} spots={spots} how={(id) => (machinesOf(st, id).length > 1 ? 'work' : 'idle')} /></g>
       </svg>
     </div>
   );

@@ -102,5 +102,13 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **Make room for the caption** when you draw the screens: it covered names on the wall and the museum's sign.
 - **Pocket TTS** for new characters: `"engine": "pocket"` in `dj_script.json`. `render_djs.py` leaves those recordings alone, because it can't make them. Record a few takes, turn them back into text to find the bad ones, then listen. It reads some words oddly ("Hiya", and "Tall." on its own), so change the spelling or the line.
 
+## What This UFO Will Blow added (done Dec 26)
+- **Look at what's already drawn.** There was a neighbour at his window in the last scene. Now that's Nigel's dad, and his light goes on when he calls about his driveway.
+- **A story over a whole evening.** Three lines come in a fixed order, a game apart (`nextGame` and `nextStep` in `host.js`), and the TV remembers how far they are.
+- **The hosts are one layer on top** (`Hosts.jsx`), so the screens below don't need to know about them. Give people's names room above the captions.
+- **Offer a few voices in full, with one switch for the whole page.** The owner picked Pamela's in minutes.
+- **Dante's jar eats very short lines.** "Ten!" was never understood, "A ten!" was.
+- **A line about the number of games gets old.** Lily's welcome doesn't have one anymore.
+
 ## Next
-All seven games have hosts.
+All eight games have hosts.

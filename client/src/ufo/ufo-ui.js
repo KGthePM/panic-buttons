@@ -21,7 +21,7 @@ export const howToFix = () => [
   { b: 'A bomb? To the airlock, quick!', t: '' },
 ];
 export const ROUNDS = ['The repair line', 'All hands', 'Start the ship', 'Fly it home'];
-export const ufoTitle = (st) => (st.phase === 'GAME_END' ? 'the end' : st.phase === 'PRESS' ? 'do not press' : (ROUNDS[st.round - 1] ?? ROUNDS[0]).toLowerCase());
+export const ufoTitle = (st) => (st.phase === 'GAME_END' ? 'the end' : ['INTRO', 'PRESS'].includes(st.phase) ? 'do not press' : (ROUNDS[st.round - 1] ?? ROUNDS[0]).toLowerCase());
 
 // ---------- all hands ----------
 // On the machine: what has to happen.

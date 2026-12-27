@@ -57,7 +57,8 @@ const Street = ({ awake }) => (
 const Chute = () => <g {...LINE} strokeWidth="8"><path d="M-150 -170L-70 -40M150 -170L70 -40M0 -170V-90" fill="none" /><path d="M-190 -170Q-190 -340 0 -340Q190 -340 190 -170Q150 -200 126 -170Q94 -204 62 -170Q30 -204 0 -170Q-30 -204 -62 -170Q-94 -204 -126 -170Q-150 -200 -190 -170Z" fill="#FF8FC8" /><path d="M-62 -170Q-60 -300 0 -340Q60 -300 62 -170" fill="none" strokeWidth="6" /></g>;
 const Dust = () => <g fill="#C9C9DC" className="uf-dust">{[-300, -220, -130, 130, 220, 300].map((x, i) => <circle key={x} cx={x} r={34 + (i % 2) * 16} />)}</g>;
 const PILOTS = [{ side: 'l', i: 0 }, { side: 'r', i: 0 }];
-export function Home({ st }) {
+// calls: the neighbour is on the phone about his driveway.
+export function Home({ st, calls = false }) {
   const over = st.phase === 'OVER';
   const { title, sub } = endTitle(st);
   const ids = crewOf(st);
@@ -71,7 +72,7 @@ export function Home({ st }) {
   return (
     <div className="uf-tv end home">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
-        <Street awake={!over} />
+        <Street awake={!over || calls} />
         <g transform={`translate(985 ${st.landed === 'sideways' ? 640 : 672})`}>
           {over && <g transform="translate(0 70)"><Dust /></g>}
           <g className={over ? 'uf-down' : ''}><g transform={`rotate(${crooked})`}><Saucer st={{ ...st, crew: over ? ids : [] }} seats={PILOTS} cow={over} level={over ? 1 : 2} />{over && <Chute />}</g></g>

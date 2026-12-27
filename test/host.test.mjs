@@ -18,6 +18,7 @@ import * as rocket from '../client/src/rocket/host.js';
 import * as sewer from '../client/src/sewer/host.js';
 import * as mayday from '../client/src/mayday/host.js';
 import * as ugga from '../client/src/ugga/host.js';
+import * as ufo from '../client/src/ufo/host.js';
 import { justDealt } from '../client/src/mayday/mayday-state.js';
 import { CHURN, FAKE_MS } from '../server/engine/quick-tap.js';
 import { replayAt } from '../client/src/highmoon/moon-state.js';
@@ -623,6 +624,93 @@ test('Ugga Ugga: the intro, a rest that waits, and a leg that never does', () =>
   hostTalks(room, { phase: 'LEG', round: 1, ms: 90_000 });
   assert.equal(room.timer.endsAt, endsAt);
   const small = make({ game: 'ugga-ugga' });
+  small.startGame();
+  for (const p of small.seats().slice(1)) small.removePlayer(p.id);
+  assert.equal(small.phase, 'GAME_END');
+  assert.doesNotThrow(() => small.publicSnapshot());
+});
+
+test('This UFO Will Blow: what a rest, the landing and the end are worth', () => {
+  const oops = { burnt: 0, boom: 0, floor: 1, steam: 0, ouch: 0 }; // something small went wrong
+  const rest = (more, said, rnd = 0.4) => ufo.restMoment({ round: 2, left: 40_000, tally: oops, ...more }, said, () => rnd);
+  assert.equal(rest({ round: 1, left: 0, tally: null }, [], 0), 'repair', 'no time on the clock yet is not a short time');
+  assert.deepEqual([2, 3, 4].map((round) => rest({ round })), ['hands', 'start', 'fly']);
+  assert.equal(rest({ left: 9_000 }), 'low');
+  assert.equal(rest({ left: 9_000 }, ['low']), 'hands');
+  assert.equal(rest({ tally: { ...oops, boom: 1, burnt: 5 } }), 'bomb');
+  assert.equal(rest({ tally: { ...oops, burnt: 3 } }), 'burnt');
+  assert.equal(rest({ tally: { ...oops, burnt: 3 } }, [], 0.9), 'hands');
+  assert.equal(rest({ round: 3, tally: { ...oops, ouch: 1 } }), 'squashed');
+  assert.equal(rest({ round: 3, tally: { ...oops, floor: 0 } }), 'clean');
+  assert.equal(rest({ round: 4, tally: { ...oops, floor: 0, wrong: 1 } }), 'fly');
+  assert.equal(rest({ left: 80_000 }), 'early');
+  assert.equal(rest({ left: 80_000, settings: { difficulty: 'cadet' } }), 'hands');
+
+  const over = (more, rnd = 0.6) => ufo.overMoment({ outcome: 'home', round: 4, left: 30_000, stars: 2, ...more }, () => rnd);
+  assert.equal(over({ outcome: 'fixed', round: 2 }), null);
+  assert.equal(over(), 'home');
+  assert.equal(over({ left: 3_000, stars: 1 }), 'home-barely');
+  assert.equal(over({ stars: 3 }, 0.1), 'home-stars');
+  assert.equal(over({ outcome: 'boom', round: 1, left: 0 }), 'boom-first');
+  assert.equal(over({ outcome: 'boom', round: 2, left: 0 }, 0.1), 'boom');
+  assert.equal(over({ outcome: 'boom', left: 0 }, 0.1), 'boom-flight');
+
+  const end = (more, rnd = 0.4) => ufo.endMoment({ outcome: 'home', stats: {}, ...more }, () => rnd);
+  assert.equal(end({ outcome: null }), null);
+  assert.equal(end().moment, 'quiet');
+  assert.equal(end({ outcome: 'boom' }), null);
+  assert.deepEqual(end({ presser: 'a', stats: { a: { works: 9, shots: 3 }, b: { works: 7, pages: 4, burnt: 4 } } }), { moment: 'crew', only: [0, 1, 2, 3, 4] });
+  assert.deepEqual(end({ presser: 'a', stats: { a: { works: 9 }, b: { works: 9 }, c: { burnt: 1 } } }).only, [0], 'nobody is the one when two are');
+});
+
+test('This UFO Will Blow: the story takes an evening, in the right order', () => {
+  let story = null;
+  let now = 1_000_000;
+  const play = (outcome = 'home') => {
+    story = ufo.nextGame(story, now += 600_000);
+    const moment = ufo.endMoment({ outcome, stats: {}, story }, () => 0.1)?.moment;
+    story = ufo.nextStep(story, moment);
+    return moment;
+  };
+  assert.deepEqual([play(), play(), play()], ['quiet', 'quiet', 'how']);
+  assert.equal(play('boom'), undefined, 'the rest only when they get home');
+  assert.deepEqual([play(), play(), play()], ['button', 'lid', 'quiet']);
+  play();
+  now += 24 * 3_600_000;
+  assert.equal(play(), 'quiet', 'yesterday does not count');
+});
+
+test('This UFO Will Blow: the lines fit the game', () => {
+  const clips = CLIPS.ufo;
+  const text = (moment, i = 0) => clips[moment][i].turns.map((t) => t.text).join(' ');
+  for (const [i, about] of [/pressed the button/, /burnt nearly everything/, /did all the work/, /reading voice/, /on that cannon/].entries()) assert.match(text('crew', i), about);
+  assert.match(text('how'), /How are you/);
+  assert.match(text('button'), /really for/);
+  assert.match(text('lid'), /turns to the left/);
+  assert.ok(Object.values(clips).flat().every((c) => c.s < 24), 'the server waits 25 seconds at most');
+  assert.doesNotMatch(CLIPS.lobby.open[0].turns[0].text, /(six|seven|eight|nine) games/i, 'no number, so it never has to be recorded again');
+});
+
+test('This UFO Will Blow: the intro, a rest that waits, and a round that never does', () => {
+  const room = make({ game: 'ufo' });
+  room.startGame();
+  assert.equal(room.phase, 'INTRO');
+  assert.doesNotThrow(() => { room.publicSnapshot(); room.mode.privateView(room, room.seats()[0].id); });
+  room.hostSkip();
+  assert.equal(room.phase, 'PRESS');
+  const press = room.timer.endsAt;
+  hostTalks(room, { phase: 'PRESS', round: 0, ms: 20_000 });
+  assert.equal(room.timer.endsAt, press, 'the button is timed to the second');
+  mock.timers.tick(press - Date.now() + 10);
+  assert.equal(room.phase, 'REST');
+  hostTalks(room, { phase: 'REST', round: 1, ms: 18_000 });
+  assert.equal(left(room), 18_000);
+  room.hostSkip();
+  assert.equal(room.phase, 'REPAIR');
+  const { endsAt } = room.timer;
+  hostTalks(room, { phase: 'REPAIR', round: 1, ms: 24_000 });
+  assert.equal(room.timer.endsAt, endsAt);
+  const small = make({ game: 'ufo' });
   small.startGame();
   for (const p of small.seats().slice(1)) small.removePlayer(p.id);
   assert.equal(small.phase, 'GAME_END');

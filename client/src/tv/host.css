@@ -7,6 +7,8 @@
 .host-line[data-who^="Nigel Fossil"] b { background: #D9C08A; }
 .host-line[data-who^="Nigel's dad"] b { background: #C3C8CC; }
 .host-line[data-who^="Brenda"] b { background: #6FCFA0; }
+.host-line[data-who="Pamela"] b { background: #6CF5B0; }
+.host-line[data-who="Brisket"] b { background: #FFB5C5; }
 .host-line[data-who="Lefty"] b { background: #FFC83D; }
 .host-line[data-who="The Other Lefty"] b { background: #6FB6FF; }
 .host-line[data-who="Roxy Fuse"] b { background: #FF8FC8; }
