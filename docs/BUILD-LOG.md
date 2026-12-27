@@ -2,6 +2,28 @@
 
 Newest first.
 
+## 2026-12-26: This UFO Will Blow, Phase 4
+
+**Done:** round 4, fly it home, and the landing. A whole game now plays from the first part to the driveway, or to a boom. Still only in dev rooms, so no new version number.
+- **Everything from section 6 of the spec:** two or four rockets, cannons, holes, three stretches with new seats, 8 gaps, and the red button for everybody at the end.
+- **Section 7:** stars, difficulty (Cadet, Captain, Commander, in the lobby), and a simple landing in the driveway. **Total Panic:** 2 points a star, nothing if the host ends it.
+- **Code:** `server/modes/ufo-fly.js` (the rules, numbers at the top), and in `client/src/ufo/`: `fly-state.js` (positions, the server uses it too), `TvFly.jsx`, `PhoneFly.jsx`. Difficulty is `LEVELS` in `ufo-state.js`.
+- **`scripts/sim-ufo.mjs`** plays whole games with bots: how many get home, and in which round the others blow up.
+
+**Different from the spec: the clock.** With 75 seconds and 65 more every round, bots either blew up in round 1 or got home with over 100 seconds left. Now it's 90, then 40, 40, and 55 for the flight. A clean flight takes about 45 seconds and nobody can speed it up, so with less than that some crews would be lost before they took off.
+
+**Chosen on the way**
+- **A cannon can hit any glowing rock,** and shots fly over the grey ones. One person alone on the cannons gets a rock in every other gap.
+- **While the ship flies itself nothing can hit it,** and after a crash nothing hits for 1.2 seconds.
+- **A hole takes over your phone,** so you can't shoot until it's closed. Letting go starts the three seconds over.
+- **A rocket without a phone** does what the one next to it does, or stays level with the other side.
+- **The red button** counts from when your thumb came down, so slow wifi isn't late. Before the 3 it does nothing. Your own phone says if you were early or late, the TV only says that it went wrong.
+- **The host's Skip** counts as home.
+
+**Checked:** `npm test`, 578 pass, 28 of them new. In Chrome, flights with 3, 7 and 9 players, two of them phone pages with real presses: gaps, crashes, a hole, a pause, a missed red button, home. No page errors. In the simulation a sharp or average crew nearly always gets home, a rowdy one with 5 or more players about half the time, and the booms are spread over the rounds. **The bots' skill is a guess.**
+
+**Not checked:** real phones, real people, steering over wifi, sounds by ear, the sideways landing and the boom in this round in the browser, and a whole game from round 1 in the browser (bots play it in the tests).
+
 ## 2026-12-26: This UFO Will Blow, Phase 3
 
 **Done:** round 3, start the ship, is playable after round 2, with 3 to 10 players. Still only in dev rooms, so no new version number.

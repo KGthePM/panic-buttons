@@ -16,7 +16,9 @@ import { colorOf, playerIn } from '../ui.jsx';
 import { listNames, nameIn } from '../words.js';
 import PhoneHands from './PhoneHands.jsx';
 import PhoneStart, { FirstPage } from './PhoneStart.jsx';
-import { BEAT, DABS, DAB_R, OVEN, R, aim, clockText, fits, holdersOf, isDone, layout, machineFor, machinesOf, nextFor, targetsFor, trayX, turn, turnsOf, works } from './ufo-state.js';
+import PhoneFly, { FirstSeat } from './PhoneFly.jsx';
+import { Stars3 } from './TvFly.jsx';
+import { BEAT, DABS, DAB_R, R, aim, clockText, fits, holdersOf, isDone, layout, machineFor, machinesOf, nextFor, ovenOf, targetsFor, trayX, turn, turnsOf, works } from './ufo-state.js';
 import { DO, JOBS, NAMES, endTitle, tallyOf } from './ufo-ui.js';
 import { Hand, INK, Icon, LINE, Lump, Needs, Part, Person, T, doneOf } from './art.jsx';
 import { playBoom, playDing, playNope, playPlop, playReady, playRuns, playTink, playWhoosh, useBomb } from './ufoSounds.js';
@@ -30,6 +32,8 @@ export default function PhoneUfo({ st, priv }) {
   let screen;
   if (st.phase === 'GAME_END' || st.phase === 'OVER') screen = <End st={st} id={id} />;
   else if (!priv.working) screen = <Still title="They’re already fixing it"><Me st={st} id={id} /><p>You join at the next round. Yell along!</p></Still>;
+  else if (st.phase === 'REST' && st.fly) screen = <Still title="Fly it home"><FirstSeat st={st} id={id} /></Still>;
+  else if (st.phase === 'FLY') screen = <PhoneFly st={st} id={id} send={send} />;
   else if (st.phase === 'REST' && st.start) screen = <Still title="Read to each other"><FirstPage st={st} id={id} /></Still>;
   else if (st.phase === 'REST' && st.hands) screen = <FirstHand st={st} id={id} />;
   else if (st.phase === 'START') screen = <PhoneStart st={st} priv={priv} id={id} send={send} />;
@@ -78,6 +82,7 @@ function Bench({ st, id }) {
   }, []);
   const [, again] = useReducer((n) => n + 1, 0);
   const { paused } = st.timer;
+  const OVEN = ovenOf(st);
   const vent = !paused && st.vent?.who.includes(id) ? st.vent : null;
   // grip: the finger. pos: where parts are drawn. out: parts flying off.
   const B = useRef(null);
@@ -294,6 +299,7 @@ function Target({ kind, at, who, st, hint }) {
 
 // The machine around the part, about 230 high with the part in the middle.
 function Machine({ kind, st, p, busy, heat, spin, pull }) {
+  const OVEN = ovenOf(st);
   if (kind === 'hammer') return <g {...LINE}><path d="M-100 40H100L70 66V88H92V114H-92V88H-70V66H-100Z" fill="#5A6076" /></g>;
   if (kind === 'oven') {
     const [w, all] = [208, OVEN.from + OVEN.green];
@@ -386,11 +392,13 @@ function Vent({ vent, st, id }) {
 function End({ st, id }) {
   const { title, sub } = endTitle(st);
   const over = st.phase === 'OVER';
-  const won = st.outcome === 'fixed';
+  const home = st.outcome === 'home';
+  const won = home || st.outcome === 'fixed';
   useEffect(() => { if (over) { (won ? playRuns : playBoom)(0.5); vibrate(won ? [80, 60, 80, 60, 240] : 700); } }, []);
   return (
     <Still title={title}>
       <Me st={st} id={id} how={won ? 'cheer' : 'float'} />
+      {home && <Stars3 n={st.stars} />}
       {won && <p className="uf-left"><b>{clockText(st.left)}</b> left on the clock</p>}
       {!over && <><p>{sub}</p><ul className="uf-tally">{tallyOf(st).map(([n, what]) => <li key={what}><b>{n}</b> {what}</li>)}</ul></>}
     </Still>

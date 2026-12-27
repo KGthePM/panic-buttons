@@ -1,6 +1,7 @@
 // This UFO Will Blow. The ship is in pieces and the clock is running: a crew that fixes
-// it together. See docs/SPEC-ufo.md. Built so far: round 1, the repair line, in here, round 2,
-// all hands, in ufo-hands.js, and round 3, start the ship, in ufo-start.js.
+// it together, and flies it home. See docs/SPEC-ufo.md. Round 1, the repair line, is in here.
+// Round 2, all hands: ufo-hands.js. Round 3, start the ship: ufo-start.js. Round 4, fly it
+// home, and the landing: ufo-fly.js.
 //
 // How the repair line runs:
 // - Every phone is a machine. A part needs a few of them, in any order, and then it goes
@@ -17,18 +18,23 @@
 import { AWAY, SILENT, clockLeft, crewHere, isHere, isOn, pay, tell } from './ufo-shared.js';
 import { HANDS_TICK, handsView, move, newHands, startHands, tap, tickHands } from './ufo-hands.js';
 import { START_TICK, newStart, startLog, startPrivate, startStart, startView, tickStart, tryIt } from './ufo-start.js';
+import { FLY_TICK, fire, flyLog, flyView, holdFly, letGoFly, newFly, press, resumeFly, startFly, tickFly } from './ufo-fly.js';
+import { LEVELS, levelOf } from '../../client/src/ufo/ufo-state.js';
 
 export { AWAY };
-export const CLOCK = { start: 75_000, added: 65_000 }; // the first round, and every one after it
+export const CLOCK = LEVELS.captain.clock; // the first round, and every one after it
 const REST_MS = 10_000;
 const OVER_MS = 4_000; // it runs, or it blows
+const HOME_MS = 6_000; // the landing
+export const STARS = [40_000, 20_000, 0]; // home with this much left: 3, 2 or 1
+export const starsFor = (ms) => STARS.length - STARS.findIndex((s) => ms >= s);
 export const TICK = 100;
 export const FLY_MS = 600; // from phone to phone
 export const COST = { burnt: 3_000, bomb: 6_000, floor: 2_000, vent: 8_000 };
 export const VENT_BONUS = 5_000;
 
 export const WORKS = ['hammer', 'oven', 'drill', 'paint']; // what a part can need
-export const OVEN = { from: 1_300, green: 900 }; // it's done after `from`, and burnt when green is over
+export const OVEN = { from: 1_300, green: LEVELS.captain.green }; // it's done after `from`, and burnt when green is over
 const QUICKEST = { hammer: 120, drill: 200, paint: 200 }; // nobody works faster than this
 const SLACK = 80; // a phone draws the green zone, and may be a frame off
 export const MOST_WAITING = 4; // next to the one on the machine
@@ -72,7 +78,7 @@ const keyOf = (recipe) => recipe.join('+');
 
 const ignore = () => SILENT;
 // Fingers are still busy when a phase ends. That's not worth an error message.
-const IGNORE_TOUCH = Object.fromEntries(['flick', 'pick', 'work', 'slam', 'throw', 'hold', 'still', 'letGo', 'move', 'tap', 'try'].map((t) => [`player:${t}`, ignore]));
+const IGNORE_TOUCH = Object.fromEntries(['flick', 'pick', 'work', 'slam', 'throw', 'hold', 'still', 'letGo', 'move', 'tap', 'try', 'fire', 'press'].map((t) => [`player:${t}`, ignore]));
 
 // ---------- who is here, and who has what ----------
 const machinesOf = (rd, id) => rd.units.filter((u) => u.by === id).flatMap((u) => u.kinds);
@@ -264,7 +270,7 @@ function work(room, id, { n, kind, held }) {
   const had = Date.now() - p.since;
   if (kind === 'oven') {
     if (!Number.isFinite(held) || held < OVEN.from - SLACK || held > had + 500) return SILENT;
-    if (held > OVEN.from + OVEN.green + SLACK) {
+    if (held > OVEN.from + levelOf(room.settings).green + SLACK) {
       p.todo = [...p.recipe]; // a cold lump again
       rd.log.burnt += 1;
       pay(room, COST.burnt);
@@ -375,9 +381,16 @@ function startLoop(room) {
     if (room.phase === 'START') startLoop(room);
   });
 }
+function flyLoop(room) {
+  room.after(FLY_TICK, () => {
+    if (room.phase !== 'FLY') return;
+    if (tickFly(room)) room.setPhase(finishFly(room, 'home').to);
+    else flyLoop(room);
+  });
+}
 function startClock(room) {
   const g = room.gameData;
-  g.clock += room.round === 1 ? CLOCK.start : CLOCK.added;
+  g.clock += levelOf(room.settings).clock[room.round === 1 ? 'start' : room.round < ROUNDS.length ? 'added' : 'flight'];
   room.startTimer(g.clock, { raw: true });
 }
 function tick(room) {
@@ -405,7 +418,7 @@ function tick(room) {
   if (changed) room.broadcast();
   botsWork(room, now);
 }
-// A round is over. It runs, or everything blew up.
+// A round is over. It runs (fixed), they're home, or everything blew up.
 function close(room, outcome, more) {
   const g = room.gameData;
   g.clock = outcome === 'boom' ? 0 : clockLeft(room);
@@ -427,6 +440,15 @@ function finishStart(room, outcome) {
   const rd = room.roundData;
   console.log(`⏱ UFO ${room.roomCode} start the ship (${rd.crew.length} players): ${outcome} with ${(clockLeft(room) / 1000).toFixed(0)}s left, ${startLog(rd)}`);
   return close(room, outcome, { started: rd.done, wrong: rd.log.wrong });
+}
+function finishFly(room, outcome) {
+  const rd = room.roundData;
+  const res = close(room, outcome, { crashes: rd.log.crash + rd.log.glow, smashed: rd.log.smashed, holes: rd.log.shut });
+  const g = room.gameData;
+  g.stars = outcome === 'home' ? starsFor(g.clock) : 0;
+  g.landed = rd.land?.open ?? null;
+  console.log(`⏱ UFO ${room.roomCode} fly it home (${rd.crew.length} players): ${outcome} with ${(g.clock / 1000).toFixed(0)}s left, ${g.stars} stars, ${flyLog(rd)}`);
+  return res;
 }
 
 // ---------- dev bots ----------
@@ -468,7 +490,7 @@ function botsWork(room, now) {
     if (busy?.key !== key) { const [a, b] = BOT_MS[what === 'work' ? more : what]; rd.bots.set(id, { key, at: now + rng.int(a, b) * t }); continue; }
     if (now < busy.at) continue;
     rd.bots.delete(id);
-    if (what === 'work') room.act(id, 'player:work', { n: p.n, kind: more, held: more === 'oven' ? OVEN.from + OVEN.green * (rng.next() < burn ? 1.2 : 0.5) : undefined });
+    if (what === 'work') room.act(id, 'player:work', { n: p.n, kind: more, held: more === 'oven' ? OVEN.from + levelOf(room.settings).green * (rng.next() < burn ? 1.2 : 0.5) : undefined });
     else if (what === 'flick') room.act(id, 'player:flick', { n: p.n, to: rng.next() < slip ? rng.pick(LINE) : more });
     else room.act(id, `player:${what}`, { n: p.n });
   }
@@ -480,6 +502,7 @@ const ROUNDS = [
   { phase: 'REPAIR', deal: dealLine },
   { phase: 'HANDS', deal: (room, crew) => { room.roundData = newHands(room, crew); } },
   { phase: 'START', deal: (room, crew) => { room.roundData = newStart(room, crew); } },
+  { phase: 'FLY', deal: (room, crew) => { room.roundData = newFly(room, crew); } },
 ];
 const roundOf = (room) => ROUNDS[room.round - 1];
 const newLine = (crew) => ({
@@ -510,15 +533,21 @@ export const ufoMode = {
   minPlayers: 3,
   maxPlayers: 10,
   bots: false, // it's all about yelling at each other, so people only (dev rooms still get bots)
-  // Everybody wins or loses together. The stars come with round 4: until then 2 points or none.
-  crew: (room) => (room.gameData.outcome ? (room.gameData.outcome === 'fixed' ? 2 : 0) : null),
-  settings: [],
+  // Everybody wins or loses together: 2 points a star. Null if the host ended it.
+  crew: (room) => (['home', 'boom'].includes(room.gameData.outcome) ? 2 * room.gameData.stars : null),
+  settings: [{
+    key: 'difficulty', label: 'Difficulty', default: 'captain', options: Object.keys(LEVELS),
+    optionLabels: { cadet: 'Cadet', captain: 'Captain', commander: 'Commander' },
+    validate: (v) => typeof v === 'string' && Object.hasOwn(LEVELS, v),
+  }],
 
   newGame() {
     return {
       clock: 0, // what's left from the round before: it carries over
       seq: 0,
-      outcome: null, // fixed or boom; null if the host ended it
+      outcome: null, // fixed (a round), home or boom; null if the host ended it
+      stars: 0,
+      landed: null, // straight or sideways
       tally: null,
     };
   },
@@ -588,7 +617,7 @@ export const ufoMode = {
         for (const b of rd.bots.values()) b.at += by;
         loop(room);
       },
-      actions: { 'player:flick': flick, 'player:pick': pick, 'player:work': work, 'player:slam': slam, 'player:throw': throwOut, 'player:hold': hold, 'player:still': hold, 'player:letGo': letGo, 'player:move': ignore, 'player:tap': ignore, 'player:try': ignore },
+      actions: { 'player:flick': flick, 'player:pick': pick, 'player:work': work, 'player:slam': slam, 'player:throw': throwOut, 'player:hold': hold, 'player:still': hold, 'player:letGo': letGo, 'player:move': ignore, 'player:tap': ignore, 'player:try': ignore, 'player:fire': ignore, 'player:press': ignore },
     },
 
     HANDS: {
@@ -623,9 +652,25 @@ export const ufoMode = {
       actions: { ...IGNORE_TOUCH, 'player:try': (room, id, p) => { const res = tryIt(room, id, p); return res.over ? finishStart(room, 'fixed') : res; } },
     },
 
+    FLY: {
+      onEnter(room) {
+        startClock(room);
+        startFly(room);
+        flyLoop(room);
+      },
+      onTimeout(room) {
+        return finishFly(room, clockLeft(room) <= 50 ? 'boom' : 'home');
+      },
+      onResume(room) {
+        resumeFly(room);
+        flyLoop(room);
+      },
+      actions: { ...IGNORE_TOUCH, 'player:hold': holdFly, 'player:still': holdFly, 'player:letGo': letGoFly, 'player:fire': fire, 'player:press': press },
+    },
+
     // It runs, or it blows. After that the next round, if there is one.
     OVER: {
-      onEnter(room) { room.startTimer(OVER_MS, { raw: true }); },
+      onEnter(room) { room.startTimer(room.gameData.outcome === 'home' ? HOME_MS : OVER_MS, { raw: true }); },
       onTimeout(room) { return { to: room.gameData.outcome === 'fixed' && room.round < ROUNDS.length ? 'REST' : 'GAME_END' }; },
       actions: IGNORE_TOUCH,
     },
@@ -641,10 +686,11 @@ export const ufoMode = {
   publicView(room) {
     const g = room.gameData;
     const rd = room.roundData;
-    const out = { outcome: g.outcome ?? null, left: g.clock ?? 0, tally: g.tally ?? null, crew: rd?.crew ?? [], units: [], parts: [], wants: [], done: rd?.done ?? 0, need: rd?.need ?? 0, swapped: !!rd?.swapped, vent: null };
+    const out = { outcome: g.outcome ?? null, stars: g.stars ?? 0, landed: g.landed ?? null, left: g.clock ?? 0, tally: g.tally ?? null, crew: rd?.crew ?? [], units: [], parts: [], wants: [], done: rd?.done ?? 0, need: rd?.need ?? 0, swapped: !!rd?.swapped, vent: null };
     out.hands = rd?.hands instanceof Map ? handsView(room) : null;
     out.start = rd?.board ? startView(room) : null;
-    if (!rd || out.hands || out.start) return out;
+    out.fly = rd?.fly ? flyView(room) : null;
+    if (!rd || out.hands || out.start || out.fly) return out;
     out.units = rd.units.map(({ u, kinds, by }) => ({ u, kinds, by }));
     if (room.phase === 'REST') return out;
     out.wants = rd.wants;

@@ -6,7 +6,7 @@ import { serverNow } from '../server-clock.js';
 import { HOT_MS, W, clockOf, clockText } from './ufo-state.js';
 import { banner } from './ufo-ui.js';
 import { INK, LINE, T } from './art.jsx';
-import { playAlarm, playBoing, playBombIn, playBoom, playClick, playClunk, playCreak, playCrunch, playDrill, playHammer, playHiss, playOuch, playOut, playOven, playPaint, playPhew, playSlam, playSteam, playSwap, playThud } from './ufoSounds.js';
+import { playAlarm, playBoing, playBombIn, playBoom, playClick, playClunk, playCreak, playCrunch, playDrill, playHammer, playHiss, playOuch, playOut, playOven, playPaint, playPhew, playSlam, playSteam, playSwap, playThud, playZap } from './ufoSounds.js';
 
 const BANNER_MS = 1_500;
 
@@ -42,7 +42,8 @@ export function Banner({ fx, y = 164 }) {
 }
 
 const SOUND = { fixed: playSlam, notme: playBoing, nofit: playBoing, swap: playSwap, bomb: playBombIn, out: playOut, lost: playOut, boom: playBoom, burnt: playCrunch, floor: playCrunch, vent: playSteam, vented: playPhew, steam: playBoom,
-  job: playSlam, snake: playHiss, creak: playCreak, ouch: playOuch, slam: playThud, thud: playThud, slip: playBoing, under: playBoing, plugged: playClick, putin: playClick, wrong: playCrunch, lights: playClunk };
+  job: playSlam, snake: playHiss, creak: playCreak, ouch: playOuch, slam: playThud, thud: playThud, slip: playBoing, under: playBoing, plugged: playClick, putin: playClick, wrong: playCrunch, lights: playClunk,
+  shot: playZap, smash: playCrunch, crash: playBoom, bump: playBoom, hole: playSteam, leak: playHiss, shut: playClick, gap: playClick, seats: playSwap, button: playBombIn, press: playClick, missed: playBoing };
 const WORK = { hammer: playHammer, oven: playOven, drill: playDrill, paint: playPaint };
 export function useBangs(fx) {
   const last = fx.at(-1);

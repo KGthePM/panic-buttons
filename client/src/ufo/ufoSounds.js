@@ -42,6 +42,12 @@ export const playClick = with_((c, o, v) => { tone(c, o, 'square', 900, 1500, 0.
 export const playHiss = with_((c, o, v) => { hiss(c, o, 'highpass', 6200, 3800, 1.1, 0.55 * v); tone(c, o, 'sine', 420, 180, 0.9, 0.16 * v); });
 // start the ship
 export const playClunk = steps([[0, (c, o, v) => { tone(c, o, 'sine', 180, 60, 0.22, 1 * v); hiss(c, o, 'lowpass', 2000, 300, 0.1, 0.8 * v); }], [170, (c, o, v) => { tone(c, o, 'square', 660, 640, 0.12, 0.24 * v); }], [320, (c, o, v) => { tone(c, o, 'square', 495, 480, 0.2, 0.24 * v); }]]); // a light changes
+// fly it home
+export const playZap = with_((c, o, v) => tone(c, o, 'square', 1500, 320, 0.13, 0.2 * v));
+export const playHome = steps([
+  [0, (c, o, v) => hiss(c, o, 'bandpass', 900, 300, 1.3, 0.7 * v, 0.8)], // the parachute
+  ...[[1_500, 392], [1_650, 523], [1_800, 659], [1_980, 784], [2_250, 659], [2_420, 1_047]].map(([ms, hz]) => [ms, (c, o, v) => { tone(c, o, 'triangle', hz, hz, ms > 2_400 ? 1.1 : 0.2, 0.45 * v); tone(c, o, 'square', hz / 2, hz / 2, ms > 2_400 ? 0.7 : 0.14, 0.1 * v); }]),
+]);
 export const playAlarm = with_((c, o, v) => { tone(c, o, 'square', 880, 860, 0.09, 0.22 * v); tone(c, o, 'sine', 220, 200, 0.12, 0.6 * v); }); // the last seconds
 export const playRuns = steps([
   ...[0, 150, 290, 410, 510].map((ms, i) => [ms, (c, o, v) => tone(c, o, 'sawtooth', 60 + i * 12, 90 + i * 16, 0.16, 0.4 * v)]), // it coughs...

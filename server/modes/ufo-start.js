@@ -11,6 +11,7 @@
 // - Everything goes by the round's own time (rd.t), so a pause stops it all by itself.
 import { SILENT, isHere, pay, tell } from './ufo-shared.js';
 import { KINDS, RULES, answer, makePart, newBoard, nextLights, pageOf, possible, same } from './ufo-rules.js';
+import { LEVELS, levelOf } from '../../client/src/ufo/ufo-state.js';
 
 export const START_TICK = 100;
 export const WRONG = { cost: 5_000, shut: 700 }; // after a mistake nothing works for a moment, so a double tap costs once
@@ -18,7 +19,7 @@ export const MERCY = 700; // the old answer still counts for this long after a l
 export const NEXT = 1_100; // a new part comes this long after the last one
 export const MIX = 900; // with a big crew it may wait a bit longer, so people change partners
 export const STUCK = 2_500; // the only page left is their own: after this somebody swaps
-export const CHANGES = 1; // how often a light changes. Three on Commander (Phase 4)
+export const CHANGES = LEVELS.captain.lights; // how often a light changes. More on Commander
 export const startsFor = (n) => Math.max(8, 2 * n);
 
 // ---------- the start ----------
@@ -30,7 +31,7 @@ export function newStart(room, crew) {
     t: 0, last: 0, seq: 0,
     board: newBoard(rng),
     was: null, // the lights before the change, and until when they count
-    changed: 0,
+    changed: 0, changes: levelOf(room.settings).lights,
     parts: new Map(), // id -> { n, kind, rule, with, wires, keys, from, shut: until, v: how it was fixed }
     reader: new Map(), // id -> who has the page
     before: new Map(), // id -> who had it last time
@@ -167,7 +168,7 @@ export function tryIt(room, id, { n, v }) {
   rd.done += 1;
   tell(room, 'fixed', { by: id, done: rd.done });
   if (rd.done >= rd.need) return { over: true };
-  if (rd.changed < CHANGES && rd.done >= (rd.need * (rd.changed + 1)) / (CHANGES + 1)) changeLights(room);
+  if (rd.changed < rd.changes && rd.done >= (rd.need * (rd.changed + 1)) / (rd.changes + 1)) changeLights(room);
   return {};
 }
 

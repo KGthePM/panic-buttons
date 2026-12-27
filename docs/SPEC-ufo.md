@@ -4,7 +4,7 @@ A co-op mode for the action pack. You've been abducted, and one of you pressed t
 
 Lines marked **[default]** are choices the owner can change. All numbers are first guesses until people have tried them. **Build phases**, with one prompt per build session, are the last section.
 
-> **Status, Dec 26, 2026: draft 2. The owner loves the rounds. Phases 1 to 3 are built** (rounds 1 to 3, dev rooms only). What was chosen while building is in `BUILD-LOG.md`. Different from section 4: about 60% of the hands are enough for the lid, the magnet and the snake, and a dropped magnet costs nothing. Different from section 5: pages only change readers when several people are free at once.
+> **Status, Dec 26, 2026: draft 2. The owner loves the rounds. Phases 1 to 4 are built** (all four rounds and both endings, dev rooms only). What was chosen while building is in `BUILD-LOG.md`. Different from section 4: about 60% of the hands are enough for the lid, the magnet and the snake, and a dropped magnet costs nothing. Different from section 5: pages only change readers when several people are free at once. Different from sections 2 and 7: the clock numbers, see there.
 >
 > **Decided by the owner**
 > 1. Co-op like Mayday, inspired by the co-op bomb game *Bombanana!*, with aliens and a UFO. We take the spirit only: our own puzzles, art and names.
@@ -44,7 +44,7 @@ Those two are about **telling** somebody what you see. Here three of the four ro
 ## 2. The clock
 
 - **One big clock on the TV,** in every round. At zero the ship blows and the game is over.
-- It starts at **75 seconds. Every new round adds 65,** so time saved early helps later. The owner: yes, it carries over.
+- It starts at **90 seconds. Rounds 2 and 3 add 40, the flight adds 55,** so time saved early helps later. The owner: yes, it carries over. (First 75 and 65. In the simulation everybody who survived round 1 then got home with over 100 seconds left. The flight takes 45 seconds however good you are, so it has a number of its own.)
 - Mistakes cost seconds, and the TV says what happened, never who: "BURNT! -3".
 - The last 15 seconds are red and tick out loud.
 - It stands still in the rests, and while a host finishes a joke.
@@ -179,11 +179,11 @@ One button started it and one button ends it. It takes a few seconds and gives t
 
 **Difficulty**
 
-| | Clock at start / added | Oven green | Lid holds | Gap in the rocks |
+| | Clock at start / added / flight | Oven green | Lid holds | Gap in the rocks |
 |---|---|---|---|---|
-| Cadet | 105 / 90 s | 1.2 s | 11 s | +30% |
-| **Captain [default]** | 75 / 65 s | 0.9 s | 8 s | as in the mockup |
-| Commander | 65 / 50 s | 0.6 s | 6 s | -15% |
+| Cadet | 120 / 60 / 75 s | 1.2 s | 11 s | +30% |
+| **Captain [default]** | 90 / 40 / 55 s | 0.9 s | 8 s | as in the mockup |
+| Commander | 80 / 35 / 50 s | 0.6 s | 6 s | -15% |
 
 **The aim on Captain:** an average crew gets home 65-85% of the time, and **almost nobody blows up in round 1.** Losing the game after one minute is no fun. With a fourth round, the numbers for the clock are even more of a guess: the simulation has to set them.
 

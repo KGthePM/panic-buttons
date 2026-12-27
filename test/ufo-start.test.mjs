@@ -356,7 +356,7 @@ test('one who walks in later waits. No time left: boom. Skip: it counts', () => 
   s.room.hostSkip();
   assert.deepEqual([s.room.phase, s.room.publicSnapshot().outcome], ['OVER', 'fixed']);
   tick(5_000);
-  assert.equal(s.room.phase, 'GAME_END');
+  assert.equal(s.room.phase, 'REST', 'and on to the flight');
 });
 
 // ---------- whole rounds ----------

@@ -34,6 +34,7 @@ import PhoneUfo from './ufo/PhoneUfo.jsx';
 import TvUfo from './ufo/TvUfo.jsx';
 import { listenUfo } from './ufo/events.js';
 import { howToFix, ufoTitle } from './ufo/ufo-ui.js';
+import { ROUND_PHASES } from './ufo/ufo-state.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -144,11 +145,11 @@ export const GAMES = [
     Tv: TvUfo,
     listen: listenUfo,
     howTo: howToFix,
-    crew: { won: 'It runs!', all: 'the whole crew', lost: 'The ship blew up.' },
+    crew: { won: 'Home!', all: 'the whole crew', lost: 'The ship blew up.' },
     title: (st) => `This UFO Will Blow, ${ufoTitle(st)}`,
     // Parts wait right next to the crown, so it takes a hold.
-    holdRemote: (st) => ['REPAIR', 'HANDS', 'START'].includes(st.phase),
-    skipLabel: (st) => (['REPAIR', 'HANDS', 'START'].includes(st.phase) ? 'Call it fixed' : 'Skip ahead'),
+    holdRemote: (st) => ROUND_PHASES.includes(st.phase),
+    skipLabel: (st) => (st.phase === 'FLY' ? 'Call it home' : ROUND_PHASES.includes(st.phase) ? 'Call it fixed' : 'Skip ahead'),
   },
 ];
 export const gamesFor = (st) => GAMES.filter((g) => !g.dev || st?.dev);

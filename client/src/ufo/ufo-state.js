@@ -3,6 +3,16 @@
 export const BEAT = 200; // how often a holding phone says it's still there
 const MOST_FX = 10;
 
+// ---------- how hard it is ----------
+// The server uses these too. clock: at the start, what a new round adds, and
+// what the flight adds: that one takes 45 seconds however good you are. green: the oven. lid: how long it can be held up. gap: how wide. lights: how often one changes.
+export const LEVELS = {
+  cadet: { clock: { start: 120_000, added: 60_000, flight: 75_000 }, green: 1_200, lid: 11_000, gap: 1.3, lights: 1 },
+  captain: { clock: { start: 90_000, added: 40_000, flight: 55_000 }, green: 900, lid: 8_000, gap: 1, lights: 1 },
+  commander: { clock: { start: 80_000, added: 35_000, flight: 50_000 }, green: 600, lid: 6_000, gap: 0.85, lights: 3 },
+};
+export const levelOf = (settings) => LEVELS[settings?.difficulty] ?? LEVELS.captain;
+
 // ---------- the store's part ----------
 export const NO_UFO = { fx: [], seq: 0 };
 export function onSnapshot(s, st) {
@@ -15,9 +25,10 @@ export const onDid = (s, e, at) => ({ seq: s.seq + 1, fx: [...s.fx.slice(1 - MOS
 
 // ---------- the clock ----------
 export const HOT_MS = 15_000;
+export const ROUND_PHASES = ['REPAIR', 'HANDS', 'START', 'FLY']; // in this order
 // What's on the ship's clock, in ms. It only runs during a round.
 export function clockOf(st, now) {
-  if (!['REPAIR', 'HANDS', 'START'].includes(st.phase)) return st.left ?? 0;
+  if (!ROUND_PHASES.includes(st.phase)) return st.left ?? 0;
   return Math.max(0, st.timer.paused ? st.timer.remainingMs ?? 0 : (st.timer.endsAt ?? now) - now);
 }
 export const clockText = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -25,7 +36,8 @@ export const clockText = (ms) => { const s = Math.ceil(ms / 1000); return `${Mat
 // ---------- machines and parts ----------
 export const WORKS = ['hammer', 'oven', 'drill', 'paint'];
 export const KINDS = [...WORKS, 'engine', 'airlock']; // always in this order, so they're easy to find again
-export const OVEN = { from: 1_300, green: 900 }; // as on the server
+export const OVEN = { from: 1_300, green: LEVELS.captain.green }; // as on the server
+export const ovenOf = (st) => ({ ...OVEN, green: levelOf(st.settings).green });
 export const machinesOf = (st, id) => st.units.filter((u) => u.by === id).flatMap((u) => u.kinds);
 export const holdersOf = (st, kind, not = null) => [...new Set(st.units.filter((u) => u.by && u.by !== not && u.kinds.includes(kind)).map((u) => u.by))];
 export const isDone = (p) => !p.bomb && !p.todo.length;

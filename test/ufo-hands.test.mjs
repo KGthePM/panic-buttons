@@ -88,7 +88,7 @@ test('one machine up to 5, two from 6: 3 jobs or 5, and the snake comes last', (
   }
 });
 
-test('the clock carries over: 65 seconds on top of what was left', () => {
+test('the clock carries over: the new seconds come on top of what was left', () => {
   const t = make(3);
   assert.ok(Math.abs(t.left() - CLOCK.added) <= 100);
 });

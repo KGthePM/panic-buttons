@@ -14,11 +14,13 @@
 // From 6 players there are two machines (bays). Both have two jobs of their own, and
 // then there's one long snake through both.
 import { SILENT, isHere, isOn, pay, tell } from './ufo-shared.js';
+import { LEVELS, levelOf } from '../../client/src/ufo/ufo-state.js';
 import { BIN, CRATE, HAND_Y, MAGNET, PULL, SLOT, gripsX, homes, inside, middles, reach, slotAt, socketAt, under } from '../../client/src/ufo/hands-state.js';
 
 export const HANDS_TICK = 50;
 export const OUCH = { cost: 3_000, dizzy: 1_200 };
-export const HOLD = { tired: 6_000, slam: 8_000 }; // how long a lid can be held open
+const holdFor = ({ lid }) => ({ tired: lid - 2_000, slam: lid }); // how long a lid can be held open
+export const HOLD = holdFor(LEVELS.captain);
 export const GAIN = { x: 3.3, y: 3 }; // a phone's width moves your hand 3.3 times as far
 const FAST = 400; // more than this in one message is nonsense
 export const GRAB = 135; // this close is close enough
@@ -62,6 +64,7 @@ export function newHands(room, crew) {
   const rd = {
     hands: new Map(), // id -> { x, y, home, bay, dizzy: until, shut: until }
     crew, two, t: 0, last: 0, seq: 0,
+    hold: holdFor(levelOf(room.settings)),
     bays: two ? [bay(people.slice(0, half), 0), bay(people.slice(half), 1)] : [bay(people, 0)],
     snake: false, // the last job has begun
     done: 0, need: two ? 5 : 3,
@@ -296,13 +299,13 @@ function lid(room, job, dt) {
   const held = handles.filter((s) => s.by);
   const strong = held.length > 0 && held.length >= liftersFor(handles.length);
   // A phone that just dropped keeps holding: letting go slowly beats a slam.
-  for (const s of held) if (isOn(room, s.by)) s.lift = clamp(s.lift - (SAG[job.strain > HOLD.tired ? 1 : 0] * dt) / 1000, 0, 1);
+  for (const s of held) if (isOn(room, s.by)) s.lift = clamp(s.lift - (SAG[job.strain > rd.hold.tired ? 1 : 0] * dt) / 1000, 0, 1);
   const to = !handles.length ? 1 : strong ? held.reduce((a, s) => a + s.lift, 0) / held.length : 0;
   job.lid = go(job.lid, to, ((to > job.lid ? 3 : strong ? 1.5 : 5) * dt) / 1000);
   if (job.lid >= OPEN) job.up = true;
   if (job.lid > SHUT && job.up && handles.length) job.strain += dt;
-  if (job.strain > HOLD.tired && !job.creaked) { job.creaked = true; tell(room, 'creak'); }
-  if (job.strain >= HOLD.slam) for (const s of held) { Object.assign(rd.hands.get(s.by), slotAt(job, s)); s.by = null; }
+  if (job.strain > rd.hold.tired && !job.creaked) { job.creaked = true; tell(room, 'creak'); }
+  if (job.strain >= rd.hold.slam) for (const s of held) { Object.assign(rd.hands.get(s.by), slotAt(job, s)); s.by = null; }
   if (!job.up || job.lid > SHUT) return;
   // It's down again, on whatever was in the way.
   Object.assign(job, { up: false, strain: 0, creaked: false });
@@ -400,7 +403,7 @@ export function goalOf(room, id) {
   return { code: job.kind, at };
 }
 function doing(rd, job, s) {
-  if (s.k === 'h') return { code: job.strain > HOLD.tired ? 'tired' : heldIn(job, 'h').length < liftersFor(slotsIn(job, 'h').length) ? 'waitlift' : 'lift' };
+  if (s.k === 'h') return { code: job.strain > rd.hold.tired ? 'tired' : heldIn(job, 'h').length < liftersFor(slotsIn(job, 'h').length) ? 'waitlift' : 'lift' };
   if (s.k === 'bat') {
     if (job.kind === 'dead') return { code: 'bin', at: { x: job.cx + BIN.x, y: BIN.y } };
     return job.lid >= OPEN ? { code: 'putin', at: { x: job.cx + SLOT.x, y: SLOT.y } } : { code: 'waitlid', at: { x: job.cx + CRATE.x, y: 720 } };
@@ -423,7 +426,7 @@ export function live(room) {
   const h = {};
   for (const [id, o] of rd.hands) if (isHere(room, id)) h[id] = [...round(handAt(rd, id)), rd.t < o.dizzy ? 2 : rd.t < o.shut || slotOf(rd, id) ? 1 : 0];
   const j = {};
-  for (const job of jobsOn(rd)) j[job.id] = { ...(job.lid !== undefined ? { lid: Math.round(job.lid * 1000) / 1000, thing: round(job.thing), tired: job.strain > HOLD.tired ? 1 : 0 } : {}), ...(job.mag ? { mag: round(job.mag) } : {}), ...(job.pull !== undefined ? { pull: Math.round(job.pull) } : {}) };
+  for (const job of jobsOn(rd)) j[job.id] = { ...(job.lid !== undefined ? { lid: Math.round(job.lid * 1000) / 1000, thing: round(job.thing), tired: job.strain > rd.hold.tired ? 1 : 0 } : {}), ...(job.mag ? { mag: round(job.mag) } : {}), ...(job.pull !== undefined ? { pull: Math.round(job.pull) } : {}) };
   return { h, j };
 }
 export function handsView(room) {
@@ -468,7 +471,7 @@ function botsWork(room, dt) {
     if (['handle', 'plug', 'magnet', 'tail', 'dead', 'fresh', 'bin', 'putin', 'socket'].includes(code)) {
       // Not into a machine that's about to bite.
       const job = jobsOn(rd).find((q) => q.slots.some((x) => x.k === 'bat' && (x.by === id || x.for === id)));
-      if (['dead', 'putin'].includes(code) && job?.strain > HOLD.tired - 900) toward({ x: job.cx + (code === 'putin' ? CRATE.x : 0), y: code === 'putin' ? 720 : 860 });
+      if (['dead', 'putin'].includes(code) && job?.strain > rd.hold.tired - 900) toward({ x: job.cx + (code === 'putin' ? CRATE.x : 0), y: code === 'putin' ? 720 : 860 });
       else if (toward(at)) { tap(room, id); mind.at = rd.t + rng.int(150, 400) * handSkill.t; }
     } else if (code === 'waitlid' || code === 'under' || code === 'out') toward(at);
     else if (code === 'lift' || code === 'waitlift' || code === 'tired') {

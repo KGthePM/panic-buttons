@@ -89,7 +89,7 @@ test('machines, repairs and recipes by the number of players', () => {
   assert.deepEqual([3, 4, 5, 10].map(ventersFor), [2, 2, 3, 3]);
 });
 
-test('the rest shows your machine, then the clock starts at 75', () => {
+test('the rest shows your machine, then the clock starts', () => {
   const t = make(4);
   t.room.startGame();
   assert.equal(t.room.phase, 'REST');
