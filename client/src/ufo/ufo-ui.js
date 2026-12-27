@@ -18,24 +18,41 @@ export const howToFix = () => [
   { b: 'All done? Into the engine!', t: 'The TV shows which parts it wants.' },
   { b: 'A bomb? To the airlock, quick!', t: '' },
 ];
-export const ufoTitle = (st) => (st.phase === 'GAME_END' ? 'the end' : 'the repair line');
+export const ROUNDS = ['The repair line', 'All hands'];
+export const ufoTitle = (st) => (st.phase === 'GAME_END' ? 'the end' : (ROUNDS[st.round - 1] ?? ROUNDS[0]).toLowerCase());
+
+// ---------- all hands ----------
+// On the machine: what has to happen.
+export const JOB = { dead: 'Old battery out', fresh: 'New battery in', wires: 'Bottom wires first', magnet: 'Over the top', snake: 'Pull!' };
+// On the phone: what you have to do now. who: a name.
+export const GOAL = {
+  wait: 'Get ready…', cheer: 'You’re done. Cheer!', help: 'Reach over and help!',
+  handle: 'Grab your handle', waitlift: 'Slide up! Wait for the others', lift: 'Keep it up! Don’t let go!', tired: 'It’s getting heavy! Hold on!',
+  dead: 'Grab the old battery', bin: 'Drop it in the bin', fresh: 'Grab the new battery', putin: 'Drop it in the machine', waitlid: 'Wait for the lid', out: 'Get your hand out!',
+  plug: 'Grab your plug', socket: 'Plug it in', under: (who) => `${who} goes first`,
+  magnet: 'Grab the magnet', waitmag: 'Wait for the others', carry: 'All together, up and over',
+  tail: 'Grab the tail', pull: 'Pull to the right!',
+};
+export const goalText = ({ code, who }, name) => { const g = GOAL[code] ?? ''; return typeof g === 'function' ? g(who ? name(who) : 'The one below') : g; };
 
 const cost = (ms) => (ms ? `  ${ms > 0 ? '−' : '+'}${Math.abs(ms) / 1000}` : '');
 // The banner on the TV. What happened, never who did it.
 export function banner(e) {
-  const text = { fixed: 'Fixed!', swap: 'Swap machines!', bomb: 'Bomb!', out: 'Bomb out!', boom: 'Boom!', burnt: 'Burnt!', floor: 'On the floor!', lost: 'That was a good one!', vent: 'Hold the vent!', vented: 'Phew!', steam: 'Steam everywhere!' }[e.what];
+  const text = { fixed: 'Fixed!', swap: 'Swap machines!', bomb: 'Bomb!', out: 'Bomb out!', boom: 'Boom!', burnt: 'Burnt!', floor: 'On the floor!', lost: 'That was a good one!', vent: 'Hold the vent!', vented: 'Phew!', steam: 'Steam everywhere!', ouch: 'Ouch!', slam: 'Slam!', thud: 'Clunk!', snake: 'A snake! Everybody pull!', over: 'Help on the way!' }[e.what];
+  if (e.what === 'job' && e.kind !== 'snake') return { text: { dead: 'Good riddance!', fresh: 'It has power!', wires: 'Plugged in!', magnet: 'Nice lift!' }[e.kind], bad: false, big: false };
   return text ? { text: text + cost(e.cost), bad: e.cost > 0 || e.what === 'bomb', big: e.what === 'swap' } : null;
 }
 // What somebody's machine says about a part.
 export const bubble = (e) => ({ notme: 'NOT ME!', nofit: "IT DOESN'T FIT!", out: 'BYE BYE!', burnt: 'OOPS!' }[e.what] ?? null);
 
 export function endTitle(st) {
-  if (st.outcome === 'fixed') return { title: 'The engine runs!', sub: 'Next: something is loose in the machine. That round is still being built.' };
+  if (st.outcome === 'fixed' && st.round > 1) return { title: 'No more snakes!', sub: 'Next: start the ship. That round is still being built.' };
+  if (st.outcome === 'fixed') return { title: 'The engine runs!', sub: 'Next: something is loose in the machine.' };
   if (st.outcome === 'boom') return { title: 'Boom!', sub: "Everybody’s fine. They’re floating around in their pajamas." };
   return { title: 'Everybody stop', sub: 'The game was ended early.' };
 }
 export function tallyOf(st) {
   const t = st.tally;
   if (!t) return [];
-  return [[t.fixed, 'fixed'], [t.burnt, 'burnt'], [t.out, t.out === 1 ? 'bomb thrown out' : 'bombs thrown out'], [t.floor, 'on the floor'], [t.boom, 'went boom']].filter(([n], i) => !i || n > 0);
+  return [[t.fixed, 'fixed'], [t.burnt, 'burnt'], [t.out, t.out === 1 ? 'bomb thrown out' : 'bombs thrown out'], [t.floor, 'on the floor'], [t.boom, 'went boom'], [t.jobs ?? 0, t.jobs === 1 ? 'machine job done' : 'machine jobs done'], [t.ouch ?? 0, t.ouch === 1 ? 'hand squashed' : 'hands squashed']].filter(([n], i) => !i || n > 0);
 }

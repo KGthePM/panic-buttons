@@ -14,9 +14,10 @@ import { makeFinger } from '../finger.js';
 import { vibrate } from '../audio/sound.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { listNames, nameIn } from '../words.js';
+import PhoneHands from './PhoneHands.jsx';
 import { BEAT, DABS, DAB_R, OVEN, R, aim, clockText, fits, holdersOf, isDone, layout, machineFor, machinesOf, nextFor, targetsFor, trayX, turn, turnsOf, works } from './ufo-state.js';
 import { DO, JOBS, NAMES, endTitle, tallyOf } from './ufo-ui.js';
-import { INK, Icon, LINE, Lump, Needs, Part, Person, T, doneOf } from './art.jsx';
+import { Hand, INK, Icon, LINE, Lump, Needs, Part, Person, T, doneOf } from './art.jsx';
 import { playBoom, playDing, playNope, playPlop, playReady, playRuns, playTink, playWhoosh, useBomb } from './ufoSounds.js';
 
 const send = (what, payload) => { if (socket.connected) socket.emit(`player:${what}`, payload); };
@@ -28,6 +29,8 @@ export default function PhoneUfo({ st, priv }) {
   let screen;
   if (st.phase === 'GAME_END' || st.phase === 'OVER') screen = <End st={st} id={id} />;
   else if (!priv.working) screen = <Still title="They’re already fixing it"><Me st={st} id={id} /><p>You join at the next round. Yell along!</p></Still>;
+  else if (st.phase === 'REST' && st.round === 2) screen = <FirstHand st={st} id={id} />;
+  else if (st.phase === 'HANDS') screen = <PhoneHands st={st} id={id} send={send} />;
   else if (st.phase === 'REST') screen = <First st={st} id={id} />;
   else screen = <Bench st={st} id={id} />;
   return <div className={`phone uf ${st.hostId === id ? 'host' : ''}`} style={{ '--me': colorOf(st, id) }}>{screen}</div>;
@@ -43,6 +46,18 @@ function First({ st, id }) {
     <Still title={mine.length > 1 ? 'You have two machines' : `You have the ${NAMES[mine[0]]?.toLowerCase()}`}>
       {mine.map((k) => <div key={k} className="uf-first"><svg viewBox="-50 -50 100 100" aria-hidden="true"><Icon kind={k} /></svg><p>{mine.length > 1 && <b>{NAMES[k]}</b>}{JOBS[k]}</p></div>)}
       <p className="dim">Then flick the part to whoever has the next machine.</p>
+    </Still>
+  );
+}
+
+function FirstHand({ st, id }) {
+  const side = st.hands.two ? st.hands.bays.findIndex((b) => b.crew.includes(id)) : -1;
+  return (
+    <Still title="Your hand is on the TV">
+      <div className="uf-first"><svg viewBox="-70 -75 140 130" aria-hidden="true"><g className="uf-hand" data-how="0"><Hand look={playerIn(st, id)?.color ?? 0} /></g></svg><p>Slide your thumb to move it.</p></div>
+      <div className="uf-first"><svg viewBox="-70 -75 140 130" aria-hidden="true"><g className="uf-hand" data-how="1"><Hand look={playerIn(st, id)?.color ?? 0} /></g></svg><p>Tap to grab, tap again to let go.</p></div>
+      {side >= 0 && <p className="uf-side">You’re on the <b>{side ? 'right' : 'left'}</b></p>}
+      <p className="dim">What glows in your color is yours. Look at the TV!</p>
     </Still>
   );
 }

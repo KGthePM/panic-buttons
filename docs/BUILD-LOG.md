@@ -2,6 +2,33 @@
 
 Newest first.
 
+## 2026-12-26: This UFO Will Blow, Phase 2, and a real UFO inside
+
+**Done:** round 2, all hands, is playable after round 1, with 3 to 10 players. Still only in dev rooms, so no new version number.
+- **Everything from section 4 of the spec:** your hand on the TV and a touchpad on your phone, all five jobs, two machines from 6 players, and one long snake through both at the end.
+- **The clock carries over:** the rest shows the time you saved, and the new round adds 65 seconds.
+- **The inside of the ship** (the owner: it looked like any room). Now a glass dome with stars, Earth and a ringed planet, a rim of blinking lights, a curved wall with round hatches, alien signs, tubes of goo, and a round floor with a glowing hatch and a beam. It's behind every UFO screen on the TV.
+- **Bots** play every job, in dev rooms only.
+- **Code:** `server/modes/ufo-hands.js` (the rules, numbers at the top), `ufo-shared.js` (what the rounds share), and in `client/src/ufo/`: `hands-state.js` (positions and the touchpad, the server uses it too), `TvHands.jsx`, `PhoneHands.jsx`, `Ship.jsx` (the inside), `TvHud.jsx` (clock, lamps, banners).
+
+**The delay, measured first:** ten phones moving at once, on this PC: from thumb to TV in 26 ms half the time, 44 ms or less in 95%, worst 320 ms. That leaves out wifi and the TV's own smoothing. The TV gets about 20 updates a second, under 5 KB/s.
+
+**Chosen on the way**
+- **Jobs are drawn at random:** two per machine from the four, then the snake. The old battery always comes before the new one.
+- **About 60% of the hands are enough** for the lid, the magnet and the snake. One person who's slow or gone can't block the job.
+- **If one side has only one person left,** somebody moves over from the other machine.
+- **The magnet costs nothing when it drops.** You just pick it up again. It slips out of your hand if you're left behind, not if you move fast.
+- **Wires:** a socket that's still blocked shows an X.
+- **Arms are drawn behind the hands,** and your shoulder follows your hand a little, so names stay readable.
+
+**Fixed while testing:** a bot kept its hand in the battery box forever, people who pull gently could never get the snake out, a quick swipe tore the magnet out of your own hand, arms covered names, and the snake's tail came off its body.
+
+**Checked:** `npm test`, 526 pass, 30 of them new: every job at 3, 5, 6 and 10 players, a holder dropping out, a lid slamming. In Chrome, one phone with real gestures and bots as the rest, with 3, 4, 5, 7 and 10 players on four screen sizes: all five jobs, both rests, the end. No page errors. In a simulation, bots won all 20 games at every size, with 45 to 75 seconds left. **The bots' skill is a guess, and the round may be too easy.**
+
+**Not checked:** real phones, real people, the delay over wifi or bar mode, sounds by ear, a pause and the boom on the new screens in the browser.
+
+**To test with people:** the same as Phase 1 below. Round 2 comes by itself when the engine runs, and writes its own ⏱ line. To see only round 2, the host can skip round 1.
+
 ## 2026-12-26: This UFO Will Blow, Phase 1
 
 **Done:** the repair line is playable from the lobby to a simple end screen, with 3 to 10 players. Only in dev rooms, so no new version number.

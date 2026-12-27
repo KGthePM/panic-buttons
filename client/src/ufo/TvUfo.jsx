@@ -9,27 +9,23 @@ import { serverNow } from '../server-clock.js';
 import { playTick } from '../audio/uiSounds.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { nameIn } from '../words.js';
-import { H, HOT_MS, W, clockOf, clockText, flight, machinesOf, stations } from './ufo-state.js';
-import { NAMES, banner, bubble, endTitle, tallyOf } from './ufo-ui.js';
+import { H, W, clockText, flight, machinesOf, stations } from './ufo-state.js';
+import { NAMES, bubble, endTitle, tallyOf } from './ufo-ui.js';
 import { Cow, INK, Icon, LINE, Lump, Needs, Part, Person, T } from './art.jsx';
-import { playAlarm, playBoing, playBombIn, playBoom, playCrunch, playDrill, playHammer, playOut, playOven, playPaint, playPhew, playRuns, playSlam, playSteam, playSwap } from './ufoSounds.js';
+import { Banner, Clock, Lamps, useBangs } from './TvHud.jsx';
+import { Ship } from './Ship.jsx';
+import TvHands, { HandsRest, Snake } from './TvHands.jsx';
+import { playBoom, playRuns } from './ufoSounds.js';
 
-const BANNER_MS = 1_500;
 const BUBBLE_MS = 1_500;
 
 export default function TvUfo({ st }) {
   if (st.phase === 'GAME_END' || (st.phase === 'OVER' && st.outcome === 'boom')) return <End st={st} />;
-  return st.phase === 'REST' ? <Rest st={st} /> : <Line st={st} />;
+  if (st.phase === 'HANDS') return <TvHands st={st} />;
+  if (st.phase === 'REST') return st.round === 2 ? <HandsRest st={st} /> : <Rest st={st} />;
+  return <Line st={st} />;
 }
 const lookOf = (st, id) => playerIn(st, id)?.color ?? 0;
-
-const Wall = () => (
-  <g>
-    <rect width={W} height={H} fill="#BFE6D3" /><path d={`M0 0H${W}V130Q960 230 0 130Z`} fill="#8CC9B0" />
-    <g stroke="#9AD0BA" strokeWidth="8"><path d={`M0 380H${W}M0 590H${W}M480 170V750M960 190V750M1440 170V750`} /></g>
-    <path d={`M0 750H${W}V${H}H0Z`} fill="#F0E4C4" /><path d={`M0 750H${W}`} stroke={INK} strokeWidth="10" />
-  </g>
-);
 
 // ---------- machines and people ----------
 // Somebody can have several machines. Then they're smaller, side by side.
@@ -111,23 +107,6 @@ function Bubbles({ fx, spots }) {
 }
 
 // ---------- the top ----------
-function Clock({ st, sound = false }) {
-  const text = useRef(null);
-  const box = useRef(null);
-  const last = useRef(null);
-  useFrame((now) => {
-    const ms = clockOf(st, now);
-    const s = Math.ceil(ms / 1000);
-    if (!text.current || s === last.current) return;
-    const hot = ms <= HOT_MS;
-    text.current.textContent = clockText(ms);
-    text.current.setAttribute('fill', hot ? '#FF5A45' : '#FFC61A');
-    box.current.setAttribute('stroke', hot ? '#FF5A45' : '#FFC61A');
-    if (sound && hot && s > 0 && last.current !== null && !st.timer.paused) playAlarm(0.6);
-    last.current = s;
-  });
-  return <g><rect ref={box} x="800" y="18" width="320" height="126" rx="28" fill={INK} stroke="#FFC61A" strokeWidth="9" /><text ref={text} x="960" y="118" textAnchor="middle" fontSize="106" fill="#FFC61A">{clockText(clockOf(st, serverNow()))}</text></g>;
-}
 function Wants({ st }) {
   const n = st.wants.length;
   const step = Math.min(182, 740 / Math.max(1, n));
@@ -137,19 +116,6 @@ function Wants({ st }) {
       {st.wants.map((w, i) => <g key={i} transform={`translate(${7 + (i + 0.5) * step} 126)`}><rect x={-step / 2 + 7} y="-62" width={step - 14} height="130" rx="16" fill="#2B2B45" stroke={INK} strokeWidth="6" /><g transform="translate(0 -18) scale(.84)"><Lump has={w} /></g><Needs p={{ recipe: w, todo: w }} y={44} k={Math.min(0.8, (step - 24) / (w.length * 46 + 10))} /></g>)}
     </g>
   );
-}
-function Lamps({ st }) {
-  const cols = st.need > 6 ? Math.ceil(st.need / 2) : st.need;
-  return Array.from({ length: st.need }, (_, i) => <circle key={i} className={i < st.done ? 'uf-lit' : ''} cx={W - 62 - (cols - 1 - (i % cols)) * 72} cy={(st.need > 6 ? 58 : 82) + Math.floor(i / cols) * 66} r="25" fill={i < st.done ? '#FFC61A' : '#3B4A45'} {...LINE} />);
-}
-function Banner({ fx }) {
-  const now = useServerTime(fx.map((e) => e.at + BANNER_MS));
-  const last = fx.filter((e) => banner(e) && now - e.at < BANNER_MS).at(-1);
-  if (!last) return null;
-  const { text, bad, big } = banner(last);
-  const size = big ? 92 : 68;
-  const w = text.length * size * 0.56 + 90;
-  return <g key={last.id} className="uf-banner"><rect x={960 - w / 2} y="164" width={w} height={size + 34} rx="28" fill={bad ? '#FF5A45' : '#FFC61A'} {...LINE} /><T x={960} y={164 + size + 1} size={size} fill={INK}>{text}</T></g>;
 }
 function VentPanel({ st }) {
   const { vent } = st;
@@ -177,7 +143,8 @@ function Line({ st }) {
     <div className="uf-tv">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="The repair line">
         <g className={hit ? 'uf-shake' : ''}>
-          <Wall />
+          <Ship />
+          {over && st.round === 2 && <Snake />}
           {st.crew.length < 5 && <g transform="translate(1840 742) scale(.62)"><Cow /></g>}
           <Machines st={st} spots={spots} fx={fx} />
           <Crew st={st} spots={spots} how={how} />
@@ -194,17 +161,6 @@ function Line({ st }) {
     </div>
   );
 }
-const SOUND = { fixed: playSlam, notme: playBoing, nofit: playBoing, swap: playSwap, bomb: playBombIn, out: playOut, lost: playOut, boom: playBoom, burnt: playCrunch, floor: playCrunch, vent: playSteam, vented: playPhew, steam: playBoom };
-const WORK = { hammer: playHammer, oven: playOven, drill: playDrill, paint: playPaint };
-function useBangs(fx) {
-  const last = fx.at(-1);
-  const seen = useRef(last?.id ?? 0);
-  useEffect(() => {
-    for (const e of fx) if (e.id > seen.current) (e.what === 'worked' ? WORK[e.kind] : SOUND[e.what])?.(e.what === 'worked' ? 0.4 : 0.75);
-    seen.current = last?.id ?? 0;
-  }, [last?.id]);
-}
-
 // ---------- the rest ----------
 const EXAMPLE = [[], ['hammer'], ['hammer', 'oven']];
 function Rest({ st }) {
@@ -215,9 +171,10 @@ function Rest({ st }) {
   return (
     <div className="uf-tv">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Before the repair line">
-        <Wall />
+        <Ship />
         <T x={960} y={92} size={92} edge={16}>1. The repair line</T>
-        <T x={960} y={158} size={48} fill={INK}>Do your bit. Flick it to the next!</T>
+        <T x={960} y={156} size={48} edge={12}>Do your bit. Flick it to the next!</T>
+        <rect x="400" y="178" width="1210" height="162" rx="40" fill="#FFFDF5" {...LINE} strokeWidth="9" />
         {EXAMPLE.map((has, i) => <g key={i} transform={`translate(${520 + i * 250} 258) scale(1.05)`}><Lump has={has} /></g>)}
         {[0, 1, 2].map((i) => <g key={i}>{arrow(645 + i * 250)}</g>)}
         <g transform="translate(1270 258) scale(1.2)"><Icon kind="engine" /></g>
@@ -240,7 +197,7 @@ function End({ st }) {
   return (
     <div className={`uf-tv end ${boom ? 'boom' : ''}`}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
-        {boom ? <Space /> : <Wall />}
+        {boom ? <Space /> : <Ship />}
         {ids.map((id, i) => {
           const { x, size, step } = spots[id];
           const k = size * 1.15;

@@ -96,3 +96,14 @@ export const Person = memo(({ color, look = 0, how = 'idle' }) => {
   );
 });
 export const Cow = () => <g {...LINE}><path d="M-52 -40V0M-28 -36V0M34 -36V0M56 -40V0" strokeWidth="16" /><path d="M-52 -40V-4M-28 -36V-4M34 -36V-4M56 -40V-4" stroke="#fff" strokeWidth="6" /><rect x="-72" y="-104" width="142" height="72" rx="30" fill="#fff" /><path d="M-40 -104Q-20 -66 6 -84Q16 -96 12 -104ZM34 -34Q26 -64 52 -66Q66 -60 66 -48Q58 -32 34 -34Z" fill={INK} /><rect x="-124" y="-124" width="62" height="60" rx="20" fill="#fff" /><rect x="-132" y="-88" width="54" height="30" rx="14" fill="#FFB5C5" /><g fill={INK} stroke="none"><circle cx="-106" cy="-104" r="4" /><circle cx="-84" cy="-104" r="4" /></g></g>;
+// A hand, open and closed. Which one shows is up to data-how on what's around it (ufo.css).
+const FINGERS = 'M-24 -6L-34 -46M-7 -12V-58M12 -12L16 -55M28 6L49 -20';
+export const Hand = ({ look = 0 }) => {
+  const skin = SKIN[look % SKIN.length];
+  return (
+    <g {...LINE}>
+      <g className="open"><path d={FINGERS} strokeWidth="27" /><circle cy="8" r="34" fill={skin} /><path d={FINGERS} stroke={skin} strokeWidth="15" /></g>
+      <g className="shut"><rect x="-37" y="-30" width="74" height="64" rx="26" fill={skin} /><path d="M-14 -26v24M6 -26v24" /></g>
+    </g>
+  );
+};

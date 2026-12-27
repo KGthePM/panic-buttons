@@ -17,7 +17,7 @@ export const onDid = (s, e, at) => ({ seq: s.seq + 1, fx: [...s.fx.slice(1 - MOS
 export const HOT_MS = 15_000;
 // What's on the ship's clock, in ms. It only runs during a round.
 export function clockOf(st, now) {
-  if (st.phase !== 'REPAIR') return st.left ?? 0;
+  if (!['REPAIR', 'HANDS'].includes(st.phase)) return st.left ?? 0;
   return Math.max(0, st.timer.paused ? st.timer.remainingMs ?? 0 : (st.timer.endsAt ?? now) - now);
 }
 export const clockText = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };

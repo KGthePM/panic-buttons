@@ -35,6 +35,7 @@
 .uf-first { display: flex; align-items: center; gap: 18px; width: 100%; max-width: 340px; background: #242433; border: 5px solid var(--me); border-radius: 26px; padding: 16px 20px; text-align: left; font-size: 22px; line-height: 1.2; }
 .uf-first svg { flex: none; width: 92px; height: 92px; }
 .uf-first b { display: block; font: 400 26px/1.1 var(--display); }
+.uf-side b { color: #FFC61A; }
 .uf-left b { font: 400 1.7em/1 var(--display); color: #FFC61A; }
 .uf-tally { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
 .uf-tally b { font: 400 1.4em/1 var(--display); color: #FFC61A; }
@@ -63,15 +64,44 @@
 .uf-steam i { position: absolute; bottom: -140px; width: 340px; height: 340px; border-radius: 50%; background: #fff; opacity: 0.62; animation: uf-steam 5s linear infinite; }
 @keyframes uf-steam { from { transform: translateY(120px) scale(0.6); } to { transform: translateY(-760px) scale(1.5); opacity: 0; } }
 .uf-tv.end section { position: absolute; left: 0; right: 0; top: 60px; display: flex; flex-direction: column; align-items: center; gap: 18px; color: #161310; font-weight: 700; font-size: 38px; text-align: center; }
+.uf-tv.end:not(.boom) section { left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: 1500px; padding: 26px 70px 30px; background: #FFFDF5; border: 10px solid #161310; border-radius: 44px; }
 .uf-tv.end h1 { font: 400 150px/1 var(--display); }
 .uf-tv.end p { max-width: 1300px; }
 .uf-tv.end.boom section { color: #FFFDF5; }
 .uf-tv.end:not(.boom) section b { color: #A3170F; }
-.uf-tv.end .uf-tally { gap: 10px 56px; }
+.uf-tv.end .uf-tally { gap: 6px 56px; }
 .uf-float { animation: uf-float 4.5s ease-in-out infinite alternate; }
 @keyframes uf-float { from { transform: translateY(-20px) rotate(-7deg); } to { transform: translateY(22px) rotate(7deg); } }
 
+/* the ship itself */
+.uf-bulb { animation: uf-bulb 1.5s steps(1) infinite; }
+@keyframes uf-bulb { 67% { fill: #6B6450; } }
+.uf-blink { animation: uf-bulb2 2.4s steps(1) infinite; }
+@keyframes uf-bulb2 { 60% { opacity: 0.2; } }
+.uf-beam { animation: uf-beam 2.6s ease-in-out infinite alternate; }
+@keyframes uf-beam { from { opacity: 0.65; } }
+.uf-bubble { animation: uf-bubble 4s linear infinite; }
+@keyframes uf-bubble { to { transform: translateY(-290px); } }
+.uf-iris { animation: uf-iris 40s linear infinite; }
+@keyframes uf-iris { to { transform: rotate(360deg); } }
+
+/* all hands */
+.uf-mine { animation: uf-mine 600ms ease-in-out infinite alternate; }
+@keyframes uf-mine { from { opacity: 0.35; } }
+.uf-hand .shut, .uf-hand .ow, .uf-hand[data-how="1"] .open, .uf-hand[data-how="2"] .open { display: none; }
+.uf-hand[data-how="1"] .shut, .uf-hand[data-how="2"] .shut, .uf-hand[data-how="2"] .ow { display: inline; }
+.uf-tired { animation: uf-shake 90ms linear infinite; }
+.uf-pad { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: calc(env(safe-area-inset-top) + 14px) 12px calc(env(safe-area-inset-bottom) + 12px); touch-action: none; }
+.uf-pad h1 { font: 400 clamp(30px, 9.6vw, 42px)/1.04 var(--display); text-align: center; min-height: 2.1em; display: grid; place-items: center; color: #FFC61A; text-wrap: balance; }
+.uf-pad[data-goal="out"] h1, .uf-pad[data-goal="tired"] h1 { color: #FF8573; }
+.uf-pad > div { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #242433; border: 6px dashed var(--me); border-radius: 30px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font: 400 26px/1.15 var(--display); text-align: center; }
+.uf-pad.shut > div { border-style: solid; background: #33334A; }
+.uf-pad.dizzy > div { border-color: #FF5A45; }
+.uf-pad svg { width: min(46vw, 220px); max-height: 50%; pointer-events: none; }
+.uf-pad p { pointer-events: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  .uf-bulb, .uf-blink, .uf-beam, .uf-bubble, .uf-iris, .uf-tired { animation: none; }
   .uf-shake, .uf-hop, .uf-float, .uf-busy, .uf-title, .uf-wipe, .uf-up, .uf-hint { animation: none; }
   .uf-steam i { animation-duration: 14s; }
 }

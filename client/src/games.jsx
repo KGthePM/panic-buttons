@@ -147,8 +147,8 @@ export const GAMES = [
     crew: { won: 'It runs!', all: 'the whole crew', lost: 'The ship blew up.' },
     title: (st) => `This UFO Will Blow, ${ufoTitle(st)}`,
     // Parts wait right next to the crown, so it takes a hold.
-    holdRemote: (st) => st.phase === 'REPAIR',
-    skipLabel: (st) => (st.phase === 'REPAIR' ? 'Call it fixed' : 'Skip ahead'),
+    holdRemote: (st) => ['REPAIR', 'HANDS'].includes(st.phase),
+    skipLabel: (st) => (['REPAIR', 'HANDS'].includes(st.phase) ? 'Call it fixed' : 'Skip ahead'),
   },
 ];
 export const gamesFor = (st) => GAMES.filter((g) => !g.dev || st?.dev);

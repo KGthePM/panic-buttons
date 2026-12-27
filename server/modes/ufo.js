@@ -1,5 +1,6 @@
 // This UFO Will Blow. The ship is in pieces and the clock is running: a crew that fixes
-// it together. See docs/SPEC-ufo.md. Built so far: round 1, the repair line.
+// it together. See docs/SPEC-ufo.md. Built so far: round 1, the repair line, in here, and
+// round 2, all hands, in ufo-hands.js.
 //
 // How the repair line runs:
 // - Every phone is a machine. A part needs a few of them, in any order, and then it goes
@@ -13,11 +14,14 @@
 //
 // There are no secrets in this round: everybody may see everything.
 
+import { AWAY, SILENT, clockLeft, crewHere, isHere, isOn, pay, tell } from './ufo-shared.js';
+import { HANDS_TICK, handsView, move, newHands, startHands, tap, tickHands } from './ufo-hands.js';
+
+export { AWAY };
 export const CLOCK = { start: 75_000, added: 65_000 }; // the first round, and every one after it
 const REST_MS = 10_000;
 const OVER_MS = 4_000; // it runs, or it blows
 export const TICK = 100;
-export const AWAY = 3_000; // a phone gone for this long: somebody else gets its machine
 export const FLY_MS = 600; // from phone to phone
 export const COST = { burnt: 3_000, bomb: 6_000, floor: 2_000, vent: 8_000 };
 export const VENT_BONUS = 5_000;
@@ -65,17 +69,11 @@ const enoughParts = (n) => n + 1;
 const mostParts = (n) => 2 * n + 4;
 const keyOf = (recipe) => recipe.join('+');
 
-const SILENT = { silent: true };
 const ignore = () => SILENT;
 // Fingers are still busy when a phase ends. That's not worth an error message.
-const IGNORE_TOUCH = Object.fromEntries(['flick', 'pick', 'work', 'slam', 'throw', 'hold', 'still', 'letGo'].map((t) => [`player:${t}`, ignore]));
+const IGNORE_TOUCH = Object.fromEntries(['flick', 'pick', 'work', 'slam', 'throw', 'hold', 'still', 'letGo', 'move', 'tap'].map((t) => [`player:${t}`, ignore]));
 
 // ---------- who is here, and who has what ----------
-const seatOf = (room, id) => { const p = room.players.get(id); return p && !p.kicked ? p : null; };
-const isOn = (room, id) => !!seatOf(room, id)?.connected;
-// A short wifi blip doesn't count as being away.
-const isHere = (room, id, now = Date.now()) => { const p = seatOf(room, id); return !!p && (p.connected || now - p.goneAt < AWAY); };
-const crewHere = (room, now) => room.roundData.crew.filter((id) => isHere(room, id, now));
 const machinesOf = (rd, id) => rd.units.filter((u) => u.by === id).flatMap((u) => u.kinds);
 const has = (rd, id, kind) => rd.units.some((u) => u.by === id && u.kinds.includes(kind));
 const heldBy = (rd, id) => rd.parts.filter((p) => p.at === id);
@@ -86,16 +84,9 @@ const isDone = (p) => !p.bomb && !p.todo.length;
 export const fits = (rd, p) => isDone(p) && rd.wants.some((w) => keyOf(w) === keyOf(p.recipe));
 // Is there anything for this part to do on that phone? The airlock takes everything.
 const takes = (rd, id, p) => p.bomb || machinesOf(rd, id).some((k) => k === 'airlock' || (k === 'engine' ? isDone(p) : p.todo.includes(k)));
-const tell = (room, what, more = {}) => room.emitRoom('ufo:did', { what, ...more });
-
-// ---------- the clock ----------
-const clockLeft = (room) => Math.max(0, room.timer.paused ? room.timer.remainingMs : room.timer.endsAt - Date.now());
-const pay = (room, ms) => room.startTimer(Math.max(0, clockLeft(room) - ms), { raw: true });
 
 // ---------- machines ----------
-function deal(room) {
-  for (const p of room.seats()) if (p.connected) p.pending = false; // walked in since the last round
-  const crew = room.activePlayers().map((p) => p.id);
+function dealLine(room, crew) {
   const n = crew.length;
   const rd = room.roundData = newLine(crew);
   const ids = room.rng.shuffle(crew);
@@ -369,6 +360,18 @@ function loop(room) {
     if (room.phase === 'REPAIR') loop(room);
   });
 }
+function handsLoop(room) {
+  room.after(HANDS_TICK, () => {
+    if (room.phase !== 'HANDS') return;
+    if (tickHands(room)) room.setPhase(finishHands(room, 'fixed').to);
+    else handsLoop(room);
+  });
+}
+function startClock(room) {
+  const g = room.gameData;
+  g.clock += room.round === 1 ? CLOCK.start : CLOCK.added;
+  room.startTimer(g.clock, { raw: true });
+}
 function tick(room) {
   const rd = room.roundData;
   const now = Date.now();
@@ -394,14 +397,23 @@ function tick(room) {
   if (changed) room.broadcast();
   botsWork(room, now);
 }
-function finish(room, outcome) {
+// A round is over. It runs, or everything blew up.
+function close(room, outcome, more) {
   const g = room.gameData;
-  const { log, crew, done, need } = room.roundData;
   g.clock = outcome === 'boom' ? 0 : clockLeft(room);
   g.outcome = outcome;
-  g.tally = { fixed: done, need, burnt: log.burnt, out: log.out, boom: log.boom, floor: log.floor };
-  console.log(`⏱ UFO ${room.roomCode} repair line (${crew.length} players): ${outcome} with ${(g.clock / 1000).toFixed(0)}s left, ${done} of ${need} fixed, burnt ${log.burnt}, bombs ${log.out} out and ${log.boom} off, thrown away ${log.lost}, on the floor ${log.floor}, vents ${log.vents[0]} held and ${log.vents[1]} not, longest wait ${(log.wait / 1000).toFixed(1)}s`);
+  g.tally = { ...g.tally, ...more };
   return { to: 'OVER' };
+}
+function finish(room, outcome) {
+  const { log, crew, done, need } = room.roundData;
+  console.log(`⏱ UFO ${room.roomCode} repair line (${crew.length} players): ${outcome} with ${(clockLeft(room) / 1000).toFixed(0)}s left, ${done} of ${need} fixed, burnt ${log.burnt}, bombs ${log.out} out and ${log.boom} off, thrown away ${log.lost}, on the floor ${log.floor}, vents ${log.vents[0]} held and ${log.vents[1]} not, longest wait ${(log.wait / 1000).toFixed(1)}s`);
+  return close(room, outcome, { fixed: done, need, burnt: log.burnt, out: log.out, boom: log.boom, floor: log.floor });
+}
+function finishHands(room, outcome) {
+  const { log, crew, done, need } = room.roundData;
+  console.log(`⏱ UFO ${room.roomCode} all hands (${crew.length} players): ${outcome} with ${(clockLeft(room) / 1000).toFixed(0)}s left, ${done} of ${need} jobs (${log.times.join(', ')}), lid slammed ${log.slams} times, ${log.ouch} hands squashed, magnet dropped ${log.drops}`);
+  return close(room, outcome, { jobs: done, ouch: log.ouch });
 }
 
 // ---------- dev bots ----------
@@ -450,6 +462,9 @@ function botsWork(room, now) {
 }
 
 // ---------- the mode ----------
+// The rounds in order: what everybody gets in the rest before it, and its phase.
+const ROUNDS = [{ phase: 'REPAIR', deal: dealLine }, { phase: 'HANDS', deal: (room, crew) => { room.roundData = newHands(room, crew); } }];
+const roundOf = (room) => ROUNDS[room.round - 1];
 const newLine = (crew) => ({
   crew,
   units: [], // { u, kinds, owner, by: who works it now }
@@ -494,24 +509,26 @@ export const ufoMode = {
   firstPhase: 'REST',
 
   onPlayerDisconnected(room, id) {
-    room.roundData?.vent?.hands.delete(id);
+    room.roundData?.vent?.hands?.delete(id);
   },
   onPlayerKicked(room) {
     if (room.phase === 'OVER') return;
     if (room.activePlayers().length < 2) { room.setPhase('GAME_END'); return; }
-    settle(room, Date.now());
+    if (room.roundData?.units) settle(room, Date.now());
   },
 
   phases: {
-    // What comes next, and your first machine. The clock stands still.
+    // What comes next, and your first machine or side. The clock stands still.
     REST: {
       onEnter(room) {
         room.round += 1;
-        deal(room);
+        room.gameData.outcome = null;
+        for (const p of room.seats()) if (p.connected) p.pending = false; // walked in since the last round
+        roundOf(room).deal(room, room.activePlayers().map((p) => p.id));
         room.startTimer(REST_MS);
       },
       onTimeout(room) {
-        return { to: crewHere(room).length > 1 ? 'REPAIR' : 'GAME_END' };
+        return { to: crewHere(room).length > 1 ? roundOf(room).phase : 'GAME_END' };
       },
       actions: IGNORE_TOUCH,
     },
@@ -519,10 +536,8 @@ export const ufoMode = {
     REPAIR: {
       onEnter(room) {
         const rd = room.roundData;
-        const g = room.gameData;
         const now = Date.now();
-        g.clock += room.round === 1 ? CLOCK.start : CLOCK.added;
-        room.startTimer(g.clock, { raw: true });
+        startClock(room);
         settle(room, now);
         // The first lumps come at once, one after the other.
         for (const id of rd.crew) rd.quiet.set(id, now - SPAWN_AFTER);
@@ -556,13 +571,29 @@ export const ufoMode = {
         for (const b of rd.bots.values()) b.at += by;
         loop(room);
       },
-      actions: { 'player:flick': flick, 'player:pick': pick, 'player:work': work, 'player:slam': slam, 'player:throw': throwOut, 'player:hold': hold, 'player:still': hold, 'player:letGo': letGo },
+      actions: { 'player:flick': flick, 'player:pick': pick, 'player:work': work, 'player:slam': slam, 'player:throw': throwOut, 'player:hold': hold, 'player:still': hold, 'player:letGo': letGo, 'player:move': ignore, 'player:tap': ignore },
     },
 
-    // It runs, or it blows.
+    HANDS: {
+      onEnter(room) {
+        startClock(room);
+        startHands(room);
+        handsLoop(room);
+      },
+      onTimeout(room) {
+        return finishHands(room, clockLeft(room) <= 50 ? 'boom' : 'fixed');
+      },
+      onResume(room) {
+        room.roundData.last = Date.now();
+        handsLoop(room);
+      },
+      actions: { ...IGNORE_TOUCH, 'player:move': move, 'player:tap': tap },
+    },
+
+    // It runs, or it blows. After that the next round, if there is one.
     OVER: {
       onEnter(room) { room.startTimer(OVER_MS, { raw: true }); },
-      onTimeout() { return { to: 'GAME_END' }; },
+      onTimeout(room) { return { to: room.gameData.outcome === 'fixed' && room.round < ROUNDS.length ? 'REST' : 'GAME_END' }; },
       actions: IGNORE_TOUCH,
     },
 
@@ -578,7 +609,8 @@ export const ufoMode = {
     const g = room.gameData;
     const rd = room.roundData;
     const out = { outcome: g.outcome ?? null, left: g.clock ?? 0, tally: g.tally ?? null, crew: rd?.crew ?? [], units: [], parts: [], wants: [], done: rd?.done ?? 0, need: rd?.need ?? 0, swapped: !!rd?.swapped, vent: null };
-    if (!rd) return out;
+    out.hands = rd?.hands instanceof Map ? handsView(room) : null;
+    if (!rd || out.hands) return out;
     out.units = rd.units.map(({ u, kinds, by }) => ({ u, kinds, by }));
     if (room.phase === 'REST') return out;
     out.wants = rd.wants;

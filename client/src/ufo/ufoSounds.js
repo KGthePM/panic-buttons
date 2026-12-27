@@ -34,6 +34,12 @@ export const playBoom = with_((c, o, v) => { tone(c, o, 'sine', 110, 28, 0.8, 1 
 export const playCrunch = with_((c, o, v) => { hiss(c, o, 'lowpass', 1600, 200, 0.22, 0.9 * v); tone(c, o, 'sawtooth', 190, 60, 0.24, 0.3 * v); });
 export const playSteam = with_((c, o, v) => hiss(c, o, 'highpass', 1800, 4600, 1.2, 0.5 * v));
 export const playPhew = with_((c, o, v) => { hiss(c, o, 'bandpass', 1500, 380, 0.7, 0.6 * v, 0.9); tone(c, o, 'sine', 620, 260, 0.6, 0.24 * v); });
+// all hands
+export const playThud = with_((c, o, v) => { tone(c, o, 'sine', 130, 38, 0.28, 1 * v); hiss(c, o, 'lowpass', 1500, 160, 0.14, 0.9 * v); }); // a lid, or a magnet on the floor
+export const playOuch = steps([[0, (c, o, v) => { tone(c, o, 'sine', 130, 38, 0.28, 1 * v); hiss(c, o, 'lowpass', 1900, 200, 0.16, 1 * v); }], [90, (c, o, v) => tone(c, o, 'triangle', 540, 980, 0.12, 0.5 * v)], [220, (c, o, v) => tone(c, o, 'triangle', 980, 300, 0.36, 0.5 * v)]]);
+export const playCreak = steps([0, 170, 320].map((ms, i) => [ms, (c, o, v) => tone(c, o, 'sawtooth', 92 + i * 14, 128 + i * 18, 0.15, 0.32 * v)])); // it gets heavy
+export const playClick = with_((c, o, v) => { tone(c, o, 'square', 900, 1500, 0.05, 0.2 * v); tone(c, o, 'sine', 260, 520, 0.1, 0.6 * v); }); // it's in
+export const playHiss = with_((c, o, v) => { hiss(c, o, 'highpass', 6200, 3800, 1.1, 0.55 * v); tone(c, o, 'sine', 420, 180, 0.9, 0.16 * v); });
 export const playAlarm = with_((c, o, v) => { tone(c, o, 'square', 880, 860, 0.09, 0.22 * v); tone(c, o, 'sine', 220, 200, 0.12, 0.6 * v); }); // the last seconds
 export const playRuns = steps([
   ...[0, 150, 290, 410, 510].map((ms, i) => [ms, (c, o, v) => tone(c, o, 'sawtooth', 60 + i * 12, 90 + i * 16, 0.16, 0.4 * v)]), // it coughs...
