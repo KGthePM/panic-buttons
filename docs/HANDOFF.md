@@ -152,6 +152,9 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
   - **They never give a crate away,** not by what they say and not by when they talk.
 - **Music:** Ruby's Last Call Lounge, and no other game has it. Still open: does this game get its own station, like Ugga Ugga did?
 - **The owner isn't sure it's ready to push** (Dec 27), with no hosts in it. Ask before pushing.
+- **All of Space Customs is only on this computer:** every commit since 0.20.0 is unpushed.
+- **After the hosts:** a strip on the landing page, maybe a promo video, and the README line that says "No hosts yet".
+- **Not committed, and not from this work:** the note in `PLAN-total-panic.md` that the vote is parked, and `assets/host-voices/` (Lily's lobby recordings, 6 MB). Ask the owner before committing either.
 - **A premium pack** is a thought for later, nothing to plan for now.
 
 **To find out by playing it**
