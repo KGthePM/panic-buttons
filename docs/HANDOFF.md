@@ -15,7 +15,7 @@ Updated Dec 27, 2026. Start here in a new chat. Update this file at the end of e
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
-| **Space Customs** (bluffing) | **Phases 1 to 3 done Dec 27** (0.21.1). **Waits for people to play it,** then hosts (Phase 4) | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
+| **Space Customs** (bluffing) | **Phases 1 to 3 done Dec 27** (0.21.1), not pushed yet. **Next: Phase 4, the hosts,** with a new, bigger cast | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -32,7 +32,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: people play it.**
 5. **The UFO game** (below): all six phases built Dec 26. **Next: people play it.**
-6. **Space Customs** (below): Phases 1 to 3 are built. **Next: people play it,** then hosts.
+6. **Space Customs** (below): Phases 1 to 3 are built. **Next: Phase 4, the hosts.** It doesn't have to wait for a playtest.
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -144,7 +144,14 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **Agreed Dec 27:** one inspector for every three players, all at one gate (the owner's idea), 3 players inspect twice, and a short last round for whoever is alone (7 players). The table is in the box at the top of the spec.
 - **The code:** `server/modes/space-customs.js` and `client/src/customs/`. Items and coins are in `items.js` there.
 - **Balance:** `node scripts/sim-space-customs.mjs [games]`. How good people are is a guess.
-- **Hosts come last,** as Phase 4. The story ideas are in the box too: Ruby's smuggling ring, Tank as the guard, Brisket as the space cow, and Dante's jar next to the black hole.
+- **Hosts are next, as Phase 4.** It's the only game without them. The owner on Dec 27: cast more people with Pocket TTS. There are a lot more games now and they deserve personality, so think of the cast as growing with the game.
+  - **New people first.** The leads are new characters with new voices. The old ideas (Ruby's ring, Tank as the guard, Brisket as the cow, Dante's jar next to the black hole) are for guests, one or two of them, so the stories still connect.
+  - **Officer Beep** is on screen already and has no voice yet. The other new people are still to be made up.
+  - **Voices:** Pocket TTS has 27 built in. Taken: Azelma (Pamela), Stuart Bell (Nigel), Caro Davy (Brenda), Peter Yearsley (Nigel's dad). Free: alba, anna, bill_boerst, charles, cosette, eponine, eve, fantine, george, jane, javert, jean, marius, mary, michael, paul, vera, and giovanni, lola, juergen, rafael, daan and estelle, which may be meant for other languages: listen first. Known characters keep the voice people know.
+  - **They stay quiet at the gate.** There the players do the talking. Room for hosts: the intro, packing, the reveal, the end.
+  - **They never give a crate away,** not by what they say and not by when they talk.
+- **Music:** Ruby's Last Call Lounge, and no other game has it. Still open: does this game get its own station, like Ugga Ugga did?
+- **The owner isn't sure it's ready to push** (Dec 27), with no hosts in it. Ask before pushing.
 - **A premium pack** is a thought for later, nothing to plan for now.
 
 **To find out by playing it**
@@ -180,9 +187,19 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
+**Space Customs, Phase 4 (hosts):**
+```
+We're giving Space Customs its hosts. Read docs/HANDOFF.md (the Space Customs part), docs/GAME-HOSTS.md and docs/SPEC-space-customs.md (the box at the top wins).
+We want a bigger cast: new characters with new Pocket TTS voices as the leads, and one or two people we know as guests.
+- First suggest the new characters and their story, with two or three voices each, and stop so I can choose.
+- Then the script, and I read it.
+- Then an audition page where I can hear the voices, cut lines and listen to the game's sound effects.
+- Only then build it in, with tests. Update the build log and the handoff, commit, and stop. Don't push.
+```
+
 **Space Customs, after playing it:**
 ```
-Read docs/HANDOFF.md, docs/SPEC-space-customs.md (the box at the top wins) and docs/BUILD-LOG.md. We played Space Customs with <number> people and it went like this: <feedback>. Suggest what to tune, and whether it's time for the hosts (Phase 4, docs/GAME-HOSTS.md: script first, then an audition), and stop so I can choose.
+Read docs/HANDOFF.md, docs/SPEC-space-customs.md (the box at the top wins) and docs/BUILD-LOG.md. We played Space Customs with <number> people and it went like this: <feedback>. Suggest what to tune and stop so I can choose.
 ```
 
 **The UFO game, after playing it:**

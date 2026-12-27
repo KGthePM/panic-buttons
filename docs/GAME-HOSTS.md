@@ -6,7 +6,7 @@ The radio DJs also host the games: an intro, quips about what just happened, a l
 - **Audition before building.** Write too many lines, record them all, and let the owner listen on a page with a Cut button. Only then wire it in.
 - **A demo round at the top of that page:** the lines over the game's real sounds. It shows the timing better than any list.
 - **Lines that play into the game win.** "You won, and you got caught the most. You weren't racing. You were dating." beats any "Busted." The owner: fewer throwaways, more of the clever ones.
-- **A small cast.** One host with a clear character and one or two guests who want something different: Nell enjoys it, Tank is scared, Sebastian flirts. Not every DJ in every game.
+- **A small cast per game** (the whole pack's cast grows, see Next). One host with a clear character and one or two guests who want something different: Nell enjoys it, Tank is scared, Sebastian flirts. Not every DJ in every game.
 - **Running jokes** (Tank keeps giving the robot presents) and short conversations with the punchline last.
 - **Quiet is part of it.** Not every moment gets a line, so people look forward to the next one. That's the radio's secret too.
 
@@ -111,4 +111,6 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **A line about the number of games gets old.** Lily's welcome doesn't have one anymore.
 
 ## Next
-All eight games have hosts.
+Eight of the nine games have hosts. **Space Customs is next.**
+
+**The cast grows with the game** (the owner, Dec 27). There are many more games now and each deserves its own personality. So a new game gets new characters as its leads, with new Pocket TTS voices, and the people we know drop in as guests. Still only a few voices in one game, and still one big story that connects them.
