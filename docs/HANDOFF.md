@@ -15,7 +15,7 @@ Updated Dec 27, 2026. Start here in a new chat. Update this file at the end of e
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
-| **Space Customs** (bluffing) | **All four phases done Dec 27,** hosts included (0.22.0), not pushed yet. **Waits for people to play it** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
+| **Space Customs** (bluffing) | **All four phases done Dec 27,** hosts included (0.22.0), pushed. **Waits for people to play it** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -152,8 +152,6 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
   - **Pocket TTS voices still free:** alba, anna, bill_boerst, charles, cosette, eponine, eve, george, jane, javert, marius, mary, paul, vera, and giovanni, lola, juergen, rafael, daan and estelle, who all speak clear English. Giovanni and Rafael say "poster" for "toaster": try somebody's key word first.
   - **The picture in the README** is from before the hosts.
 - **Music:** Ruby's Last Call Lounge, and no other game has it. Still open: does this game get its own station, like Ugga Ugga did?
-- **Not pushed yet:** the owner wanted hosts in it first. They're in now, so ask.
-- **All of Space Customs is only on this computer:** every commit since 0.20.0 is unpushed.
 - **Next to it:** a strip on the landing page, maybe a promo video, and a new README picture.
 - **Not committed, and not from this work:** the note in `PLAN-total-panic.md` that the vote is parked, and `assets/host-voices/` (Lily's lobby recordings, 6 MB). Ask the owner before committing either.
 - **A premium pack** is a thought for later, nothing to plan for now.
