@@ -18,7 +18,7 @@ export const howToFix = () => [
   { b: 'All done? Into the engine!', t: 'The TV shows which parts it wants.' },
   { b: 'A bomb? To the airlock, quick!', t: '' },
 ];
-export const ROUNDS = ['The repair line', 'All hands'];
+export const ROUNDS = ['The repair line', 'All hands', 'Start the ship'];
 export const ufoTitle = (st) => (st.phase === 'GAME_END' ? 'the end' : (ROUNDS[st.round - 1] ?? ROUNDS[0]).toLowerCase());
 
 // ---------- all hands ----------
@@ -35,18 +35,22 @@ export const GOAL = {
 };
 export const goalText = ({ code, who }, name) => { const g = GOAL[code] ?? ''; return typeof g === 'function' ? g(who ? name(who) : 'The one below') : g; };
 
+// ---------- start the ship ----------
+export const PARTS = { wires: 'Wires', dial: 'Dial', signs: 'Signs', lever: 'Lever' };
+
 const cost = (ms) => (ms ? `  ${ms > 0 ? '−' : '+'}${Math.abs(ms) / 1000}` : '');
 // The banner on the TV. What happened, never who did it.
 export function banner(e) {
-  const text = { fixed: 'Fixed!', swap: 'Swap machines!', bomb: 'Bomb!', out: 'Bomb out!', boom: 'Boom!', burnt: 'Burnt!', floor: 'On the floor!', lost: 'That was a good one!', vent: 'Hold the vent!', vented: 'Phew!', steam: 'Steam everywhere!', ouch: 'Ouch!', slam: 'Slam!', thud: 'Clunk!', snake: 'A snake! Everybody pull!', over: 'Help on the way!' }[e.what];
+  const text = { fixed: 'Fixed!', swap: 'Swap machines!', bomb: 'Bomb!', out: 'Bomb out!', boom: 'Boom!', burnt: 'Burnt!', floor: 'On the floor!', lost: 'That was a good one!', vent: 'Hold the vent!', vented: 'Phew!', steam: 'Steam everywhere!', ouch: 'Ouch!', slam: 'Slam!', thud: 'Clunk!', snake: 'A snake! Everybody pull!', over: 'Help on the way!', wrong: 'Wrong!', lights: 'A light changed!' }[e.what];
   if (e.what === 'job' && e.kind !== 'snake') return { text: { dead: 'Good riddance!', fresh: 'It has power!', wires: 'Plugged in!', magnet: 'Nice lift!' }[e.kind], bad: false, big: false };
-  return text ? { text: text + cost(e.cost), bad: e.cost > 0 || e.what === 'bomb', big: e.what === 'swap' } : null;
+  return text ? { text: text + cost(e.cost), bad: e.cost > 0 || e.what === 'bomb', big: e.what === 'swap' || e.what === 'lights' } : null;
 }
 // What somebody's machine says about a part.
 export const bubble = (e) => ({ notme: 'NOT ME!', nofit: "IT DOESN'T FIT!", out: 'BYE BYE!', burnt: 'OOPS!' }[e.what] ?? null);
 
 export function endTitle(st) {
-  if (st.outcome === 'fixed' && st.round > 1) return { title: 'No more snakes!', sub: 'Next: start the ship. That round is still being built.' };
+  if (st.outcome === 'fixed' && st.round > 2) return { title: 'She’s running!', sub: 'Next: fly it home. That round is still being built.' };
+  if (st.outcome === 'fixed' && st.round > 1) return { title: 'No more snakes!', sub: 'Next: start the ship.' };
   if (st.outcome === 'fixed') return { title: 'The engine runs!', sub: 'Next: something is loose in the machine.' };
   if (st.outcome === 'boom') return { title: 'Boom!', sub: "Everybody’s fine. They’re floating around in their pajamas." };
   return { title: 'Everybody stop', sub: 'The game was ended early.' };
@@ -54,5 +58,5 @@ export function endTitle(st) {
 export function tallyOf(st) {
   const t = st.tally;
   if (!t) return [];
-  return [[t.fixed, 'fixed'], [t.burnt, 'burnt'], [t.out, t.out === 1 ? 'bomb thrown out' : 'bombs thrown out'], [t.floor, 'on the floor'], [t.boom, 'went boom'], [t.jobs ?? 0, t.jobs === 1 ? 'machine job done' : 'machine jobs done'], [t.ouch ?? 0, t.ouch === 1 ? 'hand squashed' : 'hands squashed']].filter(([n], i) => !i || n > 0);
+  return [[t.fixed, 'fixed'], [t.burnt, 'burnt'], [t.out, t.out === 1 ? 'bomb thrown out' : 'bombs thrown out'], [t.floor, 'on the floor'], [t.boom, 'went boom'], [t.jobs ?? 0, t.jobs === 1 ? 'machine job done' : 'machine jobs done'], [t.ouch ?? 0, t.ouch === 1 ? 'hand squashed' : 'hands squashed'], [t.started ?? 0, t.started === 1 ? 'part started' : 'parts started'], [t.wrong ?? 0, 'wrong']].filter(([n], i) => !i || n > 0);
 }

@@ -15,6 +15,7 @@ import { vibrate } from '../audio/sound.js';
 import { colorOf, playerIn } from '../ui.jsx';
 import { listNames, nameIn } from '../words.js';
 import PhoneHands from './PhoneHands.jsx';
+import PhoneStart, { FirstPage } from './PhoneStart.jsx';
 import { BEAT, DABS, DAB_R, OVEN, R, aim, clockText, fits, holdersOf, isDone, layout, machineFor, machinesOf, nextFor, targetsFor, trayX, turn, turnsOf, works } from './ufo-state.js';
 import { DO, JOBS, NAMES, endTitle, tallyOf } from './ufo-ui.js';
 import { Hand, INK, Icon, LINE, Lump, Needs, Part, Person, T, doneOf } from './art.jsx';
@@ -29,7 +30,9 @@ export default function PhoneUfo({ st, priv }) {
   let screen;
   if (st.phase === 'GAME_END' || st.phase === 'OVER') screen = <End st={st} id={id} />;
   else if (!priv.working) screen = <Still title="They’re already fixing it"><Me st={st} id={id} /><p>You join at the next round. Yell along!</p></Still>;
-  else if (st.phase === 'REST' && st.round === 2) screen = <FirstHand st={st} id={id} />;
+  else if (st.phase === 'REST' && st.start) screen = <Still title="Read to each other"><FirstPage st={st} id={id} /></Still>;
+  else if (st.phase === 'REST' && st.hands) screen = <FirstHand st={st} id={id} />;
+  else if (st.phase === 'START') screen = <PhoneStart st={st} priv={priv} id={id} send={send} />;
   else if (st.phase === 'HANDS') screen = <PhoneHands st={st} id={id} send={send} />;
   else if (st.phase === 'REST') screen = <First st={st} id={id} />;
   else screen = <Bench st={st} id={id} />;

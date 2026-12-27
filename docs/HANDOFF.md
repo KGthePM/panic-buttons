@@ -14,7 +14,7 @@ Updated Dec 26, 2026. Start here in a new chat. Update this file at the end of e
 | **Last Rocket Out** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with High Moon | `SPEC-last-rocket-out.md` (the box at the top wins) |
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
-| **This UFO Will Blow** (co-op) | **Phases 1 and 2 done Dec 26: rounds 1 and 2 are playable, in dev rooms only.** Try them with people, then Phase 3 | `SPEC-ufo.md` |
+| **This UFO Will Blow** (co-op) | **Phases 1 to 3 done Dec 26: rounds 1, 2 and 3 are playable, in dev rooms only.** Try them with people, then Phase 4 | `SPEC-ufo.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -30,7 +30,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 2. **Hot Wire, faster and a second wire: done Dec 26** (0.12.0). Waits for people to play it (below).
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: people play it.**
-5. **The UFO game** (below): Phases 1 and 2 built Dec 26. **Next: try both rounds with people, then Phase 3.**
+5. **The UFO game** (below): Phases 1 to 3 built Dec 26. **Next: try the rounds with people, then Phase 4.**
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -77,16 +77,17 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Do people know what to do without an explanation?
 
 ### The UFO game
-**Phases 1 and 2 built Dec 26: the repair line and all hands, in dev rooms only. The spec is `SPEC-ufo.md`, and the owner loves the rounds.** The name is the owner's: This UFO Will Blow.
+**Phases 1 to 3 built Dec 26: the repair line, all hands and start the ship, in dev rooms only. The spec is `SPEC-ufo.md`, and the owner loves the rounds.** The name is the owner's: This UFO Will Blow.
 - **In short:** co-op for 3 to 10. Round 1, every phone is a machine and you flick parts to each other until they fit the engine. Round 2, everybody's hand is on the TV: hold the lid while somebody reaches in. Round 3, you read somebody the rule for their part while somebody else reads you yours, with the clues on the TV. Round 4, everybody is a rocket or crew, and you fly the ship home.
 - **A playable mockup** of all four rounds is in the owner's helper files, `ufo/rounds.html`. The owner: "awesome! I love them, teamwork and interactive are great".
 - **Turned down:** charades with a puppet on the TV. No acting things out, and people have to get it in a few seconds.
 - **The owner's own first spec** turned up on Dec 26. The best of it is in: reading pages to each other (round 3), the DO NOT PRESS button, the vent, everybody pressing on "1" at the end, the driveway. The box at the top of the spec says what was left out and why.
 - **Decided Dec 26:** the clock carries over between rounds. `gameData.clock` holds what's left, `CLOCK.added` is the 65 seconds a new round gets.
-- **The code:** `server/modes/ufo.js` (the game and round 1), `ufo-hands.js` (round 2), `ufo-shared.js`, and `client/src/ufo/`. A new round goes in the `ROUNDS` list in `ufo.js`. What was chosen while building is in the build log.
+- **The code:** `server/modes/ufo.js` (the game and round 1), `ufo-hands.js` (round 2), `ufo-start.js` and `ufo-rules.js` (round 3), `ufo-shared.js`, and `client/src/ufo/`. A new round goes in the `ROUNDS` list in `ufo.js`. What was chosen while building is in the build log.
 - **The inside of the ship** is `Ship.jsx`, behind every UFO screen on the TV. The owner asked for it on Dec 26, because it looked like any room. Not seen by them yet.
 - **Hands skip the normal room updates:** they go to the TV only, as `ufo:live`, 20 times a second.
-- **Next:** Phase 3, start the ship. The prompt is below.
+- **Add or change a rule** for round 3 in `ufo-rules.js`. A test reads the words and checks the answer, so a new kind of sentence needs a line there too (`holds` in `test/ufo-start.test.mjs`).
+- **Next:** Phase 4, fly it home. The prompt is below.
 
 **To try it:** build, restart the server, then on the TV: crown, "Dev mode", everybody joins, pick it. Bots can fill up, but they play well: leave them out if there are enough people.
 
@@ -106,6 +107,14 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Do people see that the wire underneath goes first?
 - [ ] With two machines, do people know which one is theirs?
 - [ ] Does it look like a UFO now?
+
+**To find out by playing round 3** (the host can skip rounds 1 and 2)
+- [ ] Can people hear their own page with everybody reading at once? Is that funny or a mess?
+- [ ] Do they look up at the TV, or only at their phone?
+- [ ] Is it too easy? Bots win with 34 to 41 seconds left. The ⏱ line says how long a part took and which rules went wrong.
+- [ ] Which rules are confusing? Too easy to guess, like the lever?
+- [ ] Do people notice the light that changes?
+- [ ] With 3 to 5 players you mostly keep the same reader. Does that matter?
 
 ## Still to hear: Total Panic and Team Panic
 Everything agreed, and the order, is in `PLAN-total-panic.md`:
@@ -131,9 +140,9 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 
 ## Prompt for the next chat
 
-**The UFO game, Phase 3:**
+**The UFO game, Phase 4:**
 ```
-Phase 3 of This UFO Will Blow. Read docs/HANDOFF.md, docs/SPEC-ufo.md and docs/BUILD-LOG.md first, and open the mockup. Then do Phase 3 only, following its prompt in section 12 of the spec. Trying rounds 1 and 2 went like this: <feedback, or: not tried yet>.
+Phase 4 of This UFO Will Blow. Read docs/HANDOFF.md, docs/SPEC-ufo.md and docs/BUILD-LOG.md first, and open the mockup. Then do Phase 4 only, following its prompt in section 12 of the spec. Trying rounds 1 to 3 went like this: <feedback, or: not tried yet>.
 ```
 
 **Ugga Ugga, after playing it:**
@@ -333,7 +342,7 @@ All seven games are built. Last Rocket Out and High Moon get their real test tog
 npm run build-client                     # after any change in client/
 node server/index.js                     # port 3003; a restart closes every room
 npm run bar                              # builds and starts with bar mode on (or click Bar mode on the TV; needs cloudflared)
-npm test                                 # 526 pass, needs Node 20+ (18 fails 160 of them)
+npm test                                 # 550 pass, needs Node 20+ (18 fails 160 of them)
 ```
 - TV: `http://<PC address>:3003/tv`. Alone: crown, Dev mode, add bots, pick a game, "Start now" or "Open phone".
 - Test on a spare port (`PORT=3047`), not 3003.

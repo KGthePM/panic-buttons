@@ -6,7 +6,7 @@ import { serverNow } from '../server-clock.js';
 import { HOT_MS, W, clockOf, clockText } from './ufo-state.js';
 import { banner } from './ufo-ui.js';
 import { INK, LINE, T } from './art.jsx';
-import { playAlarm, playBoing, playBombIn, playBoom, playClick, playCreak, playCrunch, playDrill, playHammer, playHiss, playOuch, playOut, playOven, playPaint, playPhew, playSlam, playSteam, playSwap, playThud } from './ufoSounds.js';
+import { playAlarm, playBoing, playBombIn, playBoom, playClick, playClunk, playCreak, playCrunch, playDrill, playHammer, playHiss, playOuch, playOut, playOven, playPaint, playPhew, playSlam, playSteam, playSwap, playThud } from './ufoSounds.js';
 
 const BANNER_MS = 1_500;
 
@@ -31,18 +31,18 @@ export function Lamps({ st }) {
   const cols = st.need > 6 ? Math.ceil(st.need / 2) : st.need;
   return Array.from({ length: st.need }, (_, i) => <circle key={i} className={i < st.done ? 'uf-lit' : ''} cx={W - 62 - (cols - 1 - (i % cols)) * 72} cy={(st.need > 6 ? 58 : 82) + Math.floor(i / cols) * 66} r="25" fill={i < st.done ? '#FFC61A' : '#3B4A45'} {...LINE} />);
 }
-export function Banner({ fx }) {
+export function Banner({ fx, y = 164 }) {
   const now = useServerTime(fx.map((e) => e.at + BANNER_MS));
   const last = fx.filter((e) => banner(e) && now - e.at < BANNER_MS).at(-1);
   if (!last) return null;
   const { text, bad, big } = banner(last);
   const size = big ? 92 : 68;
   const w = text.length * size * 0.56 + 90;
-  return <g key={last.id} className="uf-banner"><rect x={960 - w / 2} y="164" width={w} height={size + 34} rx="28" fill={bad ? '#FF5A45' : '#FFC61A'} {...LINE} /><T x={960} y={164 + size + 1} size={size} fill={INK}>{text}</T></g>;
+  return <g key={last.id} className="uf-banner"><rect x={960 - w / 2} y={y} width={w} height={size + 34} rx="28" fill={bad ? '#FF5A45' : '#FFC61A'} {...LINE} /><T x={960} y={y + size + 1} size={size} fill={INK}>{text}</T></g>;
 }
 
 const SOUND = { fixed: playSlam, notme: playBoing, nofit: playBoing, swap: playSwap, bomb: playBombIn, out: playOut, lost: playOut, boom: playBoom, burnt: playCrunch, floor: playCrunch, vent: playSteam, vented: playPhew, steam: playBoom,
-  job: playSlam, snake: playHiss, creak: playCreak, ouch: playOuch, slam: playThud, thud: playThud, slip: playBoing, under: playBoing, plugged: playClick, putin: playClick };
+  job: playSlam, snake: playHiss, creak: playCreak, ouch: playOuch, slam: playThud, thud: playThud, slip: playBoing, under: playBoing, plugged: playClick, putin: playClick, wrong: playCrunch, lights: playClunk };
 const WORK = { hammer: playHammer, oven: playOven, drill: playDrill, paint: playPaint };
 export function useBangs(fx) {
   const last = fx.at(-1);

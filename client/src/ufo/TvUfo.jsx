@@ -15,6 +15,7 @@ import { Cow, INK, Icon, LINE, Lump, Needs, Part, Person, T } from './art.jsx';
 import { Banner, Clock, Lamps, useBangs } from './TvHud.jsx';
 import { Ship } from './Ship.jsx';
 import TvHands, { HandsRest, Snake } from './TvHands.jsx';
+import TvStart, { StartRest } from './TvStart.jsx';
 import { playBoom, playRuns } from './ufoSounds.js';
 
 const BUBBLE_MS = 1_500;
@@ -22,7 +23,8 @@ const BUBBLE_MS = 1_500;
 export default function TvUfo({ st }) {
   if (st.phase === 'GAME_END' || (st.phase === 'OVER' && st.outcome === 'boom')) return <End st={st} />;
   if (st.phase === 'HANDS') return <TvHands st={st} />;
-  if (st.phase === 'REST') return st.round === 2 ? <HandsRest st={st} /> : <Rest st={st} />;
+  if (st.phase === 'START') return <TvStart st={st} />;
+  if (st.phase === 'REST') return st.start ? <StartRest st={st} /> : st.hands ? <HandsRest st={st} /> : <Rest st={st} />;
   return <Line st={st} />;
 }
 const lookOf = (st, id) => playerIn(st, id)?.color ?? 0;
@@ -187,7 +189,7 @@ function Rest({ st }) {
 }
 
 // ---------- the end ----------
-// Home is three rounds away. For now: it runs, or everybody floats in a bubble of their own.
+// Home is one round away. For now: it runs, or everybody floats in a bubble of their own.
 function End({ st }) {
   const boom = st.outcome === 'boom';
   const { title, sub } = endTitle(st);

@@ -100,6 +100,46 @@
 .uf-pad svg { width: min(46vw, 220px); max-height: 50%; pointer-events: none; }
 .uf-pad p { pointer-events: none; }
 
+/* start the ship */
+.uf-calm .uf-bulb, .uf-calm .uf-blink, .uf-calm .uf-beam { animation: none; }
+.uf-wink { animation: uf-wink 800ms steps(1) infinite; }
+@keyframes uf-wink { 50% { opacity: 0; } }
+.uf-start { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; gap: 10px; padding: env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 12px); touch-action: none; }
+.phone.uf.host .uf-start { padding-bottom: calc(max(12px, env(safe-area-inset-bottom)) + 62px); }
+.uf-start header { margin: 0 -12px; padding: 7px 90px; background: var(--me); color: #161310; font: 400 28px/1.15 var(--display); text-align: center; }
+.uf-start h1 { font: 400 clamp(22px, 7vw, 30px)/1.1 var(--display); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.uf-start h1.bad { color: #FF8573; }
+.uf-start h1 b { font-weight: 400; }
+.uf-fix { flex: 1 1 0; min-height: 0; position: relative; display: grid; gap: 8px; }
+.uf-fix button { position: relative; min-width: 0; min-height: 0; padding: 0; border: 5px solid #161310; border-radius: 22px; background: #3A3A55; color: #FFFDF5; font: 400 38px/1 var(--display); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.uf-fix[data-kind="wires"] { grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 2px; }
+.uf-fix[data-kind="wires"] button { border: 0; background: none; display: grid; place-items: center start; }
+.uf-fix[data-kind="wires"] svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.uf-fix[data-kind="wires"] b { position: relative; margin-left: 34px; font: 400 26px/1 var(--display); padding: 5px 14px; border-radius: 12px; background: #161310; }
+.uf-fix[data-kind="dial"] { grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr); }
+.uf-fix[data-kind="dial"] div { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 10px; min-height: 0; }
+.uf-fix[data-kind="dial"] div button { font-size: 64px; }
+.uf-fix output { display: grid; place-items: center; min-height: 0; border: 6px solid #161310; border-radius: 34px; background: #F0E4C4; color: #161310; font: 400 clamp(60px, 15vh, 110px)/1 var(--display); }
+.uf-fix button.uf-set { background: #E3201B; }
+.uf-fix[data-kind="signs"] { grid-template: repeat(2, minmax(0, 1fr)) / 1fr 1fr; }
+.uf-fix[data-kind="signs"] button { background: #F0E4C4; }
+.uf-fix[data-kind="signs"] button.on { background: #6CF5B0; }
+.uf-fix[data-kind="signs"] svg { position: absolute; inset: 8%; width: 84%; height: 84%; }
+.uf-fix i { position: absolute; left: 8px; top: 8px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #161310; color: #fff; font: 400 24px/1 var(--display); }
+.uf-fix[data-kind="lever"] { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.uf-fix[data-kind="lever"] button { text-align: left; padding-left: 26px; }
+.uf-fix[data-kind="lever"] svg { position: absolute; right: 12%; top: 0; height: 100%; width: 30%; pointer-events: none; }
+.uf-fix.ok > :not(.uf-tick) { opacity: 0.45; }
+.uf-fix .uf-tick { position: absolute; inset: 0; margin: auto; width: 46%; height: auto; overflow: visible; pointer-events: none; animation: uf-pop 180ms ease-out; }
+.uf-page { flex: none; min-height: 190px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 12px 16px; background: #FFFDF5; color: #161310; border-radius: 22px; border: 6px solid var(--pc, #6B6450); text-align: center; animation: uf-in 160ms ease-out; }
+.uf-page h2 { font: 400 24px/1.1 var(--display); }
+.uf-page h2 span { background: var(--pc); padding: 1px 12px; border-radius: 12px; }
+.uf-page p { font: 400 clamp(25px, 7.4vw, 31px)/1.14 var(--display); text-wrap: balance; }
+.uf-page p span { display: block; text-wrap: balance; }
+.uf-page small { font-size: 16px; font-weight: 700; color: #7A4300; }
+.uf-page.empty { background: #242433; color: #CFCFDD; }
+@media (max-height: 600px) { .uf-page { min-height: 150px; padding: 8px 12px; } .uf-page p { font-size: 24px; } .uf-page small { display: none; } .uf-start { gap: 6px; } }
+
 @media (prefers-reduced-motion: reduce) {
   .uf-bulb, .uf-blink, .uf-beam, .uf-bubble, .uf-iris, .uf-tired { animation: none; }
   .uf-shake, .uf-hop, .uf-float, .uf-busy, .uf-title, .uf-wipe, .uf-up, .uf-hint { animation: none; }

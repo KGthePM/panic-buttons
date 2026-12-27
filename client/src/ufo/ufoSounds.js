@@ -40,6 +40,8 @@ export const playOuch = steps([[0, (c, o, v) => { tone(c, o, 'sine', 130, 38, 0.
 export const playCreak = steps([0, 170, 320].map((ms, i) => [ms, (c, o, v) => tone(c, o, 'sawtooth', 92 + i * 14, 128 + i * 18, 0.15, 0.32 * v)])); // it gets heavy
 export const playClick = with_((c, o, v) => { tone(c, o, 'square', 900, 1500, 0.05, 0.2 * v); tone(c, o, 'sine', 260, 520, 0.1, 0.6 * v); }); // it's in
 export const playHiss = with_((c, o, v) => { hiss(c, o, 'highpass', 6200, 3800, 1.1, 0.55 * v); tone(c, o, 'sine', 420, 180, 0.9, 0.16 * v); });
+// start the ship
+export const playClunk = steps([[0, (c, o, v) => { tone(c, o, 'sine', 180, 60, 0.22, 1 * v); hiss(c, o, 'lowpass', 2000, 300, 0.1, 0.8 * v); }], [170, (c, o, v) => { tone(c, o, 'square', 660, 640, 0.12, 0.24 * v); }], [320, (c, o, v) => { tone(c, o, 'square', 495, 480, 0.2, 0.24 * v); }]]); // a light changes
 export const playAlarm = with_((c, o, v) => { tone(c, o, 'square', 880, 860, 0.09, 0.22 * v); tone(c, o, 'sine', 220, 200, 0.12, 0.6 * v); }); // the last seconds
 export const playRuns = steps([
   ...[0, 150, 290, 410, 510].map((ms, i) => [ms, (c, o, v) => tone(c, o, 'sawtooth', 60 + i * 12, 90 + i * 16, 0.16, 0.4 * v)]), // it coughs...

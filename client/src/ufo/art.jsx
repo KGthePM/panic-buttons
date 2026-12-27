@@ -23,6 +23,24 @@ const ICONS = {
 };
 export const Icon = ({ kind, k = 1 }) => <g transform={`scale(${k})`}>{ICONS[kind]}</g>;
 
+// ---------- start the ship ----------
+export const WIRE = { RED: '#E3201B', BLUE: '#4C8DFF', YELLOW: '#FFC61A', GREEN: '#3FBF6B', PINK: '#FF8FC8' };
+const SIGN = [
+  <><circle r="27" /><circle r="8" fill={INK} /></>,
+  <path d="M-28 16L-12 -20L4 16L20 -20L30 4" />,
+  <><path d="M0 -30L28 22H-28Z" /><path d="M0 -8V22" /></>,
+  <path d="M14 -28A30 30 0 1 0 14 28A22 22 0 1 1 14 -28Z" fill={INK} />,
+  <path d="M0 -30V30M-28 -10H28M-18 16H18" />,
+];
+export const Sign = ({ n, k = 1 }) => <g transform={`scale(${k})`} fill="none" stroke={INK} strokeWidth="8" strokeLinejoin="round" strokeLinecap="round">{SIGN[n]}</g>;
+const PART = {
+  wires: <g fill="none" strokeLinecap="round">{[[-22, 'RED'], [0, 'YELLOW'], [22, 'BLUE']].map(([y, c]) => <g key={c}><path d={`M-38 ${y}Q-19 ${y - 12} 0 ${y}T38 ${y}`} stroke={INK} strokeWidth="17" /><path d={`M-38 ${y}Q-19 ${y - 12} 0 ${y}T38 ${y}`} stroke={WIRE[c]} strokeWidth="8" /></g>)}</g>,
+  dial: <g {...LINE}><circle r="38" fill="#F0E4C4" /><path d="M0 0L18 -20" strokeWidth="10" /><path d="M-28 0H-24M0 -28V-24M28 0H24" /></g>,
+  signs: <g><rect x="-38" y="-38" width="76" height="76" rx="16" fill="#F0E4C4" {...LINE} /><Sign n={2} k={0.8} /></g>,
+  lever: <g {...LINE}><rect x="-26" y="8" width="52" height="30" rx="8" fill="#9AA3B5" /><path d="M0 14L16 -22" strokeWidth="13" /><circle cx="18" cy="-26" r="14" fill="#E3201B" /></g>,
+};
+export const PartIcon = ({ kind, k = 1 }) => <g transform={`scale(${k})`}>{PART[kind]}</g>;
+
 // ---------- parts ----------
 const LUMP = 'M-40 20Q-52 -10 -28 -26Q-14 -46 10 -36Q38 -38 42 -8Q54 18 30 34Q0 46 -40 20Z';
 const PLATE = 'M-60 -9Q-60 -19 -50 -19H50Q60 -19 60 -9V9Q60 19 50 19H-50Q-60 19 -60 9Z';

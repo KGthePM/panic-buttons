@@ -2,6 +2,29 @@
 
 Newest first.
 
+## 2026-12-26: This UFO Will Blow, Phase 3
+
+**Done:** round 3, start the ship, is playable after round 2, with 3 to 10 players. Still only in dev rooms, so no new version number.
+- **Everything from section 5 of the spec:** the clue board on the TV, wires, dial, signs and lever, 19 rules, pages in a circle, and one light that changes halfway.
+- **The TV** shows everybody's part and who to ask. During the rest, arrows show who reads to whom.
+- **The phone:** your part on top with who to listen to, the page you read out below it.
+- **Bots** play it, in dev rooms only. They know their rule even if you don't read it to them.
+- **Code:** `server/modes/ufo-rules.js` (the rules, one line each), `ufo-start.js` (the round, numbers at the top), and in `client/src/ufo/`: `TvStart.jsx`, `PhoneStart.jsx`.
+
+**Different from the spec: a new circle for every part isn't possible.** Parts get fixed one at a time, so usually only one page is free, and moving the others would swap pages while somebody is reading. Instead, people who are free at the same moment change partners. With bots, a new part came with a new reader 57% of the time with 6 players, 81% with 8 and 92% with 10, but only 10 to 29% with 3 to 5.
+
+**Chosen on the way**
+- **Rules only say "dark" or "blinking".** Is a blinking light "on"? People would argue about it.
+- **A blinking light also has rays,** and all the ship's own lights stand still in this round, so nobody counts the wrong ones.
+- **Signs count after the third tap.** Before that you can take one back for free.
+- **After a mistake nothing works for 0.7 s,** so a double tap costs once.
+- **The light that changes** is one that matters to somebody's rule, if there is one.
+- **Somebody drops out:** after 3 seconds the circle closes. With two left they read to each other. Alone you get your own page, the only time that happens.
+
+**Checked:** `npm test`, 550 pass, 24 of them new: every rule on every board, the words against the answers, no page to the TV or to the player it's for, full rounds at 3 to 10 players, dropping out and coming back. In Chrome, three phones with real taps played a whole round from each other's pages, with a mistake and a pause, and one phone with nine bots. No page errors. In a simulation bots won 40 of 40 at every size, with 34 to 41 of the 65 seconds left. **The bots' skill is a guess.**
+
+**Not checked:** real phones, real people reading out loud, sounds by ear, the boom on this round's screens in the browser.
+
 ## 2026-12-26: This UFO Will Blow, Phase 2, and a real UFO inside
 
 **Done:** round 2, all hands, is playable after round 1, with 3 to 10 players. Still only in dev rooms, so no new version number.
