@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Customs characters</title>
+<meta name="claude:search" content="Character design sheet for Space Customs, a bluffing party game in the Panic Buttons pack. It shows the robot inspector Officer Beep in four poses, the alien smugglers in ten player colors with trench coats and four poses, and the nine items players smuggle, from clean socks to a space cow. Tap a color or a pose to see the smuggler change. Bold cartoon style with thick outlines on a deep violet background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3eefe,#140b2b);--ink:light-dark(#1a1033,#f1ecff);--deep:#1b1040;--mint:#5ff0bf;--coral:#ff5d73;--sun:#ffd25a;--soft:light-dark(#5a4d80,#b9aee0);--card:light-dark(#ffffff,#1f1440);--line:light-dark(#d8cdf5,#3a2a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--deep);color:#f1ecff;padding:22px 0 0}
+header h1{font-size:clamp(32px,6vw,52px);color:var(--mint)}
+header p{margin:8px 0 0;color:#cfc6f0;max-width:62ch}
+.stage{display:flex;align-items:flex-end;justify-content:center;gap:2%;padding:18px 0 0;background:radial-gradient(#ffffff55 1px,transparent 1px) 0 0/48px 48px}
+.stage svg{height:clamp(150px,30vw,300px);width:auto}
+.floor{height:22px;background:repeating-linear-gradient(90deg,#4a3a8a 0 20px,#3a2c70 20px 40px);border-top:4px solid #6b5ac0}
+section{padding:30px 0}
+h2{font-size:clamp(24px,4vw,34px);margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 18px;max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.card svg{width:100%;height:auto;max-height:190px}
+.card h3{font-size:15px;margin-top:6px}
+.card p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);cursor:pointer}
+.sw[aria-pressed=true]{border-color:var(--ink);outline:3px solid var(--sun)}
+.pose{font:500 15px Rubik;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pose[aria-pressed=true]{background:var(--mint);color:#0b2a20;border-color:var(--mint)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
+.big .card svg{max-height:320px}
+@media(max-width:640px){.big{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:6px}
+.legal{background:#d9f7ea;color:#0b4a33}.contra{background:#ffd9de;color:#7a1020}
+footer{background:var(--deep);color:#cfc6f0;padding:18px 0;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Space Customs: the cast</h1>
+<p>Officer Beep runs the checkpoint. Everyone else is an alien smuggler in a trench coat, in their own player color. Same thick-outline style as the Panic Buttons figures.</p>
+</div>
+<div class="wrap stage" id="stage" role="img" aria-label="Officer Beep the robot inspector stands at the gate while three alien smugglers in trench coats line up beside him."></div>
+<div class="floor"></div>
+</header>
+
+<section><div class="wrap">
+<h2>Officer Beep</h2>
+<p class="lead">The robot inspector. Whoever is inspecting this round "drives" him, so his name tag shows their name and his visor glows in their color.</p>
+<div class="grid" id="beep"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>The smugglers</h2>
+<p class="lead">One alien per player, in the pack's ten player colors. Each wears a trench coat and something grabbed in a panic, like the Total Panic figures. Tap a color and a pose.</p>
+<div class="picker" id="colors" aria-label="Player color"></div>
+<div class="picker" id="poses" aria-label="Pose"></div>
+<div class="big">
+<div class="card"><div id="one"></div><h3 id="oneName">Innocent</h3><p id="oneNote"></p></div>
+<div class="grid" id="lineup"></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>What goes in the crates</h2>
+<p class="lead">Every weight class and X-ray shape has something legal and something contraband, so no single clue gives a crate away.</p>
+<div class="grid" id="items"></div>
+</div></section>
+
+<footer><div class="wrap">Character mockup for Space Customs, Panic Buttons. Original designs; not built yet.</div></footer>
+
+<script>
+{
+const K='#161310',CREAM='#FFFDF5',COAT='#C9A46B',COATD='#9C7A45';
+const COLORS=['#FFB547','#6CF5B0','#B49CFF','#6FB6FF','#FF8A6B','#C8F560','#FF8FC8','#3CD6C6','#E8D2A6','#E9E9F0'];
+const NAMES=['Ava','Ben','Cleo','Dez','Elle','Finn','Gus','Hana','Ike','June'];
+const HATS=[
+ c=>`<path d="M-30 -150 H30 L26 -172 H-26 Z" fill="${K}"/><path d="M-44 -150 H44 V-142 H-44 Z" fill="${K}"/>`,
+ c=>`<path d="M-20 -146 L0 -196 L20 -146 Z" fill="#FF7A1F" stroke="${K}" stroke-width="5"/><path d="M-12 -166 H12" stroke="${CREAM}" stroke-width="6"/>`,
+ c=>`<path d="M-28 -148 Q0 -176 28 -148 Z" fill="#C9D3D6" stroke="${K}" stroke-width="5"/><path d="M26 -150 L52 -160" stroke="${K}" stroke-width="7"/>`,
+ c=>`<g transform="translate(4 -160)"><path d="M-22 6 Q-30 -10 -16 -10 Q-12 -26 4 -24 Q22 -22 18 -6 Q26 8 6 10 H-14 Q-22 10 -22 6 Z" fill="#FFC61A" stroke="${K}" stroke-width="5"/><circle cx="8" cy="-14" r="3" fill="${K}"/><path d="M18 -14 L30 -10 L18 -6 Z" fill="#FF7A1F" stroke="${K}" stroke-width="3"/></g>`,
+ c=>`<circle cx="0" cy="-158" r="14" fill="#E3201B" stroke="${K}" stroke-width="5"/><path d="M-10 -144 H10" stroke="${K}" stroke-width="5"/>`
+];
+function smuggler(c,pose,hat){
+ const eyes={innocent:`<circle cx="-12" cy="-112" r="8" fill="${CREAM}" stroke="${K}" stroke-width="4"/><circle cx="12" cy="-112" r="8" fill="${CREAM}" stroke="${K}" stroke-width="4"/><circle cx="-10" cy="-114" r="3.5" fill="${K}"/><circle cx="14" cy="-114" r="3.5" fill="${K}"/>`,
+  nervous:`<circle cx="-12" cy="-112" r="9" fill="${CREAM}" stroke="${K}" stroke-width="4"/><circle cx="12" cy="-112" r="9" fill="${CREAM}" stroke="${K}" stroke-width="4"/><circle cx="-15" cy="-110" r="3" fill="${K}"/><circle cx="9" cy="-110" r="3" fill="${K}"/>`,
+  busted:`<path d="M-20 -118 L-4 -106 M-20 -106 L-4 -118 M4 -118 L20 -106 M4 -106 L20 -118" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,
+  smug:`<path d="M-30 -116 H30 V-106 Q20 -100 8 -106 H-8 Q-20 -100 -30 -106 Z" fill="${K}"/><path d="M-22 -112 H-12" stroke="#6FB6FF" stroke-width="3"/>`}[pose];
+ const mouth={innocent:`<circle cx="6" cy="-92" r="5" fill="none" stroke="${K}" stroke-width="4"/><path d="M18 -96 l8 -4 M20 -88 l9 -1" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
+  nervous:`<path d="M-12 -92 q6 -6 12 0 q6 6 12 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/><path d="M30 -124 Q38 -112 32 -108 Q26 -106 25 -113 Z" fill="#6FD6E8" stroke="${K}" stroke-width="3"/>`,
+  busted:`<ellipse cx="0" cy="-90" rx="9" ry="11" fill="#8E0D0A" stroke="${K}" stroke-width="4"/>`,
+  smug:`<path d="M-12 -94 Q4 -84 16 -96" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`}[pose];
+ const arms=pose==='busted'?`<path d="M-34 -70 L-50 -128 M34 -70 L50 -128" stroke="${COATD}" stroke-width="16" stroke-linecap="round"/><circle cx="-50" cy="-132" r="9" fill="${c}" stroke="${K}" stroke-width="4"/><circle cx="50" cy="-132" r="9" fill="${c}" stroke="${K}" stroke-width="4"/>`
+  :pose==='smug'?`<path d="M-34 -68 L-52 -40 M34 -68 L54 -100" stroke="${COATD}" stroke-width="16" stroke-linecap="round"/><circle cx="-52" cy="-36" r="9" fill="${c}" stroke="${K}" stroke-width="4"/><circle cx="56" cy="-104" r="9" fill="${c}" stroke="${K}" stroke-width="4"/><path d="M56 -112 V-124" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`
+  :`<path d="M-34 -68 L-46 -34 M34 -68 L46 -34" stroke="${COATD}" stroke-width="16" stroke-linecap="round"/><circle cx="-46" cy="-30" r="9" fill="${c}" stroke="${K}" stroke-width="4"/><circle cx="46" cy="-30" r="9" fill="${c}" stroke="${K}" stroke-width="4"/>`;
+ const bars=pose==='busted'?`<g stroke="#9aa7d8" stroke-width="6">${[-60,-30,0,30,60].map(x=>`<path d="M${x} -190 V4"/>`).join('')}</g>`:'';
+ return `<svg viewBox="-75 -205 150 215" aria-hidden="true"><ellipse cx="0" cy="4" rx="46" ry="7" fill="#00000033"/>
+ <path d="M-22 -10 V2 H-6 V-10 M6 -10 V2 H22 V-10" fill="${c}" stroke="${K}" stroke-width="5"/>
+ <path d="M-38 -76 Q-46 -30 -42 -8 H42 Q46 -30 38 -76 Q0 -90 -38 -76 Z" fill="${COAT}" stroke="${K}" stroke-width="5"/>
+ <path d="M0 -84 V-10 M-38 -76 L-6 -52 M38 -76 L6 -52" stroke="${K}" stroke-width="4" fill="none"/>
+ <circle cx="-8" cy="-40" r="3" fill="${K}"/><circle cx="-8" cy="-26" r="3" fill="${K}"/>
+ ${arms}
+ <path d="M-34 -96 Q-40 -150 0 -148 Q40 -150 34 -96 Q0 -78 -34 -96 Z" fill="${c}" stroke="${K}" stroke-width="5"/>
+ <path d="M-14 -146 L-24 -176 M14 -146 L24 -176" stroke="${K}" stroke-width="4"/><circle cx="-24" cy="-178" r="6" fill="${c}" stroke="${K}" stroke-width="4"/><circle cx="24" cy="-178" r="6" fill="${c}" stroke="${K}" stroke-width="4"/>
+ ${HATS[hat%HATS.length](c)}${eyes}${mouth}${bars}</svg>`;
+}
+function beep(state,c='#5ff0bf',name='JO'){
+ const visor=state==='wasted'?'#ff5d73':c;
+ const face={idle:`<rect x="-26" y="-150" width="52" height="20" rx="8" fill="${visor}" stroke="${K}" stroke-width="4"/><rect x="-14" y="-146" width="10" height="12" rx="3" fill="${K}"/><rect x="6" y="-146" width="10" height="12" rx="3" fill="${K}"/>`,
+  scan:`<rect x="-26" y="-150" width="52" height="20" rx="8" fill="${visor}" stroke="${K}" stroke-width="4"/><rect x="-4" y="-146" width="10" height="12" rx="3" fill="${K}"/><path d="M30 -120 L110 -150 V-60 Z" fill="#5ff0bf55"/>`,
+  caught:`<rect x="-26" y="-150" width="52" height="20" rx="8" fill="${visor}" stroke="${K}" stroke-width="4"/><path d="M-14 -140 l8 -6 l8 6 M4 -140 l8 -6 l8 6" stroke="${K}" stroke-width="4" fill="none"/><path d="M-10 -120 Q0 -112 10 -120" stroke="${K}" stroke-width="4" fill="none"/>`,
+  wasted:`<rect x="-26" y="-150" width="52" height="20" rx="8" fill="${visor}" stroke="${K}" stroke-width="4"/><path d="M-14 -138 H-4 M6 -138 H16" stroke="${K}" stroke-width="4"/><path d="M-30 -176 q-6 -10 2 -16 M30 -176 q6 -10 -2 -16" stroke="#C9D3D6" stroke-width="6" fill="none" stroke-linecap="round"/>`}[state];
+ const light=state==='caught'?'#ff5d73':state==='wasted'?'#8a8aa0':'#ffd25a';
+ const arm=state==='scan'?`<path d="M30 -100 L30 -120" stroke="${K}" stroke-width="10"/><rect x="22" y="-132" width="18" height="16" rx="4" fill="#9aa7d8" stroke="${K}" stroke-width="4"/>`
+  :state==='caught'?`<path d="M34 -96 L58 -140" stroke="#7b88c4" stroke-width="14" stroke-linecap="round"/><path d="M50 -150 h18 v8 h-18z" fill="#ff5d73" stroke="${K}" stroke-width="3"/>`
+  :`<path d="M34 -96 L46 -60" stroke="#7b88c4" stroke-width="14" stroke-linecap="round"/>`;
+ return `<svg viewBox="-80 -215 200 225" aria-hidden="true"><ellipse cx="0" cy="4" rx="50" ry="7" fill="#00000033"/>
+ <rect x="-30" y="-14" width="60" height="16" rx="8" fill="#4B4346" stroke="${K}" stroke-width="5"/>
+ <path d="M-34 -104 H34 L28 -14 H-28 Z" fill="#7b88c4" stroke="${K}" stroke-width="5"/>
+ <rect x="-20" y="-84" width="40" height="20" rx="4" fill="${CREAM}" stroke="${K}" stroke-width="4"/><text x="0" y="-69" text-anchor="middle" font-family="Bungee" font-size="12" fill="${K}">${name}</text>
+ <path d="M-34 -96 L-46 -60" stroke="#7b88c4" stroke-width="14" stroke-linecap="round"/>${arm}
+ <rect x="-38" y="-166" width="76" height="58" rx="14" fill="#9aa7d8" stroke="${K}" stroke-width="5"/>${face}
+ <path d="M0 -166 V-186" stroke="${K}" stroke-width="5"/><circle cx="0" cy="-192" r="9" fill="${light}" stroke="${K}" stroke-width="4"/>
+ <path d="M-38 -186 H38 L32 -170 H-32 Z" fill="#3E5AA8" stroke="${K}" stroke-width="5"/><path d="M-16 -182 H16" stroke="#ffd25a" stroke-width="4"/></svg>`;
+}
+const ITEMS=[['Clean socks','Legal, 2','Light, flat',1,`<path d="M-24 -40 V0 Q-24 14 -10 14 H8 Q16 14 16 4 Q16 -4 6 -6 H-6 V-40 Z" fill="#E9E9F0" stroke="${K}" stroke-width="4"/><path d="M-24 -32 H-6" stroke="#6FB6FF" stroke-width="5"/><path d="M4 -40 V0 Q4 14 18 14 H34 Q40 14 40 4 Q40 -4 30 -6 H22 V-40 Z" fill="#E9E9F0" stroke="${K}" stroke-width="4"/><path d="M4 -32 H22" stroke="#FF8FC8" stroke-width="5"/>`],
+['Star map','Legal, 3','Light, flat',1,`<rect x="-34" y="-34" width="68" height="48" rx="4" fill="#E8D2A6" stroke="${K}" stroke-width="4"/><path d="M-20 -20 L-4 -6 L12 -22 L24 0" stroke="#3E5AA8" stroke-width="3" fill="none" stroke-dasharray="4 4"/><circle cx="24" cy="0" r="4" fill="#E3201B"/>`],
+['Moon rocks','Legal, 2','Heavy, lumpy',1,`<path d="M-30 10 Q-36 -10 -18 -14 Q-14 -30 2 -24 Q18 -32 24 -14 Q38 -8 30 10 Z" fill="#B3B3B3" stroke="${K}" stroke-width="4"/><circle cx="-10" cy="-6" r="4" fill="#878787"/><circle cx="12" cy="0" r="5" fill="#878787"/>`],
+['Space anvil','Legal, 1','Heavy, blocky',1,`<path d="M-36 -24 H30 Q20 -10 8 -8 V4 H18 V14 H-22 V4 H-12 V-8 Q-30 -10 -36 -24 Z" fill="#5E5E5E" stroke="${K}" stroke-width="4"/><path d="M-6 -24 l4 -8 l4 8" stroke="#ffd25a" stroke-width="3" fill="none"/>`],
+['Lava lamp','Legal, 2','Medium, glow',1,`<path d="M-10 -40 H10 L18 4 H-18 Z" fill="#FF8A6B" stroke="${K}" stroke-width="4"/><circle cx="-2" cy="-18" r="5" fill="#ffd25a"/><circle cx="6" cy="-4" r="4" fill="#ffd25a"/><rect x="-20" y="4" width="40" height="10" rx="3" fill="#3E5AA8" stroke="${K}" stroke-width="4"/>`],
+['Laser ducks','Contraband, 5','Light, flat',0,`<g transform="translate(-14 0)"><path d="M-16 6 Q-22 -8 -8 -8 Q-6 -22 8 -20 Q20 -18 16 -4 Q22 8 4 10 H-10 Q-16 10 -16 6 Z" fill="#FFC61A" stroke="${K}" stroke-width="4"/><path d="M-6 -16 h12" stroke="${K}" stroke-width="4"/><path d="M18 -14 L40 -18" stroke="#ff5d73" stroke-width="4"/></g><g transform="translate(18 6) scale(.7)"><path d="M-16 6 Q-22 -8 -8 -8 Q-6 -22 8 -20 Q20 -18 16 -4 Q22 8 4 10 H-10 Q-16 10 -16 6 Z" fill="#FFC61A" stroke="${K}" stroke-width="5"/></g>`],
+['Glowing eggs','Contraband, 6','Medium, glow',0,`<circle cx="0" cy="-8" r="34" fill="#5ff0bf33"/>${[-18,0,18].map((x,i)=>`<ellipse cx="${x}" cy="${i==1?-14:0}" rx="11" ry="15" fill="#C8F560" stroke="${K}" stroke-width="4"/>`).join('')}`],
+['Space cow','Contraband, 8','Heavy, lumpy',0,`<path d="M-34 -10 Q-34 -30 -10 -30 H22 Q34 -30 34 -14 V6 H-34 Z" fill="${CREAM}" stroke="${K}" stroke-width="4"/><circle cx="-10" cy="-18" r="6" fill="${K}"/><circle cx="14" cy="-10" r="5" fill="${K}"/><path d="M-30 6 V16 M-14 6 V16 M14 6 V16 M28 6 V16" stroke="${K}" stroke-width="5"/><path d="M34 -24 Q48 -26 48 -12 Q48 -2 36 -4" fill="#FF8FC8" stroke="${K}" stroke-width="4"/><path d="M-20 -30 L-26 -42 M-4 -30 L0 -42" stroke="${K}" stroke-width="4"/><circle cx="-26" cy="-44" r="4" fill="#B49CFF" stroke="${K}" stroke-width="3"/><circle cx="0" cy="-44" r="4" fill="#B49CFF" stroke="${K}" stroke-width="3"/>`],
+['Black hole in a jar','Contraband, 10 (rare)','Medium, blocky',0,`<rect x="-22" y="-36" width="44" height="50" rx="8" fill="#B49CFF55" stroke="${K}" stroke-width="4"/><rect x="-24" y="-44" width="48" height="10" rx="3" fill="#C9D3D6" stroke="${K}" stroke-width="4"/><circle cx="0" cy="-10" r="12" fill="${K}"/><path d="M-16 -10 Q0 -22 16 -10 Q0 2 -16 -10" fill="none" stroke="#FF8FC8" stroke-width="3"/>`]];
+const POSES=[['innocent','Innocent','Whistling, hands at sides. Their crate is at the gate.'],['nervous','Sweating','Next crate holds the cow. The sweat drop shows on the TV.'],['busted','Busted','Caught. Hands up, behind space jail bars.'],['smug','Got away','Contraband slipped through. Sunglasses on, thumbs up.']];
+let col=0,pose='innocent';
+const $=i=>document.getElementById(i);
+$('stage').innerHTML=`<div class="bob">${beep('idle','#5ff0bf','JO')}</div>`+smuggler(COLORS[0],'innocent',0)+smuggler(COLORS[3],'nervous',3)+smuggler(COLORS[6],'smug',1);
+$('beep').innerHTML=[['idle','Idle','Waiting at the gate. Visor in the inspector\'s color.'],['scan','X-ray','Scanner out, beam on the crate.'],['caught','Caught one','Siren on, holding the jail ticket.'],['wasted','Wasted search','Just socks. Visor goes red, steam out of his ears.']].map(([s,t,n])=>`<div class="card">${beep(s)}<h3>${t}</h3><p>${n}</p></div>`).join('');
+$('colors').innerHTML=COLORS.map((c,i)=>`<button class="sw" style="background:${c}" aria-label="${NAMES[i]}'s color" aria-pressed="${i===0}" data-i="${i}"></button>`).join('');
+$('poses').innerHTML=POSES.map(([k,t])=>`<button class="pose" aria-pressed="${k===pose}" data-k="${k}">${t}</button>`).join('');
+$('items').innerHTML=ITEMS.map(([n,v,w,leg,s])=>`<div class="card"><svg viewBox="-50 -55 100 80" aria-hidden="true">${s}</svg><h3>${n}</h3><span class="tag ${leg?'legal':'contra'}">${v}</span><p>${w}</p></div>`).join('');
+function draw(){const p=POSES.find(x=>x[0]===pose);$('one').innerHTML=smuggler(COLORS[col],pose,col);$('oneName').textContent=NAMES[col]+': '+p[1];$('oneNote').textContent=p[2];
+ $('lineup').innerHTML=COLORS.map((c,i)=>`<div class="card">${smuggler(c,pose,i)}<h3>${NAMES[i]}</h3></div>`).join('')}
+$('colors').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;col=+b.dataset.i;document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('poses').addEventListener('click',e=>{const b=e.target.closest('.pose');if(!b)return;pose=b.dataset.k;document.querySelectorAll('.pose').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+draw();
+}
+</script>
+</body>
+</html>
