@@ -2,6 +2,28 @@
 
 Newest first.
 
+## 2026-12-27: Space Customs, Phase 4: the hosts (0.22.0)
+
+**Done:** 59 lines, all kept by the owner. That was the last phase, and all nine games have hosts now.
+
+**The cast** (new, with Pocket TTS): **Officer Beep** (Michael), a detective from an old film who mostly finds socks; **Dot** (Fantine), who sells socks at the gate and is the smuggler he's looking for; **Slippery Pete** (Jean), in jail for a toaster that has been legal since March. Tank and Ruby drop in with their own voices.
+
+**When they talk**
+- The intro, sometimes at the start of packing (about half of the rounds), after the reveal, and at the end. **Never in the BELT phase.** When the last crate is sealed, whoever is talking stops.
+- After a reveal: something that's true about that round (`whatHappened` in `host.js`), rare things first, nothing twice in a game. Now and then nobody says anything.
+- **The Duchess** comes once a game, one step further each time. After three steps the ending can come, over a final ranking. The TV remembers it, also until another evening. **One guest a game at most,** in a fixed order (`GUESTS`). Neither comes after the last round.
+
+**On screen:** Dot's stall is under the jail, and Pete is in it: the cell shows the last 9 things instead of 12. The foot of the reveal and the ranking is now free for the captions. Whoever isn't on screen gets a portrait next to the caption.
+
+**Changed in the engine**
+- A host may ask for 30 seconds, not 25: a story after a reveal with eight smugglers takes 28.
+- **The reveal has a start time** (`revealAt`). It used to work that out from the end of the phase, and a phase that waits for a punchline has no fixed end: all the lines would have come in again.
+- With teams the coaches talk at the end, so Beep and the others don't.
+
+**Checked:** `npm test`. 630 pass. On the TV with a log of every line: whole games with 4 and 6 bots, and one with 10 up to the last reveal. One phone through the intro. The secret ending never came up in these games, so only the tests cover it. Every recording turned back into text.
+
+**Not checked:** the hosts next to the game's sounds by ear in a real game, real people, and the captions in Team Panic.
+
 ## 2026-12-27: Space Customs, Phase 3 (0.21.1)
 
 **Done:** polish and a self-playtest. No new features, no rules or numbers changed.

@@ -164,7 +164,7 @@ export const GAMES = [
     Tv: TvCustoms,
     LobbyArt: CheckpointLobby,
     howTo: howToSmuggle,
-    title: (st) => `Space Customs, ${customsTitle(st)}`,
+    title: (st) => (st.phase === 'INTRO' ? 'Space Customs' : `Space Customs, ${customsTitle(st)}`),
     skipLabel: (st) => (st.phase === 'BELT' ? 'Wave the rest through' : 'Skip ahead'),
   },
 ];

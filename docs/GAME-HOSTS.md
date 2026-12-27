@@ -110,7 +110,15 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **Dante's jar eats very short lines.** "Ten!" was never understood, "A ten!" was.
 - **A line about the number of games gets old.** Lily's welcome doesn't have one anymore.
 
+## What Space Customs added (done Dec 27)
+- **Look for the empty places.** The jail cell on the TV had nobody in it, so now it has Pete, and everything that gets caught lands on his bed.
+- **Let the players know more than the host.** Everybody can tell who the Duchess is, except the one who's looking for her.
+- **Test a voice on the word the joke is about.** One voice said "poster" for "toaster", 13 times out of 15.
+- **Cast on a page with short scenes** and a voice switch for each character, before there's a script. The owner cast three people in one go, one of them from the leftovers at the bottom.
+- **Choose from what's true.** `whatHappened` lists everything that can be said about a round, and a dice roll picks one, rare things first.
+- **A phase that waits needs a start time** on the screen, never one worked out from its end.
+
 ## Next
-Eight of the nine games have hosts. **Space Customs is next.**
+All nine games have hosts.
 
 **The cast grows with the game** (the owner, Dec 27). There are many more games now and each deserves its own personality. So a new game gets new characters as its leads, with new Pocket TTS voices, and the people we know drop in as guests. Still only a few voices in one game, and still one big story that connects them.

@@ -36,7 +36,10 @@
     "Nigel Fossil, in the mouth": { "engine": "pocket", "voice": "stuart_bell", "inside": true },
     "Brenda, on the phone": { "engine": "pocket", "voice": "caro_davy", "phone": true },
     "Pamela": { "engine": "pocket", "voice": "azelma", "clean": true },
-    "Brisket": { "engine": "moo" }
+    "Brisket": { "engine": "moo" },
+    "Beep": { "engine": "pocket", "voice": "michael", "clean": true },
+    "Dot": { "engine": "pocket", "voice": "fantine", "clean": true },
+    "Pete": { "engine": "pocket", "voice": "jean", "clean": true }
   },
   "stations": {
     "primal": [
@@ -2480,6 +2483,143 @@
       ],
       "lid": [
         ["Pamela: Dante. The lid turns to the left. You could go home.", "Dante Sparks, in a jar: I know. I tried it on Tuesday. It opened.", "Pamela: Then why are you still in there?", "Dante Sparks, in a jar: ... Somebody's got to answer when you call."]
+      ]
+    },
+    "space-customs": {
+      "intro": [
+        "Beep: Space. It's dark, it's cold, and everybody in it is lying to me. I'm Officer Beep. Every round, somebody new gets to drive me. The rest of you pack your crates, and at the gate, you tell us what's inside. Get the good stuff past me, and you're rich. Get caught, and you pay. They always say it's socks. ... It's never socks.",
+        ["Dot: Hello, loves. I'm Dot. I do the socks. Pack your crates, send them down the belt, and tell the officer what's inside.", "Beep: The truth, Dot.", "Dot: If you like. If he opens one and there's nothing wrong with it, he pays you. And the things you're not allowed to bring are worth the most. ... So I've heard."],
+        ["Pete: Listen to me, all of you! I am Slippery Pete, the greatest smuggler who ever lived! Pack your crates. Lie at the gate. And never, ever get searched!", "Beep: You got searched, Pete.", "Pete: Once!"]
+      ],
+      "intro-again": [
+        "Beep: You again. I never forget a face. ... I'm a camera. It isn't hard.",
+        "Dot: Back again, loves? You left a coat here last time. I'd have washed it, but there was a cow in it.",
+        ["Pete: They came back! They've come to break me out!", "Beep: They've come to smuggle, Pete.", "Pete: ... They could do both."]
+      ],
+      "pack": [
+        "Beep: Take your time packing. I'll be at the gate. Watching. ... I can't blink.",
+        "Dot: Pack neatly, loves. Heavy things at the bottom. Guilty things under the socks.",
+        ["Beep: Somebody in this room is about to lie to a friend. I can smell it.", "Dot: That's the biscuits, love.", "Beep: ... They smell guilty."],
+        ["Dot: If you don't know what to say at the gate, say socks. Nobody's ever been afraid of a sock.", "Beep: I have."],
+        "Beep: I've got X-ray eyes. The station lets me use them once a round. It's the electricity bill.",
+        ["Pete: Could somebody smuggle me a pillow?", "Beep: I can hear you, Pete.", "Pete: Could somebody declare me a pillow?"],
+        "Pete: They call me Slippery Pete. The most wanted man in nine galaxies. No lock can hold me! ... I've been in here eleven years."
+      ],
+      "cow-through": [
+        "Dot: Who got a cow through? Come here. No, I'm not cross. I'm so proud I could burst. Did you feed her?",
+        "Beep: A whole cow went past me. I looked at it. It looked at me. I said, nice coat."
+      ],
+      "cow-caught": [
+        ["Pete: Officer! There's a cow in my cell!", "Beep: That's evidence, Pete.", "Pete: The evidence is on my bed!"],
+        ["Pete: Officer! The cow is snoring!", "Beep: The cow's awake, Pete.", "Pete: ... Then who's under the bed?"]
+      ],
+      "hole-through": [
+        ["Beep: Somebody carried a black hole past me, in a jar. I thought it was jam.", "Dot: You asked if you could have some, love."]
+      ],
+      "hole-caught": [
+        ["Pete: Officer! What's in this jar?", "Beep: That's a black hole. Don't open it, Pete.", "Pete: ... Officer? I used to have a chair."]
+      ],
+      "eggs-through": [
+        ["Beep: Those eggs were glowing. I should have known.", "Dot: What did you think it was, love?", "Beep: Easter."]
+      ],
+      "eggs-caught": [
+        ["Pete: Officer! The eggs are hatching!", "Beep: What's coming out?", "Pete: I don't know. ... It's calling me mother."]
+      ],
+      "ducks-through": [
+        "Beep: Laser ducks, loose on my station. One of them looked at my hat. ... I used to have two hats."
+      ],
+      "ducks-caught": [
+        ["Pete: Officer! There's a little red dot on my chest!", "Beep: That's the ducks, Pete.", "Pete: ... What do they want?"]
+      ],
+      "toaster-through": [
+        ["Pete: Did somebody just walk out of here with a toaster?", "Beep: ... No, Pete.", "Pete: I can smell toast!"]
+      ],
+      "toaster-searched": [
+        ["Pete: You opened it! It was a toaster! Arrest them!", "Beep: I let them go, Pete.", "Pete: ... You did what?"]
+      ],
+      "wasted-socks": [
+        ["Beep: I opened the crate. It was socks. Clean ones. Eleven years on this gate, and that's the closest anybody has come to breaking me.", "Dot: They're very good socks, love."]
+      ],
+      "wasted-anvil": [
+        "Beep: You take the lid off somebody's life. You look inside. You expect secrets. ... And it's an anvil."
+      ],
+      "wasted": [
+        "Beep: I opened a crate, and there was nothing wrong with it. I said sorry. I paid. I closed the lid. ... I'd broken the lid. I paid for the lid."
+      ],
+      "all-wrong": [
+        ["Beep: Every crate I opened was clean. Every single one.", "Dot: Biscuit?", "Beep: ... Two, please."]
+      ],
+      "all-right": [
+        "Beep: Every crate I opened, I was right. This is my happy face. ... It's the same face."
+      ],
+      "nobody-caught": [
+        "Pete: Nobody? Nobody at all? ... I'd made up the other bed.",
+        "Dot: Look at all that, straight past him. It's like watching your children leave home. In somebody else's car."
+      ],
+      "honest": [
+        ["Beep: No cows. No ducks. Every crate on that belt was legal.", "Dot: That's nice, love.", "Beep: It's the most suspicious thing I've ever seen."]
+      ],
+      "truth": [
+        "Beep: Somebody told me exactly what was in that crate. It was completely illegal. And I said, very funny, and let it through."
+      ],
+      "lie": [
+        ["Dot: One of you lied about something perfectly legal.", "Beep: Why would anybody do that?", "Dot: Practice, love."]
+      ],
+      "xray": [
+        "Beep: I X-rayed that crate. I looked right at it. I said, that's a funny looking sock."
+      ],
+      "tip": [
+        ["Beep: I had a tip tonight. Anonymous.", "Dot: Who was it from, love?", "Beep: It's anonymous, Dot.", "Dot: Good. ... I mean, what a shame."]
+      ],
+      "said-socks": [
+        ["Pete: What did they say was in there?", "Beep: Socks.", "Pete: Amateurs!", "Beep: What did you say it was, Pete?", "Pete: ... Socks."]
+      ],
+      "end": [
+        "Dot: Somebody's rich tonight. Don't spend it all at once, love. Unless it's on socks.",
+        ["Beep: The winner walked out of here with a big smile, and a heavy suitcase. I asked what was in it.", "Dot: What did they say?", "Beep: ... Socks."],
+        ["Pete: Remember me when you're rich!", "Beep: They've gone, Pete.", "Pete: ... They'll write."]
+      ],
+      "end-empty": [
+        ["Beep: The jail's empty. Not one arrest all night.", "Pete: I'm in here!", "Beep: Not one new arrest."]
+      ],
+      "end-full": [
+        "Pete: It's very full in here. I had to take a number for my own bed."
+      ],
+      "end-tie": [
+        "Beep: A tie. Down to the last coin. Some people call that luck. I call it a gang."
+      ],
+      "about": [
+        "Dot: One of you got more past him than anybody. Come and see me afterwards, love. I've got a job going. ... In socks.",
+        "Beep: One of you drives me better than I do. I'm not crying. ... It's oil.",
+        "Beep: One of you kept opening crates with nothing in them. That isn't police work. That's shopping.",
+        ["Pete: One of you lies the way I do!", "Beep: Badly?", "Pete: ... Often."]
+      ],
+      "tank-cow": [
+        ["Tank: Hello. I'd like to declare a cow.", "Beep: You'd like to what?", "Tank: Her name is Brisket. She's a little nervous. Can she have a window seat?", "Beep: Eleven years on this gate. He's the first one who ever told me the truth. ... I didn't know what to do. I gave him a sticker."]
+      ],
+      "tank-sandwich": [
+        ["Tank: Hello. It's me again. I'd like to declare a sandwich.", "Beep: You don't have to declare a sandwich, son.", "Tank: It wasn't mine.", "Beep: ... That's the first confession I've ever had."]
+      ],
+      "ruby-parcel": [
+        ["Ruby Nightcap, on the phone: Dot, darling. There's a parcel on its way. One jar. Rather noisy.", "Dot: Is that the black hole?", "Ruby Nightcap, on the phone: No, that's Dante.", "Dot: Oh dear. I've got one of each. How will I tell them apart?", "Ruby Nightcap, on the phone: The black hole is better company."]
+      ],
+      "ruby-jar": [
+        ["Dot: Ruby, love. I had two jars. I sent one to you, and one to a flying saucer.", "Ruby Nightcap, on the phone: Mine's arrived. It's very quiet.", "Dot: It isn't talking?", "Ruby Nightcap, on the phone: Not a word.", "Dot: ... Don't open it, love."]
+      ],
+      "ruby-cards": [
+        ["Ruby Nightcap, on the phone: Everything I know about cards, Dot, I learned from you.", "Dot: And what have you won, love?", "Ruby Nightcap, on the phone: A boat. Twice.", "Dot: ... That's my girl."]
+      ],
+      "pete": [
+        ["Pete: Tell me, officer. Do they still talk about my crime?", "Beep: It was a toaster, Pete.", "Pete: An illegal toaster!", "Dot: They made toasters legal in March.", "Beep: I know, Dot. I'm waiting for the right moment."],
+        ["Beep: Pete. Sit down. Toasters are legal now. You're free to go.", "Pete: Free? ... Where would I go?", "Beep: Anywhere you like.", "Pete: ... Officer? I've just stolen your pen.", "Beep: Welcome back, Pete."]
+      ],
+      "duchess": [
+        ["Beep: There's a mastermind on this station, Dot. The biggest smuggler in the galaxy. They call her the Duchess.", "Dot: Ooh. What does she look like?", "Beep: Nobody knows. She's clever. She's ruthless. She could be standing right in front of me.", "Dot: Biscuit?", "Beep: Thank you, Dot. You're the only one here I can trust."],
+        ["Beep: I've got a clue, Dot. The Duchess left something at the gate. A thread. Pink wool. Hand-knitted.", "Dot: ... And what does that tell you, love?", "Beep: She gets cold."],
+        ["Dot: If you ever caught her. The Duchess. What would you do?", "Beep: Close the case.", "Dot: And then?", "Beep: ... I never got that far."]
+      ],
+      "x-ray-eyes": [
+        ["Beep: I've got X-ray eyes, Dot.", "Dot: ... How long have you known?", "Beep: Since the first sock.", "Dot: Then why didn't you arrest me?", "Beep: Who would bring the biscuits?", "Dot: You're a robot, love. You can't eat biscuits.", "Beep: I know. I've got eleven years of them in my locker. ... I marked them, evidence."]
       ]
     }
   }

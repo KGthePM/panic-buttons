@@ -11,6 +11,9 @@ import { playTick } from '../audio/uiSounds.js';
 import { fit, nameIn, signed } from '../words.js';
 import { itemOf } from './items.js';
 import { Beep, BeepPic, CRATE, Crate, Item, ItemPic, Smuggler, SmugglerPic } from './art.jsx';
+import { Pete, PeteHands, Stall, Talk } from './Hosts.jsx';
+import { useHost } from './useHost.js';
+import { useTalking } from '../audio/useTalking.js';
 import { FATES, awardsOf, beltAt, coinWord, coinsShown, isAre, lineText, lineTimes, linesShown, shortName, namesOf, onBelt, placeOf, winTitle } from './customs-ui.js';
 import { playClank, playCoins, playDrumroll, playGate, playMoo, playRattle, playScan, playSiren, playStamp, playThud, playTip, playTrombone, playWave, playWin, useHum } from './customsSounds.js';
 
@@ -23,11 +26,37 @@ const VOL = 0.8;
 const lookOf = (st, id) => playerIn(st, id)?.color ?? 0;
 
 export default function TvCustoms({ st }) {
+  useHost(st);
   if (st.phase === 'GAME_END') return <End st={st} />;
+  if (st.phase === 'INTRO') return <Intro st={st} />;
   return (
     <div className={`cu-tv ${st.phase.toLowerCase()}`} data-phase={st.phase}>
       <Coins st={st} />
       {st.phase === 'REVEAL' ? <Reveal key={st.round} st={st} /> : <Checkpoint key={st.round} st={st} />}
+      <Talk phase={st.phase} onStage={st.phase === 'REVEAL' ? [] : ['Dot', 'Pete']} />
+    </div>
+  );
+}
+
+// ---------- the intro ----------
+// Everybody who works here, and everybody who's about to lie to them.
+function Intro({ st }) {
+  const talks = useTalking('Beep');
+  const ids = st.players.filter((p) => !p.pending).map((p) => p.id);
+  const spots = lineup(ids);
+  return (
+    <div className="cu-tv intro" data-phase="INTRO">
+      <svg className="cu-scene" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <defs><Stripes /></defs>
+        <Station jail={[]} />
+        <Arch alarm="" mood="#FFD25A" />
+        {ids.length > 5 && <Ledge />}
+        {ids.map((id) => <g key={id} transform={`translate(${spots[id].x - (ids.length > 8 ? 50 : 0)} ${spots[id].y}) scale(${spots[id].k})`}><Smuggler color={colorOf(st, id)} seat={lookOf(st, id)} pose="innocent" /></g>)}
+        <g transform="translate(780 838) scale(1.42)"><g className={talks ? 'cu-chat' : ''}><Beep /></g></g>
+        <Belt runs={false} />
+      </svg>
+      <h1 className="cu-title">Space Customs</h1>
+      <Talk phase="INTRO" onStage={['Beep', 'Dot', 'Pete']} />
     </div>
   );
 }
@@ -63,19 +92,24 @@ const Station = ({ jail }) => (
     </g>
     <path d={`M0 604H${W}V${BELT}H0Z`} fill="#3B2A78" stroke="#161310" strokeWidth="7" /><path d={`M0 664H${W}M0 736H${W}`} stroke="#33246A" strokeWidth="6" />
     <Jail jail={jail} />
+    <g transform={`translate(184 ${BELT - 4})`}><Stall /></g>
   </g>
 );
 
-// Space jail, for things. The latest ones, the newest last.
-const CELLS = 12;
+// Space jail, for things, and for Pete. The latest ones, the newest last.
+const CELLS = 9;
 function Jail({ jail }) {
   const list = jail.slice(-CELLS);
   const cols = 3;
+  const talks = useTalking('Pete');
   return (
     <g transform="translate(30 98)">
       <rect width="316" height="470" rx="16" fill="#1A1036" stroke="#161310" strokeWidth="10" />
-      {list.map((j, i) => <g key={jail.length - list.length + i} transform={`translate(${60 + (i % cols) * 98} ${150 + Math.floor(i / cols) * 97})`}><g className="cu-jailed"><g transform="scale(.86)"><Item id={j.item} /></g></g></g>)}
+      {list.map((j, i) => <g key={jail.length - list.length + i} transform={`translate(${60 + (i % cols) * 98} ${132 + Math.floor(i / cols) * 74})`}><g className="cu-jailed"><g transform="scale(.76)"><Item id={j.item} /></g></g></g>)}
+      <clipPath id="cu-cell-clip"><rect x="5" y="70" width="306" height="395" rx="10" /></clipPath>
+      <g clipPath="url(#cu-cell-clip)"><g transform="translate(158 500)"><Pete talks={talks} /></g></g>
       <g stroke="#161310" strokeWidth="13">{[40, 99, 158, 217, 276].map((x) => <path key={x} d={`M${x} 66V466`} />)}</g><g stroke="#9AA7D8" strokeWidth="6">{[40, 99, 158, 217, 276].map((x) => <path key={x} d={`M${x} 66V466`} />)}</g>
+      <g transform="translate(158 500)"><PeteHands /></g>
       <rect width="316" height="66" rx="14" fill="#FF5D73" stroke="#161310" strokeWidth="8" /><text className="cu-text" x="158" y="48" textAnchor="middle" fontSize="42">Space jail</text>
     </g>
   );
@@ -95,6 +129,10 @@ const Arch = ({ alarm, mood }) => (
     <circle className="cu-siren" cx={GATE} cy="446" r="23" fill={mood} stroke="#161310" strokeWidth="8" />
   </g>
 );
+
+const Stripes = () => <pattern id="cu-stripes" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="56" height="56" fill="#FFC61A" /><rect width="28" height="56" fill="#161310" /></pattern>;
+// For the back row.
+const Ledge = () => <path d="M1188 438H1902V462H1188Z" fill="#5B4A9C" stroke="#161310" strokeWidth="8" strokeLinejoin="round" />;
 
 // ---------- where everybody stands ----------
 const beepSpots = (n) => (n > 2 ? { k: 0.94, xs: [404, 500, 590], y: [640, 700, 640] } : n === 2 ? { k: 1.12, xs: [420, 550], y: [696, 696] } : { k: 1.36, xs: [470], y: [700] });
@@ -137,13 +175,11 @@ function Checkpoint({ st }) {
   return (
     <>
       <svg className="cu-scene" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-        <defs>
-          <pattern id="cu-stripes" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="56" height="56" fill="#FFC61A" /><rect width="28" height="56" fill="#161310" /></pattern>
-        </defs>
+        <defs><Stripes /></defs>
         <Station jail={st.jail} />
         {belt && <Arch alarm={alarm} mood={{ caught: '#FF3B4E', wasted: '#8A8AA0', sweat: '#FFFDF5' }[alarm] ?? (gate ? '#6CF5B0' : '#FFD25A')} />}
         {belt && gate && !gate.item && <text className="cu-kg" x={GATE} y="520" textAnchor="middle" fontSize="58">{gate.kg} kg</text>}
-        {st.phase !== 'DEAL' && st.smugglers.length > 5 && <path d="M1188 438H1902V462H1188Z" fill="#5B4A9C" stroke="#161310" strokeWidth="8" strokeLinejoin="round" />}
+        {st.phase !== 'DEAL' && st.smugglers.length > 5 && <Ledge />}
         {st.smugglers.map((id) => {
           const up = belt && gate?.owner === id;
           const p = up ? { x: 1_086, y: 690, k: 1.3, step: 230 } : spots[id];
@@ -333,6 +369,7 @@ function End({ st }) {
         <ol className={order.length > 7 ? 'many' : ''}>{order.map((id) => <li key={id} style={{ '--pc': colorOf(st, id) }}><i>{placeOf(st, id)}</i><TeamBadge st={st} id={id} /><span>{nameIn(st, id)}</span><b>{playerIn(st, id).score}</b></li>)}</ol>
         <ul>{awardsOf(st).map((a) => <li key={a.label}><small>{a.label}</small><b style={{ color: a.ids.length === 1 ? colorOf(st, a.ids[0]) : undefined, fontSize: fit(a.who, 44, 440) }}>{a.who}</b><span>{a.value}</span></li>)}</ul>
       </div>
+      {!st.teams?.scores && <Talk phase="GAME_END" />}
     </div>
   );
 }

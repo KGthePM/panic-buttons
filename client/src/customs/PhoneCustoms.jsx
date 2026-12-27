@@ -24,6 +24,7 @@ export default function PhoneCustoms({ st, priv }) {
   let screen;
   if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
   else if (st.timer.paused) screen = <Still title="Paused" />;
+  else if (st.phase === 'INTRO') screen = <Still title="Listen to Officer Beep"><BeepPic /><p>He’s on the TV. Dot sells the socks. Don’t ask her about anything else.</p>{st.hostId === id && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}</Still>;
   else if (!priv.role) screen = <Still title="Next round!"><p>This one has already started. Watch the TV and shout “search it!”</p></Still>;
   else if (st.phase === 'REVEAL') screen = <Result st={st} priv={priv} />;
   else if (st.phase === 'BELT') screen = inspects ? <Gate st={st} priv={priv} /> : <MyCrates st={st} priv={priv} />;

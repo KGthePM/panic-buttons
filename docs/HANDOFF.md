@@ -15,7 +15,7 @@ Updated Dec 27, 2026. Start here in a new chat. Update this file at the end of e
 | **High Moon** | **Phase 2 done: playable.** Phase 3 (polish) waits for human testing, together with Last Rocket Out | `SPEC-high-moon.md` (the box at the top wins) |
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
-| **Space Customs** (bluffing) | **Phases 1 to 3 done Dec 27** (0.21.1), not pushed yet. **Next: Phase 4, the hosts,** with a new, bigger cast | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
+| **Space Customs** (bluffing) | **All four phases done Dec 27,** hosts included (0.22.0), not pushed yet. **Waits for people to play it** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -32,7 +32,7 @@ The owner: "It was a blast!!" They played all six games, some of them several ti
 3. **The vote** for the next game: parked Dec 26, people may never ask for it. Only build it if they do. The idea is in `PLAN-total-panic.md`.
 4. **Ugga Ugga,** the dinosaur co-op game (below): all four phases built Dec 26. **Next: people play it.**
 5. **The UFO game** (below): all six phases built Dec 26. **Next: people play it.**
-6. **Space Customs** (below): Phases 1 to 3 are built. **Next: Phase 4, the hosts.** It doesn't have to wait for a playtest.
+6. **Space Customs** (below): all four phases built Dec 27. **Next: people play it.**
 
 ### Hot Wire: to find out by playing it
 Built Dec 26, see spec decisions 17 and 18 and the build log.
@@ -111,7 +111,9 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Does flicking hit the right person, with five or six machines at the top?
 - [ ] Is the swap funny or annoying? Whoever leaves the engine keeps its finished parts and has to flick them on.
 - [ ] Do bombs and the vent stand out enough, and are two machines at once too much with 3 or 4 players?
-- [ ] Are the sounds right? Nobody has heard them yet.
+- [ ] Are the sounds right? They're on the audition page, but nobody has judged them in a game.
+- [ ] Is there too much talk after a round, or do people want the next line? Do they get that Dot is the Duchess?
+- [ ] Do the hosts get cut off while people pack?
 
 **To find out by playing round 2**
 - [ ] Can you find your own hand on the TV, with five on one machine?
@@ -138,22 +140,21 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] The red button: is 0.4 seconds around the 1 fair for a room full of people?
 - [ ] **The clock:** 90 at the start, 40 more for rounds 2 and 3, 55 for the flight. Where do people blow up, and with how many seconds do they get home? The ⏱ lines say it.
 
-### Space Customs: the next game
-**The owner's spec, reviewed Dec 26. Phases 1 to 3 are built: it's playable, with bots too.** A game night checklist is in the build log. Everybody smuggles crates past a robot inspector, and everybody gets a turn as the inspector. The pack's first bluffing game: the others are about reflexes or working together. The owner thinks it could take a top spot.
+### Space Customs: the bluffing game
+**The owner's spec, reviewed Dec 26. All four phases are built: it's playable, with bots too.** A game night checklist is in the build log. Everybody smuggles crates past a robot inspector, and everybody gets a turn as the inspector. The pack's first bluffing game: the others are about reflexes or working together. The owner thinks it could take a top spot.
 - **Agreed Dec 26:** a catch pays full value and unused searches pay nothing, 5 seconds per crate, a space toaster, and contraband in every hand.
 - **Agreed Dec 27:** one inspector for every three players, all at one gate (the owner's idea), 3 players inspect twice, and a short last round for whoever is alone (7 players). The table is in the box at the top of the spec.
 - **The code:** `server/modes/space-customs.js` and `client/src/customs/`. Items and coins are in `items.js` there.
 - **Balance:** `node scripts/sim-space-customs.mjs [games]`. How good people are is a guess.
-- **Hosts are next, as Phase 4.** It's the only game without them. The owner on Dec 27: cast more people with Pocket TTS. There are a lot more games now and they deserve personality, so think of the cast as growing with the game.
-  - **New people first.** The leads are new characters with new voices. The old ideas (Ruby's ring, Tank as the guard, Brisket as the cow, Dante's jar next to the black hole) are for guests, one or two of them, so the stories still connect.
-  - **Officer Beep** is on screen already and has no voice yet. The other new people are still to be made up.
-  - **Voices:** Pocket TTS has 27 built in. Taken: Azelma (Pamela), Stuart Bell (Nigel), Caro Davy (Brenda), Peter Yearsley (Nigel's dad). Free: alba, anna, bill_boerst, charles, cosette, eponine, eve, fantine, george, jane, javert, jean, marius, mary, michael, paul, vera, and giovanni, lola, juergen, rafael, daan and estelle, which may be meant for other languages: listen first. Known characters keep the voice people know.
-  - **They stay quiet at the gate.** There the players do the talking. Room for hosts: the intro, packing, the reveal, the end.
-  - **They never give a crate away,** not by what they say and not by when they talk.
+- **The hosts** (0.22.0, all 59 lines kept): Officer Beep, Dot and Slippery Pete, all new, with Tank and Ruby as guests. Voices: Michael, Fantine and Jean, with Pocket TTS. What they talk about is in `client/src/customs/host.js`, when in `useHost.js`, how they look in `Hosts.jsx`.
+  - **They stay quiet at the gate,** and never give a crate away.
+  - **The story** goes one step a game: Beep looks for the Duchess, and tells Dot all about it. The ending comes after three steps.
+  - **Pocket TTS voices still free:** alba, anna, bill_boerst, charles, cosette, eponine, eve, george, jane, javert, marius, mary, paul, vera, and giovanni, lola, juergen, rafael, daan and estelle, who all speak clear English. Giovanni and Rafael say "poster" for "toaster": try somebody's key word first.
+  - **The picture in the README** is from before the hosts.
 - **Music:** Ruby's Last Call Lounge, and no other game has it. Still open: does this game get its own station, like Ugga Ugga did?
-- **The owner isn't sure it's ready to push** (Dec 27), with no hosts in it. Ask before pushing.
+- **Not pushed yet:** the owner wanted hosts in it first. They're in now, so ask.
 - **All of Space Customs is only on this computer:** every commit since 0.20.0 is unpushed.
-- **After the hosts:** a strip on the landing page, maybe a promo video, and the README line that says "No hosts yet".
+- **Next to it:** a strip on the landing page, maybe a promo video, and a new README picture.
 - **Not committed, and not from this work:** the note in `PLAN-total-panic.md` that the vote is parked, and `assets/host-voices/` (Lily's lobby recordings, 6 MB). Ask the owner before committing either.
 - **A premium pack** is a thought for later, nothing to plan for now.
 
@@ -189,16 +190,6 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 - [ ] Is Full too long for one evening?
 
 ## Prompt for the next chat
-
-**Space Customs, Phase 4 (hosts):**
-```
-We're giving Space Customs its hosts. Read docs/HANDOFF.md (the Space Customs part), docs/GAME-HOSTS.md and docs/SPEC-space-customs.md (the box at the top wins).
-We want a bigger cast: new characters with new Pocket TTS voices as the leads, and one or two people we know as guests.
-- First suggest the new characters and their story, with two or three voices each, and stop so I can choose.
-- Then the script, and I read it.
-- Then an audition page where I can hear the voices, cut lines and listen to the game's sound effects.
-- Only then build it in, with tests. Update the build log and the handoff, commit, and stop. Don't push.
-```
 
 **Space Customs, after playing it:**
 ```

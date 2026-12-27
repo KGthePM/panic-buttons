@@ -17052,5 +17052,1241 @@
     ]
    }
   ]
+ },
+ "space-customs": {
+  "intro": [
+   {
+    "file": "space-customs-intro-1.mp3",
+    "dj": "Beep",
+    "s": 21.13,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Space. It's dark, it's cold, and everybody in it is lying to me. I'm Officer Beep. Every round, somebody new gets to drive me. The rest of you pack your crates, and at the gate, you tell us what's inside. Get the good stuff past me, and you're rich. Get caught, and you pay. They always say it's socks. ... It's never socks."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-intro-2.mp3",
+    "dj": "Dot and Beep",
+    "s": 16.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "Hello, loves. I'm Dot. I do the socks. Pack your crates, send them down the belt, and tell the officer what's inside."
+     },
+     {
+      "at": 6.9,
+      "who": "Beep",
+      "text": "The truth, Dot."
+     },
+     {
+      "at": 7.95,
+      "who": "Dot",
+      "text": "If you like. If he opens one and there's nothing wrong with it, he pays you. And the things you're not allowed to bring are worth the most. ... So I've heard."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-intro-3.mp3",
+    "dj": "Pete and Beep",
+    "s": 10.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Listen to me, all of you! I am Slippery Pete, the greatest smuggler who ever lived! Pack your crates. Lie at the gate. And never, ever get searched!"
+     },
+     {
+      "at": 8.12,
+      "who": "Beep",
+      "text": "You got searched, Pete."
+     },
+     {
+      "at": 9.42,
+      "who": "Pete",
+      "text": "Once!"
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "space-customs-intro-again-1.mp3",
+    "dj": "Beep",
+    "s": 4.68,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "You again. I never forget a face. ... I'm a camera. It isn't hard."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-intro-again-2.mp3",
+    "dj": "Dot",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "Back again, loves? You left a coat here last time. I'd have washed it, but there was a cow in it."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-intro-again-3.mp3",
+    "dj": "Pete and Beep",
+    "s": 5.02,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "They came back! They've come to break me out!"
+     },
+     {
+      "at": 1.93,
+      "who": "Beep",
+      "text": "They've come to smuggle, Pete."
+     },
+     {
+      "at": 3.4,
+      "who": "Pete",
+      "text": "... They could do both."
+     }
+    ]
+   }
+  ],
+  "pack": [
+   {
+    "file": "space-customs-pack-1.mp3",
+    "dj": "Beep",
+    "s": 4.39,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Take your time packing. I'll be at the gate. Watching. ... I can't blink."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-pack-2.mp3",
+    "dj": "Dot",
+    "s": 5.33,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "Pack neatly, loves. Heavy things at the bottom. Guilty things under the socks."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-pack-3.mp3",
+    "dj": "Beep and Dot",
+    "s": 6.58,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Somebody in this room is about to lie to a friend. I can smell it."
+     },
+     {
+      "at": 3.49,
+      "who": "Dot",
+      "text": "That's the biscuits, love."
+     },
+     {
+      "at": 4.9,
+      "who": "Beep",
+      "text": "... They smell guilty."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-pack-4.mp3",
+    "dj": "Dot and Beep",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "If you don't know what to say at the gate, say socks. Nobody's ever been afraid of a sock."
+     },
+     {
+      "at": 4.59,
+      "who": "Beep",
+      "text": "I have."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-pack-5.mp3",
+    "dj": "Beep",
+    "s": 5.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "I've got X-ray eyes. The station lets me use them once a round. It's the electricity bill."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-pack-6.mp3",
+    "dj": "Pete and Beep",
+    "s": 4.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Could somebody smuggle me a pillow?"
+     },
+     {
+      "at": 1.48,
+      "who": "Beep",
+      "text": "I can hear you, Pete."
+     },
+     {
+      "at": 2.64,
+      "who": "Pete",
+      "text": "Could somebody declare me a pillow?"
+     }
+    ]
+   },
+   {
+    "file": "space-customs-pack-7.mp3",
+    "dj": "Pete",
+    "s": 7.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "They call me Slippery Pete. The most wanted man in nine galaxies. No lock can hold me! ... I've been in here eleven years."
+     }
+    ]
+   }
+  ],
+  "cow-through": [
+   {
+    "file": "space-customs-cow-through-1.mp3",
+    "dj": "Dot",
+    "s": 6.84,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "Who got a cow through? Come here. No, I'm not cross. I'm so proud I could burst. Did you feed her?"
+     }
+    ]
+   },
+   {
+    "file": "space-customs-cow-through-2.mp3",
+    "dj": "Beep",
+    "s": 5.62,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "A whole cow went past me. I looked at it. It looked at me. I said, nice coat."
+     }
+    ]
+   }
+  ],
+  "cow-caught": [
+   {
+    "file": "space-customs-cow-caught-1.mp3",
+    "dj": "Pete and Beep",
+    "s": 5.3,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Officer! There's a cow in my cell!"
+     },
+     {
+      "at": 2.63,
+      "who": "Beep",
+      "text": "That's evidence, Pete."
+     },
+     {
+      "at": 3.86,
+      "who": "Pete",
+      "text": "The evidence is on my bed!"
+     }
+    ]
+   },
+   {
+    "file": "space-customs-cow-caught-2.mp3",
+    "dj": "Pete and Beep",
+    "s": 5.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Officer! The cow is snoring!"
+     },
+     {
+      "at": 2.47,
+      "who": "Beep",
+      "text": "The cow's awake, Pete."
+     },
+     {
+      "at": 4.02,
+      "who": "Pete",
+      "text": "... Then who's under the bed?"
+     }
+    ]
+   }
+  ],
+  "hole-through": [
+   {
+    "file": "space-customs-hole-through-1.mp3",
+    "dj": "Beep and Dot",
+    "s": 6.5,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Somebody carried a black hole past me, in a jar. I thought it was jam."
+     },
+     {
+      "at": 4.36,
+      "who": "Dot",
+      "text": "You asked if you could have some, love."
+     }
+    ]
+   }
+  ],
+  "hole-caught": [
+   {
+    "file": "space-customs-hole-caught-1.mp3",
+    "dj": "Pete and Beep",
+    "s": 6.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Officer! What's in this jar?"
+     },
+     {
+      "at": 1.68,
+      "who": "Beep",
+      "text": "That's a black hole. Don't open it, Pete."
+     },
+     {
+      "at": 3.77,
+      "who": "Pete",
+      "text": "... Officer? I used to have a chair."
+     }
+    ]
+   }
+  ],
+  "eggs-through": [
+   {
+    "file": "space-customs-eggs-through-1.mp3",
+    "dj": "Beep and Dot",
+    "s": 4.52,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Those eggs were glowing. I should have known."
+     },
+     {
+      "at": 2.26,
+      "who": "Dot",
+      "text": "What did you think it was, love?"
+     },
+     {
+      "at": 3.79,
+      "who": "Beep",
+      "text": "Easter."
+     }
+    ]
+   }
+  ],
+  "eggs-caught": [
+   {
+    "file": "space-customs-eggs-caught-1.mp3",
+    "dj": "Pete and Beep",
+    "s": 5.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Officer! The eggs are hatching!"
+     },
+     {
+      "at": 1.84,
+      "who": "Beep",
+      "text": "What's coming out?"
+     },
+     {
+      "at": 2.82,
+      "who": "Pete",
+      "text": "I don't know. ... It's calling me mother."
+     }
+    ]
+   }
+  ],
+  "ducks-through": [
+   {
+    "file": "space-customs-ducks-through-1.mp3",
+    "dj": "Beep",
+    "s": 5.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Laser ducks, loose on my station. One of them looked at my hat. ... I used to have two hats."
+     }
+    ]
+   }
+  ],
+  "ducks-caught": [
+   {
+    "file": "space-customs-ducks-caught-1.mp3",
+    "dj": "Pete and Beep",
+    "s": 5.67,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Officer! There's a little red dot on my chest!"
+     },
+     {
+      "at": 3.04,
+      "who": "Beep",
+      "text": "That's the ducks, Pete."
+     },
+     {
+      "at": 4.35,
+      "who": "Pete",
+      "text": "... What do they want?"
+     }
+    ]
+   }
+  ],
+  "toaster-through": [
+   {
+    "file": "space-customs-toaster-through-1.mp3",
+    "dj": "Pete and Beep",
+    "s": 4.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Did somebody just walk out of here with a toaster?"
+     },
+     {
+      "at": 1.93,
+      "who": "Beep",
+      "text": "... No, Pete."
+     },
+     {
+      "at": 3.31,
+      "who": "Pete",
+      "text": "I can smell toast!"
+     }
+    ]
+   }
+  ],
+  "toaster-searched": [
+   {
+    "file": "space-customs-toaster-searched-1.mp3",
+    "dj": "Pete and Beep",
+    "s": 5.25,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "You opened it! It was a toaster! Arrest them!"
+     },
+     {
+      "at": 2.65,
+      "who": "Beep",
+      "text": "I let them go, Pete."
+     },
+     {
+      "at": 3.88,
+      "who": "Pete",
+      "text": "... You did what?"
+     }
+    ]
+   }
+  ],
+  "wasted-socks": [
+   {
+    "file": "space-customs-wasted-socks-1.mp3",
+    "dj": "Beep and Dot",
+    "s": 10.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "I opened the crate. It was socks. Clean ones. Eleven years on this gate, and that's the closest anybody has come to breaking me."
+     },
+     {
+      "at": 9.17,
+      "who": "Dot",
+      "text": "They're very good socks, love."
+     }
+    ]
+   }
+  ],
+  "wasted-anvil": [
+   {
+    "file": "space-customs-wasted-anvil-1.mp3",
+    "dj": "Beep",
+    "s": 6.01,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "You take the lid off somebody's life. You look inside. You expect secrets. ... And it's an anvil."
+     }
+    ]
+   }
+  ],
+  "wasted": [
+   {
+    "file": "space-customs-wasted-1.mp3",
+    "dj": "Beep",
+    "s": 9.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "I opened a crate, and there was nothing wrong with it. I said sorry. I paid. I closed the lid. ... I'd broken the lid. I paid for the lid."
+     }
+    ]
+   }
+  ],
+  "all-wrong": [
+   {
+    "file": "space-customs-all-wrong-1.mp3",
+    "dj": "Beep and Dot",
+    "s": 5.3,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Every crate I opened was clean. Every single one."
+     },
+     {
+      "at": 2.84,
+      "who": "Dot",
+      "text": "Biscuit?"
+     },
+     {
+      "at": 3.62,
+      "who": "Beep",
+      "text": "... Two, please."
+     }
+    ]
+   }
+  ],
+  "all-right": [
+   {
+    "file": "space-customs-all-right-1.mp3",
+    "dj": "Beep",
+    "s": 5.46,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Every crate I opened, I was right. This is my happy face. ... It's the same face."
+     }
+    ]
+   }
+  ],
+  "nobody-caught": [
+   {
+    "file": "space-customs-nobody-caught-1.mp3",
+    "dj": "Pete",
+    "s": 3.24,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Nobody? Nobody at all? ... I'd made up the other bed."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-nobody-caught-2.mp3",
+    "dj": "Dot",
+    "s": 5.88,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "Look at all that, straight past him. It's like watching your children leave home. In somebody else's car."
+     }
+    ]
+   }
+  ],
+  "honest": [
+   {
+    "file": "space-customs-honest-1.mp3",
+    "dj": "Beep and Dot",
+    "s": 7.55,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "No cows. No ducks. Every crate on that belt was legal."
+     },
+     {
+      "at": 4.11,
+      "who": "Dot",
+      "text": "That's nice, love."
+     },
+     {
+      "at": 5.18,
+      "who": "Beep",
+      "text": "It's the most suspicious thing I've ever seen."
+     }
+    ]
+   }
+  ],
+  "truth": [
+   {
+    "file": "space-customs-truth-1.mp3",
+    "dj": "Beep",
+    "s": 6.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Somebody told me exactly what was in that crate. It was completely illegal. And I said, very funny, and let it through."
+     }
+    ]
+   }
+  ],
+  "lie": [
+   {
+    "file": "space-customs-lie-1.mp3",
+    "dj": "Dot and Beep",
+    "s": 5.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "One of you lied about something perfectly legal."
+     },
+     {
+      "at": 2.38,
+      "who": "Beep",
+      "text": "Why would anybody do that?"
+     },
+     {
+      "at": 3.76,
+      "who": "Dot",
+      "text": "Practice, love."
+     }
+    ]
+   }
+  ],
+  "xray": [
+   {
+    "file": "space-customs-xray-1.mp3",
+    "dj": "Beep",
+    "s": 5.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "I X-rayed that crate. I looked right at it. I said, that's a funny looking sock."
+     }
+    ]
+   }
+  ],
+  "tip": [
+   {
+    "file": "space-customs-tip-1.mp3",
+    "dj": "Beep and Dot",
+    "s": 8.07,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "I had a tip tonight. Anonymous."
+     },
+     {
+      "at": 2.98,
+      "who": "Dot",
+      "text": "Who was it from, love?"
+     },
+     {
+      "at": 4.22,
+      "who": "Beep",
+      "text": "It's anonymous, Dot."
+     },
+     {
+      "at": 5.49,
+      "who": "Dot",
+      "text": "Good. ... I mean, what a shame."
+     }
+    ]
+   }
+  ],
+  "said-socks": [
+   {
+    "file": "space-customs-said-socks-1.mp3",
+    "dj": "Pete and Beep",
+    "s": 5.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "What did they say was in there?"
+     },
+     {
+      "at": 1.17,
+      "who": "Beep",
+      "text": "Socks."
+     },
+     {
+      "at": 1.96,
+      "who": "Pete",
+      "text": "Amateurs!"
+     },
+     {
+      "at": 2.86,
+      "who": "Beep",
+      "text": "What did you say it was, Pete?"
+     },
+     {
+      "at": 4.29,
+      "who": "Pete",
+      "text": "... Socks."
+     }
+    ]
+   }
+  ],
+  "end": [
+   {
+    "file": "space-customs-end-1.mp3",
+    "dj": "Dot",
+    "s": 4.68,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "Somebody's rich tonight. Don't spend it all at once, love. Unless it's on socks."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-end-2.mp3",
+    "dj": "Beep and Dot",
+    "s": 7.76,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "The winner walked out of here with a big smile, and a heavy suitcase. I asked what was in it."
+     },
+     {
+      "at": 5.28,
+      "who": "Dot",
+      "text": "What did they say?"
+     },
+     {
+      "at": 6.36,
+      "who": "Beep",
+      "text": "... Socks."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-end-3.mp3",
+    "dj": "Pete and Beep",
+    "s": 3.71,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Remember me when you're rich!"
+     },
+     {
+      "at": 1.28,
+      "who": "Beep",
+      "text": "They've gone, Pete."
+     },
+     {
+      "at": 2.43,
+      "who": "Pete",
+      "text": "... They'll write."
+     }
+    ]
+   }
+  ],
+  "end-empty": [
+   {
+    "file": "space-customs-end-empty-1.mp3",
+    "dj": "Beep and Pete",
+    "s": 5.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "The jail's empty. Not one arrest all night."
+     },
+     {
+      "at": 3.17,
+      "who": "Pete",
+      "text": "I'm in here!"
+     },
+     {
+      "at": 3.99,
+      "who": "Beep",
+      "text": "Not one new arrest."
+     }
+    ]
+   }
+  ],
+  "end-full": [
+   {
+    "file": "space-customs-end-full-1.mp3",
+    "dj": "Pete",
+    "s": 2.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "It's very full in here. I had to take a number for my own bed."
+     }
+    ]
+   }
+  ],
+  "end-tie": [
+   {
+    "file": "space-customs-end-tie-1.mp3",
+    "dj": "Beep",
+    "s": 5.07,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "A tie. Down to the last coin. Some people call that luck. I call it a gang."
+     }
+    ]
+   }
+  ],
+  "about": [
+   {
+    "file": "space-customs-about-1.mp3",
+    "dj": "Dot",
+    "s": 6.45,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "One of you got more past him than anybody. Come and see me afterwards, love. I've got a job going. ... In socks."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-about-2.mp3",
+    "dj": "Beep",
+    "s": 4.02,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "One of you drives me better than I do. I'm not crying. ... It's oil."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-about-3.mp3",
+    "dj": "Beep",
+    "s": 4.94,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "One of you kept opening crates with nothing in them. That isn't police work. That's shopping."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-about-4.mp3",
+    "dj": "Pete and Beep",
+    "s": 3.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "One of you lies the way I do!"
+     },
+     {
+      "at": 1.47,
+      "who": "Beep",
+      "text": "Badly?"
+     },
+     {
+      "at": 2.18,
+      "who": "Pete",
+      "text": "... Often."
+     }
+    ]
+   }
+  ],
+  "tank-cow": [
+   {
+    "file": "space-customs-tank-cow-1.mp3",
+    "dj": "Tank and Beep",
+    "s": 14.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Hello. I'd like to declare a cow."
+     },
+     {
+      "at": 1.85,
+      "who": "Beep",
+      "text": "You'd like to what?"
+     },
+     {
+      "at": 2.84,
+      "who": "Tank",
+      "text": "Her name is Brisket. She's a little nervous. Can she have a window seat?"
+     },
+     {
+      "at": 6.88,
+      "who": "Beep",
+      "text": "Eleven years on this gate. He's the first one who ever told me the truth. ... I didn't know what to do. I gave him a sticker."
+     }
+    ]
+   }
+  ],
+  "tank-sandwich": [
+   {
+    "file": "space-customs-tank-sandwich-1.mp3",
+    "dj": "Tank and Beep",
+    "s": 8.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Tank",
+      "text": "Hello. It's me again. I'd like to declare a sandwich."
+     },
+     {
+      "at": 3.0,
+      "who": "Beep",
+      "text": "You don't have to declare a sandwich, son."
+     },
+     {
+      "at": 4.91,
+      "who": "Tank",
+      "text": "It wasn't mine."
+     },
+     {
+      "at": 6.1,
+      "who": "Beep",
+      "text": "... That's the first confession I've ever had."
+     }
+    ]
+   }
+  ],
+  "ruby-parcel": [
+   {
+    "file": "space-customs-ruby-parcel-1.mp3",
+    "dj": "Ruby Nightcap, on the phone and Dot",
+    "s": 12.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap, on the phone",
+      "text": "Dot, darling. There's a parcel on its way. One jar. Rather noisy."
+     },
+     {
+      "at": 4.17,
+      "who": "Dot",
+      "text": "Is that the black hole?"
+     },
+     {
+      "at": 5.41,
+      "who": "Ruby Nightcap, on the phone",
+      "text": "No, that's Dante."
+     },
+     {
+      "at": 7.24,
+      "who": "Dot",
+      "text": "Oh dear. I've got one of each. How will I tell them apart?"
+     },
+     {
+      "at": 10.37,
+      "who": "Ruby Nightcap, on the phone",
+      "text": "The black hole is better company."
+     }
+    ]
+   }
+  ],
+  "ruby-jar": [
+   {
+    "file": "space-customs-ruby-jar-1.mp3",
+    "dj": "Dot and Ruby Nightcap, on the phone",
+    "s": 11.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "Ruby, love. I had two jars. I sent one to you, and one to a flying saucer."
+     },
+     {
+      "at": 4.47,
+      "who": "Ruby Nightcap, on the phone",
+      "text": "Mine's arrived. It's very quiet."
+     },
+     {
+      "at": 6.87,
+      "who": "Dot",
+      "text": "It isn't talking?"
+     },
+     {
+      "at": 8.02,
+      "who": "Ruby Nightcap, on the phone",
+      "text": "Not a word."
+     },
+     {
+      "at": 9.39,
+      "who": "Dot",
+      "text": "... Don't open it, love."
+     }
+    ]
+   }
+  ],
+  "ruby-cards": [
+   {
+    "file": "space-customs-ruby-cards-1.mp3",
+    "dj": "Ruby Nightcap, on the phone and Dot",
+    "s": 7.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Ruby Nightcap, on the phone",
+      "text": "Everything I know about cards, Dot, I learned from you."
+     },
+     {
+      "at": 3.11,
+      "who": "Dot",
+      "text": "And what have you won, love?"
+     },
+     {
+      "at": 4.53,
+      "who": "Ruby Nightcap, on the phone",
+      "text": "A boat. Twice."
+     },
+     {
+      "at": 6.08,
+      "who": "Dot",
+      "text": "... That's my girl."
+     }
+    ]
+   }
+  ],
+  "pete": [
+   {
+    "file": "space-customs-pete-1.mp3",
+    "dj": "Pete and Beep and Dot",
+    "s": 10.16,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Pete",
+      "text": "Tell me, officer. Do they still talk about my crime?"
+     },
+     {
+      "at": 3.06,
+      "who": "Beep",
+      "text": "It was a toaster, Pete."
+     },
+     {
+      "at": 4.5,
+      "who": "Pete",
+      "text": "An illegal toaster!"
+     },
+     {
+      "at": 5.69,
+      "who": "Dot",
+      "text": "They made toasters legal in March."
+     },
+     {
+      "at": 7.58,
+      "who": "Beep",
+      "text": "I know, Dot. I'm waiting for the right moment."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-pete-2.mp3",
+    "dj": "Beep and Pete",
+    "s": 10.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "Pete. Sit down. Toasters are legal now. You're free to go."
+     },
+     {
+      "at": 3.83,
+      "who": "Pete",
+      "text": "Free? ... Where would I go?"
+     },
+     {
+      "at": 5.71,
+      "who": "Beep",
+      "text": "Anywhere you like."
+     },
+     {
+      "at": 6.76,
+      "who": "Pete",
+      "text": "... Officer? I've just stolen your pen."
+     },
+     {
+      "at": 9.4,
+      "who": "Beep",
+      "text": "Welcome back, Pete."
+     }
+    ]
+   }
+  ],
+  "duchess": [
+   {
+    "file": "space-customs-duchess-1.mp3",
+    "dj": "Beep and Dot",
+    "s": 17.29,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "There's a mastermind on this station, Dot. The biggest smuggler in the galaxy. They call her the Duchess."
+     },
+     {
+      "at": 6.18,
+      "who": "Dot",
+      "text": "Ooh. What does she look like?"
+     },
+     {
+      "at": 8.15,
+      "who": "Beep",
+      "text": "Nobody knows. She's clever. She's ruthless. She could be standing right in front of me."
+     },
+     {
+      "at": 13.54,
+      "who": "Dot",
+      "text": "Biscuit?"
+     },
+     {
+      "at": 14.3,
+      "who": "Beep",
+      "text": "Thank you, Dot. You're the only one here I can trust."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-duchess-2.mp3",
+    "dj": "Beep and Dot",
+    "s": 9.98,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "I've got a clue, Dot. The Duchess left something at the gate. A thread. Pink wool. Hand-knitted."
+     },
+     {
+      "at": 6.8,
+      "who": "Dot",
+      "text": "... And what does that tell you, love?"
+     },
+     {
+      "at": 8.91,
+      "who": "Beep",
+      "text": "She gets cold."
+     }
+    ]
+   },
+   {
+    "file": "space-customs-duchess-3.mp3",
+    "dj": "Dot and Beep",
+    "s": 7.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Dot",
+      "text": "If you ever caught her. The Duchess. What would you do?"
+     },
+     {
+      "at": 3.63,
+      "who": "Beep",
+      "text": "Close the case."
+     },
+     {
+      "at": 4.68,
+      "who": "Dot",
+      "text": "And then?"
+     },
+     {
+      "at": 5.39,
+      "who": "Beep",
+      "text": "... I never got that far."
+     }
+    ]
+   }
+  ],
+  "x-ray-eyes": [
+   {
+    "file": "space-customs-x-ray-eyes-1.mp3",
+    "dj": "Beep and Dot",
+    "s": 15.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Beep",
+      "text": "I've got X-ray eyes, Dot."
+     },
+     {
+      "at": 1.73,
+      "who": "Dot",
+      "text": "... How long have you known?"
+     },
+     {
+      "at": 3.53,
+      "who": "Beep",
+      "text": "Since the first sock."
+     },
+     {
+      "at": 4.79,
+      "who": "Dot",
+      "text": "Then why didn't you arrest me?"
+     },
+     {
+      "at": 6.3,
+      "who": "Beep",
+      "text": "Who would bring the biscuits?"
+     },
+     {
+      "at": 7.77,
+      "who": "Dot",
+      "text": "You're a robot, love. You can't eat biscuits."
+     },
+     {
+      "at": 10.44,
+      "who": "Beep",
+      "text": "I know. I've got eleven years of them in my locker. ... I marked them, evidence."
+     }
+    ]
+   }
+  ]
  }
 }

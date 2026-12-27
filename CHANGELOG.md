@@ -2,6 +2,10 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.22.0 (2026-12-27)
+- **Space Customs has hosts, and all three are new.** Officer Beep has been hunting a mastermind for eleven years. Dot sells socks next to the gate, and that's all she does, she says. Slippery Pete lives in space jail, and whatever you get caught with ends up on his bed.
+- **They talk while you pack, after a round and at the end.** At the gate it's only you and your lies. Two people you know drop by, and the stories go on from game to game.
+
 ## 0.21.1 (2026-12-27)
 - **Space Customs, polished.** With 10 players everybody fits on the final ranking, and long names are easier to read on the TV.
 - **On small phones** the inspector sees everything a crate could be, also with a tip on screen, and nothing is cut off while you pack.

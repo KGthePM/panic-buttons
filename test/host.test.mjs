@@ -19,6 +19,7 @@ import * as sewer from '../client/src/sewer/host.js';
 import * as mayday from '../client/src/mayday/host.js';
 import * as ugga from '../client/src/ugga/host.js';
 import * as ufo from '../client/src/ufo/host.js';
+import * as customs from '../client/src/customs/host.js';
 import { justDealt } from '../client/src/mayday/mayday-state.js';
 import { CHURN, FAKE_MS } from '../server/engine/quick-tap.js';
 import { replayAt } from '../client/src/highmoon/moon-state.js';
@@ -110,7 +111,7 @@ test('a phase waits for the end of a sentence, and nothing else does', () => {
   talk(6_000);
   assert.equal(left(room), 6_000);
   talk(9e9);
-  assert.equal(left(room), 25_000);
+  assert.equal(left(room), 30_000);
   room.hostSkip();
   assert.equal(room.phase, 'LIVE');
   const race = left(room);
@@ -782,4 +783,114 @@ test('Mayday: the intro, a calm that waits, and a storm that never does', () => 
   for (const p of small.seats().slice(1)) small.removePlayer(p.id);
   assert.equal(small.phase, 'GAME_END');
   assert.doesNotThrow(() => small.publicSnapshot());
+});
+
+// ---------- Space Customs ----------
+const crate = (item, fate = 'passed', more = {}) => ({ item, fate, claim: null, xrayed: false, ...more });
+test('Space Customs: what a round was worth, and only what is true', () => {
+  const what = (past, tips = 0, freed = false) => customs.whatHappened({ past, tips }, freed);
+  assert.deepEqual(what([crate('map'), crate('rocks')]), ['honest']);
+  assert.deepEqual(what([crate('cow', 'caught', { claim: 'socks' })]), ['cow-caught', 'said-socks']);
+  assert.deepEqual(what([crate('hole', 'passed', { claim: 'hole', xrayed: true })], 1), ['hole-through', 'truth', 'xray', 'tip']);
+  assert.ok(what([crate('socks', 'wasted'), crate('anvil', 'wasted'), crate('eggs')]).includes('all-wrong'));
+  assert.ok(!what([crate('socks', 'wasted'), crate('eggs', 'caught')]).includes('all-wrong'));
+  assert.ok(what([crate('cow', 'caught'), crate('ducks', 'caught')]).includes('all-right'));
+  assert.ok(what([crate('cow'), crate('eggs'), crate('ducks')]).includes('nobody-caught'));
+  assert.ok(what([crate('map', 'passed', { claim: 'cow' })]).includes('lie'));
+  assert.ok(!what([crate('map', 'passed', { claim: 'map' })]).includes('lie'));
+  assert.ok(what([crate('toaster')]).includes('toaster-through'));
+  assert.ok(!what([crate('toaster'), crate('toaster', 'wasted')], 0, true).some((m) => m.startsWith('toaster')), 'he knows they are legal now');
+});
+
+test('Space Customs: one story and one guest a game, never after the last round', () => {
+  const past = [crate('cow'), crate('socks', 'wasted'), crate('eggs', 'caught')];
+  const names = new Set(Object.keys(CLIPS['space-customs']));
+  for (const rounds of [3, 4, 6]) for (let i = 0; i < 300; i++) {
+    let story = customs.nextGame(null, 1);
+    const game = { said: [], story: false, guest: false };
+    let stories = 0; let guests = 0;
+    for (let round = 1; round <= rounds; round++) {
+      const line = customs.revealMoment({ past, tips: 1, round, rounds }, game, story);
+      if (!line) continue;
+      assert.ok(names.has(line.moment), line.moment);
+      const guest = customs.GUESTS.includes(line.moment);
+      if (guest || line.moment === 'duchess') assert.ok(round < rounds);
+      if (guest) { guests += 1; game.guest = true; } else if (line.moment === 'duchess') { stories += 1; game.story = true; } else { assert.ok(!game.said.includes(line.moment), 'not twice in a game'); game.said.push(line.moment); }
+      story = customs.afterLine(story, line);
+    }
+    assert.equal(stories, 1, 'the Duchess always comes');
+    assert.ok(guests <= 1);
+  }
+  assert.equal(customs.revealMoment({ past: [], tips: 0, round: 1, rounds: 3 }, { said: [] }, customs.nextGame(null, 1)), null);
+});
+
+test('Space Customs: the stories go in order, and the ending waits for all of it', () => {
+  const end = { winners: ['a'], awards: [] };
+  const jail = [{}];
+  let s = customs.nextGame(null, 1_000);
+  for (const step of [0, 1, 2]) {
+    assert.notEqual(customs.endMoment({ end, jail }, s, () => 0).moment, 'x-ray-eyes');
+    const line = customs.revealMoment({ past: [crate('cow')], tips: 0, round: 2, rounds: 3 }, { said: [], guest: true }, s, () => 0);
+    assert.deepEqual(line, { moment: 'duchess', only: step });
+    s = customs.afterLine(s, line);
+  }
+  s = customs.nextGame(s, 1_000 + 86_400_000);
+  assert.equal(s.duchess, 3, 'it goes on another evening');
+  assert.equal(customs.endMoment({ end, jail }, s, () => 0).moment, 'x-ray-eyes');
+  s = customs.afterLine(s, { moment: 'x-ray-eyes' });
+  const after = customs.revealMoment({ past: [crate('cow')], tips: 0, round: 2, rounds: 3 }, { said: [], guest: true }, s, () => 0);
+  assert.notEqual(after.moment, 'duchess', 'no mystery left tonight');
+  assert.equal(customs.nextGame(s, s.at + 86_400_000).duchess, 0, 'another evening starts over');
+  // The guests, one after another. Pete is free only after he was told, and then it isn't told again.
+  let g = customs.nextGame(null, 1_000);
+  const seen = [];
+  for (let i = 0; i < 12; i++) {
+    const line = customs.revealMoment({ past: [crate('map', 'passed', { claim: 'map' })], tips: 0, round: 1, rounds: 3 }, { said: [], guest: false }, g, () => 0);
+    if (!customs.GUESTS.includes(line.moment)) break;
+    seen.push(line.moment + (line.only ?? ''));
+    g = customs.afterLine(g, line);
+  }
+  assert.deepEqual(seen, ['tank-cow', 'pete0', 'ruby-parcel', 'pete1', 'tank-sandwich', 'ruby-jar', 'ruby-cards', 'tank-cow']);
+});
+
+test('Space Customs: the end only says what is true', () => {
+  const s = customs.nextGame(null, 1);
+  const say = (more, rnd = 0.5) => customs.endMoment({ end: { winners: ['a'], awards: [] }, jail: [{}], ...more }, s, () => rnd);
+  assert.equal(say({ end: null }), null);
+  assert.equal(say({ end: { winners: [] } }), null);
+  assert.equal(say().moment, 'end');
+  assert.equal(say({ jail: [] }).moment, 'end-empty');
+  assert.equal(say({ jail: Array(12).fill({}) }, 0.1).moment, 'end-full');
+  assert.equal(say({ end: { winners: ['a', 'b'], awards: [] } }).moment, 'end-tie');
+  const awards = [{ award: 'smuggler', n: 3, ids: ['a'] }, { award: 'inspector', n: 9, ids: ['a', 'b'] }, { award: 'wasted', n: 1, ids: ['c'] }, { award: 'liar', n: 2, ids: ['b'] }];
+  assert.deepEqual(say({ end: { winners: ['a'], awards } }), { moment: 'about', only: [0, 3] });
+  const clips = CLIPS['space-customs'];
+  assert.deepEqual(clips.about.map((c) => c.turns[0].text.match(/more past him|drives me|opening crates|lies the way/)?.[0]), ['more past him', 'drives me', 'opening crates', 'lies the way']);
+  for (const c of clips.pack) assert.ok(c.s < 8, 'short: they have to pack');
+});
+
+test('Space Customs: the intro, a reveal that waits without starting over, and a gate that never does', () => {
+  const room = make({ game: 'space-customs' });
+  room.startGame();
+  assert.equal(room.phase, 'INTRO');
+  assert.doesNotThrow(() => { room.publicSnapshot(); room.mode.privateView(room, room.seats()[0].id); });
+  room.removePlayer(room.seats()[3].id);
+  assert.equal(room.phase, 'INTRO', 'somebody left, the rest still listens');
+  room.hostSkip();
+  assert.equal(room.phase, 'DEAL');
+  room.hostSkip();
+  for (const phase of ['PACK', 'BELT']) {
+    assert.equal(room.phase, phase);
+    const { endsAt } = room.timer;
+    hostTalks(room, { phase, round: 1, ms: 20_000 });
+    assert.equal(room.timer.endsAt, endsAt);
+    room.hostSkip();
+  }
+  assert.equal(room.phase, 'REVEAL');
+  const { revealAt } = room.publicSnapshot();
+  assert.equal(revealAt, Date.now());
+  hostTalks(room, { phase: 'REVEAL', round: 1, ms: 20_000 });
+  assert.equal(left(room), 20_000);
+  assert.equal(room.publicSnapshot().revealAt, revealAt, 'or the lines would come in all over again');
+  room.destroy();
 });

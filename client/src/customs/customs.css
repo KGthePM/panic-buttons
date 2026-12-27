@@ -95,13 +95,23 @@
 .cu-clock { position: absolute; left: 550px; top: -330px; min-width: 260px; text-align: center; font: 400 230px/1 var(--display); color: #FFFDF5; }
 .cu-clock.late { color: var(--hot); }
 
+/* the people who work here. The foot of the screen is theirs: no rows and no ranking there */
+.cu-talk { position: absolute; z-index: 4; inset: auto 30px 10px; display: flex; justify-content: center; align-items: flex-end; gap: 6px; pointer-events: none; }
+.cu-talk > svg { flex: none; width: 112px; height: 140px; margin: -60px 0 0; overflow: hidden; }
+.cu-talk .host-line { position: static; transform: none; min-height: 74px; max-width: 1640px; }
+.cu-chat { animation: cu-chat 230ms ease-in-out infinite alternate; }
+@keyframes cu-chat { from { transform: rotate(-1.5deg); } to { transform: translateY(-5px) rotate(1.5deg); } }
+.cu-mouth { animation: cu-mouth 170ms ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes cu-mouth { from { transform: scaleY(0.3); } }
+.cu-title { position: absolute; left: 370px; width: 1230px; top: 150px; text-align: center; font: 400 150px/1 var(--display); color: var(--sun); -webkit-text-stroke: 22px #161310; paint-order: stroke fill; }
+
 /* the reveal */
-.cu-reveal { position: absolute; inset: 92px 40px 24px; display: flex; flex-direction: column; gap: 14px; }
-.cu-reveal header { flex: none; height: 134px; display: flex; justify-content: space-between; align-items: center; }
+.cu-reveal { position: absolute; inset: 88px 40px 100px; display: flex; flex-direction: column; gap: 14px; }
+.cu-reveal header { flex: none; height: 112px; display: flex; justify-content: space-between; align-items: center; }
 .cu-reveal h1 { font: 400 84px/1 var(--display); color: var(--sun); }
 .cu-reveal header div { display: flex; gap: 26px; }
 .cu-paid { display: flex; align-items: flex-end; gap: 6px; }
-.cu-paid .cu-pic { height: 130px; width: 104px; }
+.cu-paid .cu-pic { height: 110px; width: 92px; }
 .cu-paid b { font: 400 56px/1.1 var(--display); }
 .cu-reveal ul { flex: 1; min-height: 0; display: grid; gap: 12px 20px; grid-template-rows: repeat(var(--rows), minmax(0, 150px)); grid-auto-flow: column; grid-auto-columns: 1fr; }
 .cu-reveal li { display: flex; align-items: center; gap: 22px; padding: 0 28px 0 18px; border-radius: 26px; background: #1A1036; }
@@ -128,7 +138,7 @@
 .cu-reveal.two li strong { font-size: 52px; min-width: 84px; }
 
 /* the end */
-.cu-end { padding: 30px 60px; display: flex; flex-direction: column; gap: 24px; }
+.cu-end { padding: 24px 60px 104px; display: flex; flex-direction: column; gap: 24px; }
 .cu-end h1 { font: 400 140px/1 var(--display); color: var(--sun); text-align: center; }
 .cu-end-cols { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 560px 1fr 480px; gap: 48px; }
 .cu-end-who { display: flex; flex-direction: column; gap: 20px; min-height: 0; }

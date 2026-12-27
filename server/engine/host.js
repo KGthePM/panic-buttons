@@ -9,7 +9,7 @@
 import { mayTalk } from './radio.js';
 
 const NO_WORD = 3_000; // the TV says nothing: on with the game
-const LONGEST = 25_000;
+const LONGEST = 30_000; // a story after a reveal with eight smugglers
 
 export const INTRO = {
   onEnter(room) { room.startTimer(NO_WORD, { raw: true }); },

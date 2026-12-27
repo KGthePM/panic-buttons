@@ -24,9 +24,9 @@ test('the belt: it moves without a jump, and stands still for a search and a pau
 });
 test('the reveal: line by line, and the score never says it first', () => {
   const lines = [{ id: 'a', coins: 13, crates: [{ item: 'cow', fate: 'passed' }, { item: 'socks', fate: 'wasted' }] }, { id: 'b', coins: -5, crates: [{ item: 'cow', fate: 'caught' }] }];
-  const st = { phase: 'REVEAL', lines, timer: { endsAt: 5_400 } }; // it began at 0
-  assert.deepEqual(lineTimes(st), [1_200, 2_400]);
-  assert.deepEqual([0, 1_199, 1_200, 2_400, 5_000].map((t) => linesShown(st, t)), [0, 0, 1, 2, 2]);
+  const st = { phase: 'REVEAL', lines, revealAt: 10_000, timer: { endsAt: 99_000 } }; // a host is still talking
+  assert.deepEqual(lineTimes(st), [11_200, 12_400]);
+  assert.deepEqual([0, 1_199, 1_200, 2_400, 5_000].map((t) => linesShown(st, 10_000 + t)), [0, 0, 1, 2, 2]);
   assert.equal(coinsShown(st, { id: 'a', score: 25 }, 0), 15, 'the cow is still a secret');
   assert.equal(coinsShown(st, { id: 'a', score: 25 }, 1), 25);
   assert.equal(coinsShown(st, { id: 'c', score: 9 }, 0), 9, 'an inspector');

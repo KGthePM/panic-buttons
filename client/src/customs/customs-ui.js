@@ -50,11 +50,10 @@ export const couldBe = (kg) => ITEMS.filter((i) => i.weight === classOf(kg)).sor
 // The reveal: one line after another. How many are on screen by now.
 export function linesShown(st, now) {
   const n = st.lines?.length ?? 0;
-  if (st.timer.paused || !st.timer.endsAt) return n;
-  const began = st.timer.endsAt - REVEAL.all - REVEAL.line * n;
-  return Math.max(0, Math.min(n, Math.floor((now - began) / REVEAL.line)));
+  if (st.timer.paused || !st.revealAt) return n;
+  return Math.max(0, Math.min(n, Math.floor((now - st.revealAt) / REVEAL.line)));
 }
-export const lineTimes = (st) => (st.lines ?? []).map((_, i) => (st.timer.endsAt ?? 0) - REVEAL.all - REVEAL.line * (st.lines.length - i - 1));
+export const lineTimes = (st) => (st.lines ?? []).map((_, i) => (st.revealAt ?? 0) + REVEAL.line * (i + 1));
 const gotIn = (line) => line.crates.filter((c) => c.fate === 'passed').reduce((sum, c) => sum + itemOf(c.item).coins, 0);
 // Coins on screen. A line that isn't shown yet isn't counted yet, or the score would say it first.
 export function coinsShown(st, p, shown) {

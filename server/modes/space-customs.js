@@ -11,6 +11,7 @@
 // crates out, and only the first goes to everybody. Coins count too: a crate that
 // rolls through is paid in the REVEAL, or the score would say what was in it. An
 // X-ray and the tips are for the inspectors, and nobody learns who sent a tip.
+import { INTRO } from '../engine/host.js';
 import { WIFI } from '../engine/quick-tap.js';
 import { COINS, ITEMS, VARIES, WEIGHTS, classOf, itemOf } from '../../client/src/customs/items.js';
 
@@ -454,6 +455,7 @@ export const spaceCustomsMode = {
   },
 
   firstPhase: 'DEAL',
+  hostWaits: ['INTRO', 'REVEAL'], // Beep and Dot get to finish. At the gate the players talk
 
   // For Total Panic. Null if it was over before one round was.
   places: (room) => (room.gameData.played ? byCoins(room) : null),
@@ -469,6 +471,10 @@ export const spaceCustomsMode = {
   onPlayerKicked(room, id) {
     const g = room.gameData;
     const rd = room.roundData;
+    if (room.phase === 'INTRO') { // nobody dealt in yet
+      if (room.activePlayers().length < 2) room.setPhase('GAME_END');
+      return;
+    }
     const others = (list) => list.filter((c) => c.owner !== id);
     g.todo = g.todo.filter((q) => q !== id);
     g.joined.delete(id);
@@ -490,6 +496,8 @@ export const spaceCustomsMode = {
   },
 
   phases: {
+    INTRO,
+
     DEAL: {
       onEnter(room) {
         const g = room.gameData;
@@ -511,6 +519,7 @@ export const spaceCustomsMode = {
           tips: [], // { n, to }, never from whom
           coins: {}, // id -> won or lost this round
           lines: null, // the reveal
+          revealAt: null, // when it began: it has no fixed length, a host may have more to say
           pausedAt: null,
         };
         dealIn(room);
@@ -581,6 +590,7 @@ export const spaceCustomsMode = {
     REVEAL: {
       onEnter(room) {
         reveal(room);
+        room.roundData.revealAt = Date.now();
         room.startTimer(MS.reveal + MS.line * room.roundData.lines.length);
       },
       onTimeout: (room) => ({ to: nextTurn(room) }),
@@ -603,7 +613,7 @@ export const spaceCustomsMode = {
     const rd = room.roundData;
     const out = {
       rounds: null, inspectors: [], smugglers: [], sealed: [], each: 0, searches: 0, xrayUsed: false, tips: 0,
-      gate: null, coming: [], toCome: 0, past: [], stopped: false, coins: {}, lines: null, jail: g.jail ?? [], end: null,
+      gate: null, coming: [], toCome: 0, past: [], stopped: false, coins: {}, lines: null, revealAt: null, jail: g.jail ?? [], end: null,
     };
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], order: g.played ? byCoins(room) : [], stats: g.stats, awards: awardsOf(g) };
     if (!rd) return out;
@@ -623,6 +633,7 @@ export const spaceCustomsMode = {
       stopped: rd.left !== null, // the belt, for a search
       coins: rd.coins,
       lines: rd.lines,
+      revealAt: rd.revealAt,
     });
   },
 

@@ -64,7 +64,7 @@ Pack: Panic Buttons. Built on the Panic Buttons engine. The board game Sheriff o
 > **Look**
 > - **The hats come from `HATS` in `client/src/total/figures.jsx`,** by player color. The art file has only five, and not all on the right color.
 >
-> **Story ideas for the hosts** (Phase 4, next; script first, then an audition, see `GAME-HOSTS.md`). Decided Dec 27: the leads are new characters with new Pocket TTS voices, so the known names below are guests, one or two of them. See the handoff.
+> **Story ideas for the hosts** (done Dec 27, see the handoff). Decided Dec 27: the leads are new characters with new Pocket TTS voices, so the known names below are guests, one or two of them. See the handoff.
 > - **Ruby** runs the smuggling ring. She's the one who posted Dante in his jar, so this is how he got through customs.
 > - **Tank** is the guard who keeps searching the wrong crate. The space cow is Brisket, his own cow.
 > - **The black hole in a jar** sits next to Dante in his jar, and Officer Beep can't tell them apart.
