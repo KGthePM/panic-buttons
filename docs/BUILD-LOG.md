@@ -2,6 +2,33 @@
 
 Newest first.
 
+## 2026-12-27: Space Customs, Phase 2 (0.21.0)
+
+**Done:** the screens and sounds. The game is in the list for everybody, and bots can play.
+- **The screens:** `client/src/customs/`. `TvCustoms.jsx`, `PhoneCustoms.jsx`, `art.jsx` (Beep, smugglers, items, crates), `customs-ui.js` (words and sums), `customsSounds.js`, `customs.css`. No small events: everything comes from `room:state` and `player:private`.
+- **The belt** moves on every frame by the server's clock (`beltAt`). A search and a pause hold it, and it goes on from the same spot.
+- **The menu** is three rows of three from nine games on (`pack.css`).
+- **To take it out:** that folder, `server/modes/space-customs.js`, `scripts/sim-space-customs.mjs`, `test/space-customs.test.mjs`, `test/customs-state.test.mjs`, and its lines in `modes/index.js`, `games.jsx`, `main.jsx`, `package.json` and the README.
+
+**Rules changed first:** the owner's answers, and inspectors as a ratio (their idea). The table is in the box at the top of the spec.
+
+**Added, not in the spec**
+- **The inspector's phone lists what a weight could be,** contraband in red. Without it nobody would know what 45 kg means.
+- **Your own phone always shows what's really in the crate,** and marks the true claim in green.
+- **Long names are cut** on crates and name tags.
+
+**Chosen on the way**
+- An X-ray isn't shown again after a reload.
+- The score of a crate that got through moves when its line comes up in the reveal.
+- A moo is random (8% of crates) and means nothing. A real cow moos when it's caught or revealed.
+- Bots that take a normal risk toss a coin when they pack just one crate. Always smuggling made the last inspector rich.
+
+**Simulated:** alone in the last round with 7 players earns 12, each of a pair 8 (was 18 and 8). **34 to 42% of crates roll past with no searches left** from 6 players on.
+
+**Checked:** `npm test`, 624 pass. In Chrome: a whole game with 5 phones (one small) and a bot, from the menu to the ranking; two rounds with 10 players and three inspectors; a pause; ended early. No errors in the browser.
+
+**Not checked:** sounds by ear, real phones, Team Panic on these screens, 3 players on the TV, a phone that drops in the browser, and the end screen with 10 players.
+
 ## 2026-12-26: Space Customs, Phase 1
 
 **Done:** the whole game on the server, with bots, a simulator and tests. No screens, and no game list or dev room has it yet, so no new version number.

@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.21.0 (2026-12-27)
+- **A new game: Space Customs,** for 3 to 10 players, and the first one about lying. Pack your crates in secret: boring socks, or a space cow that pays five times as much. At the gate you say out loud what's in there. It doesn't have to be true.
+- **Everybody gets to be the inspector,** with a few searches, one X-ray and an anonymous tip or two. Catch somebody and you get the coins. Open a crate of socks and you pay.
+- **The bigger the group, the more inspectors:** one for every three players.
+
 ## 0.20.0 (2026-12-26)
 - **This UFO Will Blow has hosts.** Pamela is the ship's computer, and your explosion is important to her. Dante is still in his jar, and tells everybody he's the captain. Brisket is a cow, and the smartest one on board. And somebody keeps calling about a kettle.
 - They talk before the button, between the rounds and at the end. While you work it's only you. Play a few games in one evening, and their story goes on.

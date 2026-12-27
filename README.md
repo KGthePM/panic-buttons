@@ -4,7 +4,7 @@
 
 ![Four of the games, each on the TV and on a player's phone](docs/images/play.gif)
 
-The TV shows the game and each phone is a controller. Players scan a code and they're in. Eight games, a cast of hosts who can't behave, and a radio with its own soap opera. It all runs on one computer, on your own wifi: free, with no accounts and no ads.
+The TV shows the game and each phone is a controller. Players scan a code and they're in. Nine games, a cast of hosts who can't behave, and a radio with its own soap opera. It all runs on one computer, on your own wifi: free, with no accounts and no ads.
 
 **[Try it in your browser: buttons.pinecomputenj.com](https://buttons.pinecomputenj.com)**. Press the big red button, play a tiny version of every game, and turn the radio dial.
 
@@ -37,7 +37,7 @@ git clone https://github.com/KGthePM/panic-buttons.git && cd panic-buttons && ./
 
 ## Play
 
-![The TV page, with the code to scan, the eight games and the radio. Lily the host says: Tonight we find out which of your friends is a liability.](docs/images/tv.jpg)
+![The TV page, with the code to scan, the nine games and the radio](docs/images/tv.jpg)
 
 1. The TV page opens by itself, at `http://localhost:3003/tv`. Put it on the TV, move the mouse and click the full screen button in the corner.
 2. Everyone scans the code with a phone on the same wifi.
@@ -59,6 +59,7 @@ Not enough people? Add bots, in every game but Mayday, Ugga Ugga and This UFO Wi
 | ![Don't Move on the TV](docs/images/dont-move.jpg)<br>**Don't Move**, 3 to 10 players<br>Hold to run at the Watchman. Let go before it turns.<br>*Hosts: Nell, Tank and Sebastian Smooth* | ![High Moon on the TV](docs/images/high-moon.jpg)<br>**High Moon**, 3 to 10 players<br>A quick draw with cowboy aliens. Wait for the bell.<br>*Hosts: Tank, Ruby Nightcap and Dante Sparks* |
 | ![Last Rocket Out on the TV](docs/images/last-rocket-out.jpg)<br>**Last Rocket Out**, 3 to 10 players<br>Tap a rock when the lava calms. There's always one too few.<br>*Hosts: Sunny Burns, Miles Overdue and Sebastian Smooth* | ![Mayday on the TV](docs/images/mayday.jpg)<br>**Mayday**, 3 to 8 players<br>One sinking ship, one loud crew. Win or sink together.<br>*Hosts: Miles Overdue, the Speaking Clock and Lily. In a storm, you do the shouting.* |
 | ![Ugga Ugga on the TV](docs/images/ugga-ugga.jpg)<br>**Ugga Ugga**, 3 to 10 players<br>Space cavemen run home from a T. rex. Yell the cave word, somebody has the button.<br>*Hosts: Professor Nigel Fossil, Brenda the T. rex and Nigel's dad. While you run, you do the grunting.* | ![This UFO Will Blow on the TV](docs/images/ufo.jpg)<br>**This UFO Will Blow**, 3 to 10 players<br>Somebody pressed DO NOT PRESS. Your phone is a machine: fix the ship together and fly it home.<br>*Hosts: Pamela, the ship's computer, Dante Sparks in a jar and Brisket the cow. While you work, you do the yelling.* |
+| ![Space Customs on the TV](docs/images/space-customs.jpg)<br>**Space Customs**, 3 to 10 players<br>Smuggle a space cow past your friends and lie to their faces. Everybody gets to be the inspector.<br>*No hosts yet: here you do the talking.* | |
 
 ## The hosts
 

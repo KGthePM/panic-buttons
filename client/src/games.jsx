@@ -36,6 +36,9 @@ import { SaucerLobby } from './ufo/TvPress.jsx';
 import { listenUfo } from './ufo/events.js';
 import { howToFix, ufoTitle } from './ufo/ufo-ui.js';
 import { ROUND_PHASES } from './ufo/ufo-state.js';
+import PhoneCustoms from './customs/PhoneCustoms.jsx';
+import TvCustoms, { CheckpointLobby } from './customs/TvCustoms.jsx';
+import { customsTitle, howToSmuggle } from './customs/customs-ui.js';
 
 const icon = (d, extra) => <svg viewBox="0 0 64 64" aria-hidden="true"><path d={d} />{extra}</svg>;
 
@@ -152,6 +155,17 @@ export const GAMES = [
     // Parts wait right next to the crown, so it takes a hold.
     holdRemote: (st) => ROUND_PHASES.includes(st.phase),
     skipLabel: (st) => (st.phase === 'FLY' ? 'Call it home' : ROUND_PHASES.includes(st.phase) ? 'Call it fixed' : 'Skip ahead'),
+  },
+  {
+    id: 'space-customs', name: 'Space Customs', range: '3 to 10 players',
+    tag: 'Sneak a space cow past your friends. Lie to their faces.',
+    icon: icon('M6 24 H58 V58 H6 Z M12 10 H52 L58 20 H6 Z', <g className="cut"><path d="M32 12 V30 M18 42 H46" /></g>),
+    Phone: PhoneCustoms,
+    Tv: TvCustoms,
+    LobbyArt: CheckpointLobby,
+    howTo: howToSmuggle,
+    title: (st) => `Space Customs, ${customsTitle(st)}`,
+    skipLabel: (st) => (st.phase === 'BELT' ? 'Wave the rest through' : 'Skip ahead'),
   },
 ];
 export const gamesFor = (st) => GAMES.filter((g) => !g.dev || st?.dev);

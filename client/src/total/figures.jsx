@@ -12,7 +12,7 @@ const RED = '#E3201B';
 const CREAM = '#FFFDF5';
 
 // What's on their head, by seat color. The top of the head is at 0,-128.
-const HATS = [
+export const HATS = [
   // a saucepan
   <g><path d="M28 -128 L68 -139" strokeWidth="17" /><path d="M32 -129 L66 -138" stroke="#6B4A3A" strokeWidth="6" /><path d="M-34 -112 L-30 -152 H30 L34 -112 Q0 -102 -34 -112 Z" fill={STEEL} /><path d="M-18 -143 L-20 -122" stroke={CREAM} strokeWidth="5" /></g>,
   // a traffic cone

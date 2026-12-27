@@ -149,6 +149,14 @@ ul, ol { list-style: none; }
 .cut path { stroke: var(--white); stroke-width: 5; stroke-linecap: round; fill: none !important; }
 .soon .cut path, .hole { stroke: var(--yellow); }
 .hole { fill: var(--yellow); }
+/* nine: three rows of three, the picture on the left of everything */
+.pick.many .games:has(li:nth-child(9)) { grid-template-columns: repeat(3, 1fr); gap: 12px 18px; }
+.pick.many .games:has(li:nth-child(9)) li { grid-column: auto; }
+.pick.many .games:has(li:nth-child(9)) button { padding: 10px 20px; grid-template-columns: 58px 1fr auto; grid-template-rows: auto 1fr; column-gap: 18px; border-width: 5px; border-radius: 26px; }
+.pick.many .games:has(li:nth-child(9)) svg { width: 58px; height: 58px; grid-row: 1 / 3; }
+.pick.many .games:has(li:nth-child(9)) h2 { font-size: 35px; grid-column: 2; white-space: nowrap; }
+.pick.many .games:has(li:nth-child(9)) p { font-size: 26px; line-height: 1.15; margin-top: 2px; grid-column: 2 / -1; grid-row: 2; }
+.pick.many .games:has(li:nth-child(9)) span { font-size: 22px; margin: 0; grid-column: 3; grid-row: 1; align-self: center; }
 .games li:not(.soon) .hole, .p-games button:not(:disabled) .hole { fill: var(--white); stroke: var(--white); }
 
 /* the radio: shows the station, a click on a PC opens the tuner */

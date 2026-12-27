@@ -43,7 +43,20 @@ Pack: Panic Buttons. Built on the Panic Buttons engine. The board game Sheriff o
 > - **Weights are per class, not per item:** light 20 kg, medium 45, heavy 90, up to 10% more or less. With its own weight a cow would sometimes be heavier than moon rocks can be.
 > - **Smaller choices** are in the build log.
 >
-> **Questions for the owner**
+> **Decided Dec 27, with Phase 2 (wins over the numbers above)**
+> - **Inspectors are a ratio** (the owner's idea): one for every three players, all at the same gate. 3 to 5 players: 1, 6 to 8: 2, 9 and 10: 3.
+> - **3 players inspect twice.** 4 and up: once.
+> - **7 players:** whoever is alone in the last round gets a short one, 1 crate per smuggler. 10 players go 3, 3, 2 and 2, so nobody is alone.
+> - **Crates per smuggler:** 3, but 2 with 7, 8 or 10 players. 6 went back to 3, because two inspectors halve the rounds.
+>
+> | Players | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+> |---|---|---|---|---|---|---|---|---|
+> | Inspectors | 1 | 1 | 1 | 2 | 2 | 2 | 3 | 3 |
+> | Rounds | 6 | 4 | 5 | 3 | 4 | 4 | 3 | 4 |
+> | Crates, searches | 6, 2 | 9, 3 | 12, 4 | 12, 4 | 10, 4 | 12, 4 | 18, 6 | 14, 5 |
+> | Minutes (simulated) | 7.0 | 6.1 | 9.3 | 5.6 | 6.5 | 7.6 | 7.5 | 9.1 |
+>
+> **Questions for the owner (answered above)**
 > - **3 and 4 players are short:** 3.5 and 6 minutes. Everybody inspects twice?
 > - **7 and 8 players take 7 to 8 minutes,** just under the goal. 3 crates each instead of 2?
 > - **An odd number (7 or 9):** whoever inspects alone in the last round has all the searches, and earns more than twice as much as each of a pair. Fewer searches for them?

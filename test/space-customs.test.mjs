@@ -5,7 +5,7 @@ import { Room } from '../server/engine/Room.js';
 import { WIFI } from '../server/engine/quick-tap.js';
 import { places } from '../server/engine/total.js';
 import { modes } from '../server/modes/index.js';
-import { HAND, MS, botPacks, chanceOf, cratesFor, searchesFor, spaceCustomsMode } from '../server/modes/space-customs.js';
+import { HAND, MS, botPacks, chanceOf, cratesFor, inspectorsFor, searchesFor, spaceCustomsMode } from '../server/modes/space-customs.js';
 import { COINS, ITEMS, VARIES, WEIGHTS, classOf, itemOf } from '../client/src/customs/items.js';
 
 let logs;
@@ -85,16 +85,45 @@ test('every hand has five cards, at least one contraband and two legal', () => {
 });
 
 test('crates, searches and inspectors by player count', () => {
-  const table = { 3: [6, 2], 4: [9, 3], 5: [12, 4], 6: [10, 4], 7: [10, 4], 8: [12, 4], 9: [14, 5], 10: [16, 6] };
+  const table = { 3: [6, 2], 4: [9, 3], 5: [12, 4], 6: [12, 4], 7: [10, 4], 8: [12, 4], 9: [18, 6], 10: [14, 5] };
+  const inspectors = { 3: 1, 4: 1, 5: 1, 6: 2, 7: 2, 8: 2, 9: 3, 10: 3 };
+  const rounds = { 3: 6, 4: 4, 5: 5, 6: 3, 7: 4, 8: 4, 9: 3, 10: 4 };
   for (const [n, [crates, searches]] of Object.entries(table)) {
     const t = make(Number(n));
     toBelt(t);
-    assert.deepEqual([pub(t).toCome, pub(t).searches, pub(t).inspectors.length], [crates, searches, n >= 7 ? 2 : 1], `${n} players`);
-    assert.equal(pub(t).rounds, n >= 7 ? Math.ceil(n / 2) : Number(n));
+    assert.deepEqual([pub(t).toCome, pub(t).searches, pub(t).inspectors.length], [crates, searches, inspectors[n]], `${n} players`);
+    assert.equal(pub(t).rounds, rounds[n]);
     t.room.destroy();
   }
   assert.equal(cratesFor(5), 3);
   assert.equal(searchesFor(10), 4);
+  assert.equal(inspectorsFor(2), 1);
+});
+
+test('7 players: whoever is alone in the last round gets a short one. With 10 nobody is alone', () => {
+  for (const [n, crates, searches] of [[7, 6, 2]]) {
+    const t = make(n);
+    t.room.startGame();
+    until(t.room, () => pub(t).inspectors.length === 1);
+    toBelt(t);
+    assert.deepEqual([pub(t).round, pub(t).each, pub(t).toCome, pub(t).searches], [4, 1, crates, searches]);
+    t.room.destroy();
+  }
+  const t = make(10);
+  t.room.startGame();
+  const sizes = [];
+  while (t.room.phase !== 'GAME_END') { if (t.room.phase === 'DEAL') sizes.push(pub(t).inspectors.length); t.room.hostSkip(); }
+  assert.deepEqual(sizes, [3, 3, 2, 2]);
+});
+
+test('3 players: everybody inspects twice, never twice in a row', () => {
+  const t = make(3);
+  t.room.startGame();
+  const seen = [];
+  while (t.room.phase !== 'GAME_END') { if (t.room.phase === 'DEAL') seen.push(...pub(t).inspectors); t.room.hostSkip(); }
+  assert.equal(seen.length, 6);
+  assert.deepEqual(seen.slice(0, 3), seen.slice(3));
+  assert.equal(new Set(seen).size, 3);
 });
 
 // ---------- packing ----------
@@ -266,8 +295,8 @@ test('a pair shares the gate, the searches and the X-ray, and one waving leaves 
   assert.deepEqual([score(t, x), score(t, y), pub(t).searches], [10, 18, 3]);
 });
 
-test('Team Panic: the pair comes from both teams for as long as that works', () => {
-  for (const [n, split] of [[8, 4], [10, 4], [9, 5], [7, 2]]) {
+test('Team Panic: they come from both teams for as long as that works', () => {
+  for (const [n, split, mixed] of [[6, 3, 3], [8, 4, 4], [10, 4, 4], [9, 5, 3], [7, 2, 2]]) {
     const t = make(n, { seed: n });
     t.room.toPicker();
     t.room.openTeams();
@@ -282,8 +311,7 @@ test('Team Panic: the pair comes from both teams for as long as that works', () 
       t.room.hostSkip();
     }
     assert.deepEqual(pairs.flat().sort(), [...t.ids].sort());
-    assert.equal(pairs.filter((p) => p.length === 2 && t.room.teams.of.get(p[0]) !== t.room.teams.of.get(p[1])).length, Math.min(split, n - split), `${split} against ${n - split}`);
-    assert.equal(pairs.at(-1).length, n % 2 ? 1 : 2);
+    assert.equal(pairs.filter((p) => new Set(p.map((id) => t.room.teams.of.get(id))).size === 2).length, mixed, `${split} against ${n - split}`);
     t.room.destroy();
   }
 });
@@ -446,11 +474,11 @@ test('somebody new joins halfway: 10 coins, and they get their turn too', () => 
   act(t, id, 'claim', { n: 1, item: 'cow' });
   until(t.room, 'DEAL');
   assert.equal(score(t, id), COINS.start);
-  assert.equal(pub(t).rounds, 4);
+  assert.equal(pub(t).rounds, 7);
   const seen = [];
   while (t.room.phase !== 'GAME_END') { if (t.room.phase === 'DEAL') seen.push(...pub(t).inspectors); t.room.hostSkip(); }
   assert.equal(seen.filter((q) => q === id).length, 1);
-  assert.equal(seen.length, 3);
+  assert.equal(seen.length, 6);
 });
 
 test('left for good, in every phase and role: the game goes on without a trace of them', () => {
@@ -532,8 +560,8 @@ function guard({ to, event, payload }, room) {
 // ---------- whole games ----------
 // People on phones that only know what they were sent, plus one phone that
 // drops now and then.
-for (const [n, minutes] of [[3, 6], [6, 12], [7, 12], [10, 13]]) {
-  test(`full games with ${n} players: everybody inspects once, and no secret gets out`, () => {
+for (const [n, minutes] of [[3, 9], [6, 12], [7, 12], [10, 13]]) {
+  test(`full games with ${n} players: everybody gets their turns, and no secret gets out`, () => {
     for (let seed = 1; seed <= 4; seed++) {
       const t = make(n, { seed, check: guard });
       t.room.startGame();
@@ -561,7 +589,7 @@ for (const [n, minutes] of [[3, 6], [6, 12], [7, 12], [10, 13]]) {
         tick(250);
       }
       assert.ok(Date.now() - began < minutes * 60_000, `${(Date.now() - began) / 60_000} minutes`);
-      assert.deepEqual(inspected.sort(), [...t.ids].sort());
+      assert.deepEqual(inspected.sort(), (n === 3 ? [...t.ids, ...t.ids] : [...t.ids]).sort());
       const { end } = pub(t);
       const coins = end.order.map((ids) => score(t, ids[0]));
       assert.deepEqual(coins, [...coins].sort((a, b) => b - a));
@@ -632,4 +660,4 @@ test('in Total Panic with the other games, with teams and without', () => {
   }
 });
 
-test("it isn't in the game list yet", () => assert.ok(!('space-customs' in modes)));
+test('it is in the game list', () => assert.equal(modes['space-customs'], spaceCustomsMode));

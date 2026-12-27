@@ -1,5 +1,5 @@
 // Space Customs. Everybody smuggles crates past an inspector, and everybody is the
-// inspector once. See docs/SPEC-space-customs.md, the box at the top wins. Items
+// inspector once (twice with 3 players). See docs/SPEC-space-customs.md, the box at the top wins. Items
 // and coins are in client/src/customs/items.js.
 //
 // A round is DEAL (who's the inspector, five cards each), PACK, BELT and REVEAL.
@@ -27,11 +27,17 @@ export const MS = {
   awayClaim: 1_200, // somebody's phone is gone: a claim is made for them
 };
 export const HAND = 5;
-export const PAIR_FROM = 7; // this many players: two inspectors at the gate
-// This many: 2 crates each instead of 3. Agreed for 7, but 6 players with 3 crates
-// took 13 minutes in the simulator.
-export const FEW_FROM = 6;
-export const cratesFor = (n) => (n >= FEW_FROM ? 2 : 3);
+// One inspector for every three players, all at the same gate: 1, 2 from 6, 3 from 9.
+export const PER_INSPECTOR = 3;
+export const inspectorsFor = (n) => Math.max(1, Math.floor(n / PER_INSPECTOR));
+// Crates per smuggler. Somebody who inspects alone in a big group (7 players, the last
+// round) gets a short round, or they'd earn far more than those who had to share.
+export const cratesFor = (n, inspectors = inspectorsFor(n)) => {
+  if (inspectors === 1 && inspectorsFor(n) > 1) return 1;
+  return [7, 8, 10].includes(n) ? 2 : 3;
+};
+// This few players: everybody inspects twice, or it's over in 3.5 minutes.
+export const TWICE_UPTO = 3;
 export const searchesFor = (crates) => Math.ceil(crates / 3);
 const WIGGLES = 1 / 5;
 const COMING = 3; // crates on the belt that everybody can see coming, with their weight
@@ -62,22 +68,33 @@ function letIn(room) {
     p.score = COINS.start;
     g.joined.add(p.id);
   }
-  g.todo.push(...room.rng.shuffle(fresh.map((p) => p.id)));
+  const ids = room.rng.shuffle(fresh.map((p) => p.id));
+  // Twice in the same order, so nobody has two turns in a row. Whoever joins later gets one.
+  const twice = !room.round && ids.length <= TWICE_UPTO;
+  g.todo.push(...ids, ...(twice ? ids : []));
 }
 // Who can still have their turn: whoever is here, or was a moment ago.
 const upNext = (room) => room.gameData.todo.filter((id) => {
   const p = room.players.get(id);
   return p.connected || Date.now() - p.goneAt < COMES_BACK;
 });
-const perGate = (room) => (room.activePlayers().filter((p) => p.connected).length >= PAIR_FROM ? 2 : 1);
+const perGate = (room) => inspectorsFor(room.activePlayers().filter((p) => p.connected).length);
 function pickInspectors(room) {
   const all = upNext(room);
   const here = all.filter((id) => isHere(room, id));
-  const list = here.length ? here : all;
-  const [first, ...rest] = list;
-  const picked = [first];
-  // From different teams, or they'd wave their own team through together.
-  if (rest.length && perGate(room) === 2) picked.push(rest.find((id) => room.teamOf(id) !== room.teamOf(first)) ?? rest[0]);
+  const list = [...new Set(here.length ? here : all)];
+  // 10 players: 3, 3, 2 and 2, or the last one would be alone.
+  const most = perGate(room);
+  const want = most > 2 && list.length === most + 1 ? most - 1 : most;
+  const picked = list.splice(0, 1);
+  // From different teams where possible, or they'd wave their own team through together.
+  const teams = new Set([room.teamOf(picked[0])]);
+  while (list.length && picked.length < want) {
+    const i = Math.max(0, list.findIndex((id) => !teams.has(room.teamOf(id))));
+    const [id] = list.splice(i, 1);
+    teams.add(room.teamOf(id));
+    picked.push(id);
+  }
   return picked;
 }
 function nextTurn(room) {
@@ -380,7 +397,7 @@ function botsPack(room) {
     const { risk, packs } = traitsOf(room, id);
     room.after(room.scaleMs(between(room, ...packs)), () => {
       const { hands, each } = room.roundData;
-      if (room.botPlays(id) && hands.has(id)) room.act(id, 'player:seal', { cards: botPacks(hands.get(id).cards, each, risk) });
+      if (room.botPlays(id) && hands.has(id)) room.act(id, 'player:seal', { cards: botPacks(hands.get(id).cards, each, each === 1 && risk === 'normal' ? room.rng.pick(['careful', 'bold']) : risk) });
     });
   }
 }
@@ -425,7 +442,7 @@ export const spaceCustomsMode = {
   newGame() {
     return {
       joined: new Set(), // dealt in at least once
-      todo: [], // who still has to be the inspector
+      todo: [], // who still has to be the inspector, once for every turn
       again: false, // the inspector left before the belt started: same round, somebody else
       played: 0, // rounds
       tipped: new Set(),
@@ -480,7 +497,7 @@ export const spaceCustomsMode = {
         if (!g.again) room.round += 1;
         g.again = false;
         const inspectors = pickInspectors(room);
-        g.todo = g.todo.filter((id) => !inspectors.includes(id));
+        for (const id of inspectors) g.todo.splice(g.todo.indexOf(id), 1); // one turn, they may have another
         room.roundData = {
           inspectors,
           each: 0, // crates per smuggler
@@ -497,7 +514,7 @@ export const spaceCustomsMode = {
           pausedAt: null,
         };
         dealIn(room);
-        room.roundData.each = cratesFor(room.activePlayers().filter((p) => p.connected).length);
+        room.roundData.each = cratesFor(room.activePlayers().filter((p) => p.connected).length, inspectors.length);
         room.startTimer(MS.deal);
       },
       onTimeout(room) {

@@ -105,8 +105,8 @@ for (const n of [3, 6, 10]) for (const [who, read] of Object.entries(READS)) {
   row([n, who, ...Object.keys(STYLES).map((k) => { const x = s.style[k]; return `${(x.coins / x.n).toFixed(1)} (${(x.right / x.n).toFixed(1)}+ ${(x.wrong / x.n).toFixed(1)}-)`; })]);
 }
 
-log('\nAn odd number: each of a pair, and whoever is alone in the last round');
-for (const n of [7, 9]) { const s = run({ n }); row([n, avg(s.pair).toFixed(1), avg(s.alone).toFixed(1)]); }
+log('\n7 players: each of a pair, and whoever is alone in the last round');
+for (const n of [7]) { const s = run({ n }); row([n, avg(s.pair).toFixed(1), avg(s.alone).toFixed(1)]); }
 
 log('\nSmugglers: coins a round, and how often they win (1.0 is their fair share)');
 row(['players', 'the inspectors', ...RISKS]);
