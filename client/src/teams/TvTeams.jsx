@@ -93,8 +93,9 @@ export function TeamReveal({ st }) {
       <HostCaption className="at-reveal" />
       <h1>{said ? endTitle(st) : 'And the winning team is…'}</h1>
       <div className="tm-sides">
+        {/* wide: a bit under what the box has inside, or the last one wraps and drops out of it */}
         {looksOf(st).map((look, team) => (
-          <Crowd key={look.name} st={st} team={team} wide={760} high={440} className={said && won === team ? 'won' : ''} poseOf={() => (!said || won === null ? 'panic' : won === team ? 'cheer' : 'down')}>
+          <Crowd key={look.name} st={st} team={team} wide={740} high={440} className={said && won === team ? 'won' : ''} poseOf={() => (!said || won === null ? 'panic' : won === team ? 'cheer' : 'down')}>
             <span className="tm-got"><b>{num(scores[team])}</b> {scoreWord(st, scores[team])}</span>
           </Crowd>
         ))}
