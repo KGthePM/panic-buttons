@@ -7,6 +7,7 @@ import { cutName, fit, nameIn } from '../words.js';
 import { Buggy, BuggyPic, INK, LINE } from './art.jsx';
 import { Backdrop } from './scenery.jsx';
 import { VIEW } from './motion.js';
+import { Talk } from './Hosts.jsx';
 import { awardsOf, clock, placeOf, standings, trackOf, winTitle } from './crater-ui.js';
 import { playFlag, playWin } from './craterSounds.js';
 
@@ -38,6 +39,7 @@ export function Results({ st }) {
           <section className={many}><h2>After {st.round} of {st.tracks}</h2><ol>{total.map((r) => <li key={r.id} style={{ '--pc': colorOf(st, r.id) }}><i>{r.place}</i><span>{nameIn(st, r.id)}</span><b>{r.score}</b></li>)}</ol></section>
         )}
       </div>
+      <Talk phase="RESULTS" />
     </div>
   );
 }
@@ -79,6 +81,7 @@ export function End({ st }) {
         <ol className={rest.length > 4 ? 'many' : ''}>{order.map((id) => <li key={id} style={{ '--pc': colorOf(st, id) }}><i>{placeOf(st, id)}</i><TeamBadge st={st} id={id} /><span>{nameIn(st, id)}</span><b>{playerIn(st, id).score}</b></li>)}</ol>
         <ul>{awardsOf(st).map((a) => <li key={a.award}><small>{a.label}</small><b style={{ color: a.ids.length === 1 ? colorOf(st, a.ids[0]) : undefined, fontSize: fit(a.who, 40, 380) }}>{a.who}</b><span>{a.value}</span></li>)}</ul>
       </div>
+      <Talk phase="GAME_END" />
     </div>
   );
 }

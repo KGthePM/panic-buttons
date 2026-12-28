@@ -98,7 +98,7 @@ export function skyCow(race, r, lane) {
   if (!canSkyCow(race, r)) return;
   const [lead] = order(race).filter((q) => q.time === null);
   r.skyCow = true;
-  addCow(race, { x: Math.min(lead.x + SKY_COW.ahead, race.track.length - 40), y: lane, by: r.id, falls: SKY_COW.falls });
+  addCow(race, { x: Math.min(lead.x + SKY_COW.ahead, race.track.length - 40), y: lane, by: r.id, falls: SKY_COW.falls, sky: true });
   race.tell('skyCow', { by: r.id, lane });
 }
 
@@ -185,7 +185,7 @@ function touch(race, r, over) {
   if (cow) {
     race.cows = race.cows.filter((c) => c !== cow);
     const by = cow.by === r.id ? null : racerOf(race, cow.by);
-    if (hit(race, r, 'cow', by?.id) && by) by.log.trapped += 1;
+    if (hit(race, r, 'cow', by?.id, cow.sky) && by) by.log.trapped += 1;
     return;
   }
   const box = !r.item && race.boxes.find((b) => !b.back && over(b));
@@ -202,9 +202,9 @@ function touch(race, r, over) {
   r.log.bumps += 1;
   race.tell('bump', { id: r.id, on: q.id });
 }
-// True if they spin. why: crater, cow or meteor. by: whose cow or meteor it was.
+// True if they spin. why: crater, cow or meteor. by: whose cow or meteor it was. sky: the cow fell.
 const LOGS = { crater: 'craters', cow: 'cows', meteor: 'meteors' };
-function hit(race, r, why, by = null) {
+function hit(race, r, why, by = null, sky = false) {
   r.streak = 0;
   r.log[LOGS[why]] += 1;
   if (r.bubble) {
@@ -214,7 +214,7 @@ function hit(race, r, why, by = null) {
     return false;
   }
   Object.assign(r, { spin: DRIVE.spin, v: 0, turbo: 0 });
-  race.tell('spin', { id: r.id, why, by });
+  race.tell('spin', { id: r.id, why, by, ...(sky && { sky }) });
   return true;
 }
 

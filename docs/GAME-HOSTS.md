@@ -118,7 +118,13 @@ Don't Move is the example for all of it: `client/src/dontmove/`.
 - **Choose from what's true.** `whatHappened` lists everything that can be said about a round, and a dice roll picks one, rare things first.
 - **A phase that waits needs a start time** on the screen, never one worked out from its end.
 
+## What Crater Crashers added (done Dec 28)
+- **Pick a show, not only a cast.** Three people on a sports channel nobody watches is a joke before anybody opens their mouth. The frame came from the owner, after a first script that was fine without it.
+- **Talking during a game works if it's short and knows when to stop.** One second, a few times a track, and any warning cuts it off.
+- **Say what people just saw.** The TV watches the race for them: who was last halfway, who lost it at the flag.
+- **Test a made-up word on the voices,** and spell it the way it sounds. The caption keeps the real spelling.
+
 ## Next
-All nine games have hosts.
+All ten games have hosts.
 
 **The cast grows with the game** (the owner, Dec 27). There are many more games now and each deserves its own personality. So a new game gets new characters as its leads, with new Pocket TTS voices, and the people we know drop in as guests. Still only a few voices in one game, and still one big story that connects them.

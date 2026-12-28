@@ -16,6 +16,7 @@
 import { TRACKS } from '../../client/src/crater/tracks.js';
 import { LANES } from '../../client/src/crater/drive.js';
 import { firstBuggy, isBuggy } from '../../client/src/crater/buggies.js';
+import { INTRO } from '../engine/host.js';
 import { botsDrive } from './crater-bots.js';
 import { allHome, canSkyCow, changeLane, gas, jump, liveOf, meOf, newRace, order, placeOf, racerOf, skyCow, step, useItem } from './crater-race.js';
 
@@ -174,6 +175,7 @@ export const craterCrashersMode = {
   minPlayers: 3,
   maxPlayers: 10,
   settings: [],
+  hostWaits: ['INTRO', 'RESULTS'], // the Nueve gets to finish, but the race waits for nobody
 
   newGame() {
     return {
@@ -192,6 +194,10 @@ export const craterCrashersMode = {
   // Left for good. A phone that dropped keeps its buggy: it rolls to a stop and waits.
   onPlayerKicked(room, id) {
     const g = room.gameData;
+    if (room.phase === 'INTRO') { // nobody on the grid yet
+      if (room.activePlayers().length < 2) room.setPhase('GAME_END');
+      return;
+    }
     const { race, results } = room.roundData;
     race.racers = race.racers.filter((r) => r.id !== id);
     race.meteors = race.meteors.filter((m) => m.on !== id);
@@ -205,6 +211,7 @@ export const craterCrashersMode = {
   phases: {
     LOBBY: { actions: PICKS },
     COUNTDOWN: { actions: PICKS },
+    INTRO: { ...INTRO, actions: IGNORE },
 
     GRID: {
       onEnter(room) {
@@ -260,7 +267,7 @@ export const craterCrashersMode = {
     const out = { track: null, tracks: TRACKS.length, goAt: null, home: [], results: null, races: g.races ?? [], live: null, end: null };
     out.buggies = Object.fromEntries(room.seats().map((p) => [p.id, p.buggy ?? firstBuggy(p.color, room.roomCode)]));
     if (room.phase === 'GAME_END') out.end = { winners: g.winners ?? [], order: g.races.length ? ranking(room) : [], stats: g.stats, awards: awardsOf(g) };
-    if (!rd) return out;
+    if (!rd?.race) return out; // the intro and the end
     return Object.assign(out, {
       track: rd.race.track.id,
       goAt: room.phase === 'RACE' ? rd.goAt : room.phase === 'GRID' ? room.timer.endsAt : null, // 3, 2, 1

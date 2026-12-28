@@ -43,12 +43,12 @@ const SEAT = { hopper: -5, sled: 9, tin: -7, bug: -9 };
 const FACE_OF = { spin: 'dizzy', stall: 'flat' };
 
 // look: go, turbo, stall, spin or done, as the server says. team: their team's look.
-export function Buggy({ buggy, color, seat = 0, look = 'go', bubble = false, team = null }) {
+export function Buggy({ buggy, color, seat = 0, look = 'go', bubble = false, team = null, driver = true }) {
   return (
     <g className={`cr-buggy ${look}`} {...LINE}>
       <g className="cr-turn">
         {look === 'turbo' && <Flame />}
-        <g className="cr-bob"><g transform={`translate(-2 ${SEAT[buggy] ?? 0})`}><Driver color={color} seat={seat} face={FACE_OF[look] ?? 'grin'} /></g></g>
+        {driver && <g className="cr-bob"><g transform={`translate(-2 ${SEAT[buggy] ?? 0})`}><Driver color={color} seat={seat} face={FACE_OF[look] ?? 'grin'} /></g></g>}
         {BODIES[buggy]?.(color)}
         {team && <TeamMark look={team} x={4} y={-24} r={14} />}
       </g>

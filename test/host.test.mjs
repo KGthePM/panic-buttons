@@ -20,6 +20,8 @@ import * as mayday from '../client/src/mayday/host.js';
 import * as ugga from '../client/src/ugga/host.js';
 import * as ufo from '../client/src/ufo/host.js';
 import * as customs from '../client/src/customs/host.js';
+import * as nueve from '../client/src/crater/host.js';
+import { TRACKS } from '../client/src/crater/tracks.js';
 import { justDealt } from '../client/src/mayday/mayday-state.js';
 import { CHURN, FAKE_MS } from '../server/engine/quick-tap.js';
 import { replayAt } from '../client/src/highmoon/moon-state.js';
@@ -893,4 +895,177 @@ test('Space Customs: the intro, a reveal that waits without starting over, and a
   assert.equal(left(room), 20_000);
   assert.equal(room.publicSnapshot().revealAt, revealAt, 'or the lines would come in all over again');
   room.destroy();
+});
+
+// ---------- Crater Crashers ----------
+// A race as the TV sees it: buggies as [id, x, look], best first.
+function watching(more = {}) {
+  const track = TRACKS[0];
+  const w = nueve.watchRace({ track, rnd: () => 0, ...more });
+  const live = (t, buggies, m = []) => w.push('live', { t, b: buggies.map(([id, x, look = 'go']) => [id, x, 0, 0, look, 0]), c: [], m, off: [] }, t);
+  const did = (t, what, e = {}) => w.push('did', { what, ...e }, t);
+  live(0, [['a', 0], ['b', -90]]);
+  return { w, track, live, did, facts: () => w.facts() };
+}
+const PACK = [['a', 5_000], ['b', 4_800], ['c', 4_600]];
+
+test('Crater Crashers: short in the race, with every line a moment can have', () => {
+  const clips = CLIPS['crater-crashers'];
+  for (const moment of ['leader', 'crater', 'cow', 'sky-cow', 'meteor', 'saved', 'stall', 'stall-flag', 'bump', 'pile-up', 'herd', 'shower-over', 'flag']) {
+    assert.ok(clips[moment]?.length, moment);
+    for (const c of clips[moment]) { assert.ok(c.s < 3.6, c.file); assert.equal(c.turns.length, 1); }
+  }
+  for (const [moment, only] of nueve.STEPS) assert.ok(clips[moment][only], `${moment} ${only}`);
+  for (const m of ['sunny', 'gerald', 'commander', 'miles']) assert.equal(clips[m].length, nueve.STEPS.filter(([s]) => s === m).length, `every ${m} line is in the order`);
+  for (const c of Object.values(clips).flat()) assert.ok(c.s < 25);
+});
+
+test('Crater Crashers: the race. Quiet at the start, between lines and over every warning', () => {
+  let q = watching();
+  q.live(2_000, PACK);
+  assert.equal(q.did(2_000, 'stall', { id: 'b' }), null, 'too early');
+  q.live(6_000, PACK);
+  assert.equal(q.did(6_000, 'stall', { id: 'b' }).say, 'stall');
+  q.w.said('stall', 6_000, 2_000);
+  assert.equal(q.did(13_000, 'spin', { id: 'b', why: 'crater' }), null, 'they just talked');
+  assert.equal(q.did(17_000, 'stall', { id: 'c' }), null, 'once a track');
+  assert.equal(q.did(17_000, 'spin', { id: 'b', why: 'crater' }).say, 'crater');
+  // a meteor: whoever talks stops, and nobody starts while it's in the air
+  assert.deepEqual(q.did(20_000, 'meteor', { by: 'b', on: 'a' }), { hush: true });
+  assert.equal(q.did(20_500, 'spin', { id: 'c', why: 'cow' }), null);
+  q.live(21_600, PACK, [[9, 5_000, 0, 300, 'a']]);
+  assert.equal(q.did(21_600, 'spin', { id: 'c', why: 'cow' }), null, 'another one is still coming');
+  q.live(23_000, PACK);
+  assert.equal(q.did(23_000, 'spin', { id: 'b', why: 'meteor' }), null, 'not in first place');
+  assert.equal(q.did(24_500, 'spin', { id: 'a', why: 'meteor' }).say, 'meteor');
+  // the herd
+  q = watching();
+  q.live(10_000, PACK);
+  assert.deepEqual(q.did(10_000, 'herd', { in: 2_000 }), { hush: true });
+  assert.equal(q.did(11_900, 'stall', { id: 'b' }), null);
+  assert.equal(q.live(12_100, PACK), null);
+  assert.equal(q.live(13_900, PACK).say, 'herd');
+  // the shower: quiet from the warning until the rings are gone
+  q = watching();
+  q.live(10_000, PACK);
+  assert.deepEqual(q.did(10_000, 'shower'), { hush: true });
+  q.live(11_000, PACK, [[9, 5_000, 0, 900, null]]);
+  assert.equal(q.did(12_500, 'stall', { id: 'b' }), null, 'between two rings');
+  assert.equal(q.live(13_500, PACK), null);
+  assert.equal(q.live(13_700, PACK).say, 'shower-over');
+  // the last seconds tick
+  q = watching();
+  q.live(50_000, PACK);
+  q.did(50_000, 'finish', { id: 'a', place: 1 });
+  assert.equal(q.did(53_000, 'stall', { id: 'b' }).say, 'stall');
+  assert.equal(q.did(57_000, 'stall', { id: 'b' }), null);
+  // never more than five
+  q = watching();
+  q.live(6_000, PACK);
+  ['a', 'b', 'c', 'd', 'e'].forEach((m) => q.w.said(m, 0, 0));
+  assert.equal(q.did(60_000, 'stall', { id: 'b' }), null);
+  assert.equal(watching({ once: ['bump'] }).did(9_000, 'bump', { id: 'b' }), null);
+});
+
+test('Crater Crashers: a new leader, a pile-up, the flag, and what they remember', () => {
+  const { track, live, did, facts } = watching();
+  live(5_000, PACK);
+  live(6_000, [['b', 5_100], ['a', 5_050], ['c', 4_600]]);
+  assert.equal(live(6_500, PACK), null, 'half a second in front is nothing');
+  assert.equal(live(12_000, [['c', 9_000], ['a', 8_900], ['b', 8_000]]).say, 'leader');
+  for (const [t, id] of [[13_000, 'a'], [13_300, 'b']]) did(t, 'spin', { id, why: 'crater' });
+  assert.equal(did(13_600, 'spin', { id: 'c', why: 'cow', sky: true }).say, 'pile-up');
+  live(30_000, [['c', track.length / 2 + 10], ['a', 12_000], ['b', 11_000]]);
+  const near = track.length - 1_000;
+  assert.equal(live(50_000, [['c', near], ['a', near - 100], ['b', near - 900]]).say, 'flag');
+  assert.equal(did(50_100, 'stall', { id: 'c' }).say, 'stall-flag');
+  assert.deepEqual(facts(), { stalls: 1, cows: 1, sky: true, lost: ['c'], back: 'b', whole: true });
+});
+
+const track1 = (more = {}) => {
+  const results = [['a', 58_000], ['b', 59_000], ['c', 60_000], ['d', 61_000]].map(([id, time], i) => ({ id, time, place: i + 1 }));
+  return { results, races: [results], track: 'flats', round: 1, tracks: 3, ...more };
+};
+const FACTS = { stalls: 1, cows: 1, sky: false, lost: [], back: 'd', whole: true };
+test('Crater Crashers: after a track they only say what is true', () => {
+  const what = (st = {}, f = {}) => nueve.whatHappened(track1(st), { ...FACTS, ...f });
+  assert.deepEqual(what(), []);
+  assert.deepEqual(what({}, { stalls: 0 }), ['no-stalls']);
+  assert.deepEqual(what({}, { stalls: 0, whole: false }), [], 'the TV came in halfway');
+  assert.deepEqual(what({}, { stalls: 5, lost: ['b'], back: 'a', sky: true }), ['lost-it', 'from-the-back', 'cow-on-a-friend', 'many-stalls']);
+  assert.deepEqual(what({}, { lost: ['a'] }), [], 'they won it after all');
+  assert.deepEqual(what({ track: 'cows' }, { cows: 0 }), ['no-cows']);
+  const close = track1().results.map((r) => ({ ...r, time: r.id === 'd' ? null : 58_000 + r.place * 100 }));
+  assert.deepEqual(what({ results: close, races: [close] }), ['photo', 'not-home']);
+  const { races: [r] } = track1();
+  assert.deepEqual(what({ round: 2, races: [r, r] }), ['same-winner']);
+  assert.deepEqual(what({ round: 3, races: [r, r, r] }), [], 'that would give the podium away');
+  assert.deepEqual(nueve.whatHappened(track1(), null), []);
+  assert.deepEqual(what({ results: track1().results.map((r) => ({ ...r, time: null })) }, { stalls: 0 }), [], 'the host ended it');
+});
+
+test('Crater Crashers: one step of the stories a game, in order, and never before the podium', () => {
+  const names = CLIPS['crater-crashers'];
+  let story = nueve.storyOf(null);
+  const steps = [];
+  let endings = 0;
+  for (let n = 0; n < 200; n++) {
+    const game = { said: [], step: false, facts: { ...FACTS, stalls: n % 6 } };
+    for (let round = 1; round <= 3; round++) {
+      const line = nueve.resultsMoment(track1({ round, track: TRACKS[round - 1].id, races: [1, 2, 3].slice(0, round).map(() => track1().results) }), game, story);
+      if (!line) continue;
+      assert.ok(names[line.moment]?.[line.only ?? 0], line.moment);
+      if (nueve.isStep(line)) { assert.ok(round < 3); game.step = true; steps.push([line.moment, line.only]); } else { assert.ok(!game.said.includes(line.moment)); game.said.push(line.moment); }
+      story = nueve.afterLine(story, line);
+    }
+    assert.ok(game.step, 'every game has one');
+    const end = nueve.endMoment({ end: { winners: ['a'], awards: [] }, races: [track1().results], tracks: 3 }, story);
+    if (end.moment === 'houston') { endings += 1; assert.ok(steps.some(([m, i]) => m === 'commander' && i === 2)); }
+    story = nueve.afterLine(story, end);
+    assert.ok(names[end.moment]);
+  }
+  steps.forEach((s, i) => assert.deepEqual(s, nueve.STEPS[i % nueve.STEPS.length]));
+  assert.ok(endings > 5 && endings <= 200 / nueve.STEPS.length + 1, `${endings} endings`);
+});
+
+test('Crater Crashers: over the podium', () => {
+  const won = (...ids) => ids.map((id) => [{ id, place: 1 }, { id: id === 'a' ? 'b' : 'a', place: 2 }]);
+  const say = (end, races, story = {}, rnd = 0.5) => nueve.endMoment({ end: end && { awards: [], ...end }, races, tracks: 3 }, nueve.storyOf(story), () => rnd);
+  assert.equal(say(null, []), null);
+  assert.equal(say({ winners: [] }, []), null);
+  assert.equal(say({ winners: ['a'] }, won('a', 'b', 'a')).moment, 'podium');
+  assert.equal(say({ winners: ['a'] }, won('a', 'a', 'a')).moment, 'podium-all');
+  assert.equal(say({ winners: ['a'] }, won('a', 'a')).moment, 'podium', 'one was skipped');
+  assert.equal(say({ winners: ['a'] }, won('b', 'c', 'b')).moment, 'podium-none');
+  assert.equal(say({ winners: ['a', 'b'] }, won('a', 'b', 'c')).moment, 'podium-tie');
+  assert.equal(say({ winners: ['a'] }, won('a', 'b', 'a'), { houston: true }).moment, 'houston');
+  const awards = [{ award: 'stalls', n: 5, ids: ['a'] }, { award: 'cows', n: 9, ids: ['a', 'b'] }, { award: 'landed', n: 1, ids: ['c'] }, { award: 'streak', n: 12, ids: ['b'] }];
+  assert.deepEqual(say({ winners: ['a'], awards }, won('a', 'b', 'a')), { moment: 'about', only: [0, 3] });
+  assert.deepEqual(CLIPS['crater-crashers'].about.map((c) => c.turns[0].text.match(/stood still|cow, after|dropped rocks|crater after/)?.[0]), ['stood still', 'cow, after', 'dropped rocks', 'crater after']);
+});
+
+test('Crater Crashers: the intro, results that wait, and a race that never does', () => {
+  const room = make({ game: 'crater-crashers' });
+  room.startGame();
+  assert.equal(room.phase, 'INTRO');
+  assert.doesNotThrow(() => { room.publicSnapshot(); room.mode.privateView(room, room.seats()[0].id); });
+  room.removePlayer(room.seats()[3].id);
+  assert.equal(room.phase, 'INTRO', 'somebody left, the rest still listens');
+  room.hostSkip();
+  for (const phase of ['GRID', 'RACE']) {
+    assert.equal(room.phase, phase);
+    const { endsAt } = room.timer;
+    hostTalks(room, { phase, round: 1, ms: 29_000 });
+    assert.equal(room.timer.endsAt, endsAt);
+    room.hostSkip();
+  }
+  assert.equal(room.phase, 'RESULTS');
+  hostTalks(room, { phase: 'RESULTS', round: 1, ms: 15_000 });
+  assert.equal(left(room), 15_000);
+  room.destroy();
+  const small = make({ game: 'crater-crashers' });
+  small.startGame();
+  for (const p of small.seats().slice(1)) small.removePlayer(p.id);
+  assert.equal(small.phase, 'GAME_END');
+  assert.doesNotThrow(() => small.publicSnapshot());
 });

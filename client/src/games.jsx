@@ -182,7 +182,7 @@ export const GAMES = [
     LobbyPick: PickBuggy, // on each phone, under the button
     listen: listenCrater,
     howTo: howToRace,
-    title: (st) => `Crater Crashers, ${craterTitle(st)}`,
+    title: (st) => (st.phase === 'INTRO' ? 'Crater Crashers' : `Crater Crashers, ${craterTitle(st)}`),
     // Thumbs are everywhere while you drive, so the crown takes a hold.
     holdRemote: (st) => ['GRID', 'RACE'].includes(st.phase),
     skipLabel: (st) => (st.phase === 'RACE' ? 'End this race' : 'Skip ahead'),

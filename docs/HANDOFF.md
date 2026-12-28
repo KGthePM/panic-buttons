@@ -1,6 +1,6 @@
 # Panic Buttons: handoff
 
-Updated Dec 27, 2026. Start here in a new chat. Update this file at the end of every session.
+Updated Dec 28, 2026. Start here in a new chat. Update this file at the end of every session.
 
 ## Progress
 
@@ -16,7 +16,7 @@ Updated Dec 27, 2026. Start here in a new chat. Update this file at the end of e
 | **Ugga Ugga** (dinosaur co-op) | **All four phases done Dec 26,** hosts and station included (0.18.0). **Waits for people to play it** | `SPEC-ugga-ugga.md` |
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
 | **Space Customs** (bluffing) | **All four phases done Dec 27,** hosts included (0.22.0), pushed. **Waits for people to play it** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
-| **Crater Crashers** (racing) | **Phases 1 to 3 done Dec 27** (0.23.1), with bots too. Not pushed. **Next: people play it, then Phase 4, the hosts.** Both prompts are below | `SPEC-crater-crashers.md` (the box at the top wins), art in `crater-crashers-art.html` |
+| **Crater Crashers** (racing) | **All four phases done Dec 28,** hosts included (0.24.0), on the branch `crater-phase-4`: not merged, not pushed. **Waits for people to play it** | `SPEC-crater-crashers.md` (the box at the top wins), art in `crater-crashers-art.html` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
@@ -167,7 +167,7 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - [ ] Are the sounds right? Nobody has heard them yet.
 
 ### Crater Crashers: the racing game
-**Phases 1 to 3 built Dec 27: playable and polished, in the game list for everybody.** Phase 3 was done without the owner's feedback. The game night checklist is in its build log entry. What the server sends is at the end of the Phase 1 entry in the build log, the screens are in the Phase 2 entry.
+**All four phases are built (Dec 27 and 28): playable, polished, and with hosts.** Phase 3 was done without the owner's feedback. The game night checklist is in its build log entry. What the server sends is at the end of the Phase 1 entry in the build log, the screens are in the Phase 2 entry.
 - **The code:** `server/modes/crater-race.js` (the race), `crater-crashers.js` (the game around it), `crater-bots.js`. Numbers, items, tracks and all the screens: `client/src/crater/`.
 - **Help for whoever falls behind:** `HELP` in `client/src/crater/drive.js`, `on: false` turns it off. The owner hasn't been asked about this rule on its own.
 - **The heat is a secret:** only that player's phone ever gets it. A test checks it.
@@ -175,10 +175,15 @@ Built Dec 26, see spec decisions 17 and 18 and the build log.
 - **Red on the phone is at 70 heat, not the mockup's 80** (`WARM.red` in `drive.js`): there's time to let go. The owner hasn't felt it yet.
 - **In a browser:** `node test/qa-crater.mjs [url] [folder] [phones] [bots]` plays a whole Grand Prix and takes pictures.
 - **For the owner:** a Grand Prix is under 4 minutes, not 5. And with 6 or more, whoever leads at half wins only about a quarter of the time. Better judged by playing.
+- **The hosts** (0.24.0, 73 lines): Moon Sports 9, "The Nueve", with Polly Clause, Commander Parker and Udo, all new. Voices: Eve, Bill Boerst and Juergen, with Pocket TTS. What they talk about is in `client/src/crater/host.js`, when in `useHost.js`, how they look in `Hosts.jsx`.
+  - **The owner wants the feeling of the obscure sports channel in Dodgeball,** more than the pack's usual style. Nothing in it is from the film: keep it that way, this is public.
+  - **The voices are a default:** the owner said to wire it in without naming any. Two others for each host are recorded, in the owner's helper files.
+  - **The picture in the README** is from before the hosts.
 - **Music:** Sunburn FM, shared with Last Rocket Out. Does it get its own station?
 - **Next to it, later:** a strip on the landing page.
 
 **To find out by playing it**
+- [ ] Do the commentators talk too much in a race, or too little? Can you hear them over the engines?
 - [ ] Can you drive without looking at your phone? Is every swipe and tap what you meant?
 - [ ] Do people get that hot is faster? Do they ride the red, or hold gas until they stall?
 - [ ] Can you find your own buggy, with ten of them or on the dark track?
@@ -214,15 +219,6 @@ Everything agreed, and the order, is in `PLAN-total-panic.md`:
 **Crater Crashers, after playing it:**
 ```
 Read docs/HANDOFF.md, the box at the top of docs/SPEC-crater-crashers.md and docs/BUILD-LOG.md (the Crater Crashers entries). We played Crater Crashers with <number> people and it went like this: <feedback>. Suggest what to tune and stop so I can choose.
-```
-
-**Crater Crashers, Phase 4 (hosts):**
-```
-Panic Buttons: Phase 4 (last) of Crater Crashers. Read docs/HANDOFF.md, docs/BUILD-LOG.md and docs/GAME-HOSTS.md first.
-This session is the hosts only: new characters as race commentators, old favorites as guests.
-- Write the script and show it to me before recording anything. Then an audition page with a few voices.
-- They may talk during the race, but short: a lead change, a meteor on first place, a stall near the flag. Never over a warning sound.
-- Wire in what I keep. Update the build log and the handoff, commit, and stop.
 ```
 
 **Space Customs, after playing it:**

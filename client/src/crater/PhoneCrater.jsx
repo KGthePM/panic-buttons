@@ -29,7 +29,8 @@ export default function PhoneCrater({ st, priv }) {
   const me = useMine((s) => s.me);
   const racing = ['GRID', 'RACE'].includes(st.phase) && !!me;
   let screen;
-  if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
+  if (st.phase === 'INTRO') screen = <Still title="You’re on TV!"><Mine st={st} id={id} look="turbo" /><p>Moon Sports 9 is live. Four people are watching.</p>{st.hostId === id && <button type="button" className="btn" onClick={() => socket.emit('host:skip')}>Skip the intro</button>}</Still>;
+  else if (st.phase === 'GAME_END') screen = <End st={st} id={id} />;
   else if (st.phase === 'RESULTS') screen = <Result st={st} id={id} />;
   else if (!me) screen = <Still title="Next track!"><Mine st={st} id={id} look="stall" /><p>This race has already started. You’re on the grid for the next one.</p></Still>;
   else if (me.look === 'done') screen = <Home st={st} id={id} me={me} />;

@@ -18288,5 +18288,1489 @@
     ]
    }
   ]
+ },
+ "crater-crashers": {
+  "intro": [
+   {
+    "file": "crater-crashers-intro-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 20.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Live from the moon, this is Moon Sports Nine, the Nueve! If nobody else will show it, it's on the Nueve! I'm Polly Clause. With me, because he can't leave, Commander Buck Parker."
+     },
+     {
+      "at": 10.45,
+      "who": "Commander",
+      "text": "Thank you, Polly. Hold the gas. A hot engine is a fast one. Too hot, and you stall. And jump the craters."
+     },
+     {
+      "at": 17.91,
+      "who": "Polly",
+      "text": "You don't get that kind of insight on the other eight channels!"
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-intro-2.mp3",
+    "dj": "Polly and Commander",
+    "s": 17.03,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Tonight on the Nueve, the Crater Crashers Grand Prix! Commander, how does it work?"
+     },
+     {
+      "at": 4.59,
+      "who": "Commander",
+      "text": "Three tracks. Most points wins. Hold the gas, jump the craters, and don't let your engine overheat."
+     },
+     {
+      "at": 11.63,
+      "who": "Polly",
+      "text": "And who's watching at home?"
+     },
+     {
+      "at": 13.01,
+      "who": "Commander",
+      "text": "All of Earth."
+     },
+     {
+      "at": 13.86,
+      "who": "Polly",
+      "text": "... I've got the numbers here. It's four people."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-intro-3.mp3",
+    "dj": "Polly and Udo",
+    "s": 19.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Let's go live to Udo, down in the field! Udo, what's the mood?"
+     },
+     {
+      "at": 4.23,
+      "who": "Udo",
+      "text": "It is a field. They will drive through it. They hold the gas, they jump the holes, and they grab the boxes. In some of the boxes, there is a cow."
+     },
+     {
+      "at": 14.12,
+      "who": "Polly",
+      "text": "Why is there a cow in the box?"
+     },
+     {
+      "at": 15.99,
+      "who": "Udo",
+      "text": "... I also have questions."
+     },
+     {
+      "at": 17.9,
+      "who": "Polly",
+      "text": "Great stuff, Udo!"
+     }
+    ]
+   }
+  ],
+  "intro-again": [
+   {
+    "file": "crater-crashers-intro-again-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 6.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Welcome back to the Nueve! We've moved the cheese rolling for this!"
+     },
+     {
+      "at": 3.26,
+      "who": "Commander",
+      "text": "How did the cheese take it?"
+     },
+     {
+      "at": 4.71,
+      "who": "Polly",
+      "text": "The cheese is furious."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-intro-again-2.mp3",
+    "dj": "Commander and Polly",
+    "s": 9.51,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "Welcome back. I've had a look at the track. Same craters. Some new ones."
+     },
+     {
+      "at": 5.42,
+      "who": "Polly",
+      "text": "Who made the new ones?"
+     },
+     {
+      "at": 6.71,
+      "who": "Commander",
+      "text": "... They were driving very well, up to then."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-intro-again-3.mp3",
+    "dj": "Polly and Udo",
+    "s": 7.63,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Udo, you're live! Any news from the field?"
+     },
+     {
+      "at": 3.08,
+      "who": "Udo",
+      "text": "I have told the cows to stay inside."
+     },
+     {
+      "at": 5.19,
+      "who": "Polly",
+      "text": "Did they listen?"
+     },
+     {
+      "at": 6.1,
+      "who": "Udo",
+      "text": "They are already on the road."
+     }
+    ]
+   }
+  ],
+  "leader": [
+   {
+    "file": "crater-crashers-leader-1.mp3",
+    "dj": "Polly",
+    "s": 2.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "New leader! And the crowd goes mild!"
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-leader-2.mp3",
+    "dj": "Commander",
+    "s": 2.87,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "Ah. They've decided to go faster."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-leader-3.mp3",
+    "dj": "Polly",
+    "s": 2.85,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Somebody new in front! Poor thing!"
+     }
+    ]
+   }
+  ],
+  "crater": [
+   {
+    "file": "crater-crashers-crater-1.mp3",
+    "dj": "Polly",
+    "s": 2.9,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Straight into the crater! That's textbook!"
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-crater-2.mp3",
+    "dj": "Commander",
+    "s": 1.83,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "Ah. They found one."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-crater-3.mp3",
+    "dj": "Commander",
+    "s": 2.48,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "I know that crater. Lovely view."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-crater-4.mp3",
+    "dj": "Commander",
+    "s": 1.52,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "They'll feel that on Tuesday."
+     }
+    ]
+   }
+  ],
+  "cow": [
+   {
+    "file": "crater-crashers-cow-1.mp3",
+    "dj": "Udo",
+    "s": 1.18,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "That was Gertrude."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-cow-2.mp3",
+    "dj": "Udo",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "She had right of way."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-cow-3.mp3",
+    "dj": "Polly",
+    "s": 2.61,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Cow contact! And that's legal!"
+     }
+    ]
+   }
+  ],
+  "sky-cow": [
+   {
+    "file": "crater-crashers-sky-cow-1.mp3",
+    "dj": "Udo",
+    "s": 1.65,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "Who put Helga in the sky?"
+     }
+    ]
+   }
+  ],
+  "meteor": [
+   {
+    "file": "crater-crashers-meteor-1.mp3",
+    "dj": "Polly",
+    "s": 2.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "A rock from space! You can't teach that!"
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-meteor-2.mp3",
+    "dj": "Commander",
+    "s": 1.44,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "That's what you get for winning."
+     }
+    ]
+   }
+  ],
+  "saved": [
+   {
+    "file": "crater-crashers-saved-1.mp3",
+    "dj": "Polly",
+    "s": 2.66,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Saved by a bubble! What an athlete!"
+     }
+    ]
+   }
+  ],
+  "stall": [
+   {
+    "file": "crater-crashers-stall-1.mp3",
+    "dj": "Commander",
+    "s": 1.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "That one's parked."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-stall-2.mp3",
+    "dj": "Polly",
+    "s": 3.19,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Smoke on the track! That's why we have four viewers!"
+     }
+    ]
+   }
+  ],
+  "stall-flag": [
+   {
+    "file": "crater-crashers-stall-flag-1.mp3",
+    "dj": "Commander",
+    "s": 3.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "Stalled, at the flag. I'd call that parking."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-stall-flag-2.mp3",
+    "dj": "Polly",
+    "s": 3.45,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "So close! Terrible for them! Great for us!"
+     }
+    ]
+   }
+  ],
+  "bump": [
+   {
+    "file": "crater-crashers-bump-1.mp3",
+    "dj": "Polly",
+    "s": 3.45,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Contact! Beautiful, pointless contact!"
+     }
+    ]
+   }
+  ],
+  "pile-up": [
+   {
+    "file": "crater-crashers-pile-up-1.mp3",
+    "dj": "Polly",
+    "s": 2.82,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Everybody's down! This is why I took this job!"
+     }
+    ]
+   }
+  ],
+  "herd": [
+   {
+    "file": "crater-crashers-herd-1.mp3",
+    "dj": "Udo",
+    "s": 2.98,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "That is a herd. Look how nobody pushes."
+     }
+    ]
+   }
+  ],
+  "shower-over": [
+   {
+    "file": "crater-crashers-shower-over-1.mp3",
+    "dj": "Polly",
+    "s": 2.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "That meteor shower was sponsored by meteors!"
+     }
+    ]
+   }
+  ],
+  "flag": [
+   {
+    "file": "crater-crashers-flag-1.mp3",
+    "dj": "Commander",
+    "s": 2.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "There's the flag. I planted that."
+     }
+    ]
+   }
+  ],
+  "after-flats": [
+   {
+    "file": "crater-crashers-after-flats-1.mp3",
+    "dj": "Polly and Udo",
+    "s": 6.16,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "That's track one! Udo, you're live! They're coming to your farm! How do you feel?"
+     },
+     {
+      "at": 4.54,
+      "who": "Udo",
+      "text": "I have seen them drive."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-after-flats-2.mp3",
+    "dj": "Commander and Polly",
+    "s": 9.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "I used to have this whole moon to myself. I'd drive out in the morning, at eight miles an hour, and not meet a soul."
+     },
+     {
+      "at": 6.48,
+      "who": "Polly",
+      "text": "Wasn't it lonely?"
+     },
+     {
+      "at": 7.46,
+      "who": "Commander",
+      "text": "... It was a very good car."
+     }
+    ]
+   }
+  ],
+  "after-cows": [
+   {
+    "file": "crater-crashers-after-cows-1.mp3",
+    "dj": "Udo and Polly",
+    "s": 6.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "I have counted the cows."
+     },
+     {
+      "at": 1.5,
+      "who": "Polly",
+      "text": "And?"
+     },
+     {
+      "at": 2.19,
+      "who": "Udo",
+      "text": "There is one more than before."
+     },
+     {
+      "at": 3.63,
+      "who": "Polly",
+      "text": "That's good news!"
+     },
+     {
+      "at": 4.91,
+      "who": "Udo",
+      "text": "... I do not know this cow."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-after-cows-2.mp3",
+    "dj": "Udo and Polly",
+    "s": 5.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "All that noise, right past my cows. Nobody gave milk today."
+     },
+     {
+      "at": 3.02,
+      "who": "Polly",
+      "text": "Nobody?"
+     },
+     {
+      "at": 3.76,
+      "who": "Udo",
+      "text": "Helga gave butter."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-after-cows-3.mp3",
+    "dj": "Commander and Polly",
+    "s": 6.45,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "The Dark Side is next. I've never been there."
+     },
+     {
+      "at": 2.71,
+      "who": "Polly",
+      "text": "In all those years? Why not?"
+     },
+     {
+      "at": 4.99,
+      "who": "Commander",
+      "text": "... It's dark."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-after-cows-4.mp3",
+    "dj": "Polly",
+    "s": 11.1,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Next, the Dark Side! It's dark, it's full of holes, and things fall out of the sky! Brought to you by Polly's Crash Insurance! Polly's Crash Insurance. ... It won't cover this."
+     }
+    ]
+   }
+  ],
+  "after-any": [
+   {
+    "file": "crater-crashers-after-any-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 5.49,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Let's look at the numbers! Commander?"
+     },
+     {
+      "at": 2.09,
+      "who": "Commander",
+      "text": "I like seven."
+     },
+     {
+      "at": 3.22,
+      "who": "Polly",
+      "text": "... Strong words from the Commander."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-after-any-2.mp3",
+    "dj": "Polly and Commander",
+    "s": 8.78,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Commander, where did it go wrong for the losers?"
+     },
+     {
+      "at": 2.39,
+      "who": "Commander",
+      "text": "Well, Polly, the ones who lost went slower than the ones who won."
+     },
+     {
+      "at": 6.34,
+      "who": "Polly",
+      "text": "... He's been to space, everybody."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-after-any-3.mp3",
+    "dj": "Polly and Udo",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Udo, you spoke to one of the drivers?"
+     },
+     {
+      "at": 2.0,
+      "who": "Udo",
+      "text": "I spoke to a cow."
+     },
+     {
+      "at": 3.2,
+      "who": "Polly",
+      "text": "And what did she say?"
+     },
+     {
+      "at": 4.39,
+      "who": "Udo",
+      "text": "No comment."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-after-any-4.mp3",
+    "dj": "Polly and Commander",
+    "s": 7.08,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Later on the Nueve, the final of hide and seek!"
+     },
+     {
+      "at": 3.15,
+      "who": "Commander",
+      "text": "Who's playing?"
+     },
+     {
+      "at": 4.05,
+      "who": "Polly",
+      "text": "Nobody knows! They've been hiding since March!"
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-after-any-5.mp3",
+    "dj": "Polly",
+    "s": 4.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "You're watching the Nueve! And if you've only just joined us, you've lost your remote!"
+     }
+    ]
+   }
+  ],
+  "after-last": [
+   {
+    "file": "crater-crashers-after-last-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 9.27,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "That was the last track! While we add it all up, here's what's next on the Nueve! Competitive napping!"
+     },
+     {
+      "at": 6.99,
+      "who": "Commander",
+      "text": "Is it live?"
+     },
+     {
+      "at": 7.88,
+      "who": "Polly",
+      "text": "... We're checking."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-after-last-2.mp3",
+    "dj": "Commander",
+    "s": 5.07,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "Before the podium, a moment of silence. For the paintwork. ... Thank you."
+     }
+    ]
+   }
+  ],
+  "photo": [
+   {
+    "file": "crater-crashers-photo-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 7.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Too close to call! Let's see that again in slow motion!"
+     },
+     {
+      "at": 3.42,
+      "who": "Commander",
+      "text": "We haven't got slow motion."
+     },
+     {
+      "at": 5.01,
+      "who": "Polly",
+      "text": "Then tell it again, Commander, but slower."
+     }
+    ]
+   }
+  ],
+  "no-stalls": [
+   {
+    "file": "crater-crashers-no-stalls-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 7.63,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Nobody stalled! Not one! Do you know what that means?"
+     },
+     {
+      "at": 3.39,
+      "who": "Commander",
+      "text": "They drove well."
+     },
+     {
+      "at": 4.45,
+      "who": "Polly",
+      "text": "Yes! And we've got nothing to show in the highlights!"
+     }
+    ]
+   }
+  ],
+  "many-stalls": [
+   {
+    "file": "crater-crashers-many-stalls-1.mp3",
+    "dj": "Commander",
+    "s": 6.97,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "I saw a lot of buggies standing still out there, enjoying the view. In my day, we called that the mission."
+     }
+    ]
+   }
+  ],
+  "from-the-back": [
+   {
+    "file": "crater-crashers-from-the-back-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 5.12,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "From the very back, all the way to the front! How?"
+     },
+     {
+      "at": 3.11,
+      "who": "Commander",
+      "text": "Nobody throws a meteor at the back."
+     }
+    ]
+   }
+  ],
+  "same-winner": [
+   {
+    "file": "crater-crashers-same-winner-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 5.43,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "The same winner, again! What's the secret, Commander?"
+     },
+     {
+      "at": 2.57,
+      "who": "Commander",
+      "text": "They keep finishing first."
+     },
+     {
+      "at": 4.05,
+      "who": "Polly",
+      "text": "Write that down, kids!"
+     }
+    ]
+   }
+  ],
+  "lost-it": [
+   {
+    "file": "crater-crashers-lost-it-1.mp3",
+    "dj": "Commander",
+    "s": 10.29,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "One of you was in front, with the flag right there. And then you weren't. You looked at the flag, didn't you? ... I stopped to look at one once. I'm still here."
+     }
+    ]
+   }
+  ],
+  "not-home": [
+   {
+    "file": "crater-crashers-not-home-1.mp3",
+    "dj": "Commander",
+    "s": 3.6,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "One of you is still out there. Take your time. I did."
+     }
+    ]
+   }
+  ],
+  "cow-on-a-friend": [
+   {
+    "file": "crater-crashers-cow-on-a-friend-1.mp3",
+    "dj": "Udo and Polly",
+    "s": 4.02,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "One of you dropped a cow on a friend."
+     },
+     {
+      "at": 1.96,
+      "who": "Polly",
+      "text": "Is she all right?"
+     },
+     {
+      "at": 2.91,
+      "who": "Udo",
+      "text": "She wants to go again."
+     }
+    ]
+   }
+  ],
+  "no-cows": [
+   {
+    "file": "crater-crashers-no-cows-1.mp3",
+    "dj": "Udo and Polly",
+    "s": 7.03,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "Nobody touched a cow. Not one."
+     },
+     {
+      "at": 3.0,
+      "who": "Polly",
+      "text": "You must be so happy!"
+     },
+     {
+      "at": 4.57,
+      "who": "Udo",
+      "text": "I am. The cows are a little hurt."
+     }
+    ]
+   }
+  ],
+  "podium": [
+   {
+    "file": "crater-crashers-podium-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 5.28,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "We have a champion! And here's the cup!"
+     },
+     {
+      "at": 2.43,
+      "who": "Commander",
+      "text": "That's my cup."
+     },
+     {
+      "at": 3.39,
+      "who": "Polly",
+      "text": "... There's still coffee in it."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-podium-2.mp3",
+    "dj": "Udo and Polly",
+    "s": 4.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "For the winner, I have a cheese."
+     },
+     {
+      "at": 1.77,
+      "who": "Polly",
+      "text": "Did you make it on the moon?"
+     },
+     {
+      "at": 2.99,
+      "who": "Udo",
+      "text": "I made it of the moon."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-podium-3.mp3",
+    "dj": "Polly and Commander",
+    "s": 5.59,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Commander, what's going through a champion's head right now?"
+     },
+     {
+      "at": 2.49,
+      "who": "Commander",
+      "text": "Air, mostly. ... Somebody check that helmet."
+     }
+    ]
+   }
+  ],
+  "podium-tie": [
+   {
+    "file": "crater-crashers-podium-tie-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 5.8,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "It's a tie! Nobody told us that could happen!"
+     },
+     {
+      "at": 2.78,
+      "who": "Commander",
+      "text": "What do the rules say?"
+     },
+     {
+      "at": 4.07,
+      "who": "Polly",
+      "text": "... There are rules?"
+     }
+    ]
+   }
+  ],
+  "podium-all": [
+   {
+    "file": "crater-crashers-podium-all-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 6.37,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "All three tracks! That has never happened before on the Nueve!"
+     },
+     {
+      "at": 3.56,
+      "who": "Commander",
+      "text": "How long have we been on?"
+     },
+     {
+      "at": 4.83,
+      "who": "Polly",
+      "text": "... Since lunch."
+     }
+    ]
+   }
+  ],
+  "podium-none": [
+   {
+    "file": "crater-crashers-podium-none-1.mp3",
+    "dj": "Polly and Commander",
+    "s": 6.01,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "They never won a track, and they won the Grand Prix!"
+     },
+     {
+      "at": 2.63,
+      "who": "Commander",
+      "text": "They just kept turning up. ... That's how I got this moon."
+     }
+    ]
+   }
+  ],
+  "about": [
+   {
+    "file": "crater-crashers-about-1.mp3",
+    "dj": "Polly",
+    "s": 3.4,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "One of you stood still so often, I've insured you as a building."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-about-2.mp3",
+    "dj": "Udo",
+    "s": 4.34,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "One of you hit cow, after cow, after cow. ... They think you like them."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-about-3.mp3",
+    "dj": "Polly",
+    "s": 4.86,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "One of you dropped rocks on your friends all night. That's not sportsmanship. That's television!"
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-about-4.mp3",
+    "dj": "Commander",
+    "s": 8.15,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "One of you cleared crater after crater. That's the best driving I've ever seen on this moon. And until tonight, I was the only one driving."
+     }
+    ]
+   }
+  ],
+  "miles": [
+   {
+    "file": "crater-crashers-miles-1.mp3",
+    "dj": "Miles Overdue and Polly",
+    "s": 6.32,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "Hello! Has it started?"
+     },
+     {
+      "at": 2.33,
+      "who": "Polly",
+      "text": "Miles, it's finished!"
+     },
+     {
+      "at": 3.98,
+      "who": "Miles Overdue",
+      "text": "Then I'm ahead of schedule!"
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-miles-2.mp3",
+    "dj": "Miles Overdue and Commander",
+    "s": 6.79,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "I did it! I crossed the line!"
+     },
+     {
+      "at": 2.53,
+      "who": "Commander",
+      "text": "That's the starting line, son."
+     },
+     {
+      "at": 4.05,
+      "who": "Miles Overdue",
+      "text": "... I thought it came up rather quickly."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-miles-3.mp3",
+    "dj": "Miles Overdue and Udo",
+    "s": 8.23,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Miles Overdue",
+      "text": "So sorry I'm late. I stopped for a cow."
+     },
+     {
+      "at": 3.18,
+      "who": "Udo",
+      "text": "You stopped?"
+     },
+     {
+      "at": 4.17,
+      "who": "Miles Overdue",
+      "text": "Well, she was crossing."
+     },
+     {
+      "at": 6.27,
+      "who": "Udo",
+      "text": "... This one can stay for dinner."
+     }
+    ]
+   }
+  ],
+  "sunny": [
+   {
+    "file": "crater-crashers-sunny-1.mp3",
+    "dj": "Sunny Burns, on the phone and Polly",
+    "s": 9.53,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Sunny Burns, on the phone",
+      "text": "Hi, Polly! It's Sunny! I'm the one who rented that moon! Are there any scratches on it?"
+     },
+     {
+      "at": 4.56,
+      "who": "Polly",
+      "text": "Sunny, it's covered in craters!"
+     },
+     {
+      "at": 6.61,
+      "who": "Sunny Burns, on the phone",
+      "text": "Were those there before?"
+     },
+     {
+      "at": 8.0,
+      "who": "Polly",
+      "text": "... Who's asking?"
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-sunny-2.mp3",
+    "dj": "The landlord and Sunny Burns, on the phone",
+    "s": 9.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "The landlord",
+      "text": "Miss Burns. There are holes in my moon."
+     },
+     {
+      "at": 2.08,
+      "who": "Sunny Burns, on the phone",
+      "text": "It's a moon! It comes with holes!"
+     },
+     {
+      "at": 4.09,
+      "who": "The landlord",
+      "text": "I counted them."
+     },
+     {
+      "at": 5.27,
+      "who": "Sunny Burns, on the phone",
+      "text": "You counted the holes?"
+     },
+     {
+      "at": 6.64,
+      "who": "The landlord",
+      "text": "I am a careful man, Miss Burns. I married a volcano."
+     }
+    ]
+   }
+  ],
+  "gerald": [
+   {
+    "file": "crater-crashers-gerald-1.mp3",
+    "dj": "Udo and Polly",
+    "s": 10.74,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "My bull does not eat. His name is Gerald. His wife left him."
+     },
+     {
+      "at": 3.66,
+      "who": "Polly",
+      "text": "Oh no. What was she called?"
+     },
+     {
+      "at": 5.81,
+      "who": "Udo",
+      "text": "Brisket."
+     },
+     {
+      "at": 6.81,
+      "who": "Polly",
+      "text": "... The Brisket?"
+     },
+     {
+      "at": 8.08,
+      "who": "Udo",
+      "text": "You know her?"
+     },
+     {
+      "at": 8.87,
+      "who": "Polly",
+      "text": "Udo, everybody knows her."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-gerald-2.mp3",
+    "dj": "Udo and Polly",
+    "s": 6.35,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "Gerald has written Brisket a letter."
+     },
+     {
+      "at": 1.93,
+      "who": "Polly",
+      "text": "What does it say?"
+     },
+     {
+      "at": 2.85,
+      "who": "Udo",
+      "text": "Moo."
+     },
+     {
+      "at": 3.74,
+      "who": "Polly",
+      "text": "That's all?"
+     },
+     {
+      "at": 4.43,
+      "who": "Udo",
+      "text": "... It's how he says it."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-gerald-3.mp3",
+    "dj": "Udo and Brisket, on the phone and Gerald",
+    "s": 9.9,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "Gerald! Telephone! It's her!"
+     },
+     {
+      "at": 2.54,
+      "who": "Brisket, on the phone",
+      "text": "Moo."
+     },
+     {
+      "at": 3.5,
+      "who": "Udo",
+      "text": "She asks if you are eating."
+     },
+     {
+      "at": 5.16,
+      "who": "Gerald",
+      "text": "Moo."
+     },
+     {
+      "at": 6.4,
+      "who": "Udo",
+      "text": "He says yes. ... He is not."
+     }
+    ]
+   }
+  ],
+  "commander": [
+   {
+    "file": "crater-crashers-commander-1.mp3",
+    "dj": "Commander and Polly",
+    "s": 12.56,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "Houston, this is Commander Parker. The race is going well. Please send milk. ..."
+     },
+     {
+      "at": 7.68,
+      "who": "Polly",
+      "text": "Did they answer?"
+     },
+     {
+      "at": 8.66,
+      "who": "Commander",
+      "text": "There's a small delay."
+     },
+     {
+      "at": 9.9,
+      "who": "Polly",
+      "text": "How small?"
+     },
+     {
+      "at": 10.82,
+      "who": "Commander",
+      "text": "Since nineteen seventy-one."
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-commander-2.mp3",
+    "dj": "Polly and Commander",
+    "s": 8.31,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Polly",
+      "text": "Commander? There's a parking ticket on your car."
+     },
+     {
+      "at": 3.02,
+      "who": "Commander",
+      "text": "I only stopped for a minute."
+     },
+     {
+      "at": 4.5,
+      "who": "Polly",
+      "text": "It's for more than fifty years."
+     },
+     {
+      "at": 6.25,
+      "who": "Commander",
+      "text": "... Do they take golf balls?"
+     }
+    ]
+   },
+   {
+    "file": "crater-crashers-commander-3.mp3",
+    "dj": "Udo and Commander",
+    "s": 6.64,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Udo",
+      "text": "Commander. Why did your friends fly home without you?"
+     },
+     {
+      "at": 2.91,
+      "who": "Commander",
+      "text": "They said, wait here."
+     },
+     {
+      "at": 4.18,
+      "who": "Udo",
+      "text": "And?"
+     },
+     {
+      "at": 4.95,
+      "who": "Commander",
+      "text": "... I'm very good at it."
+     }
+    ]
+   }
+  ],
+  "houston": [
+   {
+    "file": "crater-crashers-houston-1.mp3",
+    "dj": "Commander and Polly",
+    "s": 17.21,
+    "turns": [
+     {
+      "at": 0,
+      "who": "Commander",
+      "text": "I've heard from Houston, Polly."
+     },
+     {
+      "at": 1.65,
+      "who": "Polly",
+      "text": "You haven't! What did they say?"
+     },
+     {
+      "at": 3.62,
+      "who": "Commander",
+      "text": "Come home. Your dinner's getting cold."
+     },
+     {
+      "at": 6.04,
+      "who": "Polly",
+      "text": "... When did they send that?"
+     },
+     {
+      "at": 7.79,
+      "who": "Commander",
+      "text": "Nineteen seventy-one."
+     },
+     {
+      "at": 9.23,
+      "who": "Polly",
+      "text": "So, are you going?"
+     },
+     {
+      "at": 10.9,
+      "who": "Commander",
+      "text": "Well. It'll be cold by now."
+     },
+     {
+      "at": 13.07,
+      "who": "Polly",
+      "text": "I've got you insured, you know."
+     },
+     {
+      "at": 14.87,
+      "who": "Commander",
+      "text": "Against what?"
+     },
+     {
+      "at": 15.9,
+      "who": "Polly",
+      "text": "... Leaving."
+     }
+    ]
+   }
+  ]
  }
 }

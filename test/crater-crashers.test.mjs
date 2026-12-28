@@ -292,7 +292,7 @@ test('Sky cow: only once you\'re home, one each, ahead of the leader still going
   run(600);
   put(c, { x: 2_650, v: 500, lane: 1 });
   run(200);
-  assert.equal(what('spin')[0].by, 'Kai');
+  assert.deepEqual(what('spin'), [{ what: 'spin', id: 'Jo', why: 'cow', by: 'Kai', sky: true }]);
 });
 
 // ---------- the pack, and the flag ----------
@@ -438,6 +438,8 @@ for (const n of [3, 6, 10]) {
   test(`a full Grand Prix with ${n}: three tracks, points, and a winner`, () => {
     const t = make(0, { bots: n });
     t.room.startGame();
+    assert.equal(t.room.phase, 'INTRO');
+    t.room.hostSkip();
     const total = Object.fromEntries(t.ids.map((id) => [id, 0]));
     for (const [i, { id: track }] of TRACKS.entries()) {
       assert.equal(t.room.phase, 'GRID');

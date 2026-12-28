@@ -18,8 +18,12 @@ import { Backdrop, LAYERS, ROAD_EVERY, layerX, lookOfTrack } from './scenery.jsx
 import { countTimes, countTo, trackOf } from './crater-ui.js';
 import { playBoing, playBox, playBump, playCrunch, playDrop, playFlag, playGo, playImpact, playMoo, playPop, playShield, playSputter, playTurbo, playWarn, playWhistle, useEngines } from './craterSounds.js';
 import { End, Results } from './TvBoard.jsx';
+import { Intro, Talk } from './Hosts.jsx';
+import { useHost } from './useHost.js';
 
 export default function TvCrater({ st }) {
+  useHost(st);
+  if (st.phase === 'INTRO') return <Intro />;
   if (st.phase === 'GAME_END') return <End st={st} />;
   if (st.phase === 'RESULTS') return <Results st={st} />;
   return <Race key={st.round} st={st} />;
@@ -290,6 +294,7 @@ function Race({ st }) {
       {st.phase === 'GRID' && <div className="cr-title"><small>Track {st.round} of {st.tracks}</small><h1>{track.name}</h1></div>}
       <Count st={st} />
       {banner && <div key={banner.n} className={`cr-banner ${banner.kind}`}>{banner.text}</div>}
+      <Talk phase="RACE" />
       {st.phase === 'RACE' && st.home.length > 0 && <Hurry st={st} />}
     </div>
   );

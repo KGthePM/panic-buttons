@@ -107,7 +107,7 @@ const patrol = (async () => { while (!stop) { for (const p of crew) for (const s
 const places = () => tv.locator('.cr-places li span').allTextContents();
 
 for (const round of [1, 2, 3]) {
-  check(await until(async () => (await tv.locator('.cr-tv[data-phase=GRID]').count()) === 1, 30_000), `track ${round}: the grid`);
+  check(await until(async () => (await tv.locator('.cr-tv[data-phase=GRID]').count()) === 1, 50_000), `track ${round}: the grid`); // the hosts finish first
   await wait(900);
   await shot(tv, `${round}0-tv-grid`);
   for (const p of crew) await p.page.evaluate((s) => { window.__robot = true; return window.__log ? null : s; }, p.skill).then((s) => s && p.page.evaluate(robot, s));

@@ -68,14 +68,14 @@
 /* ---------- after a track, and the end ---------- */
 .cr-back { opacity: 0.42; }
 .cr-board h1, .cr-end h1 { position: absolute; left: 0; right: 0; top: 24px; height: 130px; display: grid; place-items: center; font: 400 110px/1 var(--display); text-align: center; white-space: nowrap; -webkit-text-stroke: 16px #161310; paint-order: stroke; }
-.cr-cols { position: absolute; inset: 170px 60px 30px; display: grid; grid-template-columns: 1.65fr 1fr; gap: 50px; align-items: start; }
+.cr-cols { position: absolute; inset: 166px 60px 30px; /* the Nueve talks below it */ display: grid; grid-template-columns: 1.65fr 1fr; gap: 50px; align-items: start; }
 .cr-cols li, .cr-side ol li { display: flex; align-items: center; gap: 18px; background: #161310; color: var(--pc); border-radius: 20px; padding: 0 22px 0 8px; font-size: 40px; line-height: 1.1; }
-.cr-cols ol, .cr-side ol { display: grid; gap: 12px; }
-.cr-cols li { height: 92px; }
+.cr-cols ol, .cr-side ol { display: grid; gap: 10px; }
+.cr-cols li { height: 84px; }
 .cr-cols > ol li { animation: cr-row 340ms ease-out backwards; }
 @keyframes cr-row { from { transform: translateX(-120%); } }
 .cr-cols i, .cr-side ol i { flex: none; width: 66px; height: 74px; border-radius: 15px; display: grid; place-items: center; background: var(--pc); color: #161310; font: 400 46px/1 var(--display); }
-.cr-cols .cr-pic { flex: none; width: 104px; height: 84px; }
+.cr-cols .cr-pic { flex: none; width: 96px; height: 78px; }
 .cr-cols li span, .cr-side ol span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cr-cols li small { font-size: 34px; color: #CFC3F5; }
 .cr-cols li b, .cr-side ol b { min-width: 74px; text-align: right; font: 400 48px/1 var(--display); color: #FFFDF5; }
@@ -85,26 +85,52 @@
 .cr-cols section li i { height: 54px; width: 54px; font-size: 34px; }
 .cr-cols section li b { font-size: 42px; }
 .cr-cols section ol { gap: 6px; }
-.cr-cols .many li { height: 66px; font-size: 34px; }
-.cr-cols .many { gap: 9px; }
-.cr-cols .many .cr-pic { width: 78px; height: 62px; }
-.cr-cols .many i { height: 54px; width: 58px; font-size: 38px; }
+.cr-cols .many li { height: 60px; font-size: 34px; }
+.cr-cols .many { gap: 7px; }
+.cr-cols .many .cr-pic { width: 72px; height: 58px; }
+.cr-cols .many i { height: 50px; width: 58px; font-size: 38px; }
 .cr-cols section.many { padding: 16px 24px; }
 .cr-cols section.many h2 { margin-bottom: 8px; }
-.cr-cols section.many li { height: 58px; }
-.cr-cols section.many li i { height: 50px; }
+.cr-cols section.many li { height: 54px; }
+.cr-cols section.many li i { height: 47px; }
 .cr-drums p { font-size: 40px; line-height: 1.25; }
 .cr-podium { position: absolute; left: 20px !important; top: 200px !important; width: 1054px !important; height: 768px !important; overflow: visible; }
 .cr-side { position: absolute; right: 50px; top: 178px; width: 790px; display: grid; grid-template-columns: 1fr 370px; gap: 26px; align-items: start; }
 .cr-side ol li { height: 70px; font-size: 34px; gap: 12px; padding-right: 16px; }
 .cr-side ol i { width: 52px; height: 56px; font-size: 36px; }
 .cr-side ol b { min-width: 44px; font-size: 40px; }
-.cr-side ol.many { gap: 7px; }
-.cr-side ol.many li { height: 64px; font-size: 29px; }
+.cr-side ol.many { gap: 6px; }
+.cr-side ol.many li { height: 58px; font-size: 29px; }
 .cr-side ul { display: grid; gap: 12px; }
 .cr-side ul li { background: #221547; border: 5px solid #161310; border-radius: 24px; padding: 10px 20px 12px; font-size: 27px; line-height: 1.15; }
 .cr-side ul small { display: block; font-size: 25px; color: #CFC3F5; }
 .cr-side ul b { display: block; font: 400 40px/1.15 var(--display); white-space: nowrap; }
+
+/* ---------- Moon Sports 9 ---------- */
+.cr-intro h1 { position: absolute; left: 0; right: 0; top: 128px; font: 400 92px/1 var(--display); color: #FFC61A; text-align: center; white-space: nowrap; -webkit-text-stroke: 16px #161310; paint-order: stroke; }
+.cr-bug { position: absolute; left: 34px; top: 26px; display: flex; align-items: center; gap: 16px; font: 400 32px/1.05 var(--display); text-shadow: 0 3px 0 #161310; }
+.cr-bug b { padding: 6px 20px 10px; border: 6px solid #161310; border-radius: 20px; background: #FFD25A; color: #161310; font: 400 76px/1 var(--display); text-shadow: none; }
+.cr-live { position: absolute; right: 34px; top: 34px; padding: 10px 22px 12px; border: 6px solid #161310; border-radius: 18px; background: #D7263D; font: 400 38px/1 var(--display); }
+.cr-later { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; display: grid; place-items: center; background: #FFD25A; color: #161310; font: 700 32px/1 var(--body); }
+.cr-talk { position: absolute; z-index: 4; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
+.cr-talk > svg { flex: none; width: 118px; height: 130px; overflow: hidden; }
+.cr-talk > svg.wide { width: 228px; height: 190px; overflow: visible; }
+.cr-board:has(ol.many) .cr-talk > svg.wide { width: 156px; height: 130px; }
+.cr-talk .host-line { position: static; transform: none; width: auto; min-height: 72px; }
+.cr-talk.intro { inset: auto 30px 72px; justify-content: center; }
+.cr-talk.results { inset: auto 30px 14px; justify-content: center; }
+.cr-talk.race { left: 24px; top: 212px; }
+.cr-talk.race > svg { width: 100px; height: 110px; }
+.cr-talk.race .host-line { min-height: 62px; padding-top: 6px; padding-bottom: 6px; font-size: 34px; }
+.cr-talk.game_end { right: 40px; bottom: 16px; width: 810px; }
+.cr-talk.game_end .host-line { flex: 1; max-width: none; padding-right: 20px; gap: 16px; font-size: 32px; line-height: 1.1; }
+.cr-talk.game_end .host-line b { font-size: 28px; }
+.cr-chat { animation: cr-chat 230ms ease-in-out infinite alternate; }
+@keyframes cr-chat { from { transform: rotate(-1.5deg); } to { transform: translateY(-5px) rotate(1.5deg); } }
+.cr-mouth { animation: cr-mouth 170ms ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes cr-mouth { from { transform: scaleY(0.3); } }
+.cr-late { animation: cr-late 900ms ease-out; }
+@keyframes cr-late { from { transform: translateX(-190px); } }
 
 /* ---------- the lobby ---------- */
 .cr-lobby { width: 100%; margin-top: 14px; }

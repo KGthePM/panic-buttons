@@ -39,7 +39,12 @@
     "Brisket": { "engine": "moo" },
     "Beep": { "engine": "pocket", "voice": "michael", "clean": true },
     "Dot": { "engine": "pocket", "voice": "fantine", "clean": true },
-    "Pete": { "engine": "pocket", "voice": "jean", "clean": true }
+    "Pete": { "engine": "pocket", "voice": "jean", "clean": true },
+    "Polly": { "engine": "pocket", "voice": "eve", "clean": true },
+    "Commander": { "engine": "pocket", "voice": "bill_boerst", "clean": true },
+    "Udo": { "engine": "pocket", "voice": "juergen", "clean": true },
+    "Gerald": { "engine": "moo" },
+    "Brisket, on the phone": { "engine": "moo" }
   },
   "stations": {
     "primal": [
@@ -2620,6 +2625,157 @@
       ],
       "x-ray-eyes": [
         ["Beep: I've got X-ray eyes, Dot.", "Dot: ... How long have you known?", "Beep: Since the first sock.", "Dot: Then why didn't you arrest me?", "Beep: Who would bring the biscuits?", "Dot: You're a robot, love. You can't eat biscuits.", "Beep: I know. I've got eleven years of them in my locker. ... I marked them, evidence."]
+      ]
+    },
+    "crater-crashers": {
+      "intro": [
+        ["Polly: Live from the moon, this is Moon Sports Nine, the Nueve! If nobody else will show it, it's on the Nueve! I'm Polly Clause. With me, because he can't leave, Commander Buck Parker.", "Commander: Thank you, Polly. Hold the gas. A hot engine is a fast one. Too hot, and you stall. And jump the craters.", "Polly: You don't get that kind of insight on the other eight channels!"],
+        ["Polly: Tonight on the Nueve, the Crater Crashers Grand Prix! Commander, how does it work?", "Commander: Three tracks. Most points wins. Hold the gas, jump the craters, and don't let your engine overheat.", "Polly: And who's watching at home?", "Commander: All of Earth.", "Polly: ... I've got the numbers here. It's four people."],
+        ["Polly: Let's go live to Udo, down in the field! Udo, what's the mood?", "Udo: It is a field. They will drive through it. They hold the gas, they jump the holes, and they grab the boxes. In some of the boxes, there is a cow.", "Polly: Why is there a cow in the box?", "Udo: ... I also have questions.", "Polly: Great stuff, Udo!"]
+      ],
+      "intro-again": [
+        ["Polly: Welcome back to the Nueve! We've moved the cheese rolling for this!", "Commander: How did the cheese take it?", "Polly: The cheese is furious."],
+        ["Commander: Welcome back. I've had a look at the track. Same craters. Some new ones.", "Polly: Who made the new ones?", "Commander: ... They were driving very well, up to then."],
+        ["Polly: Udo, you're live! Any news from the field?", "Udo: I have told the cows to stay inside.", "Polly: Did they listen?", "Udo: They are already on the road."]
+      ],
+      "leader": [
+        "Polly: New leader! And the crowd goes mild!",
+        "Commander: Ah. They've decided to go faster.",
+        "Polly: Somebody new in front! Poor thing!"
+      ],
+      "crater": [
+        "Polly: Straight into the crater! That's textbook!",
+        "Commander: Ah. They found one.",
+        "Commander: I know that crater. Lovely view.",
+        "Commander: They'll feel that on Tuesday."
+      ],
+      "cow": [
+        "Udo: That was Gertrude.",
+        "Udo: She had right of way.",
+        "Polly: Cow contact! And that's legal!"
+      ],
+      "sky-cow": [
+        "Udo: Who put Helga in the sky?"
+      ],
+      "meteor": [
+        "Polly: A rock from space! You can't teach that!",
+        "Commander: That's what you get for winning."
+      ],
+      "saved": [
+        "Polly: Saved by a bubble! What an athlete!"
+      ],
+      "stall": [
+        "Commander: That one's parked.",
+        "Polly: Smoke on the track! That's why we have four viewers!"
+      ],
+      "stall-flag": [
+        "Commander: Stalled, at the flag. I'd call that parking.",
+        "Polly: So close! Terrible for them! Great for us!"
+      ],
+      "bump": [
+        "Polly: Contact! Beautiful, pointless contact!"
+      ],
+      "pile-up": [
+        "Polly: Everybody's down! This is why I took this job!"
+      ],
+      "herd": [
+        "Udo: That is a herd. Look how nobody pushes."
+      ],
+      "shower-over": [
+        "Polly: That meteor shower was sponsored by meteors!"
+      ],
+      "flag": [
+        "Commander: There's the flag. I planted that."
+      ],
+      "after-flats": [
+        ["Polly: That's track one! Udo, you're live! They're coming to your farm! How do you feel?", "Udo: I have seen them drive."],
+        ["Commander: I used to have this whole moon to myself. I'd drive out in the morning, at eight miles an hour, and not meet a soul.", "Polly: Wasn't it lonely?", "Commander: ... It was a very good car."]
+      ],
+      "after-cows": [
+        ["Udo: I have counted the cows.", "Polly: And?", "Udo: There is one more than before.", "Polly: That's good news!", "Udo: ... I do not know this cow."],
+        ["Udo: All that noise, right past my cows. Nobody gave milk today.", "Polly: Nobody?", "Udo: Helga gave butter."],
+        ["Commander: The Dark Side is next. I've never been there.", "Polly: In all those years? Why not?", "Commander: ... It's dark."],
+        "Polly: Next, the Dark Side! It's dark, it's full of holes, and things fall out of the sky! Brought to you by Polly's Crash Insurance! Polly's Crash Insurance. ... It won't cover this."
+      ],
+      "after-any": [
+        ["Polly: Let's look at the numbers! Commander?", "Commander: I like seven.", "Polly: ... Strong words from the Commander."],
+        ["Polly: Commander, where did it go wrong for the losers?", "Commander: Well, Polly, the ones who lost went slower than the ones who won.", "Polly: ... He's been to space, everybody."],
+        ["Polly: Udo, you spoke to one of the drivers?", "Udo: I spoke to a cow.", "Polly: And what did she say?", "Udo: No comment."],
+        ["Polly: Later on the Nueve, the final of hide and seek!", "Commander: Who's playing?", "Polly: Nobody knows! They've been hiding since March!"],
+        "Polly: You're watching the Nueve! And if you've only just joined us, you've lost your remote!"
+      ],
+      "after-last": [
+        ["Polly: That was the last track! While we add it all up, here's what's next on the Nueve! Competitive napping!", "Commander: Is it live?", "Polly: ... We're checking."],
+        "Commander: Before the podium, a moment of silence. For the paintwork. ... Thank you."
+      ],
+      "photo": [
+        ["Polly: Too close to call! Let's see that again in slow motion!", "Commander: We haven't got slow motion.", "Polly: Then tell it again, Commander, but slower."]
+      ],
+      "no-stalls": [
+        ["Polly: Nobody stalled! Not one! Do you know what that means?", "Commander: They drove well.", "Polly: Yes! And we've got nothing to show in the highlights!"]
+      ],
+      "many-stalls": [
+        "Commander: I saw a lot of buggies standing still out there, enjoying the view. In my day, we called that the mission."
+      ],
+      "from-the-back": [
+        ["Polly: From the very back, all the way to the front! How?", "Commander: Nobody throws a meteor at the back."]
+      ],
+      "same-winner": [
+        ["Polly: The same winner, again! What's the secret, Commander?", "Commander: They keep finishing first.", "Polly: Write that down, kids!"]
+      ],
+      "lost-it": [
+        "Commander: One of you was in front, with the flag right there. And then you weren't. You looked at the flag, didn't you? ... I stopped to look at one once. I'm still here."
+      ],
+      "not-home": [
+        "Commander: One of you is still out there. Take your time. I did."
+      ],
+      "cow-on-a-friend": [
+        ["Udo: One of you dropped a cow on a friend.", "Polly: Is she all right?", "Udo: She wants to go again."]
+      ],
+      "no-cows": [
+        ["Udo: Nobody touched a cow. Not one.", "Polly: You must be so happy!", "Udo: I am. The cows are a little hurt."]
+      ],
+      "podium": [
+        ["Polly: We have a champion! And here's the cup!", "Commander: That's my cup.", "Polly: ... There's still coffee in it."],
+        ["Udo: For the winner, I have a cheese.", "Polly: Did you make it on the moon?", "Udo: I made it of the moon."],
+        ["Polly: Commander, what's going through a champion's head right now?", "Commander: Air, mostly. ... Somebody check that helmet."]
+      ],
+      "podium-tie": [
+        ["Polly: It's a tie! Nobody told us that could happen!", "Commander: What do the rules say?", "Polly: ... There are rules?"]
+      ],
+      "podium-all": [
+        ["Polly: All three tracks! That has never happened before on the Nueve!", "Commander: How long have we been on?", "Polly: ... Since lunch."]
+      ],
+      "podium-none": [
+        ["Polly: They never won a track, and they won the Grand Prix!", "Commander: They just kept turning up. ... That's how I got this moon."]
+      ],
+      "about": [
+        "Polly: One of you stood still so often, I've insured you as a building.",
+        "Udo: One of you hit cow, after cow, after cow. ... They think you like them.",
+        "Polly: One of you dropped rocks on your friends all night. That's not sportsmanship. That's television!",
+        "Commander: One of you cleared crater after crater. That's the best driving I've ever seen on this moon. And until tonight, I was the only one driving."
+      ],
+      "miles": [
+        ["Miles Overdue: Hello! Has it started?", "Polly: Miles, it's finished!", "Miles Overdue: Then I'm ahead of schedule!"],
+        ["Miles Overdue: I did it! I crossed the line!", "Commander: That's the starting line, son.", "Miles Overdue: ... I thought it came up rather quickly."],
+        ["Miles Overdue: So sorry I'm late. I stopped for a cow.", "Udo: You stopped?", "Miles Overdue: Well, she was crossing.", "Udo: ... This one can stay for dinner."]
+      ],
+      "sunny": [
+        ["Sunny Burns, on the phone: Hi, Polly! It's Sunny! I'm the one who rented that moon! Are there any scratches on it?", "Polly: Sunny, it's covered in craters!", "Sunny Burns, on the phone: Were those there before?", "Polly: ... Who's asking?"],
+        ["The landlord: Miss Burns. There are holes in my moon.", "Sunny Burns, on the phone: It's a moon! It comes with holes!", "The landlord: I counted them.", "Sunny Burns, on the phone: You counted the holes?", "The landlord: I am a careful man, Miss Burns. I married a volcano."]
+      ],
+      "gerald": [
+        ["Udo: My bull does not eat. His name is Gerald. His wife left him.", "Polly: Oh no. What was she called?", "Udo: Brisket.", "Polly: ... The Brisket?", "Udo: You know her?", "Polly: Udo, everybody knows her."],
+        ["Udo: Gerald has written Brisket a letter.", "Polly: What does it say?", "Udo: Moo.", "Polly: That's all?", "Udo: ... It's how he says it."],
+        ["Udo: Gerald! Telephone! It's her!", "Brisket, on the phone: Moo.", "Udo: She asks if you are eating.", "Gerald: Moo.", "Udo: He says yes. ... He is not."]
+      ],
+      "commander": [
+        ["Commander: Houston, this is Commander Parker. The race is going well. Please send milk. ...", "Polly: Did they answer?", "Commander: There's a small delay.", "Polly: How small?", "Commander: Since nineteen seventy-one."],
+        ["Polly: Commander? There's a parking ticket on your car.", "Commander: I only stopped for a minute.", "Polly: It's for more than fifty years.", "Commander: ... Do they take golf balls?"],
+        ["Udo: Commander. Why did your friends fly home without you?", "Commander: They said, wait here.", "Udo: And?", "Commander: ... I'm very good at it."]
+      ],
+      "houston": [
+        ["Commander: I've heard from Houston, Polly.", "Polly: You haven't! What did they say?", "Commander: Come home. Your dinner's getting cold.", "Polly: ... When did they send that?", "Commander: Nineteen seventy-one.", "Polly: So, are you going?", "Commander: Well. It'll be cold by now.", "Polly: I've got you insured, you know.", "Commander: Against what?", "Polly: ... Leaving."]
       ]
     }
   }

@@ -2,6 +2,33 @@
 
 Newest first.
 
+## 2026-12-28: Crater Crashers, Phase 4: the hosts (0.24.0)
+
+**Done:** all 73 lines are in the game, with captions. That was the last phase.
+- **The idea:** a tiny sports channel that treats this race as the biggest event there is. The owner liked the first script and then asked for the feeling of the obscure sports channel in Dodgeball. The channel is ours, Moon Sports 9, "The Nueve", and no line, name or clip is from the film.
+- **All three hosts are new:** Polly Clause (the anchor), Commander Buck Parker (the expert) and Udo (the field reporter, it's his field). Guests: Miles in his own buggy, Sunny and her landlord on the phone, Brisket.
+- **Voices, Pocket TTS:** Eve, Bill Boerst and Juergen [default: the owner heard them on the page and didn't name any]. Everything is also recorded with two other voices per host, so a swap takes minutes.
+- **"Nueve" is spoken as "Nweh-veh".** Spelled normally, the voices said "new wave".
+
+**How it works**
+- **What a moment is worth:** `client/src/crater/host.js`, pure and tested. When: `useHost.js`. The desk, the intro and the caption: `Hosts.jsx`.
+- **In the race:** at most 5 lines a track, 8 seconds apart, each moment once a track. A meteor, the herd or the shower cuts them off, and nobody starts again until it's over. Quiet in the first 4 seconds, and from 6 seconds after the first one is home. The numbers are in `CALL`.
+- **After a track:** something that's true about it (a photo finish, a lead lost at the flag, nobody stalled), or a line for that track. The same winner is never mentioned after the last track: it would give the podium away.
+- **The stories:** one step a game, after track 1 or 2, in a fixed order (`STEPS`). The TV remembers it in `pb_crater_story`. The Commander's ending may come over the podium once his three steps are told.
+- **Server:** an `INTRO`, `hostWaits` for the intro and the results, and `sky` on a crash into a cow that fell. The race never waits for anybody.
+- **Smaller rows** after a track and on the podium, so there's always room for a caption.
+
+**Checked:** `npm test` (685). Whole games with 5 and 10 bots on the TV: no caption over a list, a banner or a name bar. `test/qa-crater.mjs` with 5 phones: all good, 60 frames a second. The intro and its Skip button on a 320 wide phone. The recordings were turned back into text and compared with the script.
+
+**Not checked:** nobody has judged the lines over the game's own sounds. Real phones, teams, Total Panic, a pause while they talk. `test/qa-crater.mjs` with bots can't find the bot button on the TV; without bots it's fine.
+
+**To find out by playing**
+- [ ] Is it too much talk in a race, or too little? `most` and `gap` in `CALL`.
+- [ ] Can you hear them over the engines?
+- [ ] Do people get that it's a sports channel nobody watches?
+
+**Next:** people play it.
+
 ## 2026-12-27: Crater Crashers, Phase 3 (0.23.1)
 
 **Done:** polish and a self-playtest, before anybody told us how it plays. No new features.

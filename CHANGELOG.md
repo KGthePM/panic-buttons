@@ -2,6 +2,11 @@
 
 For players, newest first. The launcher shows these lines when it offers an update.
 
+## 0.24.0 (2026-12-28)
+- **Crater Crashers is on TV.** Moon Sports 9, "The Nueve", covers the whole Grand Prix. If nobody else will show it, it's on the Nueve.
+- **Three new hosts:** Polly Clause, who sells crash insurance on air, Commander Parker, an expert who parked on the moon in 1971, and Udo, a farmer whose field you're driving through.
+- **They call the race** in a second or two at a time, and never over a warning. After a track they have more to say, and their stories go on from game to game.
+
 ## 0.23.1 (2026-12-27)
 - **Crater Crashers, polished.** Your phone warns you sooner that the engine is too hot, so there's time to let go before you stall. iPhones can't buzz, so they click.
 - **After a crash** the gas pad stays where it is. It used to shrink to a small spinning dot.

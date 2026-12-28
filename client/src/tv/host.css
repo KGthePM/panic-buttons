@@ -12,6 +12,12 @@
 .host-line[data-who="Beep"] b { background: #9AA7D8; }
 .host-line[data-who="Dot"] b { background: #8FD8B8; }
 .host-line[data-who="Pete"] b { background: #FFB14A; }
+.host-line[data-who="Polly"] b { background: #FF9CC0; }
+.host-line[data-who="Commander"] b { background: #FFD25A; }
+.host-line[data-who="Gerald"] b { background: #FFFDF5; }
+.host-line[data-who="Sunny Burns, on the phone"] b { background: #FFC61A; }
+.host-line[data-who="The landlord"] b { background: #FF8A6B; }
+.host-line[data-who="Brisket, on the phone"] b { background: #FFB5C5; }
 .host-line[data-who="Lefty"] b { background: #FFC83D; }
 .host-line[data-who="The Other Lefty"] b { background: #6FB6FF; }
 .host-line[data-who="Roxy Fuse"] b { background: #FF8FC8; }
