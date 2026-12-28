@@ -18,9 +18,9 @@ Newest first.
 - **Server:** an `INTRO`, `hostWaits` for the intro and the results, and `sky` on a crash into a cow that fell. The race never waits for anybody.
 - **Smaller rows** after a track and on the podium, so there's always room for a caption.
 
-**Checked:** `npm test` (685). Whole games with 5 and 10 bots on the TV: no caption over a list, a banner or a name bar. `test/qa-crater.mjs` with 5 phones: all good, 60 frames a second. The intro and its Skip button on a 320 wide phone. The recordings were turned back into text and compared with the script.
+**Checked:** `npm test` (685). Whole games with 5 and 10 bots on the TV: no caption over a list, a banner or a name bar. `test/qa-crater.mjs` with 5 phones: all good, 60 frames a second. The intro and its Skip button on a 320 wide phone. Whole games in Team Panic and Total Panic, a pause in the middle of a line, and the DJs switched off. The recordings were turned back into text and compared with the script.
 
-**Not checked:** nobody has judged the lines over the game's own sounds. Real phones, teams, Total Panic, a pause while they talk. `test/qa-crater.mjs` with bots can't find the bot button on the TV; without bots it's fine.
+**Not checked:** nobody has judged the lines over the game's own sounds. Real phones. `test/qa-crater.mjs` with bots can't find the bot button on the TV; without bots it's fine.
 
 **To find out by playing**
 - [ ] Is it too much talk in a race, or too little? `most` and `gap` in `CALL`.

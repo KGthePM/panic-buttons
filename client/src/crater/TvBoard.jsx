@@ -81,7 +81,7 @@ export function End({ st }) {
         <ol className={rest.length > 4 ? 'many' : ''}>{order.map((id) => <li key={id} style={{ '--pc': colorOf(st, id) }}><i>{placeOf(st, id)}</i><TeamBadge st={st} id={id} /><span>{nameIn(st, id)}</span><b>{playerIn(st, id).score}</b></li>)}</ol>
         <ul>{awardsOf(st).map((a) => <li key={a.award}><small>{a.label}</small><b style={{ color: a.ids.length === 1 ? colorOf(st, a.ids[0]) : undefined, fontSize: fit(a.who, 40, 380) }}>{a.who}</b><span>{a.value}</span></li>)}</ul>
       </div>
-      <Talk phase="GAME_END" />
+      {!st.teams?.scores && <Talk phase="GAME_END" />} {/* with teams the coaches talk, and they have their own caption */}
     </div>
   );
 }
