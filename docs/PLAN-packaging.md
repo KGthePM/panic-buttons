@@ -84,11 +84,7 @@ Use a **downloaded** file, not one from a USB stick: only downloads get the warn
 - [ ] Check that the loops still loop cleanly.
 
 ## Still open
-1. **The music.** The owner has to say which tool made the six AM songs, on which plan, and where the nine FM loops come from. In a release only when those terms allow it.
-   - **Suno:** made on the free plan, Suno owns them and only personal, non-commercial use is allowed. Made while on a paid plan, the owner owns them.
-   - **Udio:** downloads have been restricted since its deal with Universal (Oct 2025). Its terms page couldn't be read. Check it first.
-   - **ElevenLabs:** needs a paid plan to download, and a free game like this seems fine.
-   - **Google:** doesn't claim what you make.
+1. **The music, nearly settled.** The owner (Dec 31): made with an open source program on a local computer, with a license that's free for commercial use. So no terms from Suno, Udio and the like. **Still needed: the program's name and its model,** to check that license and credit it. The program and its model can have different ones: MusicGen's code is free to use, its model is non-commercial. Also check that the nine FM loops were made the same way.
 2. **Two voices.** Slippery Pete ("jean") comes from the EARS dataset, for **non-commercial use only**. Fine in a free game with credit, not in a paid pack. Udo ("juergen") has no license written down anywhere. The others are free to use, with credit.
 3. **A license for the repo.** Without one, people may look at the code on GitHub but have no permission to change or share it. Suggested: an open license for the code, and "all rights reserved" for the characters, voices and music, because those can't all be given away.
 4. **Intel Macs:** no download. They can use Git.
