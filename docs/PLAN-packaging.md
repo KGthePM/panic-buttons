@@ -84,7 +84,7 @@ Use a **downloaded** file, not one from a USB stick: only downloads get the warn
 - [ ] Check that the loops still loop cleanly.
 
 ## Still open
-1. **The music, nearly settled.** The owner (Dec 31): made with an open source program on a local computer, with a license that's free for commercial use. So no terms from Suno, Udio and the like. **Still needed: the program's name and its model,** to check that license and credit it. The program and its model can have different ones: MusicGen's code is free to use, its model is non-commercial. Also check that the nine FM loops were made the same way.
+1. **The music looks fine for a release.** The owner (Dec 31): made on a local computer with "ACE something", so most likely **ACE-Step**. Both of its versions may be used commercially: [v1](https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B) is Apache 2.0, [1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) is MIT and says so about the music too. Its makers ask to say that AI was used, and `CREDITS.md` does. Still to confirm: the name and version, then add it to `CREDITS.md`, and whether the nine FM loops were made with it too.
 2. **Two voices.** Slippery Pete ("jean") comes from the EARS dataset, for **non-commercial use only**. Fine in a free game with credit, not in a paid pack. Udo ("juergen") has no license written down anywhere. The others are free to use, with credit.
 3. **A license for the repo.** Without one, people may look at the code on GitHub but have no permission to change or share it. Suggested: an open license for the code, and "all rights reserved" for the characters, voices and music, because those can't all be given away.
 4. **Intel Macs:** no download. They can use Git.
