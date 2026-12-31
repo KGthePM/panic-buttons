@@ -9,7 +9,7 @@
   - Slippery Pete: speaker p010 of the [EARS dataset](https://sp-uhh.github.io/ears_dataset/), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), not for commercial use.
   - Udo: the German voice "juergen" that comes with Pocket TTS.
 
-**The songs on AM** were made with AI.
+**The songs on AM** were made with AI: [ACE-Step](https://github.com/ace-step), an open source music model.
 
 **Fonts:** Lilita One and Rubik, SIL Open Font License.
 
