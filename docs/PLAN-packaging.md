@@ -49,11 +49,12 @@ The voice numbers for lite come from a sample of 58 host lines. Nobody has liste
 - [x] README on the branch `readme-downloads`, landing page on the branch `downloads` of its own repo. **Both wait for the first published release,** because their links don't work before that.
 - [x] Push, run it by hand, and look at the three builds.
 - [ ] The checklist below, on a real Windows computer and a real Mac.
-- [ ] Settle the rights (below), then tag and publish.
+- [x] Settle the rights (below).
+- [ ] Tag and publish.
 
 ### How to release
 1. **Test builds:** push `main`, then on GitHub: Actions, App, Run workflow. A push without a new version number bothers nobody.
-2. **The first release can be `v0.24.0`,** the version that's on `main` already. Then Git players aren't offered an update with nothing new in it.
+2. **The first release is `v0.24.0`** (decided Dec 31), the version that's on `main` already. Then Git players aren't offered an update with nothing new in it.
 3. **Tag:** `git tag v0.24.0 && git push origin v0.24.0`. Try the files in the draft, then publish it by hand. Leave "pre-release" off: the links and the notice skip those.
 4. **After publishing:** merge and push `readme-downloads`, then `downloads` in the landing repo (that goes live).
 5. **Later versions:** tag and publish first, push the new number on `main` after that, or together.
@@ -85,8 +86,8 @@ Use a **downloaded** file, not one from a USB stick: only downloads get the warn
 
 ## Still open
 1. **The music: settled, fine for a release.** The owner (Dec 31): all of it, AM and FM, was made on a local computer with **ACE-Step**. Both of its versions may be used commercially: [v1](https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B) is Apache 2.0, [1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) is MIT and says so about the music too. Its makers ask to say that AI was used, and `CREDITS.md` does.
-2. **Two voices.** Slippery Pete ("jean") comes from the EARS dataset, for **non-commercial use only**. Fine in a free game with credit, not in a paid pack. Udo ("juergen") has no license written down anywhere. The others are free to use, with credit.
-3. **A license for the repo.** Without one, people may look at the code on GitHub but have no permission to change or share it. Suggested: an open license for the code, and "all rights reserved" for the characters, voices and music, because those can't all be given away.
+2. **Two voices, both stay (the owner, Dec 31).** Slippery Pete ("jean") comes from the EARS dataset, for **non-commercial use only**: fine in a free game with credit, not in a paid pack. Udo ("juergen") has no license written down anywhere. Record both again before anything paid.
+3. **The license: decided Dec 31.** The code is MIT, the characters, words, voices, art and music are reserved (`LICENSE`, `LICENSE-CONTENT.md`). Playing and sharing unchanged copies is allowed.
 4. **Intel Macs:** no download. They can use Git.
 5. **Bar mode** still needs cloudflared installed separately.
 6. **What Lite is:** the landing page says "without the music", this plan says smaller music without the AM songs. Make them the same in Phase 3.

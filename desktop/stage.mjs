@@ -39,7 +39,7 @@ cpSync(join(ROOT, 'client', 'src'), join(APP, 'client', 'src'), { recursive: tru
 const { version, description, dependencies } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 writeFileSync(join(APP, 'package.json'), `${JSON.stringify({
   name: 'panic-buttons', productName: 'Panic Buttons', version, description, edition: name, private: true, type: 'module',
-  main: 'desktop/main.mjs', desktopName: 'panic-buttons.desktop', author: 'Panic Buttons', homepage: 'https://github.com/KGthePM/panic-buttons', dependencies,
+  main: 'desktop/main.mjs', desktopName: 'panic-buttons.desktop', author: 'Panic Buttons', license: 'SEE LICENSE IN LICENSE', homepage: 'https://github.com/KGthePM/panic-buttons', dependencies,
 }, null, 2)}\n`);
 // Exactly the versions the game was tested with.
 const lock = JSON.parse(readFileSync(join(ROOT, 'package-lock.json'), 'utf8'));

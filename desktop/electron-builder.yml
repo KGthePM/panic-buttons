@@ -15,6 +15,10 @@ extraResources:
     to: pages
   - from: ../CREDITS.md
     to: CREDITS.md
+  - from: ../LICENSE
+    to: LICENSE
+  - from: ../LICENSE-CONTENT.md
+    to: LICENSE-CONTENT.md
 electronLanguages: [en, en-US]
 # The same names in every release, so links to the latest one keep working. The app
 # looks for them too (appFile in scripts/updates.mjs).
