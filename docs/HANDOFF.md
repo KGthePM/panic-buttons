@@ -17,7 +17,7 @@ Updated Dec 31, 2026. Start here in a new chat. Update this file at the end of e
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
 | **Space Customs** (bluffing) | **All four phases done Dec 27,** hosts included (0.22.0), pushed. **Waits for people to play it** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
 | **Crater Crashers** (racing) | **All four phases done Dec 28,** hosts included (0.24.0), pushed. **Waits for people to play it** | `SPEC-crater-crashers.md` (the box at the top wins), art in `crater-crashers-art.html` |
-| **A downloadable app** (Electron, GitHub Releases) | **Phase 2 pushed Dec 31:** Windows, Mac and Linux from a version tag, and the first test build passed on all three. **Next: try them on real computers, settle the rights to the music, then the first release.** The steps and a checklist are in the plan. The README and the landing page wait on their own branches | `PLAN-packaging.md` |
+| **A downloadable app** (Electron, GitHub Releases) | **Phase 2 pushed Dec 31:** Windows, Mac and Linux from a version tag, and the first test build passed on all three. **Next: try them on real computers, choose a license for the repo, then the first release.** The rights to the music are settled. The steps and a checklist are in the plan. The README and the landing page wait on their own branches | `PLAN-packaging.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 
