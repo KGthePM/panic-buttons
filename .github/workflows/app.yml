@@ -1,0 +1,104 @@
+# The downloads for Windows, Mac and Linux. docs/PLAN-packaging.md
+#   A tag like v0.24.0       builds all three and puts them in a DRAFT release.
+#                            Publish it by hand, on the Releases page.
+#   "Run workflow" by hand   the same builds, to try. They're at the bottom of the
+#                            run's page, for a week. No release.
+name: App
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: The tag, the version and the changelog agree
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: node desktop/notes.mjs $TAG
+      - run: npm run install-all
+      - run: npm test
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, file: Panic-Buttons-Linux.deb }
+          - { os: windows-2025, file: Panic-Buttons-Windows.exe }
+          - { os: macos-26, file: Panic-Buttons-Mac-Apple.dmg }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund
+        working-directory: desktop
+      - run: npm run dist
+        working-directory: desktop
+
+      # Installed the way people do it, then started and closed.
+      - name: Try it on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q xvfb ./desktop/out/${{ matrix.file }}
+          xvfb-run -a node desktop/smoke.mjs "/opt/Panic Buttons/panic-buttons"
+      - name: Try it on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $to = "$env:RUNNER_TEMP\Panic Buttons"
+          Start-Process -Wait "desktop\out\${{ matrix.file }}" -ArgumentList '/S', "/D=$to"
+          node desktop/smoke.mjs "$to\Panic Buttons.exe"
+          if ($LASTEXITCODE) { exit 1 }
+          Start-Process -Wait "$to\Uninstall Panic Buttons.exe" -ArgumentList '/S', "_?=$to"
+          if (Test-Path "$to\Panic Buttons.exe") { Write-Output '::error::The uninstaller left the app behind'; exit 1 }
+      - name: Try it on a Mac
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach -nobrowse -mountpoint /tmp/dmg desktop/out/${{ matrix.file }}
+          cp -R "/tmp/dmg/Panic Buttons.app" /Applications/
+          hdiutil detach /tmp/dmg
+          # A broken signature is what makes a Mac say "damaged".
+          codesign --verify --deep --strict --verbose=2 "/Applications/Panic Buttons.app" || { echo "::error::The signature is broken"; exit 1; }
+          codesign -dv "/Applications/Panic Buttons.app" 2>&1 | grep 'Signature=adhoc'
+          node desktop/smoke.mjs "/Applications/Panic Buttons.app/Contents/MacOS/Panic Buttons"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.file }}
+          path: desktop/out/${{ matrix.file }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: files, merge-multiple: true }
+      - name: A draft, never published from here
+        run: |
+          node desktop/notes.mjs "$TAG" > notes.md
+          case "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" in
+            false) echo "::error::$TAG is already published. Make a new version."; exit 1 ;;
+            true) gh release upload "$TAG" files/* --clobber ;; # a second run of the same tag
+            *) gh release create "$TAG" files/* --draft --verify-tag --title "Panic Buttons ${TAG#v}" --notes-file notes.md ;;
+          esac

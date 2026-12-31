@@ -2,16 +2,19 @@
 // Phones join over the network, exactly as when the game runs from its folder.
 //   PORT          another port than 3003
 //   --bar         start with bar mode on
-import { app, BrowserWindow, dialog, Menu, powerSaveBlocker, shell, utilityProcess } from 'electron';
-import { createWriteStream } from 'node:fs';
+import { app, BrowserWindow, dialog, ipcMain, Menu, powerSaveBlocker, shell, utilityProcess } from 'electron';
+import { createWriteStream, readFileSync } from 'node:fs';
 import { createConnection } from 'node:net';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findRelease } from '../scripts/updates.mjs'; // stage.mjs puts it there
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT ?? 3003);
 const ORIGIN = `http://localhost:${PORT}`;
 const PAGES = app.isPackaged ? join(process.resourcesPath, 'pages') : join(HERE, '..', '..', 'pages');
+const { version, edition } = JSON.parse(readFileSync(join(HERE, '..', 'package.json'), 'utf8'));
+const LOOK_MS = 30 * 60_000; // how long an answer about updates counts
 const STOP_MS = 12_000; // putting the normal wifi back after camping takes a while
 
 let server = null;
@@ -57,6 +60,14 @@ async function stopServer() {
   server?.kill();
 }
 
+// The page asks when the game list is on screen (client/src/tv/AppUpdate.jsx), so
+// never during a game.
+let looked = null;
+ipcMain.handle('update', () => {
+  if (!looked || Date.now() - looked.at > LOOK_MS) looked = { at: Date.now(), answer: findRelease({ version, edition }) };
+  return looked.answer;
+});
+
 const ours = (url) => { try { return new URL(url).origin === ORIGIN; } catch { return false; } };
 app.on('web-contents-created', (_e, page) => {
   page.setWindowOpenHandler(({ url }) => {
@@ -72,7 +83,7 @@ app.on('web-contents-created', (_e, page) => {
 });
 
 function openWindow() {
-  win = new BrowserWindow({ width: 1280, height: 760, minWidth: 640, minHeight: 400, title: 'Panic Buttons', backgroundColor: '#FFC61A', autoHideMenuBar: true });
+  win = new BrowserWindow({ width: 1280, height: 760, minWidth: 640, minHeight: 400, title: 'Panic Buttons', backgroundColor: '#FFC61A', autoHideMenuBar: true, webPreferences: { preload: join(HERE, 'preload.cjs') } });
   win.on('closed', () => { win = null; });
   win.loadURL(`${ORIGIN}/tv`);
 }

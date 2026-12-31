@@ -13,16 +13,33 @@ files:
 extraResources:
   - from: stage/pages
     to: pages
-artifactName: Panic-Buttons-${version}-${os}-${arch}.${ext}
+  - from: ../CREDITS.md
+    to: CREDITS.md
 electronLanguages: [en, en-US]
+# The same names in every release, so links to the latest one keep working. The app
+# looks for them too (appFile in scripts/updates.mjs).
 linux:
-  target: deb
+  artifactName: Panic-Buttons-Linux.deb
+  target:
+    - target: deb
+      arch: x64
   syncDesktopName: true
   category: Game
   maintainer: Panic Buttons <noreply@github.com>
   synopsis: A loud, fast party game pack
 win:
-  target: nsis
+  artifactName: Panic-Buttons-Windows.exe
+  target:
+    - target: nsis
+      arch: x64
 mac:
-  target: dmg
+  artifactName: Panic-Buttons-Mac-Apple.dmg
+  target:
+    - target: dmg
+      arch: arm64
   category: public.app-category.party-games
+  # No paid certificate. Apple chips refuse an app without any signature, so this
+  # one signs itself ("ad hoc"), and builder only does that when told to. The
+  # hardened runtime would refuse to load Electron next to such a signature.
+  identity: "-"
+  hardenedRuntime: false

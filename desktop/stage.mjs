@@ -7,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EDITIONS } from './editions.mjs';
+import { checkPrivate } from './private.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -30,6 +31,8 @@ mkdirSync(APP, { recursive: true });
 cpSync(DIST, join(STAGE, 'pages'), { recursive: true, filter: (from) => !edition.leaveOut(relative(DIST, from).split(sep).join('/')) });
 cpSync(join(HERE, 'app'), join(APP, 'desktop'), { recursive: true });
 cpSync(join(ROOT, 'server'), join(APP, 'server'), { recursive: true });
+mkdirSync(join(APP, 'scripts'));
+cpSync(join(ROOT, 'scripts', 'updates.mjs'), join(APP, 'scripts', 'updates.mjs'));
 // The server shares some files with the pages.
 cpSync(join(ROOT, 'client', 'src'), join(APP, 'client', 'src'), { recursive: true, filter: (from) => !/\.(jsx|css)$/.test(from) });
 
@@ -43,4 +46,5 @@ const lock = JSON.parse(readFileSync(join(ROOT, 'package-lock.json'), 'utf8'));
 delete lock.packages[''].devDependencies;
 writeFileSync(join(APP, 'package-lock.json'), JSON.stringify(lock, null, 2));
 run('npm ci --omit=dev --no-audit --no-fund --loglevel=error', APP);
+checkPrivate(STAGE);
 console.log(`Ready to pack: Panic Buttons ${version}, ${name}.`);

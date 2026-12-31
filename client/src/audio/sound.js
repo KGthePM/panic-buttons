@@ -45,10 +45,11 @@ export function setLoudness(v) {
 }
 
 // For screens with no "Tap to arm" (the TV): unlock at once if the page has
-// been clicked already, otherwise on the first click or key.
+// been clicked already, otherwise on the first click or key. The downloaded app
+// (desktop/) needs no click at all.
 export function unlockSoundOnGesture() {
   if (ctx) return;
-  if (navigator.userActivation?.hasBeenActive) { unlockSound(); return; }
+  if (window.panicApp || navigator.userActivation?.hasBeenActive) { unlockSound(); return; }
   const evs = ['pointerup', 'click', 'keydown'];
   const go = () => {
     for (const ev of evs) window.removeEventListener(ev, go, true);

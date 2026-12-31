@@ -28,6 +28,12 @@ export function whatsNew(changelog, since) {
   return lines;
 }
 
+// One version's part of the changelog, for its release. Null if it has none.
+export function newsOf(changelog, version) {
+  const part = changelog.split(/^## /m).find((p) => p.split(/\s/, 1)[0] === version);
+  return part?.slice(part.indexOf('\n')).trim() || null;
+}
+
 // { version, news }, or null if there's nothing newer or no internet.
 export async function findUpdate(current, ms = 2500) {
   const signal = AbortSignal.timeout(ms);
@@ -41,6 +47,27 @@ export async function findUpdate(current, ms = 2500) {
     if (!isNewer(version, current)) return null;
     const news = await get('CHANGELOG.md').then((t) => whatsNew(t, current), () => []);
     return { version, news };
+  } catch { return null; }
+}
+
+// ---------- the app (desktop/) ----------
+// Its downloads keep the same name in every release, so a link to the latest one
+// always works. electron-builder.yml makes the files, a test keeps the names equal.
+export const LATEST = `https://github.com/${REPO}/releases/latest/download`;
+const SYSTEM = { win32: 'Windows.exe', darwin: 'Mac-Apple.dmg', linux: 'Linux.deb' };
+export const appFile = (platform, edition = 'full') => `Panic-Buttons-${edition === 'full' ? '' : `${edition[0].toUpperCase()}${edition.slice(1)}-`}${SYSTEM[platform]}`;
+
+// The app looks at published releases, not at main: the number there goes up
+// before the downloads exist. GitHub's "latest" is never a draft or a test version.
+// { version, url }, or null: nothing newer, nothing for this edition, no internet.
+export async function findRelease({ version, edition, platform = process.platform }, ms = 5000) {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(ms) });
+    if (!res.ok) return null;
+    const { tag_name: tag, assets } = await res.json();
+    const newest = tag.replace(/^v/, '');
+    const file = assets.find((a) => a.name === appFile(platform, edition));
+    return file && isNewer(newest, version) ? { version: newest, url: file.browser_download_url } : null;
   } catch { return null; }
 }
 

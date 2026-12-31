@@ -12,6 +12,7 @@ import { stationOf } from '../audio/stations.js';
 import { playRadio, setMusicVolume } from '../audio/music.js';
 import { setDj } from '../audio/djs.js';
 import Radio from './Radio.jsx';
+import AppUpdate from './AppUpdate.jsx';
 import HostCaption from './HostCaption.jsx';
 import { isLobby } from './lobby-host.js';
 import { useLobbyHost } from './useLobbyHost.js';
@@ -231,6 +232,7 @@ function Picker({ st, tv, offer, onRadio }) {
         </p>
         <div className="crew">{st.players.map((p) => <PlayerChip key={p.id} st={st} id={p.id} />)}</div>
         {offer && <button className="old-room" onClick={() => socket.emit('tv:resume', offer.saved)}>Go back to room {offer.roomCode} ({offer.players} {offer.players === 1 ? 'player' : 'players'})</button>}
+        <AppUpdate />
       </section>
       <Radio radio={st.radio} onOpen={onRadio} />
       <RedButton onPress={() => socket.emit('host:total')} className="tp-enter" label="Total Panic: several games, one winner">Total Panic</RedButton>

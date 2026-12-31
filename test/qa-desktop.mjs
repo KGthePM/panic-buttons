@@ -38,7 +38,7 @@ check(!!tv, 'the window shows the TV page');
 const room = await until(() => tv.evaluate(() => document.body.innerText.match(/\b[A-Z]{4}\b/)?.[0]).catch(() => null), 10_000);
 await wait(3000);
 await tv.screenshot({ path: join(OUT, 'lobby.png') });
-check(await tv.evaluate(() => new AudioContext().state === 'running' || new Promise((r) => { const a = new AudioContext(); a.onstatechange = () => r(a.state === 'running'); setTimeout(() => r(false), 2000); })), 'sound without a click');
+check(!await tv.evaluate(() => /turn the sound on/i.test(document.body.innerText)), 'sound without a click');
 const part = await fetch(`http://127.0.0.1:${PORT}/audio/music/music-a-loop.mp3`, { headers: { range: 'bytes=1000-1999' } });
 check(part.status === 206 && (await part.arrayBuffer()).byteLength === 1000, 'the music streams');
 

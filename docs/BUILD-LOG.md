@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-31: the game as an app, Phase 2
+
+**Done:** a version tag builds the app for Windows, Mac (Apple chips) and Linux and puts them in a draft release. The app says when there's a newer one. How it works and what's left: `PLAN-packaging.md`.
+- **File names without a version,** so the README and the landing page always link to the newest one. A test keeps the names in `electron-builder.yml` and `updates.mjs` equal.
+- **The notice:** the page asks the app through `preload.cjs` (`window.panicApp`), only on the game list. The server knows nothing about it. No internet, no release or no file for this system and edition: nothing.
+- **Fixed, from Phase 1:** the app still waited for a click before any sound. Electron allowed it, but the game itself only switched its sound on after a click. The old check made its own sound and missed it. It looks at the game's own message now.
+- **Mac signing, voices and music:** looked up, in the plan. Slippery Pete's voice is for non-commercial use only.
+
+**Checked:** `npm test` (689). `test/qa-desktop.mjs` on the packed Linux app, all of it, the taken port included. `desktop/smoke.mjs` on Linux, and that it notices something left running. The notice with a made-up newer release, and that it's gone in a lobby. No names, emails or home folders in the `.deb`.
+
+**Not checked:** anything on GitHub, Windows or a Mac, because nothing is pushed. Real phones, the firewalls, sound by ear.
+
 ## 2026-12-31: the game as an app, Phase 1
 
 **Done:** `desktop/` packs the whole game into an Electron app. The first build is a Linux `.deb` of 218 MB. The plan is `PLAN-packaging.md`.
