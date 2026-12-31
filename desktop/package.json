@@ -1,0 +1,19 @@
+{
+  "name": "panic-buttons-desktop-build",
+  "private": true,
+  "description": "Builds the Panic Buttons app. The app itself is in app/.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "stage": "node stage.mjs",
+    "start": "node stage.mjs && electron stage/app",
+    "pack": "node stage.mjs && electron-builder --dir",
+    "dist": "node stage.mjs && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  }
+}

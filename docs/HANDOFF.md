@@ -1,6 +1,6 @@
 # Panic Buttons: handoff
 
-Updated Dec 28, 2026. Start here in a new chat. Update this file at the end of every session.
+Updated Dec 31, 2026. Start here in a new chat. Update this file at the end of every session.
 
 ## Progress
 
@@ -17,6 +17,7 @@ Updated Dec 28, 2026. Start here in a new chat. Update this file at the end of e
 | **This UFO Will Blow** (co-op) | **All six phases done Dec 26,** hosts included (0.20.0). **Waits for people to play it** | `SPEC-ufo.md` |
 | **Space Customs** (bluffing) | **All four phases done Dec 27,** hosts included (0.22.0), pushed. **Waits for people to play it** | `SPEC-space-customs.md` (the box at the top wins), art in `space-customs-characters.html` |
 | **Crater Crashers** (racing) | **All four phases done Dec 28,** hosts included (0.24.0), pushed. **Waits for people to play it** | `SPEC-crater-crashers.md` (the box at the top wins), art in `crater-crashers-art.html` |
+| **A downloadable app** (Electron, GitHub Releases) | **Phase 1 built Dec 31** in `desktop/`: a Linux `.deb`. **Next: install it and play with real phones,** then Phase 2 | `PLAN-packaging.md` |
 
 The steps for the two new games are in `PLAN-new-games.md`. Both are built, and people have played them (Dec 25). Not every game may make the final cut.
 

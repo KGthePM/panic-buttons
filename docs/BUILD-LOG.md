@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 2026-12-31: the game as an app, Phase 1
+
+**Done:** `desktop/` packs the whole game into an Electron app. The first build is a Linux `.deb` of 218 MB. The plan is `PLAN-packaging.md`.
+- **`app/main.mjs`** is the window, **`app/server.mjs`** runs the normal server in its own process. `server/` knows nothing about Electron.
+- **`stage.mjs`** puts together what goes in, **`editions.mjs`** decides which audio. `lite` is in there but refuses to build until Phase 3.
+- **Its own `package.json`:** in the main one, everybody with the Git version would download Electron at their next update.
+- **Quitting** sends the server a message and waits up to 12 seconds, so the tunnel and the camping wifi close.
+- **The log** is `game.log` in the app's settings folder, new every start.
+- **Server:** `PAGES_DIR` says where the pages are, and the page is sent with a `root`, because a hidden folder on the way there gave a 404.
+
+**Checked:** `npm test` (685). `test/qa-desktop.mjs` on the packed app: a whole Hot Wire with bots, sound without a click, streaming music, a second start, closing with a stand-in for the tunnel, nothing left running. By hand: the message for a taken port, and a quit signal. The last part of the script (the taken port) got a time limit afterwards and hasn't run again as a whole.
+
+**Not checked:** the installed `.deb` (that needs an admin password), real phones, a real tunnel, camping mode from the app, sound by ear, Windows and Mac.
+
 ## 2026-12-28: Crater Crashers, Phase 4: the hosts (0.24.0)
 
 **Done:** all 73 lines are in the game, with captions. That was the last phase.

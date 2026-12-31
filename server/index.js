@@ -17,7 +17,8 @@ import { makeCamp } from './camp.js';
 import { lanAddress } from './lan.js';
 
 const PORT = Number(process.env.PORT ?? 3003);
-const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'client', 'dist');
+// The app keeps the built pages somewhere else (desktop/app/main.mjs).
+const DIST = process.env.PAGES_DIR || join(dirname(fileURLToPath(import.meta.url)), '..', 'client', 'dist');
 
 // ---------- pages ----------
 const app = express();
@@ -38,7 +39,7 @@ if (existsSync(DIST)) {
     // Strangers with the link get the phone page. Only this network opens rooms.
     if (viaTunnel(req) && !req.path.startsWith('/play')) return res.redirect('/play');
     res.set('Cache-Control', 'no-store');
-    res.sendFile(join(DIST, 'index.html'));
+    res.sendFile('index.html', { root: DIST }); // a root, or a hidden folder on the way there gives a 404
   });
 } else {
   app.get('*', (_req, res) => res.status(503).send('Page not built yet. Run: npm run build-client'));

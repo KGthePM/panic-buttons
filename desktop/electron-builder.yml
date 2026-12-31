@@ -1,0 +1,28 @@
+# Packs desktop/stage (made by stage.mjs) into the app. docs/PLAN-packaging.md
+appId: com.panicbuttons.app
+productName: Panic Buttons
+copyright: Panic Buttons
+directories:
+  app: stage/app
+  output: out
+  buildResources: build
+files:
+  - "**/*"
+  - "!package-lock.json"
+# Next to the packed code, not in it: the server streams the audio from here.
+extraResources:
+  - from: stage/pages
+    to: pages
+artifactName: Panic-Buttons-${version}-${os}-${arch}.${ext}
+electronLanguages: [en, en-US]
+linux:
+  target: deb
+  syncDesktopName: true
+  category: Game
+  maintainer: Panic Buttons <noreply@github.com>
+  synopsis: A loud, fast party game pack
+win:
+  target: nsis
+mac:
+  target: dmg
+  category: public.app-category.party-games

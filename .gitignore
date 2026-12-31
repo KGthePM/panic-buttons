@@ -1,6 +1,8 @@
 # Installed and built
 node_modules/
 client/dist/
+desktop/stage/
+desktop/out/
 coverage/
 __pycache__/
 
