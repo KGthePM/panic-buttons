@@ -12,7 +12,9 @@ Newest first.
 
 **Checked:** `npm test` (689). `test/qa-desktop.mjs` on the packed Linux app, all of it, the taken port included. `desktop/smoke.mjs` on Linux, and that it notices something left running. The notice with a made-up newer release, and that it's gone in a lobby. No names, emails or home folders in the `.deb`.
 
-**Not checked:** anything on GitHub, Windows or a Mac, because nothing is pushed. Real phones, the firewalls, sound by ear.
+**On GitHub's computers** (after the push): the Windows installer, the Mac app and the installed `.deb` start, answer, show the TV page and leave nothing running. The Mac's own signature is valid, and the Windows uninstaller works.
+
+**Not checked:** a real Windows computer or Mac, so also the warnings and the firewalls. The draft release, which needs a tag. Real phones, sound by ear.
 
 ## 2026-12-31: the game as an app, Phase 1
 

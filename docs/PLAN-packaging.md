@@ -1,6 +1,6 @@
 # Plan: a downloadable app
 
-Agreed Dec 31, 2026: Electron, downloaded from GitHub Releases. The full game first, a lite version later. **Phases 1 and 2 are built (Dec 31). The Windows and Mac builds haven't run yet: they need a push first.**
+Agreed Dec 31, 2026: Electron, downloaded from GitHub Releases. The full game first, a lite version later. **Phases 1 and 2 are built (Dec 31). All three builds start and close cleanly on GitHub's computers. Next: a real Windows computer and a real Mac.**
 
 ## Decided
 - **Lite is the same Electron app with smaller audio.** One app, two audio sets. (The other idea, a small program without Electron that opens the normal browser, would be about 100 to 120 MB. Not chosen.)
@@ -39,7 +39,7 @@ The voice numbers for lite come from a sample of 58 host lines. Nobody has liste
 **Done when** a packaged build plays a whole game on Linux with real phones, and leaves nothing running afterwards.
 
 ## Phase 2: GitHub Releases
-**Built Dec 31, not pushed. Nothing below has run on GitHub yet.**
+**Built and pushed Dec 31. The first test build passed on all three:** Windows 233 MB, Mac 237 MB, Linux 219 MB. The draft release itself hasn't run yet, that needs a tag.
 - [x] `.github/workflows/app.yml`: a tag like `v0.24.0` runs the tests, builds all three and puts them in one **draft** release with that version's changelog lines. It stops if the tag isn't the version in `package.json`. Started by hand it only builds, and the files are on the run's page for a week.
 - [x] Every build is installed, started and closed on GitHub's own computers (`desktop/smoke.mjs`): `/api/status`, the TV page, a room, the music, and nothing left running, a stand-in for the tunnel included.
 - [x] The app says when a new version is out, on the game list only. `findRelease` in `scripts/updates.mjs` looks at the latest published release, for a file of the same system and edition.
@@ -47,7 +47,7 @@ The voice numbers for lite come from a sample of 58 host lines. Nobody has liste
 - [x] A build stops when there's a home folder or an email address in it (`desktop/private.mjs`).
 - [x] `CREDITS.md`, also inside the app: some of the voices require it.
 - [x] README on the branch `readme-downloads`, landing page on the branch `downloads` of its own repo. **Both wait for the first published release,** because their links don't work before that.
-- [ ] Push, run it by hand, and look at the three builds.
+- [x] Push, run it by hand, and look at the three builds.
 - [ ] The checklist below, on a real Windows computer and a real Mac.
 - [ ] Settle the rights (below), then tag and publish.
 
